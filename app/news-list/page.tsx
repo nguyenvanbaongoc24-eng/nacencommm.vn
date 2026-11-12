@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, Newspaper } from "lucide-react";
@@ -67,8 +68,10 @@ export default function NewsListPage() {
                     </div>
                   </div>
 
-                  <h2 className="text-lg font-bold text-foreground leading-snug">
-                    {post.title}
+                  <h2 className="text-lg font-bold text-foreground leading-snug group-hover:text-primary transition-colors">
+                    <Link href={`/news/${post.slug}`}>
+                      {post.title}
+                    </Link>
                   </h2>
 
                   <p className="text-sm text-muted-foreground leading-relaxed">

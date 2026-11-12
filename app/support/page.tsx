@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { CertificateLookup } from "@/components/support/CertificateLookup";
 import { Search, Download, FileText, Phone, Mail, HelpCircle } from "lucide-react";
 
 export const metadata: Metadata = {
@@ -40,6 +41,11 @@ export default function SupportPage() {
             <p className="text-base text-muted-foreground">
               Tra cứu thông tin chứng thư số CA2, tải bộ cài đặt driver phần mềm và tài liệu hướng dẫn
             </p>
+          </div>
+
+          {/* Interactive Certificate Lookup */}
+          <div className="max-w-4xl mx-auto">
+            <CertificateLookup />
           </div>
 
           {/* Quick Utility Cards */}
