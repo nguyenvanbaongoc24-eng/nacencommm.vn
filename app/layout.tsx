@@ -56,10 +56,10 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "/brand/nacencomm-logo.jpg",
+        url: "/brand/og-default.png",
         width: 1200,
         height: 630,
-        alt: "Nacencomm CA2 Logo & Thương hiệu",
+        alt: "Nacencomm CA2 — Chữ ký số & An ninh số Doanh nghiệp",
       },
     ],
   },

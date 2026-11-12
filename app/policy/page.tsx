@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
-    images: [{ url: "/brand/nacencomm-logo.jpg", width: 1200, height: 630, alt: "Pháp lý Nacencomm" }],
+    images: [{ url: "/brand/og-default.png", width: 1200, height: 630, alt: "Văn bản Pháp lý Nacencomm CA2" }],
   },
 };
 
