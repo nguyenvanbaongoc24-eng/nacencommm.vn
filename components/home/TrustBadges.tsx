@@ -1,0 +1,58 @@
+import { ShieldCheck, Award, Lock, FileCheck2 } from "lucide-react";
+
+interface TrustBadgesData {
+  title: string;
+  badges: Array<{
+    name: string;
+    detail: string;
+    icon: string;
+  }>;
+}
+
+export function TrustBadges({ data }: { data: TrustBadgesData }) {
+  const getIcon = (type: string) => {
+    switch (type) {
+      case "shield-check":
+        return <ShieldCheck className="h-6 w-6 text-primary" />;
+      case "award":
+        return <Award className="h-6 w-6 text-primary" />;
+      case "lock":
+        return <Lock className="h-6 w-6 text-primary" />;
+      default:
+        return <FileCheck2 className="h-6 w-6 text-primary" />;
+    }
+  };
+
+  return (
+    <section className="border-y border-border bg-white py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-8">
+          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
+            {data.title}
+          </h2>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {data.badges.map((badge, index) => (
+            <div
+              key={index}
+              className="flex items-start gap-3.5 p-4 rounded-xl bg-surface/60 border border-border/70 hover:border-primary/30 transition-colors"
+            >
+              <div className="rounded-lg bg-primary-50 p-2.5 shrink-0">
+                {getIcon(badge.icon)}
+              </div>
+              <div className="space-y-1 text-left">
+                <h3 className="text-sm font-bold text-foreground leading-snug">
+                  {badge.name}
+                </h3>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  {badge.detail}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
