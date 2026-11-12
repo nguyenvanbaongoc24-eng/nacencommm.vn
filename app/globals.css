@@ -143,11 +143,9 @@
 @keyframes heroGlowPulse {
   0%, 100% {
     opacity: 0.35;
-    transform: scale(1);
   }
   50% {
     opacity: 0.65;
-    transform: scale(1.03);
   }
 }
 
@@ -228,6 +226,7 @@
 
 .animate-hero-glow {
   animation: heroGlowPulse 6s ease-in-out infinite;
+  will-change: opacity;
 }
 
 .animate-hero-card {

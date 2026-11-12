@@ -72,10 +72,12 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
             <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-2 shadow-lg group max-w-md">
               <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-slate-950/60">
                 <Image
-                  src="/images/campaign/cta-consultation-3d.png"
-                  alt="Minh họa hỗ trợ tư vấn giải pháp ký số doanh nghiệp 24/7"
+                  src="/images/campaign/closing-cta-1440.webp"
+                  alt="Minh họa trung tâm tư vấn và hỗ trợ kỹ thuật khách hàng 24/7"
                   width={600}
                   height={340}
+                  unoptimized
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />

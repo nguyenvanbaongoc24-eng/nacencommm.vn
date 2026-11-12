@@ -26,11 +26,12 @@ export function Header() {
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3">
           <Image
-            src="/brand/nacencomm-logo.jpg"
+            src="/brand/nacencomm-logo.webp"
             alt="Nacencomm CA2 Logo"
             width={185}
             height={40}
             priority
+            unoptimized
             className="h-9 sm:h-10 w-auto object-contain"
           />
         </Link>

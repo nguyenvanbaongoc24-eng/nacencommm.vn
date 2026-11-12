@@ -47,24 +47,24 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
           {data.options.map((opt, index) => {
             const productVisuals = [
               {
-                src: "/images/products/product-remote-signing-3d.png",
-                alt: "Minh họa chữ ký số từ xa Remote Signing",
+                src: "/images/products/remote-signing-1440.webp",
+                alt: "Minh họa chữ ký số từ xa qua ứng dụng di động",
                 badge: "Cloud SCAL2",
                 title: "Ký số trên Mobile",
                 desc: "Không cần cắm USB Token",
                 badgeStyle: "text-primary bg-primary-50 border-primary/20",
               },
               {
-                src: "/images/products/product-usb-token-3d.png",
-                alt: "Minh họa USB Token chữ ký số PKI",
+                src: "/images/products/usb-token-1440.webp",
+                alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
                 badge: "FIPS 140-2",
-                title: "Thiết bị phần cứng CA2",
-                desc: "Khóa bí mật phần cứng PKI",
+                title: "Thiết bị phần cứng PKI",
+                desc: "Khóa bí mật phần cứng an toàn",
                 badgeStyle: "text-accent-cyan bg-blue-950 border-blue-800",
               },
               {
-                src: "/images/products/product-hsm-3d.png",
-                alt: "Minh họa máy chủ ký số HSM Enterprise",
+                src: "/images/products/hsm-server-1440.webp",
+                alt: "Minh họa máy chủ ký số HSM doanh nghiệp tốc độ cao",
                 badge: "Enterprise 2U",
                 title: "Máy chủ HSM Dedicated",
                 desc: "Công suất hàng triệu lượt ký/ngày",
@@ -97,6 +97,8 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                       alt={visual.alt}
                       width={400}
                       height={220}
+                      unoptimized
+                      loading="lazy"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent p-3 flex flex-col justify-between">

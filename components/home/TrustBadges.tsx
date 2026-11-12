@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ShieldCheck, Award, Lock, FileCheck2, Shield } from "lucide-react";
 
 interface TrustBadgeItem {
@@ -32,8 +33,32 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
     <section className="section border-y border-border bg-white py-12 lg:py-16">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="trust-badges-grid">
         <div className="text-center mb-8">
-          <div className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
+          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
             {data.title}
+          </h2>
+        </div>
+
+        {/* Security & Cryptographic Trust Architecture Banner */}
+        <div className="mb-10 rounded-2xl border border-border bg-gradient-to-r from-surface via-white to-surface p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
+          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-md">
+            <Image
+              src="/images/security/security-trust-1440.webp"
+              alt="Minh họa kiến trúc an ninh mật mã và bảo mật đa tầng"
+              width={200}
+              height={200}
+              unoptimized
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <div className="space-y-1.5 text-left">
+            <span className="text-xs font-mono font-bold text-primary uppercase">TIÊU CHUẨN AN TOÀN THÔNG TIN & PHÁP LÝ TOÀN VẸN</span>
+            <h3 className="text-lg sm:text-xl font-bold text-foreground">
+              Bảo mật mật mã học đa tầng — Tuân thủ chuẩn quốc tế
+            </h3>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+              Mọi giải pháp ký số và dữ liệu chứng thư được mã hóa phần cứng theo tiêu chuẩn FIPS 140-2, kiểm soát an toàn thông tin theo ISO/IEC 27001:2013 và quy định Luật Giao dịch điện tử.
+            </p>
           </div>
         </div>
 

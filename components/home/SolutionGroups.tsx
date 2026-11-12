@@ -55,20 +55,22 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
             <div className="lg:col-span-6 relative group">
               <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-md">
                 <Image
-                  src="/images/solutions/ecosystem-hub-3d.png"
-                  alt="Sơ đồ hệ sinh thái kết nối giải pháp an ninh mật mã và ký số Nacencomm CA2"
+                  src="/images/solutions/ecosystem-hub-1440.webp"
+                  alt="Sơ đồ minh họa hệ sinh thái kết nối các giải pháp giao dịch số"
                   width={720}
                   height={450}
+                  unoptimized
+                  loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                 <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
                   <div className="flex items-center gap-1.5 font-mono text-[11px] bg-blue-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-800 text-blue-300">
                     <Network className="h-3.5 w-3.5 text-blue-400" />
-                    <span>CA2 Digital Trust Hub</span>
+                    <span>Digital Trust Hub</span>
                   </div>
                   <span className="text-[10px] font-mono text-slate-300 bg-black/60 px-2 py-0.5 rounded">
-                    Sơ đồ kết nối 3D
+                    Mô phỏng 3D
                   </span>
                 </div>
               </div>
@@ -133,14 +135,49 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                 ? "HẠ TẦNG ENTERPRISE"
                 : "NGHIỆP VỤ THUẾ";
 
+            const cardImages: Record<string, { src: string; alt: string }> = {
+              "remote-signing": {
+                src: "/images/products/remote-signing-1440.webp",
+                alt: "Minh họa giải pháp ký số từ xa qua ứng dụng di động",
+              },
+              "usb-token": {
+                src: "/images/products/usb-token-1440.webp",
+                alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
+              },
+              "hsm-enterprise": {
+                src: "/images/products/hsm-server-1440.webp",
+                alt: "Minh họa máy chủ ký số doanh nghiệp tốc độ cao",
+              },
+              "einvoice-tsa": {
+                src: "/images/products/einvoice-1440.webp",
+                alt: "Minh họa quy trình phát hành hóa đơn điện tử và dấu thời gian",
+              },
+            };
+
+            const cardImg = cardImages[group.id];
+
             return (
               <div
                 key={group.id}
                 className="flex flex-col justify-between rounded-xl bg-card p-6 border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-200 group relative"
               >
                 <div className="space-y-4">
+                  {cardImg && (
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                      <Image
+                        src={cardImg.src}
+                        alt={cardImg.alt}
+                        width={360}
+                        height={225}
+                        unoptimized
+                        loading="lazy"
+                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between">
-                    <div className="h-12 w-12 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
+                    <div className="h-10 w-10 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
                       {getIcon(group.icon)}
                     </div>
                     <span className="text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground uppercase">
@@ -178,6 +215,110 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
               </div>
             );
           })}
+        </div>
+
+        {/* Extended Solutions Ecosystem: eContract, TPPOS, Bitdefender */}
+        <div className="mt-12 pt-10 border-t border-border/80">
+          <div className="text-center mb-8 space-y-2">
+            <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider bg-primary-50 px-3 py-1 rounded-full">
+              GIẢI PHÁP MỞ RỘNG & ĐỐI TÁC TIN CẬY
+            </span>
+            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
+              Tích hợp đa nền tảng trong hệ sinh thái số
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {/* eContract */}
+            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                  <Image
+                    src="/images/products/econtract-1440.webp"
+                    alt="Minh họa phần mềm hợp đồng điện tử eContract"
+                    width={400}
+                    height={250}
+                    unoptimized
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-semibold text-primary uppercase">GIAO KẾT ĐA BÊN</span>
+                  <h4 className="text-base font-bold text-foreground">Hợp đồng điện tử (eContract)</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Quy trình ký hợp đồng kinh tế và lao động không giấy tờ, pháp lý vững chắc theo Luật Giao dịch điện tử.
+                  </p>
+                </div>
+              </div>
+              <div className="pt-4 mt-3 border-t border-border/40">
+                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                  <span>Xem giải pháp hợp đồng</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* TPPOS */}
+            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                  <Image
+                    src="/images/products/tppos-pos-1440.webp"
+                    alt="Minh họa giải pháp quản lý bán hàng TPPOS"
+                    width={400}
+                    height={250}
+                    unoptimized
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">BÁN LẺ & F&B</span>
+                  <h4 className="text-base font-bold text-foreground">Quản lý bán hàng TPPOS</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Phần mềm quản trị điểm bán, xuất hóa đơn điện tử khởi tạo từ máy tính tiền trực tiếp theo Thông tư 78.
+                  </p>
+                </div>
+              </div>
+              <div className="pt-4 mt-3 border-t border-border/40">
+                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                  <span>Khám phá điểm bán TPPOS</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Bitdefender */}
+            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
+              <div className="space-y-3">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                  <Image
+                    src="/images/security/bitdefender-cyber-1440.webp"
+                    alt="Minh họa an ninh mạng và bảo vệ điểm cuối doanh nghiệp"
+                    width={400}
+                    height={250}
+                    unoptimized
+                    loading="lazy"
+                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                </div>
+                <div className="space-y-1">
+                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase">AN NINH DOANH NGHIỆP</span>
+                  <h4 className="text-base font-bold text-foreground">Bảo mật điểm cuối Bitdefender</h4>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Bảo vệ toàn diện hệ thống máy trạm, máy chủ và chống mã độc tống tiền (ransomware) cho doanh nghiệp.
+                  </p>
+                </div>
+              </div>
+              <div className="pt-4 mt-3 border-t border-border/40">
+                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
+                  <span>Giải pháp bảo mật mạng</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>

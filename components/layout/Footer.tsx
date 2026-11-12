@@ -11,10 +11,11 @@ export function Footer() {
           <div className="lg:col-span-2 space-y-4">
             <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
               <Image
-                src="/brand/nacencomm-logo.jpg"
+                src="/brand/nacencomm-logo.webp"
                 alt="Nacencomm CA2 Logo"
                 width={150}
                 height={32}
+                unoptimized
                 className="h-8 w-[150px] object-contain"
               />
             </div>

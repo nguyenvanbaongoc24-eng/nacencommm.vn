@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { CheckCircle2, ShieldCheck, ArrowRight, FileText, Lock, Clock, Info } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -25,6 +24,23 @@ interface HeroData {
 export function Hero({ data }: { data: HeroData }) {
   return (
     <section className="section relative overflow-hidden bg-gradient-to-b from-white via-surface to-white min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-12 lg:pb-16">
+      {/* High-priority Preload for Mobile & Desktop Hero Illustrations */}
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero/hero-illustration-390.webp"
+        type="image/webp"
+        media="(max-width: 768px)"
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        href="/images/hero/hero-illustration-1440.webp"
+        type="image/webp"
+        media="(min-width: 769px)"
+        fetchPriority="high"
+      />
       {/* Background Subtle Tech Grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"
@@ -46,7 +62,7 @@ export function Hero({ data }: { data: HeroData }) {
             </div>
 
             {/* Core H1 Headline */}
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-foreground leading-[1.15] tracking-tight">
+            <h1 className="text-[2.1rem] sm:text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-foreground leading-[1.2] tracking-tight">
               {data.title.split(",")[0]},
               <span className="text-primary block mt-1">
                 {data.title.split(",")[1] || "cho mọi giao dịch số"}
@@ -101,20 +117,25 @@ export function Hero({ data }: { data: HeroData }) {
 
             {/* 3D Visual Artwork: Enterprise Signing Portal on Ultrabook & Smartphone */}
             <div className="relative overflow-hidden rounded-2xl border border-border/80 bg-gradient-to-b from-white to-surface p-2 shadow-xl shadow-primary/10 group">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950">
-                <Image
-                  src="/images/hero/hero-digital-trust-3d.png"
-                  alt="Minh họa hệ sinh thái ký số từ xa và thiết bị xác thực CA2"
-                  width={800}
-                  height={500}
-                  priority
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
+              <div className="relative h-28 sm:h-36 lg:h-auto lg:aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950">
+                <picture>
+                  <source media="(max-width: 768px)" srcSet="/images/hero/hero-illustration-390.webp" type="image/webp" />
+                  <source media="(min-width: 769px)" srcSet="/images/hero/hero-illustration-1440.webp" type="image/webp" />
+                  <img
+                    src="/images/hero/hero-illustration-390.webp"
+                    alt="Minh họa không gian làm việc ký số và bảo mật giao dịch số"
+                    width={800}
+                    height={500}
+                    fetchPriority="high"
+                    decoding="async"
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                </picture>
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
                 <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
                   <div className="flex items-center gap-1.5 font-mono text-[11px] bg-slate-900/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-white/10">
                     <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
-                    <span>Hạ tầng CA2 Root CA Online</span>
+                    <span>Hạ tầng xác thực số Online</span>
                   </div>
                   <span className="text-[10px] font-mono text-slate-300 bg-black/50 px-2 py-0.5 rounded">
                     Mô phỏng 3D
