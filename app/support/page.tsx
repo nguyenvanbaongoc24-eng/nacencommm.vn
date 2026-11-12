@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CertificateLookup } from "@/components/support/CertificateLookup";
-import { Search, Download, FileText, Phone, Mail, HelpCircle } from "lucide-react";
+import { Search, Download, FileText, Phone, Mail, HelpCircle, ExternalLink, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Trung tâm Hỗ trợ & Tra cứu Chứng thư số CA2 | Nacencomm",
@@ -43,7 +43,49 @@ export default function SupportPage() {
             </p>
           </div>
 
-          {/* Interactive Certificate Lookup */}
+          {/* Official Certificate Lookup Guidance & Links */}
+          <div className="rounded-2xl border border-primary-200 bg-primary-50/60 p-6 sm:p-8 space-y-4 max-w-4xl mx-auto">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-1.5 text-xs font-bold text-primary uppercase tracking-wider">
+                  <CheckCircle2 className="h-4 w-4 text-primary" />
+                  <span>Cổng Tra cứu Chính thức</span>
+                </div>
+                <h2 className="text-xl sm:text-2xl font-extrabold text-foreground">
+                  Tra cứu Chứng thư số CA2 Hợp pháp
+                </h2>
+                <p className="text-xs sm:text-sm text-muted-foreground">
+                  Tra cứu tình trạng hiệu lực và danh sách thu hồi chứng thư số (CRL) trên hệ thống máy chủ chứng thực quốc gia
+                </p>
+              </div>
+              <a
+                href="https://nacencomm.vn/support"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold shadow-sm transition-all shrink-0"
+              >
+                <span>Mở cổng tra cứu chính thức</span>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            </div>
+
+            <div className="pt-4 border-t border-primary-200/60 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-muted-foreground">
+              <div className="space-y-1">
+                <strong className="text-foreground block font-bold">1. Chuẩn bị thông tin</strong>
+                Lấy Mã số thuế doanh nghiệp (10 hoặc 13 chữ số) hoặc Số Serial chứng thư in trên hợp đồng/token.
+              </div>
+              <div className="space-y-1">
+                <strong className="text-foreground block font-bold">2. Mở cổng nacencomm.vn</strong>
+                Truy cập cổng hỗ trợ và tra cứu trực tiếp theo đường dẫn chính thức được cấp phép.
+              </div>
+              <div className="space-y-1">
+                <strong className="text-foreground block font-bold">3. Xác minh trạng thái</strong>
+                Kiểm tra thời hạn hiệu lực, trạng thái thu hồi và tải file chứng thư số công cộng X.509.
+              </div>
+            </div>
+          </div>
+
+          {/* Interactive Certificate Lookup (Demo UI Prototype with clear label) */}
           <div className="max-w-4xl mx-auto">
             <CertificateLookup />
           </div>
