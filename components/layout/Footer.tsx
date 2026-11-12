@@ -40,7 +40,7 @@ export function Footer() {
 
           {/* Solution Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider">Giải pháp số</h4>
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">Giải pháp số</div>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/product/chu-ky-so-tu-xa" className="hover:text-white transition-colors">
@@ -72,7 +72,7 @@ export function Footer() {
 
           {/* Quick Support Links */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider">Hỗ trợ & Tra cứu</h4>
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">Hỗ trợ & Tra cứu</div>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/support" className="hover:text-white transition-colors">
@@ -104,7 +104,7 @@ export function Footer() {
 
           {/* Compliance & Legal */}
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-white uppercase tracking-wider">Pháp lý & An ninh</h4>
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">Pháp lý & An ninh</div>
             <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
               <p>Giấy phép cung cấp dịch vụ CKS số 142/GP-BTTTT do Bộ TT&TT cấp.</p>
               <p>Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.</p>

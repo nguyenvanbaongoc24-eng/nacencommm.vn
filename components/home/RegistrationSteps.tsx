@@ -46,7 +46,7 @@ export function RegistrationSteps({ data }: { data: RegistrationStepsData }) {
                 <div className="h-12 w-12 rounded-xl bg-primary-50 flex items-center justify-center">
                   {getIcon(index)}
                 </div>
-                <span className="font-mono text-3xl font-extrabold text-primary/20">
+                <span aria-hidden="true" className="font-mono text-3xl font-extrabold text-primary-600">
                   {item.step}
                 </span>
               </div>

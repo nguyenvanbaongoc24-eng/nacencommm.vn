@@ -99,6 +99,7 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                 <Link
                   href="#register-steps"
                   className={buttonVariants({
+                    variant: opt.isPopular ? "default" : "outline",
                     className: `w-full py-2.5 font-semibold rounded-lg justify-center ${
                       opt.isPopular
                         ? "bg-primary hover:bg-primary-hover text-white shadow-sm"

@@ -161,16 +161,18 @@ export function QuoteWizard() {
           </div>
 
           <div className="space-y-3">
-            <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+            <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
               Sản phẩm quan tâm
-            </label>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            </span>
+            <div role="radiogroup" aria-label="Sản phẩm quan tâm" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {productsData.map((prod) => (
                 <button
                   type="button"
                   key={prod.id}
+                  role="radio"
+                  aria-checked={formData.productSlug === prod.slug}
                   onClick={() => setFormData({ ...formData, productSlug: prod.slug, pricingPlanId: "" })}
-                  className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer ${
+                  className={`flex flex-col text-left p-4 rounded-xl border transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                     formData.productSlug === prod.slug
                       ? "border-primary bg-primary-50/50 ring-2 ring-primary"
                       : "border-border bg-surface hover:border-primary/40"
@@ -187,16 +189,18 @@ export function QuoteWizard() {
           {/* Pricing plan options for selected product */}
           {selectedProduct.pricingPlans && selectedProduct.pricingPlans.length > 0 && (
             <div className="space-y-3 pt-4 border-t border-border">
-              <label className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+              <span className="text-xs font-semibold uppercase tracking-wider text-muted-foreground block">
                 Thời hạn gói dịch vụ
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              </span>
+              <div role="radiogroup" aria-label="Thời hạn gói dịch vụ" className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {selectedProduct.pricingPlans.map((plan) => (
                   <button
                     type="button"
                     key={plan.id}
+                    role="radio"
+                    aria-checked={formData.pricingPlanId === plan.id}
                     onClick={() => setFormData({ ...formData, pricingPlanId: plan.id, subscriptionYears: plan.durationMonths / 12 })}
-                    className={`p-3 rounded-lg border text-center transition-all cursor-pointer ${
+                    className={`p-3 rounded-lg border text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       formData.pricingPlanId === plan.id
                         ? "border-primary bg-primary text-white font-bold"
                         : "border-border bg-surface text-foreground font-medium hover:border-primary/40"
@@ -237,11 +241,12 @@ export function QuoteWizard() {
 
           <div className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
+              <label htmlFor="quote-company-name" className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
                 <Building2 className="h-3.5 w-3.5 text-primary" />
                 <span>Tên Công ty / Tổ chức <span className="text-destructive">*</span></span>
               </label>
               <input
+                id="quote-company-name"
                 type="text"
                 value={formData.companyName}
                 onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
@@ -253,10 +258,11 @@ export function QuoteWizard() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1.5 block">
+                <label htmlFor="quote-tax-id" className="text-xs font-semibold text-foreground mb-1.5 block">
                   Mã số thuế (MST) <span className="text-destructive">*</span>
                 </label>
                 <input
+                  id="quote-tax-id"
                   type="text"
                   value={formData.taxId}
                   onChange={(e) => setFormData({ ...formData, taxId: e.target.value.trim() })}
@@ -267,10 +273,11 @@ export function QuoteWizard() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1.5 block">
+                <label htmlFor="quote-city" className="text-xs font-semibold text-foreground mb-1.5 block">
                   Tỉnh / Thành phố <span className="text-destructive">*</span>
                 </label>
                 <select
+                  id="quote-city"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
@@ -288,11 +295,12 @@ export function QuoteWizard() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
+                <label htmlFor="quote-rep-name" className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
                   <User className="h-3.5 w-3.5 text-primary" />
                   <span>Người liên hệ <span className="text-destructive">*</span></span>
                 </label>
                 <input
+                  id="quote-rep-name"
                   type="text"
                   value={formData.representativeName}
                   onChange={(e) => setFormData({ ...formData, representativeName: e.target.value })}
@@ -303,10 +311,11 @@ export function QuoteWizard() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground mb-1.5 block">
+                <label htmlFor="quote-job-title" className="text-xs font-semibold text-foreground mb-1.5 block">
                   Chức vụ
                 </label>
                 <input
+                  id="quote-job-title"
                   type="text"
                   value={formData.jobTitle || ""}
                   onChange={(e) => setFormData({ ...formData, jobTitle: e.target.value })}
@@ -354,11 +363,12 @@ export function QuoteWizard() {
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
+                <label htmlFor="quote-phone" className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
                   <Phone className="h-3.5 w-3.5 text-primary" />
                   <span>Số điện thoại di động <span className="text-destructive">*</span></span>
                 </label>
                 <input
+                  id="quote-phone"
                   type="tel"
                   value={formData.phoneNumber}
                   onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
@@ -369,11 +379,12 @@ export function QuoteWizard() {
               </div>
 
               <div>
-                <label className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
+                <label htmlFor="quote-email" className="text-xs font-semibold text-foreground flex items-center gap-1 mb-1.5">
                   <Mail className="h-3.5 w-3.5 text-primary" />
                   <span>Email nhận báo giá <span className="text-destructive">*</span></span>
                 </label>
                 <input
+                  id="quote-email"
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value.trim() })}
@@ -385,10 +396,10 @@ export function QuoteWizard() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-foreground mb-1.5 block">
+              <span className="text-xs font-semibold text-foreground mb-1.5 block">
                 Hình thức tư vấn ưu tiên
-              </label>
-              <div className="grid grid-cols-3 gap-3">
+              </span>
+              <div role="radiogroup" aria-label="Hình thức tư vấn ưu tiên" className="grid grid-cols-3 gap-3">
                 {[
                   { id: "phone", label: "Gọi điện thoại" },
                   { id: "zalo", label: "Nhắn qua Zalo" },
@@ -397,8 +408,10 @@ export function QuoteWizard() {
                   <button
                     type="button"
                     key={item.id}
+                    role="radio"
+                    aria-checked={formData.preferredContactChannel === item.id}
                     onClick={() => setFormData({ ...formData, preferredContactChannel: item.id as "phone" | "zalo" | "email" })}
-                    className={`py-2 px-3 rounded-lg border text-xs font-medium transition-all cursor-pointer ${
+                    className={`py-2 px-3 rounded-lg border text-xs font-medium transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
                       formData.preferredContactChannel === item.id
                         ? "border-primary bg-primary text-white font-semibold"
                         : "border-border bg-surface text-foreground hover:border-primary/40"
@@ -411,10 +424,11 @@ export function QuoteWizard() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-foreground mb-1.5 block">
+              <label htmlFor="quote-notes" className="text-xs font-semibold text-foreground mb-1.5 block">
                 Ghi chú thêm về yêu cầu (nếu có)
               </label>
               <textarea
+                id="quote-notes"
                 rows={3}
                 value={formData.notes || ""}
                 onChange={(e) => setFormData({ ...formData, notes: e.target.value })}

@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown, PhoneCall } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Close mobile drawer on Escape key press
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [mobileMenuOpen]);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
@@ -33,7 +44,7 @@ export function Header() {
           >
             Giải pháp
           </Link>
-          <div className="relative group py-2">
+          <div className="relative group py-2 focus-within:block">
             <button
               type="button"
               className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer"
@@ -41,7 +52,7 @@ export function Header() {
               <span>Sản phẩm</span>
               <ChevronDown className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:rotate-180" />
             </button>
-            <div className="absolute top-full left-0 hidden group-hover:block w-64 p-3 bg-card rounded-xl border border-border shadow-lg">
+            <div className="absolute top-full left-0 hidden group-hover:block group-focus-within:block w-64 p-3 bg-card rounded-xl border border-border shadow-lg">
               <Link
                 href="/product/chu-ky-so-tu-xa"
                 className="block p-2 rounded-lg hover:bg-muted text-sm"
@@ -120,6 +131,7 @@ export function Header() {
           type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-expanded={mobileMenuOpen}
+          aria-controls="mobile-nav-drawer"
           aria-label={mobileMenuOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
           className="lg:hidden p-2 rounded-lg hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary"
         >
@@ -129,7 +141,13 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4 animate-drawer">
+        <div
+          id="mobile-nav-drawer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Menu điều hướng di động"
+          className="lg:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4 animate-drawer"
+        >
           <nav className="flex flex-col space-y-3 font-medium text-sm">
             <Link
               href="/#solutions"

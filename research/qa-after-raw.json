@@ -1,0 +1,52 @@
+{
+  "home": {
+    "path": "/",
+    "scores": {
+      "performance": 95,
+      "accessibility": 100,
+      "bestPractices": 81,
+      "seo": 100
+    },
+    "violations": []
+  },
+  "product": {
+    "path": "/product/chu-ky-so-tu-xa",
+    "scores": {
+      "performance": 98,
+      "accessibility": 100,
+      "bestPractices": 81,
+      "seo": 100
+    },
+    "violations": []
+  },
+  "quote": {
+    "path": "/quote",
+    "scores": {
+      "performance": 81,
+      "accessibility": 100,
+      "bestPractices": 81,
+      "seo": 100
+    },
+    "violations": []
+  },
+  "support": {
+    "path": "/support",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 81,
+      "seo": 100
+    },
+    "violations": []
+  },
+  "studio": {
+    "path": "/studio",
+    "scores": {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 81,
+      "seo": 66
+    },
+    "violations": []
+  }
+}

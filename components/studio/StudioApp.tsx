@@ -205,7 +205,7 @@ export function StudioApp() {
               <Link href="/" className="hover:text-white flex items-center gap-1">
                 <span>← Trở về Trang chủ Nacencomm</span>
               </Link>
-              <span className="font-mono text-[11px] text-slate-500">v2.4.0-preview</span>
+              <span className="font-mono text-[11px] text-slate-400">v2.4.0-preview</span>
             </div>
           </div>
         </div>
@@ -251,6 +251,7 @@ export function StudioApp() {
               </span>
             </div>
             <select
+              aria-label="Chuyển đổi vai trò người dùng (Demo)"
               value={currentRole}
               onChange={(e) => {
                 const newRole = e.target.value as Role;
@@ -396,7 +397,7 @@ export function StudioApp() {
         {/* Top Header */}
         <header className="h-12 border-b border-slate-800 bg-slate-900/50 px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 text-slate-400">
-            <span className="font-mono text-slate-500">studio /</span>
+            <span className="font-mono text-slate-400">studio /</span>
             <span className="font-semibold text-slate-200 uppercase tracking-wide">
               {activeNav}
             </span>
@@ -407,7 +408,7 @@ export function StudioApp() {
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
               Hệ thống Online
             </span>
-            <span className="text-slate-500">|</span>
+            <span className="text-slate-400">|</span>
             <span className="text-[11px] text-slate-400">
               Mock Data v1.0 • Chế độ xem: <strong className="text-slate-200 uppercase">{currentRole}</strong>
             </span>
@@ -431,7 +432,7 @@ export function StudioApp() {
                       <TrendingUp className="h-3 w-3 mr-0.5" /> +12%
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-500">4 lead mới trong 24h qua</div>
+                  <div className="text-[10px] text-slate-400">4 lead mới trong 24h qua</div>
                 </div>
 
                 <div className="rounded-lg bg-slate-900 border border-slate-800 p-4 space-y-1">
@@ -446,7 +447,7 @@ export function StudioApp() {
                       Cần gọi ngay
                     </span>
                   </div>
-                  <div className="text-[10px] text-slate-500">Ưu tiên ký số từ xa & HSM</div>
+                  <div className="text-[10px] text-slate-400">Ưu tiên ký số từ xa & HSM</div>
                 </div>
 
                 <div className="rounded-lg bg-slate-900 border border-slate-800 p-4 space-y-1">
@@ -457,7 +458,7 @@ export function StudioApp() {
                     <div className="text-2xl font-bold text-blue-400 font-mono">{posts.length}</div>
                     <span className="text-[10px] text-slate-400 font-mono">3 chuyên mục</span>
                   </div>
-                  <div className="text-[10px] text-slate-500">100% chuẩn SEO & Canonical</div>
+                  <div className="text-[10px] text-slate-400">100% chuẩn SEO & Canonical</div>
                 </div>
 
                 <div className="rounded-lg bg-slate-900 border border-slate-800 p-4 space-y-1">
@@ -470,7 +471,7 @@ export function StudioApp() {
                     </div>
                     <span className="text-[10px] text-emerald-400 font-mono">Active</span>
                   </div>
-                  <div className="text-[10px] text-slate-500">2 chiến dịch truyền thông</div>
+                  <div className="text-[10px] text-slate-400">2 chiến dịch truyền thông</div>
                 </div>
               </div>
 
@@ -508,14 +509,14 @@ export function StudioApp() {
                         <tr key={lead.id} className="hover:bg-slate-800/30">
                           <td className="py-2.5 px-4">
                             <div className="font-medium text-slate-200">{lead.companyName}</div>
-                            <div className="text-[10px] text-slate-500 font-mono">MST: {lead.taxId}</div>
+                            <div className="text-[10px] text-slate-400 font-mono">MST: {lead.taxId}</div>
                           </td>
                           <td className="py-2.5 px-4 font-mono text-[11px]">
                             {lead.productSlug}
                           </td>
                           <td className="py-2.5 px-4">
                             <div>{lead.representativeName}</div>
-                            <div className="text-[10px] text-slate-500 font-mono">{lead.phoneNumber}</div>
+                            <div className="text-[10px] text-slate-400 font-mono">{lead.phoneNumber}</div>
                           </td>
                           <td className="py-2.5 px-4">
                             <span
@@ -534,7 +535,7 @@ export function StudioApp() {
                               {lead.status}
                             </span>
                           </td>
-                          <td className="py-2.5 px-4 font-mono text-[10px] text-slate-500">
+                          <td className="py-2.5 px-4 font-mono text-[10px] text-slate-400">
                             {new Date(lead.createdAt).toLocaleTimeString("vi-VN", {
                               hour: "2-digit",
                               minute: "2-digit",
@@ -556,7 +557,7 @@ export function StudioApp() {
               {/* Filter & Search Bar */}
               <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-slate-900 p-3 rounded-lg border border-slate-800">
                 <div className="relative w-full sm:w-72">
-                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-500" />
+                  <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400" />
                   <input
                     type="text"
                     value={leadSearchQuery}
@@ -567,7 +568,7 @@ export function StudioApp() {
                 </div>
 
                 <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto">
-                  <span className="text-slate-500 text-[11px] shrink-0">Lọc:</span>
+                  <span className="text-slate-400 text-[11px] shrink-0">Lọc:</span>
                   {[
                     { id: "all", label: "Tất cả" },
                     { id: "new", label: "Mới" },
@@ -623,7 +624,7 @@ export function StudioApp() {
                             <div className="font-mono text-[11px] text-slate-200">
                               {lead.productSlug}
                             </div>
-                            <div className="text-[10px] text-slate-500">
+                            <div className="text-[10px] text-slate-400">
                               Thời hạn: {lead.subscriptionYears} năm (SL: {lead.quantity})
                             </div>
                           </td>
@@ -670,7 +671,7 @@ export function StudioApp() {
                 </div>
 
                 {filteredLeads.length === 0 && (
-                  <div className="p-8 text-center text-slate-500">
+                  <div className="p-8 text-center text-slate-400">
                     Không tìm thấy lead nào phù hợp bộ lọc
                   </div>
                 )}
@@ -700,35 +701,35 @@ export function StudioApp() {
 
                     <div className="grid grid-cols-2 gap-3 text-xs bg-slate-950 p-4 rounded-lg border border-slate-800/80">
                       <div>
-                        <span className="text-slate-500">Mã số thuế:</span>
+                        <span className="text-slate-400">Mã số thuế:</span>
                         <div className="font-mono font-medium text-slate-200">{selectedLead.taxId}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Địa bàn / Tỉnh:</span>
+                        <span className="text-slate-400">Địa bàn / Tỉnh:</span>
                         <div className="font-medium text-slate-200">{selectedLead.city}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Người liên hệ:</span>
+                        <span className="text-slate-400">Người liên hệ:</span>
                         <div className="font-medium text-slate-200">{selectedLead.representativeName}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Chức vụ:</span>
+                        <span className="text-slate-400">Chức vụ:</span>
                         <div className="font-medium text-slate-200">{selectedLead.jobTitle || "Chưa rõ"}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Số điện thoại:</span>
+                        <span className="text-slate-400">Số điện thoại:</span>
                         <div className="font-mono text-blue-400">{selectedLead.phoneNumber}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Email:</span>
+                        <span className="text-slate-400">Email:</span>
                         <div className="font-mono text-slate-200 truncate">{selectedLead.email}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Sản phẩm quan tâm:</span>
+                        <span className="text-slate-400">Sản phẩm quan tâm:</span>
                         <div className="font-medium text-slate-200">{selectedLead.productSlug}</div>
                       </div>
                       <div>
-                        <span className="text-slate-500">Gói thời hạn:</span>
+                        <span className="text-slate-400">Gói thời hạn:</span>
                         <div className="font-medium text-slate-200">{selectedLead.subscriptionYears} năm (SL: {selectedLead.quantity})</div>
                       </div>
                     </div>
@@ -811,7 +812,7 @@ export function StudioApp() {
                       <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 font-medium">
                         {post.category}
                       </span>
-                      <span className="text-slate-500 font-mono">{post.publishedDate}</span>
+                      <span className="text-slate-400 font-mono">{post.publishedDate}</span>
                     </div>
 
                     <h4 className="text-sm font-bold text-white leading-snug">
@@ -822,7 +823,7 @@ export function StudioApp() {
                       {post.summary}
                     </p>
 
-                    <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+                    <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
                       <span>Tác giả: {post.author}</span>
                       <Link
                         href={`/news/${post.slug}`}
@@ -940,7 +941,7 @@ export function StudioApp() {
                         <span className="font-mono text-[10px] text-blue-400 bg-blue-950 px-2 py-0.5 rounded border border-blue-900">
                           {banner.placement}
                         </span>
-                        <span className="text-[10px] text-slate-500">
+                        <span className="text-[10px] text-slate-400">
                           Thời gian: {banner.startDate} → {banner.endDate}
                         </span>
                       </div>
@@ -957,7 +958,7 @@ export function StudioApp() {
                     <div className="flex items-center gap-3 shrink-0">
                       <span
                         className={`text-[11px] font-mono ${
-                          banner.isActive ? "text-emerald-400 font-bold" : "text-slate-500"
+                          banner.isActive ? "text-emerald-400 font-bold" : "text-slate-400"
                         }`}
                       >
                         {banner.isActive ? "ĐANG BẬT" : "TẠM TẮT"}
@@ -999,7 +1000,7 @@ export function StudioApp() {
                     <div>• Gói 2 năm: Tặng thêm 06 tháng sử dụng</div>
                     <div>• Gói 3 năm (Khuyên dùng): Tiết kiệm 30%</div>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500">
+                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
                     Bảo hành thiết bị trọn đời trong thời gian hợp đồng
                   </div>
                 </div>
@@ -1012,7 +1013,7 @@ export function StudioApp() {
                     <div>• Chuẩn eIDAS SCAL2 và Thông tư 16/2019/TT-BTTTT</div>
                     <div>• Tích hợp linh hoạt ERP, Hóa đơn điện tử, e-Office</div>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500">
+                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
                     Hỗ trợ xác thực đa nhân tố (MFA / Sinh trắc học)
                   </div>
                 </div>
@@ -1025,7 +1026,7 @@ export function StudioApp() {
                     <div>• Chuẩn bảo mật phần cứng FIPS 140-2 Level 3</div>
                     <div>• Triển khai On-Premise hoặc Dedicated Cloud</div>
                   </div>
-                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-500">
+                  <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
                     Khảo sát kỹ thuật chuyên sâu trước khi lắp đặt
                   </div>
                 </div>

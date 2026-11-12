@@ -51,9 +51,9 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
                   {getIcon(badge.icon)}
                 </div>
                 <div className="space-y-1 text-left">
-                  <h3 className="text-sm font-bold text-foreground leading-snug">
+                  <div className="text-sm font-bold text-foreground leading-snug">
                     {badge.name}
-                  </h3>
+                  </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {safeDetail}
                   </p>

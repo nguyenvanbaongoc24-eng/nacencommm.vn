@@ -92,6 +92,7 @@ export function PricingTable({ plans, productName, productSlug }: PricingTablePr
                   <Link
                     href={`/quote?product=${productSlug}&plan=${plan.id}`}
                     className={buttonVariants({
+                      variant: plan.isPopular ? "default" : "outline",
                       className: `w-full py-2.5 font-semibold rounded-lg justify-center ${
                         plan.isPopular
                           ? "bg-primary hover:bg-primary-hover text-white shadow-sm"
