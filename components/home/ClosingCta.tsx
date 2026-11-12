@@ -93,13 +93,16 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
             <div className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
               {isSuccess ? (
                 <div className="text-center py-8 space-y-4 animate-success-card">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono uppercase tracking-wider">
+                    <span>Mô phỏng thử nghiệm (Mock Demo)</span>
+                  </div>
                   <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/30">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-white">Yêu cầu đã được tiếp nhận!</h3>
+                  <h3 className="text-xl font-bold text-white">Yêu cầu đã được tiếp nhận (Mô phỏng)!</h3>
                   <p className="text-sm text-navy-muted max-w-md mx-auto leading-relaxed">
-                    Cảm ơn bạn đã quan tâm. Chuyên viên an ninh số của Nacencomm CA2 sẽ liên hệ tư vấn chi tiết giải pháp qua số điện thoại{" "}
-                    <span className="font-semibold text-white font-mono">{formData.phone}</span> trong vòng 15 phút làm việc.
+                    Hệ thống frontend đã ghi nhận thông tin mô phỏng của bạn cho số điện thoại{" "}
+                    <span className="font-semibold text-white font-mono">{formData.phone}</span>. Vì đây là bản thử nghiệm giao diện, dữ liệu chưa chuyển tới CRM thực tế. Để nhận tư vấn chính thức, xin vui lòng gọi hotline <strong>1900 54 54 07</strong>.
                   </p>
                   <button
                     type="button"

@@ -29,7 +29,7 @@ export async function mockSubmitLead(leadData: Lead): Promise<MockSubmitResult> 
   return {
     success: true,
     leadId: fakeLeadId,
-    message: "Yêu cầu báo giá của Quý khách đã được tiếp nhận thành công. Chuyên viên Nacencomm CA2 sẽ liên hệ tư vấn trong thời gian sớm nhất!",
+    message: "Hệ thống ghi nhận mô phỏng yêu cầu báo giá thành công (Môi trường Thử nghiệm Frontend).",
     submittedAt: new Date().toISOString(),
   };
 }

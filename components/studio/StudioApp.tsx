@@ -17,6 +17,7 @@ import {
   Eye,
   Plus,
   ExternalLink,
+  AlertTriangle,
 } from "lucide-react";
 import initialLeads from "@/data/mock/studio-leads.json";
 import initialBanners from "@/data/mock/studio-banners.json";
@@ -554,6 +555,19 @@ export function StudioApp() {
           {/* VIEW: LEADS INBOX */}
           {activeNav === "leads" && canAccessNav("leads") && (
             <div className="space-y-4 animate-tab-pane">
+              {/* Synthetic Data Warning */}
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 flex items-start gap-2.5">
+                <AlertTriangle className="h-4 w-4 shrink-0 text-amber-400 mt-0.5" />
+                <div className="space-y-0.5">
+                  <p className="font-bold text-amber-100">
+                    Dữ liệu mẫu giả định (Synthetic Mock Leads):
+                  </p>
+                  <p className="text-amber-200/90 leading-relaxed text-[11px]">
+                    Toàn bộ thông tin doanh nghiệp, số điện thoại và mã số thuế hiển thị trong danh sách này là dữ liệu giả lập phục vụ kiểm thử giao diện Studio, hoàn toàn không phải thông tin khách hàng thực tế của Nacencomm.
+                  </p>
+                </div>
+              </div>
+
               {/* Filter & Search Bar */}
               <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-slate-900 p-3 rounded-lg border border-slate-800">
                 <div className="relative w-full sm:w-72">
@@ -683,8 +697,13 @@ export function StudioApp() {
                   <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-modal-content">
                     <div className="flex items-start justify-between">
                       <div>
-                        <div className="text-[10px] font-mono text-blue-400 uppercase">
-                          Chi tiết Lead: {selectedLead.id}
+                        <div className="flex items-center gap-2">
+                          <span className="text-[10px] font-mono text-blue-400 uppercase">
+                            Chi tiết Lead: {selectedLead.id}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40 text-[9px] font-mono uppercase font-bold">
+                            Demo Mock
+                          </span>
                         </div>
                         <h3 className="text-base font-bold text-white mt-1">
                           {selectedLead.companyName}
@@ -836,6 +855,11 @@ export function StudioApp() {
                     </div>
                   </div>
                 ))}
+                {posts.length === 0 && (
+                  <div className="col-span-full p-8 text-center text-slate-400 bg-slate-900 border border-slate-800 rounded-lg">
+                    Chưa có bài viết nào trong hệ thống
+                  </div>
+                )}
               </div>
 
               {/* New Post Modal */}
@@ -977,6 +1001,11 @@ export function StudioApp() {
                     </div>
                   </div>
                 ))}
+                {banners.length === 0 && (
+                  <div className="p-8 text-center text-slate-400 bg-slate-900 border border-slate-800 rounded-lg">
+                    Chưa có chiến dịch banner nào
+                  </div>
+                )}
               </div>
             </div>
           )}

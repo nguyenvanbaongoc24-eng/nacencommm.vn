@@ -119,6 +119,11 @@ const nextConfig: NextConfig = {
         destination: "/product/chu-ky-so-tu-xa",
         permanent: true,
       },
+      {
+        source: "/product/chu-ky-so-ca2",
+        destination: "/product/chu-ky-so-tu-xa",
+        permanent: true,
+      },
     ];
   },
   turbopack: {

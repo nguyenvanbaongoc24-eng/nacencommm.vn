@@ -12,7 +12,7 @@ export function Footer() {
             <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
               <Image
                 src="/brand/nacencomm-logo.jpg"
-                alt="Nacencomm Logo"
+                alt="Nacencomm CA2 Logo"
                 width={150}
                 height={32}
                 className="h-8 w-[150px] object-contain"

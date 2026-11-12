@@ -37,7 +37,7 @@ export default function NotFound() {
             </Link>
 
             <Link
-              href="/product/chu-ky-so-ca2"
+              href="/product/chu-ky-so-tu-xa"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg border border-border bg-card text-foreground text-sm font-semibold hover:bg-muted transition-colors"
             >
               <Shield className="h-4 w-4 text-primary" />
