@@ -38,6 +38,14 @@ export async function generateMetadata({
       siteName: "Nacencomm CA2",
       type: "website",
       locale: "vi_VN",
+      images: [
+        {
+          url: "/brand/og-default.png",
+          width: 1200,
+          height: 630,
+          alt: `${sol.title} — Nacencomm CA2`,
+        },
+      ],
     },
   };
 }
