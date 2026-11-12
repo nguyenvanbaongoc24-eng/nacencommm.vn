@@ -53,3 +53,6 @@ next-env.d.ts
 
 # third-party screenshots (MISA) — local reference only, not redistributed
 /research/screenshots/misa/
+
+# python cache
+__pycache__/
