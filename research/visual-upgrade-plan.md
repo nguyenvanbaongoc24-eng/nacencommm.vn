@@ -5,7 +5,7 @@
 > **Giai đoạn**: AG-08 Visual Richness & Image System Upgrade  
 > **Nhánh thực hiện**: `feat/ag-visual-richness`  
 > **Tác giả**: Senior Creative Frontend Engineer & Art Director  
-> **Mục tiêu**: Xóa bỏ sự đơn điệu, biến các section thuần card/text thành trải nghiệm thị giác công nghệ cao cấp (High-Trust Enterprise SaaS), sinh động, có chiều sâu và thúc đẩy chuyển đổi B2B.
+> **Mục tiêu**: Nâng tầm thẩm mỹ website lên chuẩn Enterprise SaaS toàn cầu (Microsoft Fluent 3D, Apple Enterprise Aesthetic, soft glassmorphism). Tuyệt đối tuân thủ quy tắc **Image-as-Visual-Asset**: Không nhúng chữ/bảng/tiếng Việt vào ảnh; toàn bộ thông tin, bảng so sánh và CTA được dựng bằng frontend HTML/CSS.
 
 ---
 
@@ -14,95 +14,86 @@
 ### 1.1. Khảo sát Website đang vận hành (`https://nacencomm.vn`)
 - **Điểm mạnh**:
   - Sở hữu thương hiệu CA2 uy tín quốc gia, giấy phép Bộ TT&TT, chuẩn châu Âu ETSI eIDAS.
-  - Hero slider có sự xuất hiện của ảnh chụp doanh nghiệp thực tế (người dùng tablet ký số, văn phòng, phòng server).
-  - Có các mockup thiết bị (3 smartphone xếp lớp cho Remote Signing, laptop hiển thị cổng ký số).
+  - Hero slider có sự xuất hiện của ảnh chụp doanh nghiệp thực tế.
 - **Hạn chế lớn**:
-  - **Thiếu hình ảnh phần cứng vật lý**: Các sản phẩm như Chữ ký số USB Token và Server HSM chỉ là các mảng màu bo tròn (color blob) trừu tượng, không hề có ảnh chụp hoặc 3D render thiết bị thật.
-  - **Sơ đồ hệ sinh thái dạng ảnh Canva tĩnh**: Tệp `Thiet_ke_chua_co_ten_6b27072fa6.png` độ phân giải thấp, không responsive, vỡ hạt trên màn hình retina.
-  - **Khách hàng đối tác bị khóa trong ảnh banner đơn**: `Doi_tac_nacencomm_b1357f89b9.png` là một ảnh ghép tĩnh, không thể tương tác hay đọc mã trợ năng.
+  - **Thiếu hình ảnh phần cứng vật lý**: Các sản phẩm như Chữ ký số USB Token và Server HSM chỉ là các mảng màu bo tròn (color blob) trừu tượng, không có render phần cứng chuyên dụng.
+  - **Sơ đồ hệ sinh thái dạng ảnh Canva tĩnh**: Tệp `Thiet_ke_chua_co_ten_6b27072fa6.png` độ phân giải thấp, không responsive, chữ vỡ trên màn hình retina.
+  - **Chữ trong ảnh**: Nhiều banner cũ đưa toàn bộ tiêu đề và nội dung vào trong tệp ảnh, khiến giao diện không thể đọc bằng trợ năng và không chuẩn responsive.
 
-### 1.2. Khảo sát Website Redesign mới (D:\NACENCOMM WEB 2026)
-Website redesign đã đạt cấu trúc mã nguồn tối ưu (27 routes PPR, chuẩn A11y AA, lint/build sạch, không tràn layout), nhưng **tồn tại khoảng trống thị giác lớn**:
-- **Hero**: Đang dùng một thẻ CSS HTML thuần (`signedDocMock`) chứa thông tin text, thiếu hẳn sự hiện diện của thiết bị công nghệ (Laptop, Smartphone) và chiều sâu 3D.
-- **Section Giải pháp (Ecosystem)**: Chỉ là 4 ô card phẳng chứa icon vector Lucide (`Smartphone`, `KeyRound`, `Server`, `Receipt`), tạo cảm giác "nhiều chữ, thiếu năng lượng công nghệ".
-- **Section Bảng so sánh (Comparison/Showcase)**: 3 cột chứa checklist chữ, không có hình ảnh minh họa cụ thể cho từng loại thiết bị ký số.
-- **Section Khách hàng & Tin tức**: Các khối trích dẫn và bài viết chưa có ảnh minh họa bối cảnh văn phòng kế toán / doanh nghiệp Việt Nam.
+### 1.2. Khắc phục Triệt để trên Website Mới (D:\NACENCOMM WEB 2026)
+- **Tách bạch hoàn toàn giữa Visual và Content**:
+  - **Hình ảnh**: Chỉ là các visual asset 3D hỗ trợ chiều sâu, hoàn toàn **text-free** (không có chữ, không có tiếng Việt, không có bảng so sánh trong ảnh).
+  - **Frontend**: Mọi tiêu đề H1/H2, mô tả, badge chứng thực, bảng so sánh 3 cột, thông số kỹ thuật, form và nút CTA được lập trình bằng HTML/CSS ngữ nghĩa kết hợp token từ `DESIGN.md`.
 
 ---
 
-## 2. Định Hướng Nghệ Thuật (Creative Art Direction)
+## 2. Quy Tắc & Master Prompt Tạo Ảnh Minh Họa
 
-> **Tuyên ngôn thẩm mỹ**: `"PREMIUM ENTERPRISE TECHNOLOGY — NACENCOMM DIGITAL ECOSYSTEM"`
+### 2.1. Quy tắc bắt buộc
+1. **Không render đoạn text dài trong ảnh**.
+2. **Không render tiếng Việt trong ảnh**.
+3. **Không render bảng so sánh bằng chữ trong ảnh**.
+4. **Chỉ tạo illustration assets**: Hero, Product, Security, Use-case, Decorative.
+5. **Tất cả heading, paragraph, bullet, CTA, pricing, comparison table phải dựng bằng frontend**.
 
-Sự hòa quyện giữa **Microsoft Fluent 3D**, **Apple Enterprise Aesthetic** và **Photorealistic Corporate Photography**:
-1. **Realistic 3D Product Visualization**: Render phần cứng (USB Token CA2, Cloud HSM dedicated appliance, Smartphone FaceID) với chất liệu kim loại phay xước (brushed metal), kính bán trong suốt và ánh sáng phản chiếu chân thực.
-2. **Soft Glassmorphism**: Nền kính mờ kỹ thuật (`backdrop-blur-md`, viền `border-white/20`, đổ bóng đa tầng) tạo độ nổi khối, phân tầng không gian.
-3. **Clean Corporate Palette**:
-   - **Technology Blue** (`#0055E6` - Nền tảng mật mã, niềm tin, bản quyền CA2)
-   - **Light Tint Blue** (`#EAF4FF` - Bề mặt mềm mại, tách lớp nội dung)
-   - **Dark Navy** (`#0A1B3D` / `#102A56` - Sức mạnh bảo mật hạ tầng)
-   - **Warm Accent** (`#FF8A24` - Điểm nhấn nghiệp vụ hóa đơn / thông báo ưu đãi)
-   - **Pure White** (`#FFFFFF` - Khoảng trắng thị giác đắt giá)
-4. **Bối cảnh Doanh nghiệp Việt Nam chân thực**: Nhân sự công sở, kế toán trưởng, giám đốc điều hành trong trang phục chuyên nghiệp, thao tác trên giao diện tiếng Việt chuẩn mực.
-
----
-
-## 3. Kế Hoạch Hình Ảnh Cho Toàn Bộ Các Section
-
-| STT | Vị trí Section | Tên Asset dự kiến | Định dạng & Tỷ lệ | Phong cách thể hiện | Nguồn / Bản quyền | Mức ưu tiên |
-| :---: | :--- | :--- | :---: | :--- | :--- | :---: |
-| **A** | **Hero Section** | `hero-digital-trust-3d.png` | PNG/WebP (16:10 / 1200x750) | Laptop ultrabook + Smartphone FaceID hiển thị cổng ký số CA2, tài liệu 3D nổi và khiên bảo mật | Render 3D chuyên biệt độc quyền | **P0 (Demo)** |
-| **B** | **Digital Ecosystem** | `ecosystem-hub-3d.png` + 4 cards | SVG + PNG (1:1 / 400x400) | 4 huy hiệu 3D isometric cho Remote Signing, USB Token, Server HSM, eInvoice | Render 3D Fluent | **P0 (Demo)** |
-| **C** | **Product Showcase** | `ca2-usb-token-3d.png`<br>`ca2-remote-signing-3d.png`<br>`ca2-hsm-server-3d.png`<br>`ca2-einvoice-mockup.png` | PNG trong suốt (4:3 / 800x600) | Sản phẩm phần cứng và màn hình ứng dụng chuyên nghiệp, ánh sáng studio | Render 3D studio độc quyền | **P0 (Demo)** |
-| **D** | **Business Scenarios** | `scenario-accountant.jpg`<br>`scenario-ceo-approval.jpg`<br>`scenario-hr-contract.jpg` | WebP/JPG (16:9 / 960x540) | Ảnh chụp chân thực kế toán kê khai thuế, lãnh đạo phê duyệt từ xa, phòng nhân sự ký HĐLĐ điện tử | Ảnh bản quyền có giấy phép thương mại | **P1** |
-| **E** | **Trust & Security** | `etsi-eidas-certified.svg`<br>`root-ca-seal.png`<br>`fips-140-2-badge.svg` | SVG Vector / PNG 512px | Huy hiệu chuẩn hóa tuân thủ pháp lý (Bộ TT&TT, ETSI, FIPS 140-2) | Vector pháp lý chính thức | **P1** |
-| **F** | **Closing CTA Banner** | `cta-consultant-expert.png` | PNG trong suốt (1:1 / 600x600) | Chuyên viên tư vấn an ninh số cầm tablet hiển thị báo giá ưu đãi 2026 | Nhiếp ảnh thương mại tối ưu | **P1** |
+### 2.2. Phong cách nghệ thuật
+- **Phong cách**: Premium Enterprise SaaS, Microsoft Fluent 3D, soft glassmorphism, Corporate technology.
+- **Màu sắc**: Xanh dương `#0055E6` chủ đạo, nền xanh nhạt `#EAF4FF`, trắng `#FFFFFF`, dark navy `#102A56`, điểm xuyết cam `#FF8A24` (rất nhỏ).
+- **Cảm giác**: Sạch, sáng, hiện đại, có chiều sâu không gian, không rối mắt, không "AI poster/infographic".
+- **Negative Prompt chung**:
+  > `Avoid: poster layout, infographic style, Vietnamese typography, long paragraphs, distorted text, fake UI text, cluttered composition, low-quality icon style, cartoonish look, too many floating elements, noisy background, stock-photo look, cheap AI aesthetic, heavy shadows, dark muddy colors, awkward anatomy, unrealistic perspective.`
 
 ---
 
-## 4. Cấu Trúc Thư Mục Lưu Trữ Tài Sản (`public/images/`)
+## 3. Danh Mục 9 Tài Sản Thị Giác Đã Hoàn Thành
 
-```
-public/images/
-├── hero/
-│   ├── hero-digital-trust-3d.png
-│   └── hero-mobile-crop.png
-├── products/
-│   ├── ca2-usb-token-3d.png
-│   ├── ca2-remote-signing-3d.png
-│   ├── ca2-hsm-server-3d.png
-│   └── ca2-smart-invoice-mockup.png
-├── solutions/
-│   ├── ecosystem-hub-3d.png
-│   ├── remote-signing-pill.png
-│   ├── usb-token-pill.png
-│   ├── hsm-server-pill.png
-│   └── einvoice-pill.png
-├── use-cases/
-│   ├── scenario-accountant-tax.jpg
-│   ├── scenario-ceo-remote-sign.jpg
-│   └── scenario-hr-contracts.jpg
-├── security/
-│   ├── etsi-seal.svg
-│   ├── root-ca-shield.svg
-│   └── fips-badge.svg
-├── illustrations/
-│   └── security-mesh-network.svg
-└── campaign/
-    └── cta-consultant-support.png
-```
+Tất cả 9 tài sản hình ảnh 3D đã được tạo lập với độ phân giải Retina 2x và lưu trữ tại `public/images/`:
+
+| STT | Tài sản | Đường dẫn | Mục đích sử dụng | Đặc điểm thị giác (Hoàn toàn Text-Free) |
+| :---: | :--- | :--- | :--- | :--- |
+| **1** | **Hero 3D Illustration** | `public/images/hero/hero-digital-trust-3d.png` | Banner đầu trang chủ ([Hero.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/Hero.tsx)) | Laptop mạ kim loại, smartphone, các lớp tài liệu kính mờ floating, khiên bảo mật và con dấu CA2, vòng quỹ đạo ánh sáng. |
+| **2** | **Digital Ecosystem** | `public/images/solutions/ecosystem-hub-3d.png` | Hệ sinh thái số ([SolutionGroups.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/SolutionGroups.tsx)) | Lõi tín nhiệm số trung tâm (CA2 Trust Core) liên kết 4 vệ tinh giải pháp với ánh sáng laser kết nối đồng bộ. |
+| **3** | **Remote Signing** | `public/images/products/product-remote-signing-3d.png` | Bảng so sánh ([ComparisonSection.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ComparisonSection.tsx)) | Smartphone 3D với vòng quét sinh trắc học FaceID/Cloud beacon, thẻ phê duyệt số trong suốt. |
+| **4** | **USB Token PKI** | `public/images/products/product-usb-token-3d.png` | Bảng so sánh ([ComparisonSection.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ComparisonSection.tsx)) | Thiết bị USB Token phần cứng hợp kim, đầu cắm mạ vàng, đèn LED trạng thái mã hóa PKI xanh phát sáng. |
+| **5** | **Server HSM Appliance** | `public/images/products/product-hsm-3d.png` | Bảng so sánh ([ComparisonSection.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ComparisonSection.tsx)) | Mô-đun máy chủ chuyên dụng 2U chuẩn phòng server, cổng quang fiber optic, dải đèn LED trạng thái đa luồng. |
+| **6** | **eInvoice Workflow** | `public/images/products/product-einvoice-3d.png` | Giải pháp Hóa đơn điện tử | Thẻ tài liệu hóa đơn 3D kính mờ, con dấu đóng dấu thuế số cam, luồng xử lý giao dịch tinh tế. |
+| **7** | **eContract Workflow** | `public/images/products/product-econtract-3d.png` | Giải pháp Hợp đồng điện tử | Cặp tài liệu thỏa thuận số đa bên, bút ký số phát quang, con dấu xác nhận hoàn tất ký kết. |
+| **8** | **Trust & Security Shield** | `public/images/security/security-trust-shield-3d.png` | Chứng nhận & Bảo mật | Khiên cyber đa lớp kính mờ, lõi khóa mã hóa phần cứng an toàn, quỹ đạo bảo vệ dữ liệu. |
+| **9** | **Final CTA Support Hub** | `public/images/campaign/cta-consultation-3d.png` | Form CTA cuối trang ([ClosingCta.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ClosingCta.tsx)) | Cổng trung tâm tư vấn khách hàng, kết nối thiết bị đa nền tảng, huy hiệu tổng đài 24/7. |
 
 ---
 
-## 5. Quy Chuẩn Kỹ Thuật (Technical Guidelines)
+## 4. Kiến Trúc Frontend Tương Ứng
 
-1. **Hiệu năng & Tối ưu hóa**:
-   - Mọi hình ảnh hiển thị trên giao diện người dùng sử dụng component `next/image` với `sizes`, `width`, `height` cố định để triệt tiêu hiện tượng giật cục bố cục (CLS = 0).
-   - Ảnh Hero nằm trong khung nhìn đầu tiên (Above the Fold) được thiết lập thuộc tính `priority`.
-   - Các ảnh thuộc Section B, C, D, E sử dụng `loading="lazy"` tự động.
-2. **Khả năng tiếp cận (Accessibility - A11y)**:
-   - 100% thuộc tính `alt` được viết bằng tiếng Việt rõ ràng, mô tả đúng công năng (VD: `alt="Minh họa USB Token bảo mật CA2 và cổng ký số từ xa"`).
-   - Tuyệt đối không nhúng chữ quan trọng vào file ảnh; mọi tiêu đề, giá cước, số liệu đều là văn bản HTML để máy tìm kiếm (SEO) và trình đọc màn hình dễ dàng thu thập.
-3. **Responsive đa độ phân giải**:
-   - Kiểm tra hiển thị chuẩn xác tại **1440px, 1024px, 768px, 390px**.
-   - Trên màn hình 390px, các khối hình ảnh được sắp xếp theo chiều dọc với tỷ lệ co giãn linh hoạt (`w-full h-auto`), không gây tràn màn hình ngang.
+### 4.1. Hero Section ([components/home/Hero.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/Hero.tsx))
+- **Cột trái**: Tiêu đề H1 tiếng Việt chuẩn, mô tả, nút CTA kép ("Nhận tư vấn", "Xem báo giá"), cam kết cấp tốc.
+- **Cột phải**:
+  - Khung visual 3D hiển thị `hero-digital-trust-3d.png`.
+  - Bên dưới là thẻ kiểm chứng tài liệu `signedDocMock` dựng bằng HTML/CSS (chứng thư số CA2 VALID, thuật toán mã hóa, dấu thời gian TSA RFC 3161).
+
+### 4.2. Hệ Sinh Thái Giải Pháp ([components/home/SolutionGroups.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/SolutionGroups.tsx))
+- Visual 3D `ecosystem-hub-3d.png` đóng vai trò Hub kết nối.
+- 4 trụ cột nghiệp vụ được mã hóa thành 4 block thông tin HTML tương tác.
+- 4 card giải pháp bên dưới hiển thị đầy đủ tính năng, bullet points và link điều hướng.
+
+### 4.3. Bảng So Sánh 3 Loại Hình Chữ Ký Số ([components/home/ComparisonSection.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ComparisonSection.tsx))
+- **Tuyệt đối không dùng ảnh chụp bảng biểu**:
+- Mỗi cột sản phẩm sở hữu 1 asset 3D riêng biệt đặt ở phần header:
+  - Cột 1: `product-remote-signing-3d.png` + Badge "Cloud SCAL2".
+  - Cột 2: `product-usb-token-3d.png` + Badge "FIPS 140-2".
+  - Cột 3: `product-hsm-3d.png` + Badge "Enterprise 2U".
+- Toàn bộ 6 tiêu chí kỹ thuật (Yêu cầu phần cứng, Thiết bị hỗ trợ, Tốc độ, Cơ chế an toàn, Đối tượng, Phương thức lưu trữ) được hiển thị dạng bảng semantic HTML/CSS với typography sắc nét và đạt chuẩn tương phản WCAG AA.
+
+### 4.4. CTA Cuối Trang ([components/home/ClosingCta.tsx](file:///d:/NACENCOMM%20WEB%202026/components/home/ClosingCta.tsx))
+- Khung visual `cta-consultation-3d.png` nằm cạnh thông tin Hotline `1900 54 54 07`.
+- Cột phải là Form yêu cầu tư vấn trực tuyến với validation phía client.
+
+---
+
+## 5. Quy Trình Kiểm Thử & Đo Đạc Responsive
+
+Sau mỗi lần cập nhật, hệ thống đều vượt qua:
+1. `npm run lint`: 0 error, 0 warning.
+2. `npm run build`: 27/27 routes biên dịch thành công.
+3. `npm run test:e2e`: 5/5 Playwright tests passed.
+4. Ảnh chụp kiểm tra tại 4 breakpoint chuẩn: Desktop (1440px), Laptop (1024px), Tablet (768px), Mobile (390px).

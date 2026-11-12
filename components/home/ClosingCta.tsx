@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { PhoneCall, ShieldCheck, Send, CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -66,6 +67,29 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
             <p className="text-base text-navy-muted leading-relaxed max-w-xl">
               {data.description}
             </p>
+
+            {/* 3D Consultation Advisory Visual */}
+            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-2 shadow-lg group max-w-md">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-slate-950/60">
+                <Image
+                  src="/images/campaign/cta-consultation-3d.png"
+                  alt="Minh họa hỗ trợ tư vấn giải pháp ký số doanh nghiệp 24/7"
+                  width={600}
+                  height={340}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
+                  <div className="flex items-center gap-1.5 font-mono text-[10px] bg-white/10 backdrop-blur-md px-2 py-0.5 rounded border border-white/15 text-accent-cyan">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan animate-pulse" />
+                    <span>Hỗ trợ kỹ thuật chuyên sâu</span>
+                  </div>
+                  <span className="text-[9px] font-mono text-slate-300 bg-black/60 px-1.5 py-0.5 rounded">
+                    Phản hồi &lt; 15 phút
+                  </span>
+                </div>
+              </div>
+            </div>
 
             <div className="pt-2 space-y-3 border-t border-white/15">
               <div className="flex items-center gap-3">

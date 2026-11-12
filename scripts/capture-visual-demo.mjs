@@ -32,6 +32,12 @@ async function capture() {
       await compEl.screenshot({ path: path.join(outDir, `demo-03-product-showcase-${width}.png`) });
     }
 
+    // 4. Final CTA Section screenshot
+    const ctaEl = page.locator('#consult-form');
+    if (await ctaEl.isVisible()) {
+      await ctaEl.screenshot({ path: path.join(outDir, `demo-04-final-cta-${width}.png`) });
+    }
+
     await page.close();
   }
 
