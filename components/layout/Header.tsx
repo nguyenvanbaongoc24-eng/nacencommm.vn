@@ -112,10 +112,10 @@ export function Header() {
             <span>1900 54 54 07</span>
           </a>
           <Link
-            href="#register-steps"
+            href="/quote"
             className={buttonVariants({ variant: "outline", size: "sm", className: "font-medium" })}
           >
-            Nhận tư vấn
+            Yêu cầu báo giá
           </Link>
           <Link
             href="#compare-section"

@@ -6,45 +6,49 @@ import { SolutionGroups } from "@/components/home/SolutionGroups";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
 import { RegistrationSteps } from "@/components/home/RegistrationSteps";
 import { CustomerStats } from "@/components/home/CustomerStats";
+import { CustomerStories } from "@/components/home/CustomerStories";
 import { KnowledgeNews } from "@/components/home/KnowledgeNews";
 import { ClosingCta } from "@/components/home/ClosingCta";
 
-// Mock data structured from data/mock/homepage.json (ready to swap with CMS/Strapi later)
+// Structured typed mock data from data/mock/homepage.json
 import homepageData from "@/data/mock/homepage.json";
 
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      {/* 1. Global Navigation Header */}
+      {/* Global Navigation Header */}
       <Header />
 
       <main className="flex-1">
-        {/* 2. Hero Section: Direction A "Tài liệu đã ký" (1 message, 2 CTAs, HTML mock) */}
+        {/* 1. Hero: Một thông điệp với hai CTA (Nhận tư vấn, Xem báo giá) & Hướng 1 "Tài liệu đã ký" */}
         <Hero data={homepageData.hero} />
 
-        {/* 3. Dải giấy phép và chứng nhận tiêu chuẩn pháp lý */}
+        {/* 2. Dải giấy phép và chứng nhận (ISO, CMMI, ETSI, EU Trust Mark + Bộ TT&TT) */}
         <TrustBadges data={homepageData.trustBadges} />
 
-        {/* 4. Bốn nhóm giải pháp số cốt lõi */}
+        {/* 3. Bốn nhóm giải pháp */}
         <SolutionGroups data={homepageData.solutionGroups} />
 
-        {/* 5. Bảng so sánh 3 loại hình: Chữ ký số từ xa, USB Token, HSM Server */}
+        {/* 4. Bảng so sánh chữ ký số từ xa, USB Token, HSM */}
         <ComparisonSection data={homepageData.comparison} />
 
-        {/* 6. Quy trình đăng ký nhanh gọn 3 bước */}
+        {/* 5. Quy trình đăng ký 3 bước */}
         <RegistrationSteps data={homepageData.registrationSteps} />
 
-        {/* 7. Số liệu khách hàng & năng lực hệ thống */}
+        {/* 6. Số liệu khách hàng & quy mô năng lực */}
         <CustomerStats data={homepageData.customerStats} />
 
-        {/* 8. Tin kiến thức & hướng dẫn nghiệp vụ */}
+        {/* 7. Câu chuyện khách hàng (Minh họa phân khúc B2B) */}
+        <CustomerStories data={homepageData.customerStories} />
+
+        {/* 8. Tin kiến thức & cẩm nang nghiệp vụ */}
         <KnowledgeNews data={homepageData.knowledgeNews} />
 
-        {/* 9. Băng CTA chốt chuyển đổi cuối trang (nền Navy uy tín) */}
+        {/* 9. CTA cuối kèm form tư vấn trực tiếp */}
         <ClosingCta data={homepageData.closingCta} />
       </main>
 
-      {/* 10. Global Corporate Footer */}
+      {/* Global Corporate Footer */}
       <Footer />
     </div>
   );
