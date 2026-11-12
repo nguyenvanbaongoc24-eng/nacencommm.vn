@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CheckCircle2, ShieldCheck, ArrowRight, FileText, Lock, Clock } from "lucide-react";
+import { CheckCircle2, ShieldCheck, ArrowRight, FileText, Lock, Clock, Info } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 interface HeroData {
@@ -10,6 +10,8 @@ interface HeroData {
   secondaryCta: { text: string; href: string };
   trustMicro: string;
   signedDocMock: {
+    isDemo?: boolean;
+    demoLabel?: string;
     docName: string;
     signerName: string;
     signerOrg: string;
@@ -89,6 +91,15 @@ export function Hero({ data }: { data: HeroData }) {
           {/* Right Column: Direction A "Tài liệu đã ký" (HTML / SVG Verified Card) */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl shadow-primary/5">
+              {/* Clearly marked "MẪU MINH HỌA GIAO DIỆN KÝ SỐ" Banner */}
+              <div className="mb-4 inline-flex w-full items-center justify-between rounded-lg bg-primary-50/80 px-3 py-1.5 text-[11px] font-bold tracking-wider text-primary border border-primary/20">
+                <span className="flex items-center gap-1.5 font-mono">
+                  <Info className="h-3.5 w-3.5 text-primary" />
+                  {data.signedDocMock.demoLabel || "MẪU MINH HỌA GIAO DIỆN KÝ SỐ"}
+                </span>
+                <span className="rounded bg-white px-1.5 py-0.5 text-[10px] font-mono text-muted-foreground">DEMO</span>
+              </div>
+
               {/* Card Header: Document Information */}
               <div className="flex items-center justify-between border-b border-border pb-4 mb-4">
                 <div className="flex items-center gap-3">
@@ -99,7 +110,7 @@ export function Hero({ data }: { data: HeroData }) {
                     <div className="text-sm font-semibold text-foreground truncate max-w-[200px]">
                       {data.signedDocMock.docName}
                     </div>
-                    <div className="text-xs text-muted-foreground">Văn bản pháp lý điện tử</div>
+                    <div className="text-xs text-muted-foreground">Văn bản mẫu minh họa</div>
                   </div>
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 text-success text-xs font-semibold border border-emerald-200">
@@ -108,10 +119,10 @@ export function Hero({ data }: { data: HeroData }) {
                 </div>
               </div>
 
-              {/* Digital Certificate Security Details */}
+              {/* Digital Certificate Security Details (Obvious Demo Values) */}
               <div className="space-y-3.5 text-xs">
                 <div className="rounded-lg bg-surface p-3 border border-border/60 space-y-1.5">
-                  <div className="text-muted-foreground">Người ký xác thực:</div>
+                  <div className="text-muted-foreground">Chủ thể chứng thư (Ví dụ giả định):</div>
                   <div className="font-semibold text-foreground text-sm flex items-center justify-between">
                     <span>{data.signedDocMock.signerName}</span>
                     <span className="text-[10px] bg-primary/10 text-primary font-mono px-1.5 py-0.5 rounded">CA2 VALID</span>
@@ -142,7 +153,7 @@ export function Hero({ data }: { data: HeroData }) {
                 </div>
 
                 <div className="rounded-lg bg-surface p-2.5 border border-border/60">
-                  <div className="text-muted-foreground text-[11px] mb-0.5">Số Serial Chứng thư số CA2:</div>
+                  <div className="text-muted-foreground text-[11px] mb-0.5">Số Serial Chứng thư số (Giá trị mẫu):</div>
                   <div className="font-mono text-[11px] text-foreground tracking-wider font-semibold">
                     {data.signedDocMock.certSerial}
                   </div>

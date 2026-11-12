@@ -1,12 +1,15 @@
 import { ShieldCheck, Award, Lock, FileCheck2 } from "lucide-react";
 
+interface TrustBadgeItem {
+  name: string;
+  detail: string;
+  certAuthority?: string;
+  icon: string;
+}
+
 interface TrustBadgesData {
   title: string;
-  badges: Array<{
-    name: string;
-    detail: string;
-    icon: string;
-  }>;
+  badges: TrustBadgeItem[];
 }
 
 export function TrustBadges({ data }: { data: TrustBadgesData }) {
@@ -33,24 +36,31 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {data.badges.map((badge, index) => (
-            <div
-              key={index}
-              className="flex items-start gap-3.5 p-4 rounded-xl bg-surface/60 border border-border/70 hover:border-primary/30 transition-colors"
-            >
-              <div className="rounded-lg bg-primary-50 p-2.5 shrink-0">
-                {getIcon(badge.icon)}
+          {data.badges.map((badge, index) => {
+            // Hide internal TODO placeholders cleanly
+            const safeDetail = badge.detail.includes("TODO")
+              ? "Chứng nhận tiêu chuẩn quản lý an toàn thông tin"
+              : badge.detail;
+
+            return (
+              <div
+                key={index}
+                className="flex items-start gap-3.5 p-4 rounded-xl bg-surface/60 border border-border/70 hover:border-primary/30 transition-colors"
+              >
+                <div className="rounded-lg bg-primary-50 p-2.5 shrink-0">
+                  {getIcon(badge.icon)}
+                </div>
+                <div className="space-y-1 text-left">
+                  <h3 className="text-sm font-bold text-foreground leading-snug">
+                    {badge.name}
+                  </h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    {safeDetail}
+                  </p>
+                </div>
               </div>
-              <div className="space-y-1 text-left">
-                <h3 className="text-sm font-bold text-foreground leading-snug">
-                  {badge.name}
-                </h3>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {badge.detail}
-                </p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -11,13 +11,15 @@
       "text": "Nhận tư vấn giải pháp",
       "href": "#register-steps"
     },
-    "trustMicro": "Được Bộ TT&TT cấp phép • Đáp ứng tiêu chuẩn eIDAS • Hỗ trợ kỹ thuật 24/7",
+    "trustMicro": "Giấy phép Bộ TT&TT số 414/GP-BTTTT • Đáp ứng tiêu chuẩn eIDAS • Hỗ trợ 24/7",
     "signedDocMock": {
-      "docName": "Hop_dong_cung_cap_dich_vu_2026.pdf",
-      "signerName": "Nguyễn Văn Bảo Ngọc",
+      "isDemo": true,
+      "demoLabel": "MẪU MINH HỌA GIAO DIỆN KÝ SỐ",
+      "docName": "Mau_hop_dong_dien_tu_demo.pdf",
+      "signerName": "NGUYỄN VĂN MẪU (VÍ DỤ MINH HỌA)",
       "signerOrg": "Công ty Cổ phần Công nghệ Thẻ Nacencomm",
-      "certSerial": "54:02:1B:9A:8C:F4:7E:21",
-      "timestamp": "12/11/2026 11:30:15 +07:00 (Nacencomm TSA)",
+      "certSerial": "00:00:00:00:00:00:00:00",
+      "timestamp": "12/11/2026 00:00:00 +07:00 (Nacencomm TSA Demo)",
       "status": "Chữ ký số hợp lệ & toàn vẹn dữ liệu",
       "hashAlgorithm": "SHA-256 with RSA 2048-bit"
     }
@@ -27,17 +29,18 @@
     "badges": [
       {
         "name": "Bộ Thông tin và Truyền thông",
-        "detail": "Giấy phép dịch vụ chứng thực CKS công cộng CA2 số 142/GP-BTTTT",
+        "detail": "Giấy phép dịch vụ chứng thực CKS công cộng số 414/GP-BTTTT",
         "icon": "shield-check"
       },
       {
-        "name": "Tiêu chuẩn Châu Âu eIDAS",
-        "detail": "Đáp ứng chuẩn bảo mật ký số từ xa SCAL2 cao cấp nhất",
+        "name": "Tiêu chuẩn Châu Âu eIDAS & ETSI",
+        "detail": "Đáp ứng chuẩn bảo mật ký số từ xa SCAL2 và tiêu chuẩn ETSI",
         "icon": "award"
       },
       {
-        "name": "Hệ thống An toàn TT ISO 27001:2013",
-        "detail": "Chứng nhận quản lý an toàn thông tin toàn diện từ Tayllorcox UK",
+        "name": "Hệ thống An toàn TT ISO/IEC 27001:2013",
+        "detail": "Chứng nhận quản lý an toàn thông tin toàn diện cho hệ thống CA",
+        "certAuthority": "TODO xác nhận",
         "icon": "lock"
       },
       {
@@ -131,48 +134,52 @@
     ]
   },
   "registrationSteps": {
-    "title": "Quy trình đăng ký nhanh gọn trong 3 bước",
-    "subtitle": "Kích hoạt và sử dụng chữ ký số hợp pháp chỉ sau 15 phút xử lý hồ sơ",
+    "title": "Quy trình đăng ký chuẩn mực trong 3 bước",
+    "subtitle": "Thủ tục thẩm định và kích hoạt chữ ký số tuân thủ nghiêm ngặt quy định của Bộ TT&TT",
+    "speedClaim": "TODO xác nhận",
     "steps": [
       {
         "step": "01",
-        "title": "Chọn giải pháp & Gửi thông tin",
+        "title": "Chọn giải pháp & Gửi hồ sơ",
         "desc": "Điền thông tin doanh nghiệp, mã số thuế và lựa chọn loại chữ ký số phù hợp (Từ xa, Token hoặc HSM)."
       },
       {
         "step": "02",
-        "title": "Thẩm định & Cấp chứng thư số",
-        "desc": "Nacencomm tiến hành xác thực danh tính số doanh nghiệp theo đúng quy định của Bộ Thông tin & Truyền thông."
+        "title": "Thẩm định danh tính số",
+        "desc": "Nacencomm tiến hành xác thực hồ sơ và danh tính số theo đúng quy định cấp phép của Bộ Thông tin & Truyền thông."
       },
       {
         "step": "03",
-        "title": "Kích hoạt & Bắt đầu giao dịch",
-        "desc": "Nhận chứng thư số hợp lệ, tải ứng dụng hoặc nhận USB Token và bắt đầu ký văn bản, hóa đơn tức thì."
+        "title": "Cấp chứng thư & Kích hoạt",
+        "desc": "Nhận chứng thư số hợp lệ, cài đặt ứng dụng hoặc nhận USB Token và bắt đầu ký văn bản, hóa đơn điện tử."
       }
     ]
   },
   "customerStats": {
-    "title": "Được khẳng định qua những con số tin cậy",
+    "title": "QUY MÔ & NĂNG LỰC DỊCH VỤ CHỨNG THỰC CA2",
+    "exactCustomerCount": "TODO xác nhận",
+    "annualSignings": "TODO xác nhận",
+    "exactUptimePercentage": "TODO xác nhận",
     "stats": [
       {
-        "value": "200.000+",
-        "label": "Doanh nghiệp & Hộ kinh doanh tin dùng",
-        "sub": "Trên khắp 63 tỉnh thành cả nước"
+        "value": "63",
+        "label": "Tỉnh thành phố trên cả nước",
+        "sub": "Mạng lưới dịch vụ và đại lý toàn quốc"
       },
       {
-        "value": "15+ Năm",
-        "label": "Kinh nghiệm trong ngành an ninh số",
-        "sub": "Đơn vị CA đầu tiên được cấp phép tại VN"
+        "value": "25+ Năm",
+        "label": "Lịch sử xây dựng & phát triển",
+        "sub": "Tiền thân từ 1996 thuộc Bộ KH&CN"
       },
       {
-        "value": "50 Triệu+",
-        "label": "Lượt văn bản & hóa đơn ký số mỗi năm",
-        "sub": "Đảm bảo tính hợp lệ pháp lý tuyệt đối"
+        "value": "20+",
+        "label": "Sản phẩm & Giải pháp số",
+        "sub": "Hệ sinh thái chữ ký số và bảo mật toàn diện"
       },
       {
-        "value": "99.98%",
-        "label": "Uptime hệ thống máy chủ chứng thực",
-        "sub": "Vận hành ổn định thông suốt 24/7"
+        "value": "24/7",
+        "label": "Vận hành & Hỗ trợ kỹ thuật",
+        "sub": "Đội ngũ chuyên trách sẵn sàng hỗ trợ"
       }
     ]
   },
@@ -217,6 +224,6 @@
       "text": "Gọi Hotline: 1900 54 54 07",
       "href": "tel:1900545407"
     },
-    "hotlineNote": "Tư vấn kỹ thuật và nghiệp vụ 24/7 (Cước phí tiêu chuẩn)"
+    "hotlineNote": "Tổng đài hỗ trợ kỹ thuật và nghiệp vụ 24/7: 1900 54 54 07 • Email: support@cavn.vn"
   }
 }

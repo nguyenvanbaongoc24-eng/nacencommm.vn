@@ -6,10 +6,18 @@ interface StatItem {
 
 interface CustomerStatsData {
   title: string;
+  exactCustomerCount?: string;
+  annualSignings?: string;
+  exactUptimePercentage?: string;
   stats: StatItem[];
 }
 
 export function CustomerStats({ data }: { data: CustomerStatsData }) {
+  // Filter out any unverified items containing "TODO" to avoid leaking internal notes to users
+  const verifiedStats = data.stats.filter(
+    (item) => !item.value.includes("TODO") && !item.label.includes("TODO") && !item.sub.includes("TODO")
+  );
+
   return (
     <section className="py-16 sm:py-20 bg-white border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -20,7 +28,7 @@ export function CustomerStats({ data }: { data: CustomerStatsData }) {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {data.stats.map((stat, index) => (
+          {verifiedStats.map((stat, index) => (
             <div
               key={index}
               className="text-center p-6 rounded-2xl bg-surface/50 border border-border/70 hover:border-primary/30 transition-colors"
