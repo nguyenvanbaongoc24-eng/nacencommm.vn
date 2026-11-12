@@ -10,14 +10,13 @@ export function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
-              <div className="relative h-8 w-36">
-                <Image
-                  src="/brand/nacencomm-logo.jpg"
-                  alt="Nacencomm Logo"
-                  fill
-                  className="object-contain"
-                />
-              </div>
+              <Image
+                src="/brand/nacencomm-logo.jpg"
+                alt="Nacencomm Logo"
+                width={150}
+                height={32}
+                className="h-8 w-auto object-contain"
+              />
             </div>
             <p className="text-sm leading-relaxed text-navy-muted/90">
               Công ty Cổ phần Công nghệ Thẻ Nacencomm là một trong những đơn vị tiên phong được Bộ Thông tin và Truyền thông cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 tại Việt Nam.

@@ -25,15 +25,14 @@ export function Header() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link href="/" className="flex items-center gap-3">
-          <div className="relative h-10 w-36 sm:h-11 sm:w-44">
-            <Image
-              src="/brand/nacencomm-logo.jpg"
-              alt="Nacencomm CA2 Logo"
-              fill
-              priority
-              className="object-contain object-left"
-            />
-          </div>
+          <Image
+            src="/brand/nacencomm-logo.jpg"
+            alt="Nacencomm CA2 Logo"
+            width={185}
+            height={40}
+            priority
+            className="h-9 sm:h-10 w-auto object-contain"
+          />
         </Link>
 
         {/* Desktop Navigation */}
