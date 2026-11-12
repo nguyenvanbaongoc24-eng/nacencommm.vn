@@ -59,12 +59,12 @@ export default function SupportPage() {
                 </p>
               </div>
               <a
-                href="https://nacencomm.vn/support"
+                href="https://www.ca2.vn/tra-cuu-chung-thu/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-primary hover:bg-primary-hover text-white text-sm font-semibold shadow-sm transition-all shrink-0"
               >
-                <span>Mở cổng tra cứu chính thức</span>
+                <span>Mở cổng tra cứu chính thức (ca2.vn)</span>
                 <ExternalLink className="h-4 w-4" />
               </a>
             </div>
@@ -75,8 +75,8 @@ export default function SupportPage() {
                 Lấy Mã số thuế doanh nghiệp (10 hoặc 13 chữ số) hoặc Số Serial chứng thư in trên hợp đồng/token.
               </div>
               <div className="space-y-1">
-                <strong className="text-foreground block font-bold">2. Mở cổng nacencomm.vn</strong>
-                Truy cập cổng hỗ trợ và tra cứu trực tiếp theo đường dẫn chính thức được cấp phép.
+                <strong className="text-foreground block font-bold">2. Mở cổng tra cứu CA2.vn</strong>
+                Truy cập cổng tra cứu trực tuyến chính thức tại ca2.vn theo đường dẫn được cấp phép.
               </div>
               <div className="space-y-1">
                 <strong className="text-foreground block font-bold">3. Xác minh trạng thái</strong>
