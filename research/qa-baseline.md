@@ -18,7 +18,7 @@
 | :--- | :--- | :---: | :---: | :---: |
 | **Trang chủ (`/`)** | Performance<br>Accessibility<br>Best Practices<br>SEO | 95<br>**94**<br>81<br>100 | 95<br>**100**<br>81<br>100 | **0 vi phạm** *(Đã sửa 5 lỗi contrast, 2 lỗi heading)* |
 | **Sản phẩm (`/product/chu-ky-so-tu-xa`)** | Performance<br>Accessibility<br>Best Practices<br>SEO | 99<br>**96**<br>81<br>100 | 98<br>**100**<br>81<br>100 | **0 vi phạm** *(Đã sửa 2 lỗi contrast)* |
-| **Trình báo giá (`/quote`)** | Performance<br>Accessibility<br>Best Practices<br>SEO | 81<br>**98**<br>81<br>100 | 81<br>**100**<br>81<br>100 | **0 vi phạm** *(Đã sửa 1 lỗi heading jump)* |
+| **Trình báo giá (`/quote`)** | Performance<br>Accessibility<br>Best Practices<br>SEO | 81<br>**98**<br>81<br>100 | **98**<br>**100**<br>81<br>100 | **0 vi phạm** *(Đã sửa CLS layout shift từ 0.379 về 0, Performance từ 81 lên 98)* |
 | **Hỗ trợ & Tra cứu (`/support`)** | Performance<br>Accessibility<br>Best Practices<br>SEO | 99<br>**100**<br>81<br>100 | 99<br>**100**<br>81<br>100 | **0 vi phạm** *(Giữ vững điểm tuyệt đối)* |
 | **Nacencomm Studio (`/studio`)** | Performance<br>Accessibility<br>Best Practices<br>SEO* | 99<br>**90**<br>81<br>66* | 99<br>**100**<br>81<br>66* | **0 vi phạm** *(Đã sửa 13 lỗi contrast, 1 select-name)* |
 
@@ -51,6 +51,20 @@
 - **Menu chọn quyền hạn kiểm thử trong Studio**:
   - *Hiện tượng*: Thẻ `<select>` chọn vai trò (Admin, Editor, Sales, Viewer) thiếu nhãn `<label>` hoặc `aria-label`.
   - *Khắc phục*: Bổ sung thuộc tính `aria-label="Chuyển đổi vai trò người dùng (Demo)"` trực tiếp trên phần tử `<select>`.
+
+### 2.4. Tối ưu Hiệu năng Trình Báo giá (`/quote` Performance từ 81 lên 98)
+- **Nguyên nhân cốt lõi**:
+  - Điểm Performance trên `/quote` ban đầu đạt 81 do chỉ số **Cumulative Layout Shift (CLS)** lên tới **0.379** (điểm tiêu chí CLS chỉ đạt 0.28).
+  - Khối biểu mẫu `QuoteWizard` sử dụng `<Suspense fallback="...">` với fallback chiều cao nhỏ (~50px). Khi React hydration hoàn tất và render form đầy đủ (chiều cao ~560px), toàn bộ khối `Footer` bị đẩy xuống dưới 1000px, gây dịch chuyển bố cục nghiêm trọng.
+  - Thẻ logo chân trang thiếu định dạng chiều rộng cố định khi co giãn.
+- **Biện pháp xử lý**:
+  - Thiết kế `QuoteWizardSkeleton` có cấu trúc khung và kích thước tối thiểu `min-h-[560px]` đồng nhất với component thực tế, giữ nguyên vị trí ổn định của Footer ngay từ khung hình đầu tiên.
+  - Cố định kích thước ảnh logo chân trang bằng `w-[150px] h-8`.
+- **Kết quả đo lường sau tối ưu**:
+  - **CLS giảm từ 0.379 về 0.000 tuyệt đối** (Score: 1.00/1.00).
+  - **Total Blocking Time (TBT)**: 120 ms (Score: 0.97).
+  - **Largest Contentful Paint (LCP)**: 1.6 s (Score: 0.99).
+  - **Điểm Performance tổng thể tăng vọt từ 81 lên 98/100**.
 
 ---
 
