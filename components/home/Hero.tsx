@@ -96,7 +96,7 @@ export function Hero({ data }: { data: HeroData }) {
               aria-hidden="true"
             />
 
-            <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl shadow-primary/5 animate-hero-card transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
+            <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl shadow-primary/5 animate-hero-card transition-all duration-200 ease-out hover:shadow-2xl hover:-translate-y-0.5">
               {/* Clearly marked "MẪU MINH HỌA GIAO DIỆN KÝ SỐ" Banner */}
               <div className="mb-4 inline-flex w-full items-center justify-between rounded-lg bg-primary-50/80 px-3 py-1.5 text-[11px] font-bold tracking-wider text-primary border border-primary/20">
                 <span className="flex items-center gap-1.5 font-mono">

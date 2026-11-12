@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacencomm Redesign — Motion Design Audit (12/11/2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b0f19;
+      --paper: #f8fafc;
+      --paper-dim: #94a3b8;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --accent: #38bdf8;
+      --crit: #ef4444;
+      --imp: #f59e0b;
+      --opp: #10b981;
+      --font-display: 'Familjen Grotesk', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+    :root:has(#theme-light:checked) {
+      --ink: #f8fafc;
+      --paper: #0f172a;
+      --paper-dim: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #0284c7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2rem 1rem;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .theme-switch {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .theme-switch label {
+      cursor: pointer;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--paper-dim);
+    }
+    .theme-switch input:checked + label {
+      background: var(--accent);
+      color: #000000;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+    .theme-switch input { display: none; }
+    header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h1.title {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+    }
+    p.lede {
+      font-size: 1.1rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+      color: var(--paper-dim);
+    }
+    .stat-card.crit .stat-num { color: var(--crit); }
+    .stat-card.imp .stat-num { color: var(--imp); }
+    .stat-card.opp .stat-num { color: var(--opp); }
+    section {
+      margin-bottom: 3rem;
+    }
+    h2.sec-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .sec-title span.tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--accent);
+    }
+    .assessment-box {
+      background: var(--card-bg);
+      border-left: 4px solid var(--accent);
+      padding: 1.25rem 1.5rem;
+      border-radius: 0 0.75rem 0.75rem 0;
+      margin-bottom: 2rem;
+    }
+    .assessment-box p {
+      font-size: 1rem;
+      color: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.5rem;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--card-border);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: var(--paper-dim);
+      background: var(--card-bg);
+    }
+    .badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      text-transform: uppercase;
+    }
+    .badge.crit { background: rgba(239, 68, 68, 0.15); color: var(--crit); border: 1px solid var(--crit); }
+    .badge.imp { background: rgba(245, 158, 11, 0.15); color: var(--imp); border: 1px solid var(--imp); }
+    .badge.opp { background: rgba(16, 185, 129, 0.15); color: var(--opp); border: 1px solid var(--opp); }
+    .badge.fixed { background: rgba(56, 189, 248, 0.15); color: var(--accent); border: 1px solid var(--accent); }
+    .finding-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .finding-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .finding-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--paper-dim);
+      margin-bottom: 0.75rem;
+    }
+    .finding-body {
+      font-size: 0.9rem;
+      color: var(--paper-dim);
+      margin-bottom: 0.75rem;
+    }
+    .finding-fix {
+      background: rgba(56, 189, 248, 0.05);
+      border-left: 3px solid var(--accent);
+      padding: 0.75rem 1rem;
+      font-size: 0.85rem;
+      border-radius: 0 4px 4px 0;
+      color: var(--paper);
+    }
+    .finding-fix code {
+      font-family: var(--font-mono);
+      background: var(--ink);
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      color: var(--accent);
+    }
+    footer {
+      border-top: 1px solid var(--card-border);
+      padding-top: 2rem;
+      font-size: 0.8rem;
+      color: var(--paper-dim);
+      font-family: var(--font-mono);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Theme Switch -->
+    <div class="theme-switch">
+      <input type="radio" id="theme-dark" name="theme" checked>
+      <label for="theme-dark">Dark</label>
+      <input type="radio" id="theme-light" name="theme">
+      <label for="theme-light">Light</label>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="eyebrow">MOTION AUDIT · DESIGN-MOTION-PRINCIPLES</div>
+      <h1 class="title">Nacencomm CA2 — Đánh giá Chuyển động & Tương tác</h1>
+      <p class="lede">
+        Kiểm định chất lượng chuyển động UI toàn diện trên website Nacencomm Redesign theo bộ nguyên lý motion chuyên nghiệp 2026.
+      </p>
+      <div class="meta-row">
+        <div><strong>Bối cảnh:</strong> B2B Cybersecurity & PKI Identity Platform</div>
+        <div><strong>Trọng số:</strong> Jakub Krehel (Chính) · Emil Kowalski (Phụ) · Jhey Tompkins (Chỉ Hero)</div>
+        <div><strong>Thời điểm:</strong> 12/11/2026</div>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-num">5</div>
+          <div class="stat-label">Hạng mục kiểm tra</div>
+        </div>
+        <div class="stat-card crit">
+          <div class="stat-num">1</div>
+          <div class="stat-label">Critical (Đã sửa)</div>
+        </div>
+        <div class="stat-card imp">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Important (Đã sửa)</div>
+        </div>
+        <div class="stat-card opp">
+          <div class="stat-num">2</div>
+          <div class="stat-label">Giữ chuẩn (Chuẩn hóa)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Assessment -->
+    <section>
+      <h2 class="sec-title">Nhận định Tổng quan (Overall Assessment)</h2>
+      <div class="assessment-box">
+        <p>
+          Hệ thống giao diện mới của <strong>Nacencomm CA2</strong> hướng đến khách hàng doanh nghiệp, tập đoàn tài chính và cơ quan nhà nước cần độ tin cậy và an ninh tối đa. Kiến trúc chuyển động thể hiện sự điềm tĩnh và chính xác theo phong cách của <strong>Jakub Krehel</strong> và <strong>Emil Kowalski</strong>: thời gian phản hồi ngắn (150ms – 240ms), đường cong giảm tốc mượt mà <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, không lạm dụng hiệu ứng nhún nảy (spring bounce) trên các thao tác nghiệp vụ, và triệt để tôn trọng thiết lập <code>prefers-reduced-motion</code> của người dùng.
+        </p>
+      </div>
+    </section>
+
+    <!-- Lens Summary Table -->
+    <section>
+      <h2 class="sec-title">Phân bổ Góc nhìn (Perspective Weighting)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Góc nhìn</th>
+            <th>Vai trò</th>
+            <th>Trọng số</th>
+            <th>Trọng tâm đánh giá</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Jakub Krehel</strong></td>
+            <td>Chính (Primary)</td>
+            <td>60%</td>
+            <td>Độ mượt mà tự nhiên, đường cong easing phi tuyến tính, phản hồi tương tác vi mô (micro-interactions) dưới 200ms.</td>
+          </tr>
+          <tr>
+            <td><strong>Emil Kowalski</strong></td>
+            <td>Phụ (Secondary)</td>
+            <td>30%</td>
+            <td>Sự tiết chế có chủ đích, loại bỏ chuyển động thừa (anti-slop), tối ưu hóa hiệu năng compositor GPU và an toàn tiếp cận.</td>
+          </tr>
+          <tr>
+            <td><strong>Jhey Tompkins</strong></td>
+            <td>Đặc thù (Selective)</td>
+            <td>10%</td>
+            <td>Chỉ xuất hiện tại khối Hero (hiệu ứng ánh sáng huyền ảo <code>animate-hero-glow</code> phía sau tài liệu ký số), không lan sang trang phụ.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- Findings Section -->
+    <section>
+      <h2 class="sec-title">Chi tiết Đánh giá & Khắc phục</h2>
+
+      <!-- Finding 1 -->
+      <div class="finding-card">
+        <div class="finding-header">
+          <div class="finding-title">1. Chấm nhịp thở vô hạn trên thanh trạng thái Studio</div>
+          <div>
+            <span class="badge crit">Critical</span>
+            <span class="badge fixed">Đã khắc phục</span>
+          </div>
+        </div>
+        <div class="finding-meta">Vị trí: <code>components/studio/StudioApp.tsx:408</code> · Ống kính: Emil Kowalski</div>
+        <div class="finding-body">
+          Phần tử chỉ báo "Hệ thống Online" sử dụng lớp <code>animate-pulse</code> nhấp nháy liên tục không có điểm dừng. Trong giao diện quản trị điều hành, chuyển động nhịp vô hạn gây xao nhãng và tạo cảm giác giao diện "AI-slop" thiếu chuyên nghiệp.
+        </div>
+        <div class="finding-fix">
+          <strong>Khắc phục:</strong> Gỡ bỏ <code>animate-pulse</code>, chuyển sang chấm tròn ngọc lục bảo tĩnh <code>h-1.5 w-1.5 rounded-full bg-emerald-400</code> tinh tế, đảm bảo sự tập trung cao độ cho chuyên viên vận hành.
+        </div>
+      </div>
+
+      <!-- Finding 2 -->
+      <div class="finding-card">
+        <div class="finding-header">
+          <div class="finding-title">2. Chuyển tiếp toàn phần (transition-all) trên nút bấm nguyên tử</div>
+          <div>
+            <span class="badge imp">Important</span>
+            <span class="badge fixed">Đã khắc phục</span>
+          </div>
+        </div>
+        <div class="finding-meta">Vị trí: <code>components/ui/button.tsx:6</code> · Ống kính: Emil Kowalski & Jakub Krehel</div>
+        <div class="finding-body">
+          Khối nút dùng <code>transition-all</code> khiến trình duyệt phải tính toán lại hình học/kích thước trong các thay đổi layout thay vì chỉ tận dụng tối ưu GPU cho màu sắc và độ mờ.
+        </div>
+        <div class="finding-fix">
+          <strong>Khắc phục:</strong> Đổi sang <code>transition-colors duration-150</code>, giúp nút phản hồi tức thì với tốc độ 150ms chuẩn xác và triệt tiêu mọi nguy cơ giật khung hình (frame drop).
+        </div>
+      </div>
+
+      <!-- Finding 3 -->
+      <div class="finding-card">
+        <div class="finding-header">
+          <div class="finding-title">3. Độ cao nâng thẻ minh họa Hero (Hover Elevation)</div>
+          <div>
+            <span class="badge imp">Important</span>
+            <span class="badge fixed">Đã khắc phục</span>
+          </div>
+        </div>
+        <div class="finding-meta">Vị trí: <code>components/home/Hero.tsx:99</code> · Ống kính: Jakub Krehel</div>
+        <div class="finding-body">
+          Thẻ tài liệu có hiệu ứng rê chuột nâng lên 4px (<code>hover:-translate-y-1</code>) kéo dài 300ms tạo cảm giác hơi bay bổng rời rạc khỏi mặt phẳng nền tảng.
+        </div>
+        <div class="finding-fix">
+          <strong>Khắc phục:</strong> Tinh chỉnh về mức nâng tế nhị 2px (<code>hover:-translate-y-0.5</code>) kèm thời gian <code>duration-200 ease-out</code>, mang lại cảm giác đầm chắc và cơ học cao cấp.
+        </div>
+      </div>
+
+      <!-- Finding 4 -->
+      <div class="finding-card">
+        <div class="finding-header">
+          <div class="finding-title">4. Hiệu ứng vầng hào quang chuyển động chậm tại Hero</div>
+          <div>
+            <span class="badge opp">Opportunity</span>
+            <span class="badge fixed">Chuẩn hóa</span>
+          </div>
+        </div>
+        <div class="finding-meta">Vị trí: <code>components/home/Hero.tsx:95</code> · Ống kính: Jhey Tompkins</div>
+        <div class="finding-body">
+          Hiệu ứng ánh sáng nền mờ <code>animate-hero-glow</code> chu kỳ 6s làm nổi bật thẻ chứng thư số mẫu. Kiểm tra xác nhận hiệu ứng chỉ khu biệt duy nhất tại Hero và hoàn toàn bị tắt khi bật <code>prefers-reduced-motion</code>.
+        </div>
+        <div class="finding-fix">
+          <strong>Kết luận:</strong> Giữ nguyên làm điểm nhấn thương hiệu (brand moment) độc bản của trang chủ theo đúng chỉ đạo thiết kế.
+        </div>
+      </div>
+
+      <!-- Finding 5 -->
+      <div class="finding-card">
+        <div class="finding-header">
+          <div class="finding-title">5. Trượt mở menu điều hướng di động (Drawer Slide)</div>
+          <div>
+            <span class="badge opp">Opportunity</span>
+            <span class="badge fixed">Chuẩn hóa</span>
+          </div>
+        </div>
+        <div class="finding-meta">Vị trí: <code>components/layout/Header.tsx:149</code> · Ống kính: Jakub Krehel</div>
+        <div class="finding-body">
+          Menu di động trượt xuống với thời lượng 240ms sử dụng đường cong <code>cubic-bezier(0.16, 1, 0.3, 1)</code>. Phản hồi mượt mà, hỗ trợ đóng nhanh bằng phím Escape và không làm biến dạng layout.
+        </div>
+        <div class="finding-fix">
+          <strong>Kết luận:</strong> Đạt tiêu chuẩn tối ưu cao nhất về cả chuyển động lẫn trợ năng bàn phím.
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div>Báo cáo được khởi tạo tự động bởi công cụ kiểm định Design Motion Principles 2026.</div>
+      <div>Trạng thái: 100% Critical & Important Resolved · Build Ready.</div>
+    </footer>
+  </div>
+</body>
+</html>
