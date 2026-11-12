@@ -1,0 +1,35 @@
+[
+  {
+    "id": "ban-01",
+    "title": "Chương trình Trợ lực Số Hóa Doanh nghiệp SME 2026",
+    "placement": "Homepage Top Hero",
+    "targetUrl": "/quote",
+    "startDate": "01/01/2026",
+    "endDate": "31/12/2026",
+    "clicks": 1420,
+    "impressions": 28450,
+    "isActive": true
+  },
+  {
+    "id": "ban-02",
+    "title": "Nâng cấp Hạ tầng Ký số Từ xa Cloud HSM đạt chuẩn eIDAS SCAL2",
+    "placement": "Product Details Sidebar",
+    "targetUrl": "/product/chu-ky-so-tu-xa",
+    "startDate": "15/02/2026",
+    "endDate": "30/06/2026",
+    "clicks": 890,
+    "impressions": 14200,
+    "isActive": true
+  },
+  {
+    "id": "ban-03",
+    "title": "Thông báo Bảo trì Hệ thống Cấp phát Chứng thư số (Định kỳ)",
+    "placement": "Global Notice Bar",
+    "targetUrl": "/support",
+    "startDate": "10/11/2026",
+    "endDate": "12/11/2026",
+    "clicks": 340,
+    "impressions": 6120,
+    "isActive": false
+  }
+]
