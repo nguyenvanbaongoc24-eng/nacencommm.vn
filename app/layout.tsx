@@ -70,11 +70,50 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "Công ty Cổ phần Công nghệ Thẻ Nacencomm",
+    alternateName: ["Nacencomm", "CA2", "Chữ ký số CA2"],
+    url: "https://nacencomm.vn",
+    logo: "https://nacencomm.vn/brand/nacencomm-logo.jpg",
+    description:
+      "Nhà cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 được Bộ Thông tin và Truyền thông cấp Giấy phép số 414/GP-BTTTT.",
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        telephone: "+84-1900-545407",
+        contactType: "customer service",
+        areaServed: "VN",
+        availableLanguage: ["Vietnamese", "English"],
+      },
+      {
+        "@type": "ContactPoint",
+        telephone: "+84-24-3762-1262",
+        contactType: "technical support",
+        areaServed: "VN",
+        availableLanguage: ["Vietnamese"],
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Số 2 Chùa Bộc, Trung Tự, Đống Đa",
+      addressLocality: "Hà Nội",
+      addressCountry: "VN",
+    },
+  };
+
   return (
     <html
       lang="vi"
       className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
       </body>
