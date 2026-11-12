@@ -48,27 +48,24 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
             const productVisuals = [
               {
                 src: "/images/products/remote-signing-1440.webp",
-                alt: "Minh họa chữ ký số từ xa qua ứng dụng di động",
-                badge: "Cloud SCAL2",
+                alt: "Minh họa giải pháp ký số từ xa qua ứng dụng di động",
+                badge: "Cloud PKI",
                 title: "Ký số trên Mobile",
-                desc: "Không cần cắm USB Token",
-                badgeStyle: "text-primary bg-primary-50 border-primary/20",
+                desc: "Không cần cắm thiết bị phần cứng",
               },
               {
                 src: "/images/products/usb-token-1440.webp",
                 alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
-                badge: "FIPS 140-2",
+                badge: "USB Token",
                 title: "Thiết bị phần cứng PKI",
-                desc: "Khóa bí mật phần cứng an toàn",
-                badgeStyle: "text-accent-cyan bg-blue-950 border-blue-800",
+                desc: "Khóa bí mật lưu trữ an toàn trong chip",
               },
               {
                 src: "/images/products/hsm-server-1440.webp",
                 alt: "Minh họa máy chủ ký số HSM doanh nghiệp tốc độ cao",
-                badge: "Enterprise 2U",
-                title: "Máy chủ HSM Dedicated",
-                desc: "Công suất hàng triệu lượt ký/ngày",
-                badgeStyle: "text-emerald-400 bg-emerald-950/80 border-emerald-800",
+                badge: "HSM Server",
+                title: "Máy chủ HSM chuyên dụng",
+                desc: "Xử lý ký số tập trung tốc độ cao",
               },
             ];
 
@@ -90,31 +87,27 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                 )}
 
                 <div className="space-y-5">
-                  {/* Dedicated 3D Product Visual Header (Pure visual asset, no embedded text) */}
-                  <div className="relative mb-5 h-36 w-full rounded-xl overflow-hidden border border-border group shadow-sm bg-surface">
-                    <Image
-                      src={visual.src}
-                      alt={visual.alt}
-                      width={400}
-                      height={220}
-                      unoptimized
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent p-3 flex flex-col justify-between">
-                      <div className="flex items-center justify-between">
-                        <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${visual.badgeStyle}`}>
-                          {visual.badge}
-                        </span>
-                        <span className="text-[9px] font-mono text-slate-300 bg-black/60 px-1.5 py-0.5 rounded">
-                          3D Visual
-                        </span>
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-white">{visual.title}</div>
-                        <div className="text-[11px] text-slate-300">{visual.desc}</div>
-                      </div>
+                  {/* Clean Visual Header (No embedded text, light background, soft shadow) */}
+                  <div className="space-y-3">
+                    <div className="relative h-36 w-full rounded-xl overflow-hidden border border-border/80 group shadow-xs bg-gradient-to-b from-white to-surface p-2 flex items-center justify-center">
+                      <Image
+                        src={visual.src}
+                        alt={visual.alt}
+                        width={300}
+                        height={180}
+                        unoptimized
+                        loading="lazy"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
                     </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="text-xs font-bold text-foreground">{visual.title}</div>
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground">
+                        {visual.badge}
+                      </span>
+                    </div>
+                    <p className="text-[11px] text-muted-foreground leading-snug">{visual.desc}</p>
                   </div>
 
                   <div>

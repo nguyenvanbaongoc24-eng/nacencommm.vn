@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { Smartphone, KeyRound, Server, Receipt, ArrowRight, Check, Network, Zap } from "lucide-react";
+import { Smartphone, KeyRound, Server, Receipt, ArrowRight, Check, Zap } from "lucide-react";
 
 interface SolutionItem {
   id: string;
@@ -51,9 +51,9 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
         {/* Connected Ecosystem Visual Hub */}
         <div className="mb-12 overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* 3D Ecosystem Connected Render */}
+            {/* Ecosystem Architecture Visual */}
             <div className="lg:col-span-6 relative group">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-md">
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gradient-to-b from-white to-surface border border-border shadow-xs p-4 flex items-center justify-center">
                 <Image
                   src="/images/solutions/ecosystem-hub-1440.webp"
                   alt="Sơ đồ minh họa hệ sinh thái kết nối các giải pháp giao dịch số"
@@ -61,18 +61,8 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                   height={450}
                   unoptimized
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs text-white">
-                  <div className="flex items-center gap-1.5 font-mono text-[11px] bg-blue-950/80 backdrop-blur-md px-2.5 py-1 rounded-md border border-blue-800 text-blue-300">
-                    <Network className="h-3.5 w-3.5 text-blue-400" />
-                    <span>Digital Trust Hub</span>
-                  </div>
-                  <span className="text-[10px] font-mono text-slate-300 bg-black/60 px-2 py-0.5 rounded">
-                    Mô phỏng 3D
-                  </span>
-                </div>
               </div>
             </div>
 
@@ -163,7 +153,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
               >
                 <div className="space-y-4">
                   {cardImg && (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
                       <Image
                         src={cardImg.src}
                         alt={cardImg.alt}
@@ -171,7 +161,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                         height={225}
                         unoptimized
                         loading="lazy"
-                        className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
                       />
                     </div>
                   )}
@@ -232,7 +222,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
             {/* eContract */}
             <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
                   <Image
                     src="/images/products/econtract-1440.webp"
                     alt="Minh họa phần mềm hợp đồng điện tử eContract"
@@ -240,7 +230,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                     height={250}
                     unoptimized
                     loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="space-y-1">
@@ -262,7 +252,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
             {/* TPPOS */}
             <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
                   <Image
                     src="/images/products/tppos-pos-1440.webp"
                     alt="Minh họa giải pháp quản lý bán hàng TPPOS"
@@ -270,7 +260,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                     height={250}
                     unoptimized
                     loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="space-y-1">
@@ -292,7 +282,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
             {/* Bitdefender */}
             <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
               <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-surface border border-border/60">
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
                   <Image
                     src="/images/security/bitdefender-cyber-1440.webp"
                     alt="Minh họa an ninh mạng và bảo vệ điểm cuối doanh nghiệp"
@@ -300,7 +290,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                     height={250}
                     unoptimized
                     loading="lazy"
-                    className="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
                   />
                 </div>
                 <div className="space-y-1">

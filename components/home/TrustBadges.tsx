@@ -40,7 +40,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
 
         {/* Security & Cryptographic Trust Architecture Banner */}
         <div className="mb-10 rounded-2xl border border-border bg-gradient-to-r from-surface via-white to-surface p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
-          <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-xl bg-slate-950 border border-slate-800 shadow-md">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-white to-surface border border-border shadow-xs p-2 flex items-center justify-center">
             <Image
               src="/images/security/security-trust-1440.webp"
               alt="Minh họa kiến trúc an ninh mật mã và bảo mật đa tầng"
@@ -48,7 +48,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
               height={200}
               unoptimized
               loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-contain"
             />
           </div>
           <div className="space-y-1.5 text-left">

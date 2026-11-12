@@ -257,6 +257,27 @@
   animation: successSettle 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+@keyframes floatingCardSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-floating-card-1 {
+  animation: floatingCardSlow 7s ease-in-out infinite;
+}
+
+.animate-floating-card-2 {
+  animation: floatingCardSlow 8.5s ease-in-out infinite 1s;
+}
+
+.animate-floating-card-3 {
+  animation: floatingCardSlow 6.5s ease-in-out infinite 2s;
+}
+
 /* Accessibility: Strictly disable or minimize all transitions/animations when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   *,

@@ -1,21 +1,21 @@
 {
   "home": {
     "path": "/",
-    "performance": 94,
+    "performance": 92,
     "accessibility": 100,
     "bestPractices": 81,
     "seo": 100
   },
   "product": {
     "path": "/product/chu-ky-so-tu-xa",
-    "performance": 98,
+    "performance": 99,
     "accessibility": 100,
     "bestPractices": 81,
     "seo": 100
   },
   "quote": {
     "path": "/quote",
-    "performance": 99,
+    "performance": 98,
     "accessibility": 100,
     "bestPractices": 81,
     "seo": 100

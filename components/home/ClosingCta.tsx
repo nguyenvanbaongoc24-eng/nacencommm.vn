@@ -68,9 +68,9 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
               {data.description}
             </p>
 
-            {/* 3D Consultation Advisory Visual */}
-            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-2 shadow-lg group max-w-md">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg bg-slate-950/60">
+            {/* Consultation Advisory Visual */}
+            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-4 shadow-lg group max-w-md">
+              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg flex items-center justify-center">
                 <Image
                   src="/images/campaign/closing-cta-1440.webp"
                   alt="Minh họa trung tâm tư vấn và hỗ trợ kỹ thuật khách hàng 24/7"
@@ -78,18 +78,15 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                   height={340}
                   unoptimized
                   loading="lazy"
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-transparent to-transparent" />
-                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-xs text-white">
-                  <div className="flex items-center gap-1.5 font-mono text-[10px] bg-white/10 backdrop-blur-md px-2 py-0.5 rounded border border-white/15 text-accent-cyan">
-                    <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan animate-pulse" />
-                    <span>Hỗ trợ kỹ thuật chuyên sâu</span>
-                  </div>
-                  <span className="text-[9px] font-mono text-slate-300 bg-black/60 px-1.5 py-0.5 rounded">
-                    Phản hồi &lt; 15 phút
-                  </span>
-                </div>
+              </div>
+              <div className="mt-3 flex items-center justify-between text-xs text-navy-muted border-t border-white/10 pt-2 font-mono">
+                <span className="flex items-center gap-1.5 text-accent-cyan text-[11px]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan animate-pulse" />
+                  <span>Kênh hỗ trợ kỹ thuật 24/7</span>
+                </span>
+                <span className="text-[10px] text-white/60">Tiếp nhận tức thời</span>
               </div>
             </div>
 
