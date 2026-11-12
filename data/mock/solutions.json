@@ -1,0 +1,40 @@
+[
+  {
+    "id": "sol-sme",
+    "slug": "doanh-nghiep-sme",
+    "title": "Giải pháp Số cho Doanh nghiệp SME",
+    "subtitle": "Trọn bộ công cụ pháp lý số khởi tạo và vận hành doanh nghiệp an toàn",
+    "summary": "Bộ giải pháp kết hợp Chữ ký số USB Token/Remote Signing cùng Hóa đơn điện tử giúp doanh nghiệp vừa và nhỏ hoàn thành 100% nghĩa vụ thuế và ký duyệt giao dịch không giấy tờ.",
+    "icon": "building-2",
+    "challenges": [
+      "Tốn kém chi phí in ấn, lưu chuyển hợp đồng giấy",
+      "Kế toán thường xuyên bị chậm thời hạn nộp tờ khai thuế",
+      "Lãnh đạo đi công tác không thể ký duyệt văn bản gấp"
+    ],
+    "solutionBenefits": [
+      "Tiết kiệm đến 80% chi phí hành chính và chuyển phát nhanh",
+      "Ký số từ xa ngay trên điện thoại khi đi công tác",
+      "Tương thích hoàn toàn các cổng thuế điện tử và bảo hiểm xã hội"
+    ],
+    "recommendedProductSlugs": ["chu-ky-so-tu-xa", "chu-ky-so-usb-token", "hoa-don-dien-tu"]
+  },
+  {
+    "id": "sol-enterprise",
+    "slug": "tap-doan-tai-chinh",
+    "title": "Giải pháp cho Ngân hàng & Tổ chức Tài chính",
+    "subtitle": "Ký số tập trung khối lượng lớn đạt tiêu chuẩn an ninh phần cứng FIPS 140-2 Level 3",
+    "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử hàng triệu lượt mỗi ngày.",
+    "icon": "landmark",
+    "challenges": [
+      "Khối lượng giao dịch ký duyệt cực lớn cần xử lý tự động trong giây lát",
+      "Yêu cầu nghiêm ngặt của Ngân hàng Nhà nước về an toàn bảo mật mật mã",
+      "Nguy cơ bị khiếu nại về thời điểm xác lập giao dịch"
+    ],
+    "solutionBenefits": [
+      "Tốc độ ký hàng nghìn chứng từ/giây qua API chuẩn RESTful",
+      "Bảo mật phần cứng đạt chuẩn quốc tế FIPS và eIDAS",
+      "Dấu thời gian TSA chuẩn RFC 3161 chống chối bỏ thời điểm giao dịch"
+    ],
+    "recommendedProductSlugs": ["chu-ky-so-hsm-1", "dich-vu-dau-thoi-gian"]
+  }
+]

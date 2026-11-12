@@ -1,0 +1,256 @@
+[
+  {
+    "id": "prod-remote-signing",
+    "slug": "chu-ky-so-tu-xa",
+    "name": "Chữ ký số từ xa CA2 Remote Signing",
+    "shortName": "Remote Signing",
+    "tagline": "Ký số hợp pháp mọi lúc, mọi nơi ngay trên smartphone hoặc tablet",
+    "description": "Giải pháp chữ ký số thế hệ mới cho phép cá nhân và tổ chức thực hiện ký số điện tử trên thiết bị di động mà không cần gắn USB Token vật lý. Đạt cấp độ bảo mật cao nhất theo tiêu chuẩn eIDAS SCAL2 của Liên minh Châu Âu.",
+    "category": "digital-signature",
+    "badge": "Tiêu chuẩn eIDAS SCAL2",
+    "targetAudience": ["Chủ tịch & Tổng Giám đốc", "Giám đốc điều hành", "Cán bộ quản lý phê duyệt", "Doanh nhân di động"],
+    "highlights": [
+      "Không cần thiết bị phần cứng USB Token, không cần cài đặt driver",
+      "Ký duyệt hợp đồng, văn bản điều hành, hóa đơn mọi lúc mọi nơi",
+      "Xác thực an toàn hai lớp qua mã PIN bảo mật và sinh trắc học (FaceID / Vân tay)",
+      "Tuân thủ đầy đủ Luật Giao dịch điện tử, Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT"
+    ],
+    "technicalSpecs": {
+      "encryption": "RSA 2048-bit, SHA-256",
+      "supportedDevices": ["iOS", "Android", "Web Browser (Chrome, Safari, Edge)"],
+      "compliance": ["Nghị định 130/2018/NĐ-CP", "Thông tư 16/2019/TT-BTTTT", "EU Regulation 910/2014 (eIDAS)"],
+      "hardwareSecurity": "Cloud HSM chuyên dụng đạt chuẩn FIPS 140-2 Level 3"
+    },
+    "pricingPlans": [
+      {
+        "id": "plan-rs-1y",
+        "name": "Gói 1 Năm",
+        "durationMonths": 12,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": false,
+        "features": [
+          "01 Chứng thư số từ xa CA2 Remote Signing",
+          "Ký số không giới hạn văn bản, tài liệu PDF, Office",
+          "Ký hóa đơn điện tử, hợp đồng kinh tế",
+          "Hỗ trợ kỹ thuật 24/7"
+        ],
+        "productSlug": "chu-ky-so-tu-xa"
+      },
+      {
+        "id": "plan-rs-2y",
+        "name": "Gói 2 Năm",
+        "durationMonths": 24,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": false,
+        "features": [
+          "01 Chứng thư số từ xa CA2 Remote Signing (24 tháng)",
+          "Ký số không giới hạn văn bản, tài liệu",
+          "Tích hợp ký số trên cổng dịch vụ công",
+          "Ưu đãi gia hạn năm tiếp theo"
+        ],
+        "productSlug": "chu-ky-so-tu-xa"
+      },
+      {
+        "id": "plan-rs-3y",
+        "name": "Gói 3 Năm (Khuyên dùng)",
+        "durationMonths": 36,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": true,
+        "features": [
+          "01 Chứng thư số từ xa CA2 Remote Signing (36 tháng)",
+          "Tiết kiệm chi phí đầu tư dài hạn cho lãnh đạo",
+          "Ký số không giới hạn văn bản, hợp đồng, tờ khai",
+          "Ưu tiên hỗ trợ kỹ thuật chuyên biệt"
+        ],
+        "productSlug": "chu-ky-so-tu-xa"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Chữ ký số từ xa Remote Signing có giá trị pháp lý tương đương con dấu doanh nghiệp không?",
+        "answer": "Hoàn toàn tương đương. Chữ ký số từ xa CA2 của Nacencomm được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP-BTTTT, đáp ứng đầy đủ điều kiện an toàn theo Nghị định 130/2018/NĐ-CP và Luật Giao dịch điện tử."
+      },
+      {
+        "question": "Ký số từ xa có cần cắm USB Token vào máy tính không?",
+        "answer": "Không. Khóa ký số được bảo vệ trong hạ tầng phần cứng HSM Cloud chuẩn FIPS 140-2 Level 3 của Nacencomm. Người dùng chỉ cần ứng dụng di động trên smartphone có kết nối internet để phê duyệt ký mọi lúc mọi nơi."
+      }
+    ],
+    "metaTitle": "Chữ ký số từ xa CA2 Remote Signing | Nacencomm",
+    "metaDescription": "Giải pháp chữ ký số từ xa CA2 Remote Signing đạt chuẩn an ninh Châu Âu eIDAS SCAL2 và Bộ TT&TT cấp phép. Ký duyệt hợp đồng trên smartphone mọi lúc mọi nơi."
+  },
+  {
+    "id": "prod-usb-token",
+    "slug": "chu-ky-so-usb-token",
+    "name": "Chữ ký số USB Token CA2 Doanh nghiệp",
+    "shortName": "USB Token CA2",
+    "tagline": "Khóa ký số phần cứng an toàn tuyệt đối cho kế toán và kê khai công",
+    "description": "Thiết bị USB Token phần cứng bảo vệ an toàn khóa riêng tư của doanh nghiệp. Tương thích 100% với hệ thống Kê khai Thuế điện tử, Hải quan điện tử, Bảo hiểm xã hội và Cổng Dịch vụ công Quốc gia.",
+    "category": "digital-signature",
+    "badge": "Chuẩn FIPS 140-2 Level 2",
+    "targetAudience": ["Kế toán trưởng & Kế toán viên", "Doanh nghiệp vừa và nhỏ (SME)", "Hộ kinh doanh kê khai thuế", "Đơn vị xuất nhập khẩu"],
+    "highlights": [
+      "Thiết bị phần cứng PKI mã hóa an toàn, chống trích xuất khóa riêng",
+      "Tương thích 100% phần mềm Kế toán, Thuế, Hải quan, BHXH, Hóa đơn điện tử",
+      "Cắm vào máy tính là hoạt động ngay (Plug & Play)",
+      "Bảo hành phần cứng 12 tháng theo thỏa thuận sử dụng dịch vụ"
+    ],
+    "technicalSpecs": {
+      "encryption": "RSA 2048-bit, SHA-256",
+      "supportedDevices": ["Windows 10, Windows 11", "macOS"],
+      "compliance": ["Nghị định 130/2018/NĐ-CP", "Thông tư 16/2019/TT-BTTTT"],
+      "hardwareSecurity": "Thiết bị USB Token đạt chuẩn bảo mật phần cứng quốc tế"
+    },
+    "pricingPlans": [
+      {
+        "id": "plan-token-1y",
+        "name": "Gói 1 Năm + USB Token",
+        "durationMonths": 12,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": false,
+        "features": [
+          "01 Chứng thư số doanh nghiệp CA2 (12 tháng)",
+          "Trọn bộ thiết bị USB Token phần cứng",
+          "Kê khai Thuế, Hải quan, BHXH điện tử",
+          "Bảo hành thiết bị 12 tháng"
+        ],
+        "includedTokens": "Bao gồm 01 USB Token CA2",
+        "productSlug": "chu-ky-so-usb-token"
+      },
+      {
+        "id": "plan-token-2y",
+        "name": "Gói 2 Năm + USB Token",
+        "durationMonths": 24,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": false,
+        "features": [
+          "01 Chứng thư số doanh nghiệp CA2 (24 tháng)",
+          "Trọn bộ thiết bị USB Token phần cứng",
+          "Tương thích mọi phần mềm kế toán thông dụng",
+          "Hỗ trợ kỹ thuật từ xa qua UltraViewer / Zalo"
+        ],
+        "includedTokens": "Bao gồm 01 USB Token CA2",
+        "productSlug": "chu-ky-so-usb-token"
+      },
+      {
+        "id": "plan-token-3y",
+        "name": "Gói 3 Năm + USB Token (Tiết kiệm nhất)",
+        "durationMonths": 36,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": true,
+        "features": [
+          "01 Chứng thư số doanh nghiệp CA2 (36 tháng)",
+          "Miễn phí thiết bị USB Token phần cứng",
+          "Thời hạn dài không lo gián đoạn nộp báo cáo thuế",
+          "Cài đặt và hướng dẫn tận tình 24/7"
+        ],
+        "includedTokens": "Bao gồm 01 USB Token CA2",
+        "productSlug": "chu-ky-so-usb-token"
+      }
+    ],
+    "faq": [
+      {
+        "question": "USB Token bị khóa mã PIN hoặc mất thì xử lý như thế nào?",
+        "answer": "Khách hàng liên hệ tổng đài 1900 54 54 07 hoặc email support@cavn.vn để được hỗ trợ mở khóa mã PIN trực tuyến qua phần mềm quản lý CA2 Token Manager hoặc làm thủ tục cấp lại thiết bị mới."
+      }
+    ],
+    "metaTitle": "Chữ ký số USB Token CA2 Doanh nghiệp | Nacencomm",
+    "metaDescription": "Chữ ký số USB Token CA2 phần cứng bảo mật cao dành cho doanh nghiệp kê khai Thuế, Hải quan điện tử, Bảo hiểm xã hội và phát hành hóa đơn."
+  },
+  {
+    "id": "prod-hsm-server",
+    "slug": "chu-ky-so-hsm-1",
+    "name": "Chữ ký số Server HSM Tốc độ cao",
+    "shortName": "Ký số HSM",
+    "tagline": "Hạ tầng ký số tập trung tốc độ cao dành cho ngân hàng, tập đoàn và hệ sinh thái hóa đơn",
+    "description": "Giải pháp ký số chuyên dụng tích hợp vào máy chủ dữ liệu của tổ chức lớn, cho phép ký tự động hàng nghìn hóa đơn, chứng từ số mỗi giây với mức độ an toàn phần cứng cao nhất.",
+    "category": "digital-signature",
+    "badge": "Chuẩn FIPS 140-2 Level 3",
+    "targetAudience": ["Ngân hàng & Tổ chức Tài chính", "Tập đoàn viễn thông & Bán lẻ lớn", "Đơn vị phát hành hàng triệu hóa đơn điện tử"],
+    "highlights": [
+      "Công suất xử lý ký hàng nghìn lượt/giây, đáp ứng tải lớn liên tục",
+      "Khối bảo mật phần cứng chuyên dụng chuẩn FIPS 140-2 Level 3 và CC EAL 4+",
+      "Hệ thống API RESTful và SDK dễ dàng tích hợp vào Core Banking, ERP, SAP",
+      "Hỗ trợ phân quyền ký theo vai trò và ghi vết kiểm toán chi tiết"
+    ],
+    "technicalSpecs": {
+      "encryption": "RSA 2048/4096-bit, Elliptic Curve Cryptography (ECC)",
+      "supportedDevices": ["Linux Server", "Windows Server", "Cloud Architecture"],
+      "compliance": ["FIPS 140-2 Level 3", "EN 419 221-5", "Nghị định 130/2018/NĐ-CP"],
+      "hardwareSecurity": "Dedicated Appliance HSM"
+    },
+    "pricingPlans": [
+      {
+        "id": "plan-hsm-custom",
+        "name": "Gói Triển khai HSM Doanh nghiệp",
+        "durationMonths": 12,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": true,
+        "features": [
+          "Chứng thư số HSM chuyên dụng theo quy mô",
+          "Thiết bị HSM vật lý hoặc Cloud HSM dedicated",
+          "Tài liệu SDK và hỗ trợ tích hợp API trực tiếp",
+          "Cam kết SLA hỗ trợ kỹ thuật chuyên biệt"
+        ],
+        "productSlug": "chu-ky-so-hsm-1"
+      }
+    ],
+    "metaTitle": "Chữ ký số Server HSM Tốc độ cao | Nacencomm",
+    "metaDescription": "Giải pháp chữ ký số máy chủ HSM chuẩn FIPS 140-2 Level 3 tốc độ cao cho ngân hàng, tập đoàn và hệ thống phát hành hóa đơn điện tử lớn."
+  },
+  {
+    "id": "prod-einvoice",
+    "slug": "hoa-don-dien-tu",
+    "name": "Hóa đơn điện tử CA2 Smart Invoice",
+    "shortName": "Hóa đơn điện tử",
+    "tagline": "Khởi tạo, phát hành và quản lý hóa đơn chuẩn Thông tư 78 và Nghị định 123",
+    "description": "Phần mềm hóa đơn điện tử kết nối trực tiếp với Tổng cục Thuế, giúp doanh nghiệp phát hành hóa đơn có mã hoặc không có mã của cơ quan thuế an toàn, tiết kiệm và nhanh chóng.",
+    "category": "electronic-invoice",
+    "badge": "Chuẩn Thông tư 78 / NĐ 123",
+    "targetAudience": ["Doanh nghiệp thương mại, dịch vụ", "Chuỗi bán lẻ & F&B", "Doanh nghiệp sản xuất và xuất khẩu"],
+    "highlights": [
+      "Kết nối trực tiếp cổng truyền nhận dữ liệu Tổng cục Thuế",
+      "Tích hợp sẵn chữ ký số CA2 (Token, Remote Signing, HSM)",
+      "Mẫu hóa đơn đa dạng, tùy biến thương hiệu doanh nghiệp",
+      "Lưu trữ hóa đơn an toàn 10 năm theo quy định Luật Kế toán"
+    ],
+    "pricingPlans": [
+      {
+        "id": "plan-inv-tier1",
+        "name": "Gói Khởi sự",
+        "durationMonths": 12,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": false,
+        "features": [
+          "Hạn mức hóa đơn phù hợp cho doanh nghiệp mới",
+          "Miễn phí thiết kế mẫu hóa đơn cơ bản",
+          "Tra cứu hóa đơn trực tuyến 24/7"
+        ],
+        "productSlug": "hoa-don-dien-tu"
+      },
+      {
+        "id": "plan-inv-tier2",
+        "name": "Gói Tăng trưởng",
+        "durationMonths": 24,
+        "priceVnd": null,
+        "priceDisplay": "TODO xác nhận",
+        "isPopular": true,
+        "features": [
+          "Hạn mức hóa đơn linh hoạt",
+          "Tích hợp API phần mềm bán hàng / kế toán",
+          "Báo cáo tình hình sử dụng hóa đơn tự động"
+        ],
+        "productSlug": "hoa-don-dien-tu"
+      }
+    ],
+    "metaTitle": "Hóa đơn điện tử CA2 Smart Invoice | Nacencomm",
+    "metaDescription": "Phần mềm hóa đơn điện tử CA2 chuẩn Nghị định 123 và Thông tư 78 kết nối Tổng cục Thuế, tích hợp ký số nhanh chóng và bảo mật."
+  }
+]

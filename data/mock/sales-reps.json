@@ -1,0 +1,22 @@
+[
+  {
+    "id": "rep-hn-01",
+    "name": "Tổng đài Tư vấn Khách hàng Doanh nghiệp Hà Nội",
+    "region": "Miền Bắc",
+    "city": "Hà Nội",
+    "phone": "1900 54 54 07",
+    "email": "support@cavn.vn",
+    "department": "Kinh doanh Doanh nghiệp",
+    "isActive": true
+  },
+  {
+    "id": "rep-hcm-01",
+    "name": "Văn phòng Đại diện & Tư vấn Kỹ thuật TP. Hồ Chí Minh",
+    "region": "Miền Nam",
+    "city": "TP. Hồ Chí Minh",
+    "phone": "(028) 3554 0282",
+    "email": "support@cavn.vn",
+    "department": "Hỗ trợ Kỹ thuật CA2",
+    "isActive": true
+  }
+]
