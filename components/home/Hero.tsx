@@ -89,8 +89,14 @@ export function Hero({ data }: { data: HeroData }) {
           </div>
 
           {/* Right Column: Direction A "Tài liệu đã ký" (HTML / SVG Verified Card) */}
-          <div className="lg:col-span-5">
-            <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl shadow-primary/5">
+          <div className="lg:col-span-5 relative">
+            {/* Ambient Animated Glow (Jhey Tompkins - Hero Only) */}
+            <div
+              className="absolute -inset-2 rounded-3xl bg-gradient-to-r from-primary/20 via-accent-cyan/15 to-primary/10 blur-xl opacity-60 animate-hero-glow pointer-events-none"
+              aria-hidden="true"
+            />
+
+            <div className="relative mx-auto max-w-md lg:max-w-none rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-xl shadow-primary/5 animate-hero-card transition-all duration-300 hover:shadow-2xl hover:-translate-y-1">
               {/* Clearly marked "MẪU MINH HỌA GIAO DIỆN KÝ SỐ" Banner */}
               <div className="mb-4 inline-flex w-full items-center justify-between rounded-lg bg-primary-50/80 px-3 py-1.5 text-[11px] font-bold tracking-wider text-primary border border-primary/20">
                 <span className="flex items-center gap-1.5 font-mono">

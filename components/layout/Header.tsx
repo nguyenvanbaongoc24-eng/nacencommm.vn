@@ -124,7 +124,7 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4">
+        <div className="md:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4 animate-drawer">
           <nav className="flex flex-col space-y-3 font-medium text-sm">
             <Link
               href="/#solutions"

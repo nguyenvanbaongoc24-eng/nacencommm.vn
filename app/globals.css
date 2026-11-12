@@ -134,3 +134,81 @@
     cursor: pointer;
   }
 }
+
+/* ========================================================
+   Motion System: Jakub Krehel (primary), Emil Kowalski (secondary),
+   Jhey Tompkins (hero only). Respects prefers-reduced-motion.
+   ======================================================== */
+
+@keyframes heroGlowPulse {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.65;
+    transform: scale(1.03);
+  }
+}
+
+@keyframes heroCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes wizardStepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-hero-glow {
+  animation: heroGlowPulse 6s ease-in-out infinite;
+}
+
+.animate-hero-card {
+  animation: heroCardEntrance 480ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.animate-drawer {
+  animation: drawerSlideDown 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wizard-step {
+  animation: wizardStepFadeIn 200ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+/* Accessibility: Strictly disable or minimize all transitions/animations when reduced motion is preferred */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+

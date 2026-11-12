@@ -150,7 +150,7 @@ export function QuoteWizard() {
 
       {/* Step 1: Chọn sản phẩm & Gói */}
       {currentStep === 1 && (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-wizard-step">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground">
               Bước 1: Chọn giải pháp & Gói dịch vụ
@@ -225,7 +225,7 @@ export function QuoteWizard() {
 
       {/* Step 2: Thông tin Doanh nghiệp */}
       {currentStep === 2 && (
-        <div className="space-y-6">
+        <div className="space-y-6 animate-wizard-step">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground">
               Bước 2: Thông tin tổ chức / Doanh nghiệp
@@ -341,7 +341,7 @@ export function QuoteWizard() {
 
       {/* Step 3: Kênh liên hệ & Gửi */}
       {currentStep === 3 && (
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-6 animate-wizard-step">
           <div>
             <h2 className="text-xl sm:text-2xl font-bold text-foreground">
               Bước 3: Kênh tiếp nhận báo giá & Tư vấn
@@ -455,7 +455,7 @@ export function QuoteWizard() {
 
       {/* Step 4: Gửi thành công (Success State) */}
       {currentStep === 4 && submissionResult && (
-        <div className="py-8 text-center space-y-5">
+        <div className="py-8 text-center space-y-5 animate-wizard-step">
           <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center text-success">
             <CheckCircle2 className="h-10 w-10" />
           </div>
