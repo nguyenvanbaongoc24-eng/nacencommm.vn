@@ -1,0 +1,37 @@
+{
+  "kind": "collectionType",
+  "collectionName": "certificates",
+  "info": {
+    "singularName": "certificate",
+    "pluralName": "certificates",
+    "displayName": "Certificate",
+    "description": "Public compliance certificate or licence"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "issuer": { "type": "string", "required": true },
+    "issueDate": { "type": "date", "required": true },
+    "expiryDate": { "type": "date" },
+    "standardCode": { "type": "string" },
+    "description": { "type": "text", "required": true },
+    "document": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["files"] },
+    "badgeIcon": { "type": "string" },
+    "verificationStatus": {
+      "type": "enumeration",
+      "enum": ["active", "expired", "pending_verification"],
+      "default": "pending_verification",
+      "required": true
+    },
+    "seo": { "type": "component", "component": "shared.seo", "repeatable": false },
+    "products": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::product.product",
+      "mappedBy": "certificates"
+    }
+  }
+}
