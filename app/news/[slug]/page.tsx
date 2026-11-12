@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Calendar, Clock, ChevronRight, ArrowLeft, Tag } from "lucide-react";
+import { Calendar, Clock, ChevronRight, ArrowLeft, Tag, AlertTriangle } from "lucide-react";
 import postsData from "@/data/mock/posts.json";
 import { Post } from "@/types/content";
 
@@ -94,6 +94,14 @@ export default async function NewsDetailPage({
               {post.summary}
             </p>
           </header>
+
+          {/* Sample Article Notice */}
+          <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 flex items-start gap-2.5">
+            <AlertTriangle className="h-4 w-4 text-amber-600 shrink-0 mt-0.5" />
+            <div>
+              <strong className="font-bold">BẢN TIN MINH HỌA (NỘI DUNG MẪU):</strong> Bài viết dưới đây là văn bản mẫu được tạo cho mục đích thiết kế bố cục giao diện và kiểm thử hiển thị. Nội dung chưa phải thông cáo chính thức phát hành từ Công ty Cổ phần Công nghệ Thẻ Nacencomm.
+            </div>
+          </div>
 
           {/* Article Body */}
           <div className="prose prose-slate max-w-none text-sm sm:text-base leading-relaxed space-y-5 text-foreground">
