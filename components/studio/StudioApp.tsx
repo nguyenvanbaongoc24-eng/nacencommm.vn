@@ -419,7 +419,7 @@ export function StudioApp() {
         <div className="p-6 space-y-6 flex-1">
           {/* VIEW: OVERVIEW */}
           {activeNav === "overview" && (
-            <div className="space-y-6">
+            <div className="space-y-6 animate-tab-pane">
               {/* Stat Metric Cards */}
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div className="rounded-lg bg-slate-900 border border-slate-800 p-4 space-y-1">
@@ -553,7 +553,7 @@ export function StudioApp() {
 
           {/* VIEW: LEADS INBOX */}
           {activeNav === "leads" && canAccessNav("leads") && (
-            <div className="space-y-4">
+            <div className="space-y-4 animate-tab-pane">
               {/* Filter & Search Bar */}
               <div className="flex flex-col sm:flex-row gap-3 items-center justify-between bg-slate-900 p-3 rounded-lg border border-slate-800">
                 <div className="relative w-full sm:w-72">
@@ -679,8 +679,8 @@ export function StudioApp() {
 
               {/* Lead Details Modal / Drawer */}
               {selectedLead && (
-                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-                  <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-modal-backdrop">
+                  <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-modal-content">
                     <div className="flex items-start justify-between">
                       <div>
                         <div className="text-[10px] font-mono text-blue-400 uppercase">
@@ -783,7 +783,7 @@ export function StudioApp() {
 
           {/* VIEW: POST EDITOR */}
           {activeNav === "posts" && canAccessNav("posts") && (
-            <div className="space-y-4">
+            <div className="space-y-4 animate-tab-pane">
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-base font-bold text-white">Quản lý & Soạn thảo Bài viết</h3>
@@ -840,8 +840,8 @@ export function StudioApp() {
 
               {/* New Post Modal */}
               {showNewPostModal && (
-                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
-                  <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+                <div className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4 animate-modal-backdrop">
+                  <div className="bg-slate-900 border border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-modal-content">
                     <div className="flex items-center justify-between border-b border-slate-800 pb-3">
                       <h4 className="text-sm font-bold text-white">Soạn thảo bài viết mới</h4>
                       <button
@@ -922,7 +922,7 @@ export function StudioApp() {
 
           {/* VIEW: BANNER MANAGER */}
           {activeNav === "banners" && canAccessNav("banners") && (
-            <div className="space-y-4">
+            <div className="space-y-4 animate-tab-pane">
               <div>
                 <h3 className="text-base font-bold text-white">Quản lý Chiến dịch Banner</h3>
                 <p className="text-xs text-slate-400">
@@ -983,7 +983,7 @@ export function StudioApp() {
 
           {/* VIEW: QUOTE TEMPLATES */}
           {activeNav === "quotes" && canAccessNav("quotes") && (
-            <div className="space-y-4">
+            <div className="space-y-4 animate-tab-pane">
               <div>
                 <h3 className="text-base font-bold text-white">Mẫu Báo giá Dịch vụ Chuẩn</h3>
                 <p className="text-xs text-slate-400">

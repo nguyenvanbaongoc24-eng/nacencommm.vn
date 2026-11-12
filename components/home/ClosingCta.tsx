@@ -92,7 +92,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
               {isSuccess ? (
-                <div className="text-center py-8 space-y-4">
+                <div className="text-center py-8 space-y-4 animate-success-card">
                   <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/30">
                     <CheckCircle2 className="h-8 w-8" />
                   </div>
