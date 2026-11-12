@@ -25,8 +25,8 @@ const monoFont = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    template: "%s | Nacencomm — Chữ ký số & Bảo mật Doanh nghiệp",
-    default: "Nacencomm — Nhà cung cấp Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
+    template: "%s | Nacencomm CA2",
+    default: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
   },
   description:
     "Nacencomm CA2 cung cấp giải pháp chữ ký số từ xa (Remote Signing), USB Token, HSM, hóa đơn điện tử và xác thực số đạt chuẩn quốc tế eIDAS và chứng nhận Bộ TT&TT.",
@@ -47,13 +47,21 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Nacencomm — Chữ ký số & Giải pháp Bảo mật Doanh nghiệp",
+    title: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
     description:
       "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Đạt chuẩn eIDAS và Bộ TT&TT cấp phép.",
     url: "https://nacencomm.vn",
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
+    images: [
+      {
+        url: "/brand/nacencomm-logo.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Nacencomm CA2 Logo & Thương hiệu",
+      },
+    ],
   },
 };
 
