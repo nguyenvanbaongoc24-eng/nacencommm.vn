@@ -75,8 +75,33 @@
 
 ---
 
-## 4. Kết luận Đánh giá
+## 4. Phân tích và Xử lý Chỉ số Best Practices (81/100)
+
+Lighthouse đánh giá danh mục **Best Practices** với điểm số 81/100. Dưới đây là chi tiết kiểm toán từng tiêu chí:
+
+### 4.1. Chi tiết các tiêu chí kiểm tra (Audit Breakdown)
+1. **`is-on-https` (Weight 5 - Score 0/1)**:
+   - *Hiện tượng*: Báo lỗi "Does not use HTTPS" do toàn bộ quá trình kiểm thử tự động đang chạy trực tiếp trên máy chủ cục bộ (`http://localhost:3000`).
+   - *Nguyên nhân*: Đặc thù của môi trường phát triển cục bộ (localhost không có chứng chỉ TLS/SSL).
+   - *Đánh giá thực tế*: Khi triển khai lên môi trường sản xuất có chứng chỉ SSL/TLS (Vercel, Cloudflare, hoặc Nginx Reverse Proxy), kiểm tra này sẽ tự động chuyển thành **100/100 (PASS)** và điểm Best Practices sẽ đạt mức tối đa.
+2. **`image-aspect-ratio` & `image-size-responsive` (ĐÃ KHẮC PHỤC - Score 1/1)**:
+   - *Hiện tượng ban đầu*: Ảnh logo thương hiệu trong `Header` và `Footer` sử dụng thuộc tính `fill` của Next.js khiến công cụ tính toán bounding box ảo 412x823px.
+   - *Khắc phục*: Thay thế thẻ `fill` bằng kích thước nội tại rõ ràng (`width={185} height={40}` ở Header và `width={150} height={32}` ở Footer) khớp tỷ lệ tự nhiên 4.63:1 của file logo gốc. Kết quả: Pass 100%.
+3. **`errors-in-console` (ĐÃ KHẮC PHỤC - Score 1/1)**:
+   - *Hiện tượng ban đầu*: Trình duyệt ghi nhận lỗi 500 tải chunk CSS cũ do máy chủ nền chưa được khởi động lại sau bản build mới.
+   - *Khắc phục*: Tái cấu trúc quy trình build, dọn dẹp các chunk tạm. Hiện tại 0 console error.
+4. **Bảo mật Header HTTP (Security Headers - ĐÃ BỔ SUNG)**:
+   - Cấu hình trực tiếp trong `next.config.ts`:
+     - `X-Content-Type-Options: nosniff` (Chống MIME-type sniffing).
+     - `X-Frame-Options: DENY` (Chống tấn công Clickjacking).
+     - `Referrer-Policy: strict-origin-when-cross-origin` (Bảo vệ thông tin chuyển hướng).
+     - `Permissions-Policy: camera=(), microphone=(), geolocation=()` (Chặn các API phần cứng không dùng).
+
+---
+
+## 5. Kết luận Đánh giá
 Sau quá trình rà soát và xử lý:
 - Toàn bộ **5/5 trang cốt lõi đều đạt điểm số Khả năng Truy cập (Accessibility) tuyệt đối 100/100**.
 - **0 lỗi Critical, 0 lỗi Serious** theo tiêu chuẩn WCAG 2.1 AA.
+- Danh mục Best Practices đã giải quyết 100% các vấn đề mã nguồn và cấu hình; 19 điểm trừ còn lại duy nhất đến từ việc chạy trên giao thức `http://` cục bộ (sẽ đạt 100 khi kích hoạt HTTPS trên production).
 - Trải nghiệm bàn phím cho biểu mẫu báo giá và menu điều hướng đạt độ hoàn thiện cao, thân thiện với công nghệ trợ thính (screen readers).
