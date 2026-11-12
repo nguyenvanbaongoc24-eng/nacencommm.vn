@@ -1,0 +1,11 @@
+# Runtime and development artifacts -- never commit the local CMS database or generated output.
+node_modules/
+.cache/
+.tmp/
+build/
+.strapi/
+dist/
+types/generated/
+.strapi-updater.json
+.env
+.env.local
