@@ -378,6 +378,21 @@ export function StudioApp() {
 
       {/* Main Content Area */}
       <main className="flex-1 flex flex-col bg-slate-950 overflow-y-auto">
+        {/* Demo Warning Banner */}
+        <div className="bg-amber-500/15 border-b border-amber-500/30 px-6 py-2 flex items-center justify-between text-[11px] text-amber-300 shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="font-bold px-1.5 py-0.5 rounded bg-amber-500/25 text-amber-200 border border-amber-500/40 uppercase font-mono text-[10px]">
+              Demo
+            </span>
+            <span>
+              <strong>Lưu ý:</strong> Bản demo giao diện, chưa có đăng nhập và phân quyền thật. Cần kết nối hệ thống xác thực Strapi / Codex trước khi triển khai chính thức.
+            </span>
+          </div>
+          <span className="text-amber-400/80 font-mono text-[10px] hidden sm:inline">
+            Yêu cầu cấu hình STUDIO_DEMO=1
+          </span>
+        </div>
+
         {/* Top Header */}
         <header className="h-12 border-b border-slate-800 bg-slate-900/50 px-6 flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2 text-slate-400">

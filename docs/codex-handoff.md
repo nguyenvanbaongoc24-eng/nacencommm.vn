@@ -104,6 +104,14 @@ Endpoint xử lý tiếp nhận thông tin yêu cầu báo giá từ khách hàn
 
 ## 3. Danh sách Việc Cần Làm cho Đội ngũ Codex / Backend
 
+### 0. YÊU CẦU BẮT BUỘC TRƯỚC KHI TRIỂN KHAI: Hệ thống Đăng nhập & Phân quyền thật cho `/studio`
+> [!IMPORTANT]
+> Cổng quản trị `/studio` hiện tại chỉ là **bản nguyên mẫu giao diện (UI Prototype)**. Quyền truy cập đang bị chặn bởi `middleware.ts` trừ khi có biến môi trường `STUDIO_DEMO=1`.
+> **Tuyệt đối không đưa vào sản xuất khi chưa hoàn thiện các bước sau:**
+> 1. Xây dựng dịch vụ xác thực tài khoản nhân viên chính thức (Strapi Auth / JWT / NextAuth Session).
+> 2. Phân quyền người dùng (RBAC) thực tế trên database/API cho 4 vai trò (Admin, Editor, Sales, Viewer) thay thế cho dropdown demo trên giao diện.
+> 3. Cấu hình bảo vệ API route handler và Server Actions bằng middleware xác thực token; gỡ cờ tạm `STUDIO_DEMO=1`.
+
 ### 1. Dựng Strapi Content Types (Khớp với `types/content.ts`)
 - [ ] Tạo Collection Type `Product` (slug duy nhất, Rich Text description, liên kết 1-N với `PricingPlan`).
 - [ ] Tạo Collection Type `PricingPlan` (đơn giá số `priceVnd`, chuỗi hiển thị `priceDisplay`, `features` dạng JSON list).
