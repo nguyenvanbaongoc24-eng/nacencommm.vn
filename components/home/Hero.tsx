@@ -24,7 +24,7 @@ interface HeroData {
 
 export function Hero({ data }: { data: HeroData }) {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-white via-surface to-white pt-10 pb-16 lg:pt-16 lg:pb-24">
+    <section className="relative overflow-hidden bg-gradient-to-b from-white via-surface to-white min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-12 lg:pb-16">
       {/* Background Subtle Tech Grid */}
       <div
         className="absolute inset-0 opacity-[0.035] pointer-events-none"

@@ -26,7 +26,7 @@ export function Header() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-foreground">
+        <nav className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-foreground whitespace-nowrap">
           <Link
             href="/#solutions"
             className="hover:text-primary transition-colors py-2"
@@ -34,7 +34,10 @@ export function Header() {
             Giải pháp
           </Link>
           <div className="relative group py-2">
-            <button className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer">
+            <button
+              type="button"
+              className="flex items-center gap-1 hover:text-primary transition-colors cursor-pointer"
+            >
               <span>Sản phẩm</span>
               <ChevronDown className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-transform group-hover:rotate-180" />
             </button>
@@ -90,7 +93,7 @@ export function Header() {
         </nav>
 
         {/* Desktop CTAs */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden lg:flex items-center gap-3 xl:gap-4 shrink-0 whitespace-nowrap">
           <a
             href="tel:1900545407"
             className="flex items-center gap-1.5 text-xs font-semibold text-muted-foreground hover:text-primary"
@@ -112,11 +115,13 @@ export function Header() {
           </Link>
         </div>
 
-        {/* Mobile Hamburger Button */}
+        {/* Mobile / Tablet Hamburger Button */}
         <button
+          type="button"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary"
+          aria-expanded={mobileMenuOpen}
           aria-label={mobileMenuOpen ? "Đóng menu điều hướng" : "Mở menu điều hướng"}
+          className="lg:hidden p-2 rounded-lg hover:bg-muted focus:outline-none focus:ring-2 focus:ring-primary"
         >
           {mobileMenuOpen ? <X className="h-6 w-6 text-foreground" /> : <Menu className="h-6 w-6 text-foreground" />}
         </button>
@@ -124,7 +129,7 @@ export function Header() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4 animate-drawer">
+        <div className="lg:hidden border-b border-border bg-background px-4 pt-3 pb-6 space-y-4 animate-drawer">
           <nav className="flex flex-col space-y-3 font-medium text-sm">
             <Link
               href="/#solutions"

@@ -22,9 +22,9 @@ export function CustomerStats({ data }: { data: CustomerStatsData }) {
     <section className="py-16 sm:py-20 bg-white border-y border-border">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
+          <div className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
             {data.title}
-          </h2>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
