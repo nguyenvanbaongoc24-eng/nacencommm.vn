@@ -106,9 +106,12 @@ export default function RootLayout({
   return (
     <html
       lang="vi"
+      data-type="software"
       className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
       <head>
+        <meta name="page-type" content="software" />
+        <meta name="site-kind" content="software" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

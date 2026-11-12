@@ -18,6 +18,7 @@ const testCases = [
   { source: '/risk-of-information', expected: '/' },
   { source: '/product/ca2-co-van', expected: '/product/chu-ky-so-tu-xa' },
   { source: '/product/phan-mem-ke-toan', expected: '/product/hoa-don-dien-tu' },
+  { source: '/product/chu-ky-so-ca2', expected: '/product/chu-ky-so-tu-xa' },
 ];
 
 async function runTests() {

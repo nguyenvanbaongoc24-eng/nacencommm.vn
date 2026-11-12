@@ -4,15 +4,15 @@ import { Shield, Phone, Mail, MapPin } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-navy-muted border-t border-navy/40">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+    <footer className="closing bg-navy text-navy-muted border-t border-navy/40">
+      <div className="wrap mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
               <Image
                 src="/brand/nacencomm-logo.jpg"
-                alt="Nacencomm Logo"
+                alt="Nacencomm CA2 Logo"
                 width={150}
                 height={32}
                 className="h-8 w-[150px] object-contain"
@@ -105,7 +105,7 @@ export function Footer() {
           <div className="space-y-3">
             <div className="text-sm font-semibold text-white uppercase tracking-wider">Pháp lý & An ninh</div>
             <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
-              <p>Giấy phép cung cấp dịch vụ CKS số 142/GP-BTTTT do Bộ TT&TT cấp.</p>
+              <p>Giấy phép cung cấp dịch vụ CKS số 414/GP-BTTTT do Bộ TT&TT cấp.</p>
               <p>Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.</p>
             </div>
             <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">

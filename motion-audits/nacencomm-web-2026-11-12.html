@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacencomm Web & Studio — Motion Design Audit (12/11/2026)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b0f19;
+      --paper: #f8fafc;
+      --paper-dim: #94a3b8;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --accent: #38bdf8;
+      --crit: #ef4444;
+      --crit-tint: rgba(239, 68, 68, 0.15);
+      --imp: #f59e0b;
+      --imp-tint: rgba(245, 158, 11, 0.15);
+      --opp: #10b981;
+      --opp-tint: rgba(16, 185, 129, 0.15);
+      --font-display: 'Familjen Grotesk', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+    :root:has(#theme-light:checked) {
+      --ink: #f8fafc;
+      --paper: #0f172a;
+      --paper-dim: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #0284c7;
+      --crit-tint: rgba(239, 68, 68, 0.1);
+      --imp-tint: rgba(245, 158, 11, 0.1);
+      --opp-tint: rgba(16, 185, 129, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2.5rem 1rem;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .theme-switch {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .theme-switch label {
+      cursor: pointer;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--paper-dim);
+      transition: all 0.15s ease;
+    }
+    .theme-switch input:checked + label {
+      background: var(--accent);
+      color: #000000;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+    .theme-switch input { display: none; }
+    
+    header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h1.title {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+    p.lede {
+      font-size: 1.1rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+      max-width: 800px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+    }
+    .meta-row span strong { color: var(--paper); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .stat-card .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-card .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--paper-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.35rem;
+    }
+    .stat-card.crit .num { color: var(--crit); }
+    .stat-card.imp .num { color: var(--imp); }
+    .stat-card.opp .num { color: var(--opp); }
+
+    section.audit-section {
+      margin-bottom: 3.5rem;
+    }
+    h2.section-heading {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+    .tag.crit { background: var(--crit-tint); color: var(--crit); }
+    .tag.imp { background: var(--imp-tint); color: var(--imp); }
+    .tag.opp { background: var(--opp-tint); color: var(--opp); }
+    .tag.lens { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+    .finding-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    @media (min-width: 840px) {
+      .finding-card {
+        grid-template-columns: 1.2fr 1fr;
+      }
+    }
+    .finding-info {
+      display: flex;
+      flex-col;
+      gap: 0.75rem;
+    }
+    .finding-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .finding-title {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--paper);
+    }
+    .finding-loc {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      color: var(--paper-dim);
+      background: var(--ink);
+      padding: 0.25rem 0.5rem;
+      border-radius: 0.35rem;
+      display: inline-block;
+      margin-bottom: 0.5rem;
+    }
+    .finding-desc {
+      font-size: 0.95rem;
+      color: var(--paper-dim);
+      line-height: 1.55;
+    }
+    .finding-rec {
+      margin-top: 0.75rem;
+      padding: 0.75rem;
+      border-radius: 0.5rem;
+      background: rgba(56, 189, 248, 0.08);
+      border-left: 3px solid var(--accent);
+      font-size: 0.85rem;
+    }
+    .finding-rec strong { color: var(--accent); }
+
+    /* Live Demo Preview Stage */
+    .demo-stage {
+      background: var(--ink);
+      border: 1px solid var(--card-border);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 220px;
+      position: relative;
+      overflow: hidden;
+    }
+    .demo-label {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--paper-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Demo 1: Modal Mount Animation */
+    @keyframes demoModalBackdrop {
+      0%, 15% { opacity: 0; }
+      30%, 80% { opacity: 1; }
+      95%, 100% { opacity: 0; }
+    }
+    @keyframes demoModalCard {
+      0%, 15% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      30%, 80% { opacity: 1; transform: scale(1) translateY(0); }
+      95%, 100% { opacity: 0; transform: scale(0.97) translateY(6px); }
+    }
+    .demo-modal-wrap {
+      width: 100%;
+      height: 140px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .demo-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      border-radius: 0.5rem;
+      animation: demoModalBackdrop 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+    .demo-modal-box {
+      position: relative;
+      z-index: 2;
+      background: #0f172a;
+      border: 1px solid #334155;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      width: 80%;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+      animation: demoModalCard 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Demo 2: Tab Switch Crossfade */
+    @keyframes demoTabSwitch {
+      0%, 45% { opacity: 1; transform: translateY(0); }
+      48%, 52% { opacity: 0; transform: translateY(4px); }
+      55%, 100% { opacity: 1; transform: translateY(0); }
+    }
+    .demo-tab-box {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      width: 85%;
+      text-align: center;
+      animation: demoTabSwitch 3.2s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Demo 3: Success Shield Pop */
+    @keyframes demoSuccessPop {
+      0%, 20% { opacity: 0; transform: scale(0.92); }
+      35%, 85% { opacity: 1; transform: scale(1); }
+      95%, 100% { opacity: 0; transform: scale(0.96); }
+    }
+    .demo-success-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      animation: demoSuccessPop 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+    }
+
+    /* Demo 4: Hero Glow Pulse */
+    @keyframes demoHeroGlow {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(1.04); }
+    }
+    .demo-glow-box {
+      width: 140px;
+      height: 70px;
+      background: linear-gradient(135deg, rgba(0, 85, 230, 0.3), rgba(92, 225, 230, 0.25));
+      filter: blur(14px);
+      border-radius: 50%;
+      animation: demoHeroGlow 4s ease-in-out infinite;
+    }
+
+    /* Reduced Motion Guarantee */
+    @media (prefers-reduced-motion: reduce) {
+      .demo-modal-backdrop,
+      .demo-modal-box,
+      .demo-tab-box,
+      .demo-success-box,
+      .demo-glow-box {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <!-- Global Theme Switch -->
+    <div class="theme-switch">
+      <input type="radio" name="theme" id="theme-dark" checked>
+      <label for="theme-dark">Giao diện Tối</label>
+      <input type="radio" name="theme" id="theme-light">
+      <label for="theme-light">Giao diện Sáng</label>
+    </div>
+
+    <!-- Header -->
+    <header>
+      <div class="eyebrow">MOTION AUDIT · DESIGN-MOTION-PRINCIPLES</div>
+      <h1 class="title">Nacencomm Web & Studio — Kiểm Toán Chuyển Động & Tương Tác</h1>
+      <p class="lede">
+        Báo cáo đánh giá chuyển động giao diện chuyên sâu dựa trên 3 lăng kính chuyên gia: 
+        <strong>Jakub Krehel (Chính · 60%)</strong>, <strong>Emil Kowalski (Phụ · 30%)</strong> và <strong>Jhey Tompkins (Hero duy nhất · 10%)</strong>. 
+        Đảm bảo 100% tuân thủ tiêu chuẩn an toàn chuyển động <code>prefers-reduced-motion</code>.
+      </p>
+
+      <div class="meta-row">
+        <span>Phạm vi: <strong>Website chính (nacencomm.vn) & Bàn làm việc /studio</strong></span>
+        <span>Công nghệ: <strong>Next.js 16, Tailwind CSS v4, Lucide Icons</strong></span>
+        <span>Thời điểm: <strong>12/11/2026</strong></span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card crit">
+          <div class="num">1</div>
+          <div class="lbl">Critical (Nghiêm trọng)</div>
+        </div>
+        <div class="stat-card imp">
+          <div class="num">3</div>
+          <div class="lbl">Important (Quan trọng)</div>
+        </div>
+        <div class="stat-card opp">
+          <div class="num">2</div>
+          <div class="lbl">Opportunities (Cơ hội tối ưu)</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Assessment -->
+    <section class="audit-section">
+      <div class="eyebrow">ĐÁNH GIÁ TỔNG QUAN</div>
+      <p style="font-size: 1.1rem; line-height: 1.7; color: var(--paper-dim);">
+        Website chính và bàn làm việc <code>/studio</code> của Nacencomm có nền tảng thị giác đĩnh đạc, trang trọng của một nhà cung cấp chứng thực số CA2. 
+        Phần lớn vi tương tác đã loại bỏ các mẫu chuyển động "AI-slop" (không có stagger spam, không có gradient nhấp nháy). 
+        Tuy nhiên, kiểm toán phát hiện <strong>khoảng trống chuyển động (Motion Gap)</strong> lớn tại các hộp thoại modal trong <code>/studio</code> (hiển thị lập tức 0ms) 
+        và thiếu kiểm tra <code>prefers-reduced-motion</code> đối với lệnh cuộn mượt bằng JavaScript.
+      </p>
+    </section>
+
+    <!-- Findings Section -->
+    <section class="audit-section">
+      <h2 class="section-heading">
+        <span>Chi Tiết Các Mục Cần Khắc Phục</span>
+        <span class="tag crit">1 Critical</span>
+        <span class="tag imp">3 Important</span>
+      </h2>
+
+      <!-- Finding 1: Critical -->
+      <div class="finding-card">
+        <div class="finding-info">
+          <div class="finding-header">
+            <span class="tag crit">Critical</span>
+            <span class="tag lens">Jakub Krehel</span>
+            <span class="tag lens">Emil Kowalski</span>
+          </div>
+          <div class="finding-title">Hộp thoại Modal & Nền đen trong /studio xuất hiện đột ngột (0ms)</div>
+          <div class="finding-loc">components/studio/StudioApp.tsx (selectedLead & showNewPostModal)</div>
+          <p class="finding-desc">
+            Khi người dùng nhấp xem chi tiết Lead hoặc mở soạn bài viết mới, cả lớp nền <code>bg-black/70</code> và khung modal <code>bg-slate-900</code> gắn kết trực tiếp vào DOM mà không có bất kỳ hiệu ứng chuyển tiếp nào. 
+            Hiện tượng "nhảy khung" đột ngột gây giật cục thị giác, làm giảm tính chuyên nghiệp của một công cụ quản trị B2B cao cấp.
+          </p>
+          <div class="finding-rec">
+            <strong>Khắc phục đề xuất:</strong> Bổ sung <code>animate-modal-backdrop</code> (opacity 0 → 1 trong 150ms ease-out) và <code>animate-modal-content</code> (scale 0.96 translateY(8px) → scale(1) translateY(0) trong 200ms <code>cubic-bezier(0.16, 1, 0.3, 1)</code>).
+          </div>
+        </div>
+        <div class="demo-stage">
+          <span class="demo-label">Minh họa Chuyển động Đề xuất (Jakub Polish)</span>
+          <div class="demo-modal-wrap">
+            <div class="demo-modal-backdrop"></div>
+            <div class="demo-modal-box">
+              <div style="font-size: 0.75rem; font-family: var(--font-mono); color: #38bdf8;">CHI TIẾT LEAD #2026</div>
+              <div style="font-size: 0.85rem; font-weight: 600; color: #ffffff; margin-top: 2px;">Công ty TNHH Giải Pháp Số</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finding 2: Important -->
+      <div class="finding-card">
+        <div class="finding-info">
+          <div class="finding-header">
+            <span class="tag imp">Important</span>
+            <span class="tag lens">Jakub Krehel</span>
+          </div>
+          <div class="finding-title">Chuyển đổi Tab trong /studio không có hiệu ứng Enter mềm</div>
+          <div class="finding-loc">components/studio/StudioApp.tsx (activeNav switch)</div>
+          <p class="finding-desc">
+            Chuyển giữa các mục Tổng quan, Hộp thư Lead, Bài viết, Banner làm toàn bộ cây DOM bên phải biến đổi tức thì không có điểm đệm, tạo cảm giác chớp giật màn hình khi bấm liên tục.
+          </p>
+          <div class="finding-rec">
+            <strong>Khắc phục đề xuất:</strong> Áp dụng lớp <code>animate-tab-pane</code> (fade-in nhẹ 160ms, trượt lên 4px) giúp mắt người dùng thích nghi mượt mà với bảng dữ liệu mới.
+          </div>
+        </div>
+        <div class="demo-stage">
+          <span class="demo-label">Minh họa Tab Transition (160ms ease-out)</span>
+          <div class="demo-tab-box">
+            <div style="font-size: 0.75rem; font-family: var(--font-mono); color: #94a3b8;">BẢNG DỮ LIỆU ĐANG TẢI</div>
+            <div style="font-size: 0.9rem; font-weight: 600; color: #f8fafc; margin-top: 4px;">Danh sách 12 khách hàng mới</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finding 3: Important -->
+      <div class="finding-card">
+        <div class="finding-info">
+          <div class="finding-header">
+            <span class="tag imp">Important</span>
+            <span class="tag lens">Jakub Krehel</span>
+          </div>
+          <div class="finding-title">Trạng thái gửi Form tư vấn thành công tại Closing CTA nhảy khung</div>
+          <div class="finding-loc">components/home/ClosingCta.tsx (isSuccess state swap)</div>
+          <p class="finding-desc">
+            Khi người dùng hoàn tất gửi biểu mẫu tư vấn, khung form biến mất và thay thế tức thì bằng thông điệp thành công mà không có hiệu ứng xuất hiện cho biểu tượng khiên xanh.
+          </p>
+          <div class="finding-rec">
+            <strong>Khắc phục đề xuất:</strong> Thêm <code>animate-success-card</code> với độ nảy tinh tế (scale 0.94 → 1 trong 200ms) tạo cảm giác xác nhận thành công vững chắc.
+          </div>
+        </div>
+        <div class="demo-stage">
+          <span class="demo-label">Minh họa Xác nhận Thành công (Success Settle)</span>
+          <div class="demo-success-box">
+            <div style="width: 36px; height: 36px; border-radius: 50%; background: rgba(16, 185, 129, 0.2); border: 1px solid #10b981; display: flex; align-items: center; justify-content: center; color: #10b981; font-weight: bold;">✓</div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: #ffffff;">Yêu cầu đã được tiếp nhận!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Finding 4: Important -->
+      <div class="finding-card">
+        <div class="finding-info">
+          <div class="finding-header">
+            <span class="tag imp">Important</span>
+            <span class="tag lens">Accessibility & Emil</span>
+          </div>
+          <div class="finding-title">Lệnh cuộn trang bằng JS không kiểm tra prefers-reduced-motion</div>
+          <div class="finding-loc">components/quote/QuoteWizard.tsx (Line 90: window.scrollTo)</div>
+          <p class="finding-desc">
+            Lệnh <code>window.scrollTo({ top: 0, behavior: "smooth" })</code> cưỡng ép trình duyệt cuộn mượt ngay cả khi người dùng trong Windows/macOS đã bật cài đặt giảm chuyển động để chống say xe / rối loạn tiền đình.
+          </p>
+          <div class="finding-rec">
+            <strong>Khắc phục đề xuất:</strong> Kiểm tra <code>window.matchMedia("(prefers-reduced-motion: reduce)").matches</code> để trả về <code>behavior: "auto"</code> khi người dùng yêu cầu giảm chuyển động.
+          </div>
+        </div>
+        <div class="demo-stage">
+          <span class="demo-label">Quy chuẩn Trợ Năng (Vestibular Safe)</span>
+          <div style="font-family: var(--font-mono); font-size: 0.8rem; color: #38bdf8; background: #0f172a; padding: 0.75rem; border-radius: 0.5rem; border: 1px solid #334155;">
+            behavior: isReduced ? 'auto' : 'smooth'
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Opportunities & Hero Delight -->
+    <section class="audit-section">
+      <h2 class="section-heading">
+        <span>Khoảnh khắc Điểm nhấn (Hero Craftsmanship)</span>
+        <span class="tag opp">Jhey Tompkins</span>
+      </h2>
+
+      <div class="finding-card">
+        <div class="finding-info">
+          <div class="finding-header">
+            <span class="tag opp">Opportunity</span>
+            <span class="tag lens">Jhey Tompkins</span>
+          </div>
+          <div class="finding-title">Vầng sáng công nghệ Hero Glow Pulse & Thẻ Chứng thư số</div>
+          <div class="finding-loc">components/home/Hero.tsx & app/globals.css</div>
+          <p class="finding-desc">
+            Khối Hero sử dụng hiệu ứng <code>animate-hero-glow</code> chu kỳ 6s và thẻ chứng thư <code>animate-hero-card</code> (380ms). 
+            Hiệu ứng này làm nổi bật công nghệ an ninh mật mã của Nacencomm CA2 mà không gây phân tâm. 
+            Cần duy trì nghiêm ngặt việc tắt hoàn toàn 100% trong <code>@media (prefers-reduced-motion: reduce)</code>.
+          </p>
+          <div class="finding-rec">
+            <strong>Đánh giá:</strong> Giữ nguyên chuẩn mực, đáp ứng đúng nguyên tắc: <em>"Chỉ dành riêng cho Hero trang chủ, không lạm dụng trên toàn trang."</em>
+          </div>
+        </div>
+        <div class="demo-stage">
+          <span class="demo-label">Minh họa Hero Ambient Glow (6s cycle)</span>
+          <div class="demo-glow-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary of Principles -->
+    <section class="audit-section" style="border-top: 1px solid var(--card-border); padding-top: 2rem;">
+      <div class="eyebrow">TỔNG HỢP NGUYÊN LÝ THỰC THI</div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1rem;">
+        <div style="background: var(--card-bg); padding: 1.25rem; border-radius: 0.75rem; border: 1px solid var(--card-border);">
+          <div style="font-weight: 700; color: #38bdf8; margin-bottom: 0.5rem; font-family: var(--font-display);">Jakub Krehel (Trọng số 60%)</div>
+          <p style="font-size: 0.85rem; color: var(--paper-dim);">Mọi hiệu ứng nâng thẻ hover phải đầm chắc (2px translateY), easing tự nhiên <code>cubic-bezier(0.16, 1, 0.3, 1)</code>, thời lượng dưới 240ms.</p>
+        </div>
+        <div style="background: var(--card-bg); padding: 1.25rem; border-radius: 0.75rem; border: 1px solid var(--card-border);">
+          <div style="font-weight: 700; color: #f59e0b; margin-bottom: 0.5rem; font-family: var(--font-display);">Emil Kowalski (Trọng số 30%)</div>
+          <p style="font-size: 0.85rem; color: var(--paper-dim);">Tôn trọng cổng tần suất (Frequency Gate). Các tác vụ lặp đi lặp lại trong Studio phải phản hồi ngay lập tức hoặc dưới 150ms.</p>
+        </div>
+        <div style="background: var(--card-bg); padding: 1.25rem; border-radius: 0.75rem; border: 1px solid var(--card-border);">
+          <div style="font-weight: 700; color: #10b981; margin-bottom: 0.5rem; font-family: var(--font-display);">Jhey Tompkins (Trọng số 10%)</div>
+          <p style="font-size: 0.85rem; color: var(--paper-dim);">Chỉ cho phép hiệu ứng ambient glow đặc thù tại Hero tài liệu đã ký để tạo cảm giác công nghệ mật mã sống động.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top: 3rem; text-align: center; font-family: var(--font-mono); font-size: 0.8rem; color: var(--paper-dim);">
+      Báo cáo được khởi tạo tự động bởi skill design-motion-principles · Nacencomm CA2 Redesign 2026
+    </footer>
+  </div>
+</body>
+</html>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2, AlertTriangle } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Lead } from "@/types/content";
 import { mockSubmitLead } from "@/lib/mock-submission";
@@ -87,7 +87,8 @@ export function QuoteWizard() {
   const handleNext = () => {
     if (validateStep(currentStep)) {
       setCurrentStep((prev) => prev + 1);
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      const isReducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({ top: 0, behavior: isReducedMotion ? "auto" : "smooth" });
     }
   };
 
@@ -251,9 +252,11 @@ export function QuoteWizard() {
                 value={formData.companyName}
                 onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
                 placeholder="VD: Công ty TNHH Giải pháp Số An Bình"
+                aria-invalid={!!errors.companyName}
+                aria-describedby={errors.companyName ? "quote-company-name-error" : undefined}
                 className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
-              {errors.companyName && <p className="text-xs text-destructive mt-1">{errors.companyName}</p>}
+              {errors.companyName && <p id="quote-company-name-error" role="alert" className="text-xs text-destructive mt-1">{errors.companyName}</p>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -267,9 +270,11 @@ export function QuoteWizard() {
                   value={formData.taxId}
                   onChange={(e) => setFormData({ ...formData, taxId: e.target.value.trim() })}
                   placeholder="VD: 0101234567"
+                  aria-invalid={!!errors.taxId}
+                  aria-describedby={errors.taxId ? "quote-tax-id-error" : undefined}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm font-mono text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
-                {errors.taxId && <p className="text-xs text-destructive mt-1">{errors.taxId}</p>}
+                {errors.taxId && <p id="quote-tax-id-error" role="alert" className="text-xs text-destructive mt-1">{errors.taxId}</p>}
               </div>
 
               <div>
@@ -280,6 +285,8 @@ export function QuoteWizard() {
                   id="quote-city"
                   value={formData.city}
                   onChange={(e) => setFormData({ ...formData, city: e.target.value })}
+                  aria-invalid={!!errors.city}
+                  aria-describedby={errors.city ? "quote-city-error" : undefined}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 >
                   <option value="Hà Nội">Hà Nội</option>
@@ -289,7 +296,7 @@ export function QuoteWizard() {
                   <option value="Cần Thơ">Cần Thơ</option>
                   <option value="Khác">Tỉnh / Thành khác</option>
                 </select>
-                {errors.city && <p className="text-xs text-destructive mt-1">{errors.city}</p>}
+                {errors.city && <p id="quote-city-error" role="alert" className="text-xs text-destructive mt-1">{errors.city}</p>}
               </div>
             </div>
 
@@ -305,9 +312,11 @@ export function QuoteWizard() {
                   value={formData.representativeName}
                   onChange={(e) => setFormData({ ...formData, representativeName: e.target.value })}
                   placeholder="VD: Nguyễn Văn A"
+                  aria-invalid={!!errors.representativeName}
+                  aria-describedby={errors.representativeName ? "quote-rep-name-error" : undefined}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
-                {errors.representativeName && <p className="text-xs text-destructive mt-1">{errors.representativeName}</p>}
+                {errors.representativeName && <p id="quote-rep-name-error" role="alert" className="text-xs text-destructive mt-1">{errors.representativeName}</p>}
               </div>
 
               <div>
@@ -373,9 +382,11 @@ export function QuoteWizard() {
                   value={formData.phoneNumber}
                   onChange={(e) => setFormData({ ...formData, phoneNumber: e.target.value })}
                   placeholder="VD: 0912345678"
+                  aria-invalid={!!errors.phoneNumber}
+                  aria-describedby={errors.phoneNumber ? "quote-phone-error" : undefined}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
-                {errors.phoneNumber && <p className="text-xs text-destructive mt-1">{errors.phoneNumber}</p>}
+                {errors.phoneNumber && <p id="quote-phone-error" role="alert" className="text-xs text-destructive mt-1">{errors.phoneNumber}</p>}
               </div>
 
               <div>
@@ -389,9 +400,11 @@ export function QuoteWizard() {
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value.trim() })}
                   placeholder="VD: ketoan@anbinh.vn"
+                  aria-invalid={!!errors.email}
+                  aria-describedby={errors.email ? "quote-email-error" : undefined}
                   className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 />
-                {errors.email && <p className="text-xs text-destructive mt-1">{errors.email}</p>}
+                {errors.email && <p id="quote-email-error" role="alert" className="text-xs text-destructive mt-1">{errors.email}</p>}
               </div>
             </div>
 
@@ -467,9 +480,14 @@ export function QuoteWizard() {
         </form>
       )}
 
-      {/* Step 4: Gửi thành công (Success State) */}
+      {/* Step 4: Gửi thành công (Success State - Giả lập Mock Lead) */}
       {currentStep === 4 && submissionResult && (
         <div className="py-8 text-center space-y-5 animate-wizard-step">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider font-mono">
+            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+            <span>Môi trường thử nghiệm giao diện (Mock Mode)</span>
+          </div>
+
           <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center text-success">
             <CheckCircle2 className="h-10 w-10" />
           </div>
@@ -484,7 +502,21 @@ export function QuoteWizard() {
           </div>
 
           <div className="inline-block rounded-xl bg-surface border border-border p-4 text-xs font-mono text-foreground">
-            Mã yêu cầu tra cứu: <span className="font-bold text-primary">{submissionResult.leadId}</span>
+            Mã yêu cầu tra cứu: <span className="font-bold text-primary">{submissionResult.leadId}</span> <span className="text-muted-foreground text-[10px]">(Giả lập)</span>
+          </div>
+
+          {/* Minh bạch thông tin thử nghiệm để không gây hiểu nhầm với khách hàng */}
+          <div className="max-w-md mx-auto rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 leading-relaxed text-left space-y-1.5">
+            <div className="font-bold flex items-center gap-1 text-amber-950">
+              <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
+              <span>Lưu ý về xử lý dữ liệu:</span>
+            </div>
+            <p>
+              Hệ thống hiện đang chạy ở <strong>chế độ kiểm thử giao diện (Mock Mode)</strong>. Yêu cầu này chưa được ghi trực tiếp vào cơ sở dữ liệu CRM thực tế của Nacencomm.
+            </p>
+            <p>
+              Để nhận báo giá và hợp đồng chữ ký số chính thức ngay lập tức, Quý khách vui lòng liên hệ hotline tổng đài <strong>1900 54 54 07</strong> (Hỗ trợ 24/7) hoặc gửi email tới <strong>contact@nacencomm.vn</strong>.
+            </p>
           </div>
 
           <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">

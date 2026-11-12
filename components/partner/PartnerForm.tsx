@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send, CheckCircle2 } from "lucide-react";
+import { Send, CheckCircle2, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export function PartnerForm() {
@@ -47,12 +47,16 @@ export function PartnerForm() {
   if (submitted) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 shadow-sm text-center space-y-4">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider font-mono">
+          <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
+          <span>Mô phỏng thử nghiệm (Mock Demo)</span>
+        </div>
         <div className="h-14 w-14 rounded-full bg-emerald-100 text-success mx-auto flex items-center justify-center">
           <CheckCircle2 className="h-8 w-8" />
         </div>
-        <h2 className="text-xl font-bold text-foreground">Tiếp nhận Thông tin Đại lý Thành công!</h2>
+        <h2 className="text-xl font-bold text-foreground">Tiếp nhận Thông tin Đại lý (Mô phỏng)!</h2>
         <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
-          Cảm ơn Quý đối tác đã quan tâm đến chương trình phân phối dịch vụ chứng thực chữ ký số CA2. Phòng Phát triển Kênh sẽ liên hệ gửi bảng chính sách trong vòng 24 giờ làm việc.
+          Giao diện đã ghi nhận thông tin đăng ký đối tác mẫu của bạn. Vì đây là bản thử nghiệm frontend, dữ liệu chưa chuyển tiếp tới phòng kinh doanh Nacencomm. Để nhận bảng chiết khấu chính thức ngay lập tức, xin vui lòng gọi hotline <strong>1900 54 54 07</strong> (Ext 2).
         </p>
         <div className="pt-2">
           <Button
