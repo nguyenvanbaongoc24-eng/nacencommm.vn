@@ -1,31 +1,75 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-// Placeholder fonts — will be replaced by the Vietnamese-capable fonts defined in DESIGN.md (step 5).
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
+const headingFont = Plus_Jakarta_Sans({
+  variable: "--font-heading",
+  subsets: ["vietnamese", "latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const bodyFont = Be_Vietnam_Pro({
+  variable: "--font-body",
+  subsets: ["vietnamese", "latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+});
+
+const monoFont = JetBrains_Mono({
+  variable: "--font-mono",
+  subsets: ["vietnamese", "latin"],
+  weight: ["400", "500", "600"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Nacencomm — Chữ ký số, hóa đơn điện tử, bảo mật doanh nghiệp",
+  title: {
+    template: "%s | Nacencomm — Chữ ký số & Bảo mật Doanh nghiệp",
+    default: "Nacencomm — Nhà cung cấp Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
+  },
   description:
-    "Nacencomm cung cấp chữ ký số, hóa đơn điện tử và giải pháp bảo mật cho doanh nghiệp.",
+    "Nacencomm CA2 cung cấp giải pháp chữ ký số từ xa (Remote Signing), USB Token, HSM, hóa đơn điện tử và xác thực số đạt chuẩn quốc tế eIDAS và chứng nhận Bộ TT&TT.",
+  keywords: [
+    "chữ ký số",
+    "chữ ký số CA2",
+    "chữ ký số từ xa",
+    "remote signing",
+    "hóa đơn điện tử",
+    "bảo mật doanh nghiệp",
+    "HSM",
+    "USB Token",
+    "Nacencomm",
+  ],
+  authors: [{ name: "Nacencomm" }],
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn"),
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Nacencomm — Chữ ký số & Giải pháp Bảo mật Doanh nghiệp",
+    description:
+      "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Đạt chuẩn eIDAS và Bộ TT&TT cấp phép.",
+    url: "https://nacencomm.vn",
+    siteName: "Nacencomm CA2",
+    locale: "vi_VN",
+    type: "website",
+  },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="vi"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${headingFont.variable} ${bodyFont.variable} ${monoFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
+        {children}
+      </body>
     </html>
   );
 }
