@@ -22,6 +22,23 @@ export const metadata: Metadata = {
   },
 };
 
+function QuoteWizardSkeleton() {
+  return (
+    <div className="w-full max-w-4xl mx-auto min-h-[560px] rounded-2xl border border-border bg-card p-6 sm:p-8 animate-pulse space-y-6">
+      <div className="flex justify-between items-center border-b border-border pb-4">
+        <div className="h-6 w-48 bg-muted rounded"></div>
+        <div className="h-6 w-24 bg-muted rounded"></div>
+      </div>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="h-32 bg-muted rounded-xl"></div>
+        <div className="h-32 bg-muted rounded-xl"></div>
+        <div className="h-32 bg-muted rounded-xl"></div>
+        <div className="h-32 bg-muted rounded-xl"></div>
+      </div>
+    </div>
+  );
+}
+
 export default function QuotePage() {
   return (
     <div className="flex min-h-screen flex-col bg-surface text-foreground">
@@ -44,7 +61,7 @@ export default function QuotePage() {
             </p>
           </div>
 
-          <Suspense fallback={<div className="text-center py-12 text-sm text-muted-foreground">Đang tải biểu mẫu...</div>}>
+          <Suspense fallback={<QuoteWizardSkeleton />}>
             <QuoteWizard />
           </Suspense>
 

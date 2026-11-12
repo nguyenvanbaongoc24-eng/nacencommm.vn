@@ -15,7 +15,7 @@ export function Footer() {
                 alt="Nacencomm Logo"
                 width={150}
                 height={32}
-                className="h-8 w-auto object-contain"
+                className="h-8 w-[150px] object-contain"
               />
             </div>
             <p className="text-sm leading-relaxed text-navy-muted/90">
