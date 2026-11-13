@@ -40,3 +40,25 @@ Workflow đã bỏ `secrets` khỏi `job.if`. Job Render luôn chạy sau image 
 chỉ kiểm URL trong shell qua biến môi trường; nếu secret chưa đặt, nó in thông
 báo skip và thành công. Token/URL không được echo. Image GHCR dùng tên lowercase,
 tag SHA bất biến và tag theo nhánh (`baseline` hoặc `main`).
+
+## Kết quả chạy sau sửa
+
+Run thủ công `43423177663` cho commit `f5c5316` đã qua checkout, Buildx và
+đăng nhập GHCR. `actionlint` 1.17.0 pass. Job build bắt đầu lúc 12:12:16 UTC và
+kết thúc thất bại lúc 12:14:24 UTC (2 phút 08 giây); job Render bị skip do phụ
+thuộc job build.
+
+Nguyên văn lỗi CI quyết định kết quả là:
+
+```text
+src/seed/demo-content.ts:83:17 - error TS2353: Object literal may only specify known properties, and 'verificationStatus' does not exist in type 'Partial<Input<"api::certificate.certificate">>'.
+
+src/seed/demo-content.ts:145:13 - error TS2353: Object literal may only specify known properties, and 'tagline' does not exist in type 'Partial<Input<"api::product.product">>'.
+
+Found 2 error(s).
+ERROR: process "/bin/sh -c npm run build && npm prune --omit=dev" did not complete successfully: exit code: 1
+```
+
+Vì build thất bại trước lệnh push, không có digest, kích thước image hay package
+GHCR mới để kiểm tra privacy. Đây là lỗi type trong CMS seed, không phải lỗi
+workflow. Nó nằm ngoài phạm vi cho phép sửa workflow của lượt này.
