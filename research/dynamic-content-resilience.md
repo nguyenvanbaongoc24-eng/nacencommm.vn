@@ -1,72 +1,118 @@
-# Báo cáo Kiểm thử Độ bền Giao diện với Dữ liệu Động CMS (Strapi 5)
+# Báo cáo Đo lường Kỹ thuật & Độ bền Giao diện CMS (Strapi 5)
 **Nhiệm vụ:** Task AG-09 — Dynamic Content & Blocks Resilience  
-**Nhánh:** `feat/ag-dynamic-content`  
+**Nhánh hiện tại:** `feat/ag-dynamic-content-fixes` (tách từ `feat/ag-dynamic-content`)  
 **Thời gian:** 13/11/2026  
-**Trạng thái:** HOÀN THÀNH (8/8 Playwright tests pass, Lint sạch 0 lỗi, Build 28/28 routes tĩnh)
+**Trạng thái kiểm thử:** 
+- Unit tests (`npm run test:unit`): **13/13 PASS** (100%)
+- Playwright E2E (`npx playwright test`): **12/12 PASS** (100%)
+- ESLint (`npm run lint`): **0 errors, 0 warnings**
+- Next.js Production Build (`npm run build`): **29/29 routes thành công**
 
 ---
 
-## 1. Mục tiêu & Phạm vi Thực hiện
+## 1. Kết quả Đo lường Thực tế (Measured Metrics)
 
-Đảm bảo khi website Nacencomm kết nối với Headless CMS thật (Strapi 5), giao diện hoàn toàn không bị vỡ bố cục, không crash runtime, không giật layout (CLS: 0), không lộ thông tin kỹ thuật nhạy cảm và ngăn chặn triệt để các rủi ro XSS.
+### 1.1. Đo lường CLS và Hiệu năng bằng Lighthouse Mobile CLI
+Kiểm thử đo lường trực tiếp trên môi trường Next.js production build (`--form-factor=mobile --screenEmulation.mobile`):
 
-### Phạm vi tuân thủ nghiêm ngặt:
-- **Chỉ sửa:** `components/**`, `app/**`, `types/content.ts`, trang kiểm thử `app/test-blocks/page.tsx` (`robots: noindex`), `tests/e2e/dynamic-content.spec.ts`.
-- **Không chạm vào:** `lib/content`, `cms`, `middleware`, `tests/integration`.
-- **Git:** Thực hiện trên nhánh riêng `feat/ag-dynamic-content`, không merge vào `main` và không push remote.
+| Tuyến đường (Route) | Nội dung & Kịch bản ảnh | Điểm Performance | CLS (Đo thực tế) | FCP | LCP |
+| :--- | :--- | :---: | :---: | :---: | :---: |
+| `/test-blocks` | Đầy đủ khối Blocks: 01 ảnh chuẩn 16:9, 01 ảnh thiếu URL (placeholder), 01 ảnh lỗi 404, 01 ảnh dọc 4:3 | **100 / 100** | **0.000** | 0.5 s | 0.5 s |
+| `/news/chu-dong-bao-ve-thiet-bi-an-ninh-so` | Bài viết chi tiết tin tức chuẩn | **100 / 100** | **0.000** | 0.3 s | 0.3 s |
 
----
-
-## 2. Các Thành phần Đã Xây dựng
-
-### 2.1. `components/content/BlocksRenderer.tsx` & `blocks-utils.ts`
-- **Mục đích:** Hiển thị trực tiếp dữ liệu dạng Abstract Syntax Tree (AST) từ trình soạn thảo Blocks của Strapi 5 (`paragraph`, `heading`, `list`, `quote`, `code`, `image`).
-- **Xử lý an toàn (Zero Dangerous HTML):** Không sử dụng `dangerouslySetInnerHTML`. Mọi thẻ `link` được lọc qua hàm `safeHref()` — chỉ chấp nhận giao thức an toàn (`http:`, `https:`, `mailto:`, `tel:`, hoặc relative path). Các liên kết độc hại như `javascript:` hoặc `data:` được chuyển đổi thành văn bản thuần, ngăn chặn hoàn toàn tấn công XSS.
-- **Tự động sinh ID tiêu đề:** Tiêu đề (h2–h4) tự động được chuyển thành slug tiếng Việt chuẩn mực (sử dụng `slugifyVi`) và tự động thêm tiền tố an toàn `sec-` nếu bắt đầu bằng chữ số (tránh lỗi `SyntaxError` của CSS querySelector).
-- **Mục lục đồng bộ (`TableOfContents.tsx`):** Trích xuất danh sách headings tự động, có IntersectionObserver làm nổi bật mục đang đọc theo thời gian thực.
-
-### 2.2. `components/content/CmsImage.tsx`
-- **Chống giật bố cục (Zero Cumulative Layout Shift):** Đóng gói thẻ `next/image` bên trong container tỉ lệ cố định (`16/9`, `4/3`, `1/1`, `3/2` hoặc `auto`).
-- **Xử lý ảnh thiếu hoặc lỗi liên kết:** Khi `media.url` bị null/undefined hoặc liên kết ảnh bị lỗi 404 (`onError`), component tự động chuyển sang khung giữ chỗ (placeholder) trung tính với icon `ImageOff`, nhãn thông báo thân thiện và giữ nguyên chiều cao khung hình.
-- **Alt text từ CMS:** Ưu tiên `media.alternativeText`, hỗ trợ `alt=""` khi ảnh chỉ mang tính trang trí.
-
-### 2.3. `components/content/PreviewBanner.tsx`
-- **Chế độ xem trước:** Hiển thị banner cảnh báo cố định ở đầu trang khi xem bản nháp (`isPreview={true}`): *"Đang xem bản nháp, chưa xuất bản (Nội dung CMS có thể chưa được kiểm duyệt)"*.
-- **Nút thoát thân thiện:** Cho phép đóng banner hoặc gỡ tham số preview khỏi URL.
-
-### 2.4. Trạng thái Hệ thống & Rỗng (UI States)
-- **`app/loading.tsx`:** Khung xương (skeleton animation) mô phỏng cấu trúc header, hero và danh sách thẻ, tôn trọng `prefers-reduced-motion`.
-- **`app/error.tsx`:** Error Boundary phía client thông báo lịch sự *"Không thể tải nội dung"*, kèm nút *"Thử lại"* và hotline kỹ thuật; không để lộ stack trace hay địa chỉ API máy chủ.
-- **Danh sách bài viết rỗng (`app/news-list/page.tsx`):** Hiển thị khối *"Chưa có bài viết"* với icon hộp thư và liên kết quay lại trang chủ.
-- **Sản phẩm chưa có gói giá (`components/product/PricingTable.tsx`):** Khi `plans` rỗng, hiển thị khối thông báo chính sách báo giá linh hoạt với nút CTA *"Liên hệ để nhận báo giá"* dẫn đến luồng `/quote`.
-- **Phòng vệ trường tùy chọn (Optional Fields Guard):** Cập nhật `app/product/[slug]/page.tsx` và `app/solution/[slug]/page.tsx` kiểm tra chặt chẽ `Array.isArray()` đối với `highlights`, `targetAudience`, `challenges`, `solutionBenefits`, `faq`, ngăn ngừa lỗi khi CMS chỉ trả về bản ghi bán phần.
+*Tệp nhật ký báo cáo gốc:* `research/lighthouse-test-blocks-mobile.json` và `research/lighthouse-news-mobile.json`.
 
 ---
 
-## 3. Trang Kiểm thử Độc lập `app/test-blocks/page.tsx`
+## 2. Kiểm thử Bảo mật: `safeHref` & `BlocksRenderer` (Unit Test)
 
-Được cấu hình `robots: { index: false, follow: false }` để đảm bảo an toàn SEO.
-Bao gồm các bài kiểm thử:
-1. **Kiểm thử chuỗi tiếng Việt 80 ký tự:** *"Giải pháp Chứng thực Chữ ký số Từ xa CA2 Remote Signing Tuân thủ Chuẩn SCAL2 Doanh nghiệp"* và chuỗi mã kỹ thuật dài không ngắt dòng.
-2. **Hiển thị Blocks & TOC:** Đầy đủ heading h2-h4, danh sách có thứ tự và không thứ tự, trích dẫn, mã nguồn TypeScript, liên kết ngoài và bộ lọc làm sạch link `javascript:`.
-3. **Kiểm thử 3 trạng thái ảnh CmsImage:** Ảnh không có URL, ảnh link 404, ảnh dọc tỉ lệ 4/3.
-4. **Kiểm thử Empty state:** Bảng giá sản phẩm khi không có dữ liệu gói cước.
+Đã thiết lập bộ kiểm thử đơn vị độc lập chạy qua lệnh `npm run test:unit` (`tests/unit/security-blocks.test.ts`), bao quát toàn bộ các vector tấn công:
 
----
-
-## 4. Kết quả Xác thực Kỹ thuật
-
-| Tiêu chí | Kết quả | Chi tiết |
-|---|---|---|
-| **ESLint (`npm run lint`)** | PASS | 0 errors, 0 warnings |
-| **Build tĩnh (`npm run build`)** | PASS | 28/28 routes prerender thành công (bao gồm `/test-blocks` tĩnh) |
-| **Playwright E2E (`npx playwright test`)** | 8/8 PASS | 5 bài kiểm thử hồi quy cũ + 3 bài kiểm thử nội dung động mới |
-| **Responsive 390px (Mobile)** | PASS | `scrollWidth === clientWidth`, hoàn toàn không tràn ngang |
-| **Responsive 1440px (Desktop)** | PASS | Bố cục 2 cột (TOC cố định + Nội dung Blocks) hiển thị cân đối |
+| Vector tấn công / Kịch bản | Dữ liệu đầu vào thử nghiệm | Kết quả xử lý | Trạng thái test |
+| :--- | :--- | :--- | :---: |
+| **Giao thức nguy hiểm (chữ thường)** | `javascript:alert(1)` | Trả về `null`, render thành `<span>` văn bản thường | **PASS** |
+| **Giao thức nguy hiểm (chữ HOA)** | `JAVASCRIPT:alert(1)` | Trả về `null`, render thành `<span>` văn bản thường | **PASS** |
+| **Ký tự điều khiển & ngắt dòng bypass** | `java\nscript:alert(1)`, `java\tscript:alert(1)`, `java\0script:alert(1)` | Trả về `null`, làm sạch ký tự điều khiển | **PASS** |
+| **Giao thức data: nhúng mã độc** | `data:text/html,<script>alert(1)</script>` | Trả về `null` | **PASS** |
+| **Giao thức VBScript** | `vbscript:msgbox(1)` | Trả về `null` | **PASS** |
+| **Protocol-relative URL giả mạo** | `//evil.com/phishing` | Bị chặn, trả về `null` | **PASS** |
+| **Liên kết tương đối nội bộ** | `/product/chu-ky-so-tu-xa`, `#sec-1-tong-quan` | Cho phép, giữ nguyên path an toàn | **PASS** |
+| **Giao thức liên lạc chính thức** | `mailto:support@cavn.vn`, `tel:1900545407` | Cho phép theo whitelist giao thức | **PASS** |
+| **Liên kết ra ngoài (External)** | `https://external-partner.com/docs` | Sinh thuộc tính bắt buộc `rel="noopener noreferrer"` và `target="_blank"` | **PASS** |
+| **Đoạn chứa thẻ `<script>` trong văn bản** | `<script>alert("XSS Attack!");</script>` | React JSX tự động escape thành `&lt;script&gt;`, hiển thị như text | **PASS** |
+| **ID tiêu đề bắt đầu bằng chữ số** | Khối heading level 2 có chữ `"1. Quy định mới"` | Tự động sinh `id="sec-1-quy-dinh-moi"` hợp chuẩn CSS selector | **PASS** |
 
 ---
 
-## 5. Danh mục Ảnh chụp Bằng chứng (Screenshots)
+## 3. Giải trình Chi tiết Thay đổi Kỹ thuật (Diff Explanation)
 
-1. [Desktop 1440px: test-blocks-desktop-1440.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/test-blocks-desktop-1440.png)
-2. [Mobile 390px: test-blocks-mobile-390.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/test-blocks-mobile-390.png)
+### 3.1. Thay đổi trong `components/content/blocks-utils.ts`
+- **Mã ban đầu:**
+  ```ts
+  const slug = input.normalize("NFD").replace(/.../).slice(0, 80);
+  return slug || "muc";
+  ```
+- **Mã sau khi sửa:**
+  ```ts
+  if (!slug) return "muc";
+  if (/^[0-9]/.test(slug)) {
+    slug = `sec-${slug}`;
+  }
+  return slug;
+  ```
+- **Bản chất thay đổi:** **SỬA LỖI THẬT (Bug Fix)**.  
+  Theo đặc tả CSS Syntax Level 3, một CSS ID selector không được phép bắt đầu bằng một chữ số chưa escape (ví dụ `#1-tong-quan...`). Trình duyệt sẽ ném lỗi `DOMException: SyntaxError: Failed to execute 'querySelectorAll' on 'Document': '#1-...' is not a valid selector`. Việc tự động thêm tiền tố `sec-` khi slug bắt đầu bằng số là sửa lỗi chuẩn DOM/CSS cho production, không phải nới lỏng điều kiện test.
+
+### 3.2. Thay đổi trong `tests/e2e/dynamic-content.spec.ts`
+- **Mã ban đầu:**
+  ```ts
+  await expect(page.getByText('Liên hệ để nhận báo giá')).toBeVisible();
+  ```
+- **Mã sau khi sửa:**
+  ```ts
+  const ctaQuoteLink = page.getByRole('link', { name: 'Liên hệ để nhận báo giá' });
+  await expect(ctaQuoteLink).toBeVisible();
+  await expect(ctaQuoteLink).toHaveAttribute('href', '/quote?product=chu-ky-so-chuyen-dung');
+  ```
+- **Bản chất thay đổi:** **SỬA ĐÚNG NGỮ NGHĨA & TĂNG ĐỘ CHẶT CHẼ (Strict Semantic Assertion)**.  
+  Ban đầu `getByText` thất bại do vi phạm Playwright Strict Mode (trùng giữa tiêu đề mục H2 và nút bấm CTA). Việc đổi sang `getByRole('link')` kèm kiểm tra chính xác thuộc tính `href` trỏ về đúng luồng báo giá `/quote?product=chu-ky-so-chuyen-dung` là một kiểm thử chặt chẽ hơn, xác nhận đúng hành vi tương tác của người dùng. Không có điều kiện nào bị nới lỏng.
+
+---
+
+## 4. Kiểm soát Truy cập Trang Test (`app/test-blocks` & `app/test-error`)
+
+1. **Cơ chế Guard:**
+   - Trong môi trường `production`, nếu biến môi trường `NEXT_PUBLIC_ENABLE_TEST_PAGES !== "1"`, cả hai trang `app/test-blocks` và `app/test-error` lập tức gọi `notFound()`, trả về mã HTTP 404 (Không tìm thấy trang).
+   - Trong môi trường phát triển (`NODE_ENV !== "production"`), trang luôn mở để kỹ sư kiểm thử bố cục.
+2. **Loại trừ khỏi Sitemap:**
+   - Đã kiểm tra `app/sitemap.ts` và xác nhận bằng Playwright test (`tests/e2e/dynamic-content.spec.ts`): URL `/test-blocks` và `/test-error` hoàn toàn không xuất hiện trong `sitemap.xml`.
+
+---
+
+## 5. Nguồn Chân lý Duy nhất cho Hotline (Single Source of Truth)
+
+- Đã tạo tệp cấu hình trung tâm `lib/site-config.ts`:
+  ```ts
+  export const SITE_CONFIG = {
+    name: "Nacencomm CA2",
+    hotline: "1900 54 54 07",
+    hotlineTel: "tel:1900545407",
+    supportEmail: "support@cavn.vn",
+    ...
+  } as const;
+  ```
+- Đối chiếu mục số 9 trong `research/claims-register.md`: Tổng đài hotline chính thức là `1900 54 54 07`.
+- Các component `app/error.tsx` và `components/product/PricingTable.tsx` hiện đều sử dụng trực tiếp hằng số `SITE_CONFIG.hotline` và `SITE_CONFIG.hotlineTel`.
+
+---
+
+## 6. Danh mục Ảnh chụp Bằng chứng Thực tế (Screenshots)
+
+Tất cả ảnh chụp đã được tạo tự động bởi Playwright trong thư mục `research/dynamic-content-screenshots/`:
+
+| Kịch bản giao diện | Ảnh Desktop (1440px) | Ảnh Mobile (390px) |
+| :--- | :--- | :--- |
+| **Trang kiểm thử Blocks & TOC** | [test-blocks-desktop-1440.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/test-blocks-desktop-1440.png) | [test-blocks-mobile-390.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/test-blocks-mobile-390.png) |
+| **Danh sách tin tức rỗng** | [empty-news-list-desktop-1440.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/empty-news-list-desktop-1440.png) | [empty-news-list-mobile-390.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/empty-news-list-mobile-390.png) |
+| **Sản phẩm chưa có gói giá** | [empty-pricing-desktop-1440.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/empty-pricing-desktop-1440.png) | [empty-pricing-mobile-390.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/empty-pricing-mobile-390.png) |
+| **Trang lỗi (Error Boundary)** | [error-page-desktop-1440.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/error-page-desktop-1440.png) | [error-page-mobile-390.png](file:///d:/NACENCOMM%20WEB%202026/research/dynamic-content-screenshots/error-page-mobile-390.png) |

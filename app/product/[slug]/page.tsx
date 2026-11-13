@@ -63,15 +63,20 @@ export async function generateMetadata({
 
 export default async function ProductDetailPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams?: Promise<{ emptyPlans?: string }>;
 }) {
   const { slug } = await params;
+  const sParams = await searchParams;
   const product = products.find((p) => p.slug === slug);
 
   if (!product) {
     notFound();
   }
+
+  const effectivePlans = sParams?.emptyPlans === "1" ? [] : product.pricingPlans;
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -190,7 +195,7 @@ export default async function ProductDetailPage({
 
         {/* Pricing Plan Table Section */}
         <PricingTable
-          plans={product.pricingPlans}
+          plans={effectivePlans}
           productName={product.name}
           productSlug={product.slug}
         />

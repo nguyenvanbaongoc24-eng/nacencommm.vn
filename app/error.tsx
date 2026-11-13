@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Link from "next/link";
 import { AlertCircle, RefreshCw, Home, Headphones } from "lucide-react";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export default function ErrorBoundary({
   error,
@@ -54,14 +55,21 @@ export default function ErrorBoundary({
           </Link>
         </div>
 
-        <div className="pt-4 border-t border-border">
+        <div className="pt-4 border-t border-border flex items-center justify-center gap-4 text-xs text-muted-foreground">
           <Link
-            href="/support"
-            className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
+            href={SITE_CONFIG.supportUrl}
+            className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
           >
             <Headphones className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Liên hệ kỹ thuật CA2 (1900 5454 07)</span>
+            <span>Trung tâm hỗ trợ</span>
           </Link>
+          <span>•</span>
+          <a
+            href={SITE_CONFIG.hotlineTel}
+            className="hover:text-primary font-medium transition-colors"
+          >
+            Hotline kỹ thuật: {SITE_CONFIG.hotline}
+          </a>
         </div>
       </div>
     </div>

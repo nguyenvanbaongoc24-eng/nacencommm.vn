@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Check, Sparkles, PhoneCall } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { PricingPlan } from "@/types/content";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 interface PricingTableProps {
   plans?: PricingPlan[];
@@ -52,13 +53,13 @@ export function PricingTable({ plans = [], productName, productSlug }: PricingTa
                 Liên hệ để nhận báo giá
               </Link>
               <a
-                href="tel:1900545407"
+                href={SITE_CONFIG.hotlineTel}
                 className={buttonVariants({
                   variant: "outline",
                   className: "w-full sm:w-auto px-5 py-2.5 font-medium border-border hover:bg-muted text-foreground",
                 })}
               >
-                Hotline 1900 5454 07
+                Hotline {SITE_CONFIG.hotline}
               </a>
             </div>
           </div>

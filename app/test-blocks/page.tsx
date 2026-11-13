@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { headers } from "next/headers";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { BlocksRenderer } from "@/components/content/BlocksRenderer";
@@ -323,7 +325,14 @@ const signResult = await client.remoteSign({
   },
 ];
 
-export default function TestBlocksPage() {
+export default async function TestBlocksPage() {
+  await headers();
+  const isDev = process.env.NODE_ENV !== "production";
+  const isExplicitlyEnabled = process.env.NEXT_PUBLIC_ENABLE_TEST_PAGES === "1";
+
+  if (!isDev && !isExplicitlyEnabled) {
+    notFound();
+  }
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* 1. Preview Banner test */}

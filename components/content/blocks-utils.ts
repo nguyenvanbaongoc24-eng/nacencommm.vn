@@ -88,13 +88,16 @@ export function extractHeadings(content: BlocksContent | null | undefined): Head
 /** Chỉ cho phép giao thức an toàn; còn lại trả về null (hiển thị như chữ thường). */
 export function safeHref(url: unknown): string | null {
   if (typeof url !== "string") return null;
-  const trimmed = url.trim();
-  if (!trimmed) return null;
-  if (trimmed.startsWith("/") && !trimmed.startsWith("//")) return trimmed;
-  if (trimmed.startsWith("#")) return trimmed;
+  // Loại bỏ khoảng trắng và ký tự điều khiển nhúng để tránh bypass (vd: java\0script:)
+  const cleaned = url.replace(/[\u0000-\u001F\u007F-\u009F]/g, "").trim();
+  if (!cleaned) return null;
+  if (cleaned.startsWith("/") && !cleaned.startsWith("//")) return cleaned;
+  if (cleaned.startsWith("#")) return cleaned;
   try {
-    const parsed = new URL(trimmed);
-    if (["http:", "https:", "mailto:", "tel:"].includes(parsed.protocol)) return parsed.toString();
+    const parsed = new URL(cleaned);
+    if (["http:", "https:", "mailto:", "tel:"].includes(parsed.protocol)) {
+      return parsed.toString();
+    }
   } catch {
     return null;
   }

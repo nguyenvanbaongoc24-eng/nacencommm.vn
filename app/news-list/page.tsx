@@ -23,7 +23,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NewsListPage() {
+export default async function NewsListPage({
+  searchParams,
+}: {
+  searchParams?: Promise<{ empty?: string }>;
+}) {
+  const params = await searchParams;
+  const isSimulatedEmpty = params?.empty === "1";
+  const displayPosts = isSimulatedEmpty ? [] : postsData;
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -45,7 +53,7 @@ export default function NewsListPage() {
           </div>
 
           {/* Articles Grid / Empty State */}
-          {postsData.length === 0 ? (
+          {displayPosts.length === 0 ? (
             <div className="max-w-md mx-auto text-center rounded-2xl border border-dashed border-border bg-card p-10 space-y-4">
               <div className="mx-auto h-14 w-14 rounded-2xl bg-muted flex items-center justify-center text-muted-foreground">
                 <Inbox className="h-7 w-7" aria-hidden="true" />
@@ -67,7 +75,7 @@ export default function NewsListPage() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {postsData.map((post) => (
+              {displayPosts.map((post) => (
                 <article
                   key={post.id}
                   className="flex flex-col justify-between rounded-2xl bg-card p-6 border border-border hover:border-primary/40 hover:shadow-lg transition-all"
