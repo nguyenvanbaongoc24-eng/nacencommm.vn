@@ -114,10 +114,20 @@ C:\Users\LENOVO\.codex\worktrees\integration-baseline\NACENCOMM WEB 2026
 | ESLint config riêng trong `cms/` | Không có; CMS được kiểm bằng schema test + Strapi build. |
 | Root `npm ci` | Pass; audit báo 12 vulnerabilities (2 low, 10 moderate), không chạy `npm audit fix`. |
 | CMS `npm ci` | Pass; audit báo 38 vulnerabilities (2 low, 12 moderate, 24 high), không chạy `npm audit fix`. |
-| `gitleaks` | Không cài trên máy. |
+| `gitleaks` | Cài bằng Winget: `Gitleaks.Gitleaks` 8.30.1. |
 | Fallback secret scan | `git grep -l` và `git log -G` chỉ theo **tên** biến secret, không in giá trị. Current tree chỉ có template/config/docs hợp lệ; history chỉ trả các commit template/setup (`5271048`, `0100655`, `db2f013`, `9b43684`, `53c625a`). Không có `.env` thật trong lịch sử path scan, chỉ `.env.example`. |
 
 `cms/types/generated/` được Strapi ignore theo `cms/.gitignore`. Root build lần đầu sau merge content model fail vì worktree mới chưa có artifact type này; chạy CLI chính thức `strapi ts:generate-types --silent` tạo artifact local, sau đó root build pass. Không add generated types vào Git.
+
+### Gitleaks — quét lịch sử sau khi cài
+
+Ngày 2026-11-13, Gitleaks 8.30.1 quét union lịch sử của `main`,
+`integration/baseline`, `feat/codex-isolated-strapi`,
+`feat/codex-strapi-content-model` và `feat/codex-strapi-next-integration` bằng
+`gitleaks git --redact=100`. Kết quả: **42 commits scanned, 0 phát hiện**.
+File report JSON nằm ngoài repository tại
+`C:\Users\LENOVO\.codex\reports\nacencomm-gitleaks-20261113.json`; không ghi
+giá trị bí mật vào tài liệu hoặc Git.
 
 ## 5. Kiểm thử baseline
 
@@ -155,9 +165,14 @@ C:\Users\LENOVO\.codex\worktrees\ag-dynamic-content\NACENCOMM WEB 2026
 
 Không có conflict UI hoặc E2E, nên không cần dừng xử lý conflict. Nhánh rebase chỉ để chủ dự án/Antigravity xem xét riêng; baseline vẫn chỉ gồm hai merge CMS.
 
+Theo quyết định đã duyệt, **không merge** `integration/ag-dynamic-content` vào
+`integration/baseline`. Nhánh này được giữ làm dự phòng; chỉ khi Antigravity
+hoàn tất chuỗi `visual-v2` thì xem xét merge cả chuỗi trong một đợt.
+
 ## Trạng thái bàn giao
 
 - Không push, force-push, xóa branch hoặc deploy.
-- Không làm bước sửa `AGENTS.md` mở rộng hơn diff đã merge.
+- Bước cập nhật phạm vi `AGENTS.md` và Sprint Backend 03 chỉ được thực hiện sau
+  quét Gitleaks sạch nêu trên.
 - Không triển khai Content Studio, import pricing/documents, Lead API hay production integration.
 - CMS Development gốc vẫn đang dừng sau backup; không tự khởi động lại để tránh ghi database ngoài phạm vi test/build.
