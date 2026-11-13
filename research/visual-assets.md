@@ -13,18 +13,19 @@
 
 ## 1. Kiến Trúc Thị Giác Hero (Layered SaaS UI Showcase)
 
-Thay vì sử dụng ảnh raster tĩnh hoặc ảnh AI, khu vực **Hero** được dựng hoàn toàn bằng **React / Tailwind CSS / SVG xếp lớp (Layered Composition)** (`components/home/HeroProductShowcase.tsx`):
+Khu vực **Hero** dựng bằng **React / Tailwind CSS / SVG xếp lớp + Ảnh ứng dụng chính thức** (`components/home/HeroProductShowcase.tsx`):
 1. **Khung trình duyệt (Browser Window Mockup)**:
-   - Thanh điều hướng Chrome: Traffic light dots (đỏ, vàng, xanh), thanh địa chỉ bảo mật SSL `https://portal.ca2.vn/workbench`, huy hiệu môi trường `[MẪU MINH HỌA GIAO DIỆN KÝ SỐ]`.
-   - Danh sách văn bản chờ ký thời gian thực: `Hop_dong_dich_vu_CNTT_2026.pdf` (1.4 MB, CA2 Remote) và `Hoa_don_GTGT_0028491.xml` (Dấu thời gian TSA RFC 3161).
-   - Thanh trạng thái an ninh mật mã: Băm SHA-256, chuẩn X.509, tuân thủ Nghị định 130/2018/NĐ-CP.
+   - Thanh điều hướng: Traffic light dots, nhãn trung tính `Cổng ký số (minh họa)` (không dùng tên miền chưa xác nhận), huy hiệu `[Minh họa]`.
+   - Danh sách văn bản chờ ký: `Hop_dong_dich_vu_CNTT_2026.pdf` (1.4 MB, CA2 Remote Signing) và `Hoa_don_GTGT_0028491.xml` (Chữ ký số hợp lệ).
+   - Thanh trạng thái: Chứng thư số công cộng CA2 • Nghị định 130/2018/NĐ-CP.
 2. **Khung điện thoại di động (Smartphone Mockup)**:
-   - Xếp lớp đè góc phải dưới với độ nổi chiều sâu.
-   - Giao diện ứng dụng di động mô phỏng quy trình xác thực sinh trắc học Face ID / Vân tay và khóa bảo mật HSM Cloud.
-3. **Thẻ nổi tương tác (Floating Verified Cards)**:
-   - Thẻ kết quả "Ký số thành công" với dấu thời gian TSA RFC 3161 (`animate-floating-card-1`).
-   - Thẻ chứng thư số mẫu X.509 với số serial giả lập `00:00:00:00:00` và thuê bao `NGUYỄN VĂN MẪU` (`animate-floating-card-2`).
-   - Hiệu ứng trôi nhẹ (`<= 6px`, chu kỳ `6.5s - 8.5s`), tự động tắt hoàn toàn khi người dùng bật `prefers-reduced-motion`.
+   - Hiển thị **ảnh chụp màn hình ứng dụng CA2 Remote Signing chính thức** (`/images/official/ca2-remote-signing-screen.webp`) — đã ẩn ID cá nhân thành `ID: 000000 (Mẫu)`, đã che Dynamic Island.
+   - Responsive: 180px trên mobile, 195px trên desktop, object-cover object-top.
+3. **Thẻ nổi tương tác (Floating Cards — Chỉ nhãn đã xác thực)**:
+   - Thẻ 1: "Ký số thành công" với nhãn `ĐÃ KÝ` và dòng "Trạng thái văn bản (Minh họa)".
+   - Thẻ 2: Chứng thư số mẫu (Serial `00:00:00:00:00`, thuê bao `NGUYỄN VĂN MẪU`, nhãn `Minh họa`).
+   - Thẻ 3: "Xác thực ứng dụng" — `Đăng nhập Face ID • Mã PIN` (khớp ảnh app thật, đã xác thực).
+   - Hiệu ứng trôi nhẹ (≤ 6px, chu kỳ 6.5s - 8.5s), tự động tắt khi `prefers-reduced-motion`.
 
 ---
 
@@ -48,8 +49,28 @@ Tất cả các tài sản đều tuân thủ:
 
 ---
 
-## 3. Quản Lý Ảnh Thực Tế & Ảnh Giữ Chỗ (Official Asset Slots)
+## 3. Ảnh Chính Thức Đã Tích Hợp (Official Assets — Integrated)
 
-Đối với các vị trí yêu cầu ảnh người thật hoặc ảnh thiết bị thật:
-- Sử dụng component `<OfficialAssetSlot />` (`components/ui/OfficialAssetSlot.tsx`) với khung xám trung tính, viền nét đứt và nhãn rõ ràng: `[CẦN ẢNH CHÍNH THỨC]`.
-- Chi tiết thông số ảnh yêu cầu (kích thước, tỉ lệ, góc chụp, nền) được quy định thống nhất tại [asset-requests.md](file:///d:/NACENCOMM%20WEB%202026/research/asset-requests.md).
+Các ảnh thực tế đã được xử lý (che dữ liệu cá nhân, cắt gọn, xuất WebP) và tích hợp vào giao diện:
+
+| STT | Tên tài sản | Đường dẫn | Dung lượng | Vị trí áp dụng | Nguồn gốc & Xử lý |
+| :---: | :--- | :--- | :---: | :--- | :--- |
+| **O1** | **USB Token CA2 (1x)** | `public/images/official/ca2-usb-token.webp` | **8.4 KB** | `/product/chu-ky-so-usb-token` | Ảnh do chủ dự án cung cấp. Cắt gọn, nền studio, xuất WebP quality 85. |
+| **O2** | **USB Token CA2 (2x)** | `public/images/official/ca2-usb-token-2x.webp` | **16.0 KB** | `/product/chu-ky-so-usb-token` (HiDPI) | Bản 2x retina từ cùng ảnh gốc. |
+| **O3** | **Hộp sản phẩm Token** | `public/images/official/ca2-token-box-group.webp` | **62.6 KB** | `/product/chu-ky-so-usb-token` | 3 hộp + 3 token, ảnh chủ dự án cung cấp. |
+| **O4** | **App CA2 Remote Signing** | `public/images/official/ca2-remote-signing-screen.webp` | **17.3 KB** | Hero (`/`), `/product/chu-ky-so-tu-xa` | Ảnh chụp màn hình iPhone chính thức. Đã che: ID 597471 → `000000 (Mẫu)`, Dynamic Island. |
+| **O5** | **Chân dung B2B #1** | `public/images/official/customer-story-b2b-avatar-1.webp` | **11.8 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông, position attention. |
+| **O6** | **Chân dung B2B #2** | `public/images/official/customer-story-b2b-avatar-2.webp` | **13.8 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông. |
+| **O7** | **Chân dung B2B #3** | `public/images/official/customer-story-b2b-avatar-3.webp` | **14.9 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông, position attention. |
+
+## 4. Ảnh Chưa Có — Vẫn Giữ `<OfficialAssetSlot />` (Pending)
+
+Các vị trí sau vẫn hiển thị khung giữ chỗ, chờ phòng thương hiệu bàn giao:
+
+| Tên tài sản | Vị trí | Trạng thái |
+| :--- | :--- | :--- |
+| Máy chủ HSM Server | `/product/chu-ky-so-hsm-*`, Bảng so sánh trang chủ | Chờ ảnh chụp thiết bị tại datacenter |
+| Trụ sở Nacencomm | `/introduce` | Chờ ảnh chụp tòa nhà văn phòng |
+| Chứng chỉ ISO 27001 scan | `/introduce`, `/policy` | Chờ bản scan còn hiệu lực |
+
+Chi tiết thông số yêu cầu: [asset-requests.md](file:///d:/NACENCOMM%20WEB%202026/research/asset-requests.md).

@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -144,34 +145,86 @@ export default async function ProductDetailPage({
               {/* Product Feature Highlights & Hardware/App Asset Slot */}
               {Array.isArray(product.highlights) && product.highlights.length > 0 && (
                 <div className="lg:col-span-5 space-y-4">
-                  {/* Slot for official real product photo / app screenshot */}
-                  <OfficialAssetSlot
-                    title={
-                      product.slug === "chu-ky-so-usb-token"
-                        ? "Ảnh chụp thiết bị phần cứng USB Token CA2 thực tế"
-                        : product.slug === "chu-ky-so-tu-xa"
-                        ? "Ảnh chụp màn hình thực tế ứng dụng CA2 Remote Signing"
-                        : product.slug.includes("hsm")
-                        ? "Ảnh chụp thực tế máy chủ bảo mật phần cứng HSM Server"
-                        : `Ảnh chụp màn hình / giao diện thực tế ${product.name}`
-                    }
-                    category={
-                      product.slug === "chu-ky-so-usb-token" || product.slug.includes("hsm")
-                        ? "hardware"
-                        : "product"
-                    }
-                    aspectRatio="16/9"
-                    recommendedSize={
-                      product.slug === "chu-ky-so-usb-token" ? "1200 x 800 px" : "1080 x 2340 px"
-                    }
-                    description={
-                      product.slug === "chu-ky-so-usb-token"
-                        ? "Chụp sản phẩm thật thiết bị USB Token CA2 (vỏ đen, logo CA2), nền trong suốt hoặc trắng studio"
-                        : product.slug === "chu-ky-so-tu-xa"
-                        ? "Ảnh chụp giao diện ứng dụng ký số di động CA2 Remote Signing hoạt động trên iOS / Android"
-                        : "Ảnh chụp màn hình sản phẩm hoặc thiết bị phần cứng chính thức từ phòng thương hiệu Nacencomm"
-                    }
-                  />
+                  {/* Official Product Asset or Slot for Missing Assets (e.g. HSM) */}
+                  {product.slug === "chu-ky-so-usb-token" ? (
+                    <div className="rounded-2xl border border-border bg-white p-5 shadow-md space-y-4">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary-50 px-2.5 py-1 rounded-full border border-primary/20">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          <span>Thiết bị CA2 USB Token chính thức</span>
+                        </span>
+                        <span className="text-[11px] font-mono text-muted-foreground">
+                          Phần cứng CA2
+                        </span>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3 items-center bg-surface/60 rounded-xl p-4 border border-border/60">
+                        <div className="flex flex-col items-center justify-center">
+                          <Image
+                            src="/images/official/ca2-usb-token.webp"
+                            alt="Thiết bị phần cứng USB Token CA2 vỏ đen chính thức của Nacencomm"
+                            width={500}
+                            height={500}
+                            priority
+                            sizes="(max-width: 768px) 160px, 220px"
+                            className="h-36 sm:h-40 w-auto object-contain"
+                          />
+                        </div>
+                        <div className="flex flex-col items-center justify-center">
+                          <Image
+                            src="/images/official/ca2-token-box-group.webp"
+                            alt="Bộ hộp sản phẩm và thiết bị USB Token chữ ký số công cộng CA2"
+                            width={800}
+                            height={640}
+                            sizes="(max-width: 768px) 160px, 240px"
+                            className="h-36 sm:h-40 w-auto object-contain rounded-lg"
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  ) : product.slug === "chu-ky-so-tu-xa" ? (
+                    <div className="rounded-2xl border border-border bg-white p-5 shadow-md space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary bg-primary-50 px-2.5 py-1 rounded-full border border-primary/20">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          <span>Giao diện ứng dụng CA2 Remote Signing</span>
+                        </span>
+                        <span className="text-[11px] font-mono text-muted-foreground">
+                          Dữ liệu mẫu đã ẩn ID
+                        </span>
+                      </div>
+                      <div className="flex justify-center bg-surface/60 rounded-xl py-4 px-6 border border-border/60">
+                        <div className="w-[200px] sm:w-[220px] rounded-[28px] border-4 border-slate-800 bg-slate-900 p-1 shadow-xl">
+                          <div className="rounded-[22px] overflow-hidden bg-white border border-border/60 aspect-[400/680]">
+                            <Image
+                              src="/images/official/ca2-remote-signing-screen.webp"
+                              alt="Màn hình ứng dụng CA2 Remote Signing trên điện thoại: đăng nhập bằng mã PIN hoặc Face ID"
+                              width={400}
+                              height={867}
+                              priority
+                              sizes="(max-width: 768px) 200px, 220px"
+                              className="w-full h-full object-cover object-top"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <OfficialAssetSlot
+                      title={
+                        product.slug.includes("hsm")
+                          ? "Ảnh chụp thực tế máy chủ bảo mật phần cứng HSM Server"
+                          : `Ảnh chụp màn hình / giao diện thực tế ${product.name}`
+                      }
+                      category={product.slug.includes("hsm") ? "hardware" : "product"}
+                      aspectRatio="16/9"
+                      recommendedSize="1200 x 800 px"
+                      description={
+                        product.slug.includes("hsm")
+                          ? "Ảnh chụp thực tế thiết bị HSM tại trung tâm dữ liệu Nacencomm"
+                          : "Ảnh chụp màn hình sản phẩm chính thức từ phòng thương hiệu Nacencomm"
+                      }
+                    />
+                  )}
 
                   <div className="rounded-2xl border border-border bg-card p-6 shadow-md space-y-5">
                     <h2 className="text-base font-bold text-foreground pb-2 border-b border-border/80">

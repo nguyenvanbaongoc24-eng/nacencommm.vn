@@ -1,29 +1,28 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
   CheckCircle2,
   ShieldCheck,
   FileText,
   Receipt,
   Lock,
-  Fingerprint,
   Clock,
   Check,
   ArrowRight,
-  Smartphone,
 } from "lucide-react";
 
 /**
  * HeroProductShowcase — Layered SaaS Product Architecture
- * Built strictly with pure React/Tailwind CSS/SVG (No raster AI artifacts, no dark gradients).
- * 
+ * Built with React/Tailwind CSS/SVG + Official Sanitized App Screen.
+ *
  * Layers:
- * 1. Base Layer: Desktop Browser Workspace (Simulated Document Queue: "Chờ ký", "Đã ký")
- * 2. Mobile Layer: Smartphone Device (Real CA2 Remote Signing App Layout: PIN, Biometrics, Confirm)
- * 3. Floating Card 1: Ký số thành công (TSA RFC 3161 Timestamp, nhãn "ĐÃ KÝ")
- * 4. Floating Card 2: Thẻ chứng thư số mẫu X.509 (Serial, Thuê bao NGUYỄN VĂN MẪU, nhãn "Minh họa")
- * 5. Floating Card 3: Trạng thái bảo mật HSM & eKYC ("Đã xác thực")
+ * 1. Base Layer: Desktop Browser Workspace (Neutral label "Cổng ký số (minh họa)", Document Queue: "Chờ ký", "Đã ký")
+ * 2. Mobile Layer: Smartphone Device displaying sanitized official CA2 Remote Signing app screen
+ * 3. Floating Card 1: Thông báo ký số ("Ký số thành công", nhãn "ĐÃ KÝ")
+ * 4. Floating Card 2: Thẻ chứng thư số mẫu (Serial 00:00:00:00:00, Thuê bao NGUYỄN VĂN MẪU, nhãn "Minh họa")
+ * 5. Floating Card 3: Trạng thái xác thực trên ứng dụng ("Đăng nhập bằng Face ID • Mã PIN")
  */
 export function HeroProductShowcase() {
   return (
@@ -41,7 +40,7 @@ export function HeroProductShowcase() {
       {/* LAYER 1: BROWSER WORKSPACE WINDOW */}
       {/* ========================================================= */}
       <div className="relative rounded-2xl border border-border/90 bg-card shadow-2xl shadow-primary/10 overflow-hidden transition-all duration-300">
-        {/* Browser Top Navigation Bar (Traffic lights + SSL Bar) */}
+        {/* Browser Top Navigation Bar (Traffic lights + Neutral Title Bar) */}
         <div className="flex items-center justify-between border-b border-border bg-slate-50/90 px-3 sm:px-4 py-2.5 backdrop-blur-sm">
           {/* Traffic Light Controls */}
           <div className="flex items-center gap-1.5 shrink-0" aria-hidden="true">
@@ -50,11 +49,12 @@ export function HeroProductShowcase() {
             <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80 inline-block" />
           </div>
 
-          {/* Secure SSL Address Bar */}
-          <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-border/80 text-[11px] text-muted-foreground font-mono shadow-xs max-w-[190px] sm:max-w-xs truncate mx-2">
+          {/* Neutral Window Label (No unverified domain name) */}
+          <div className="flex items-center gap-1.5 px-3 py-1 rounded-md bg-white border border-border/80 text-[11px] text-muted-foreground shadow-xs max-w-[210px] sm:max-w-xs truncate mx-2">
             <Lock className="h-3 w-3 text-emerald-600 shrink-0" />
-            <span className="text-slate-400">https://</span>
-            <span className="text-slate-700 font-semibold truncate">portal.ca2.vn/workbench</span>
+            <span className="text-slate-700 font-semibold truncate">
+              Cổng ký số (minh họa)
+            </span>
           </div>
 
           {/* Environment Label Tag: Small "Minh họa" tag */}
@@ -65,7 +65,7 @@ export function HeroProductShowcase() {
         </div>
 
         {/* Workbench Inner Application Interface */}
-        <div className="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 bg-gradient-to-b from-white to-surface/50">
+        <div className="p-3.5 sm:p-5 space-y-3.5 sm:space-y-4 bg-gradient-to-b from-white to-surface/50 lg:pr-44">
           {/* Workspace Tabs & Time Status */}
           <div className="flex items-center justify-between border-b border-border/70 pb-3">
             <div className="flex items-center gap-3 sm:gap-4 text-xs font-semibold">
@@ -81,12 +81,12 @@ export function HeroProductShowcase() {
 
             <div className="text-[11px] font-medium text-muted-foreground flex items-center gap-1">
               <Clock className="h-3.5 w-3.5 text-primary" />
-              <span className="hidden sm:inline">Thời gian thực</span>
-              <span className="font-mono text-foreground font-bold">14:41</span>
+              <span className="hidden sm:inline">Trạng thái</span>
+              <span className="font-mono text-foreground font-bold">Sẵn sàng</span>
             </div>
           </div>
 
-          {/* Document Queue (Real Simulated Document Items) */}
+          {/* Document Queue (Simulated Document Items) */}
           <div className="space-y-2.5">
             {/* Document Row 1: High-Priority Document - "Chờ ký" */}
             <div className="rounded-xl border border-border bg-white p-2.5 sm:p-3 shadow-xs hover:border-primary/40 transition-colors flex items-center justify-between gap-3">
@@ -99,9 +99,9 @@ export function HeroProductShowcase() {
                     Hop_dong_dich_vu_CNTT_2026.pdf
                   </div>
                   <div className="text-[11px] text-muted-foreground truncate flex items-center gap-1.5">
-                    <span>Cty CP Công nghệ Á Châu</span>
+                    <span>Doanh nghiệp mẫu (Minh họa)</span>
                     <span className="hidden sm:inline">• 1.4 MB</span>
-                    <span className="hidden sm:inline font-mono text-primary font-medium">• CA2 Remote</span>
+                    <span className="hidden sm:inline font-mono text-primary font-medium">• CA2 Remote Signing</span>
                   </div>
                 </div>
               </div>
@@ -128,8 +128,8 @@ export function HeroProductShowcase() {
                     Hoa_don_GTGT_0028491.xml
                   </div>
                   <div className="text-[11px] text-muted-foreground truncate flex items-center gap-1.5">
-                    <span>Mã CQT cấp</span>
-                    <span>• TSA RFC 3161</span>
+                    <span>Chứng từ điện tử mẫu</span>
+                    <span>• Chữ ký số hợp lệ</span>
                   </div>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export function HeroProductShowcase() {
           <div className="rounded-lg bg-surface/80 border border-border/80 px-3 py-2 flex items-center justify-between text-[10px] sm:text-[11px] text-muted-foreground font-mono">
             <span className="flex items-center gap-1.5 truncate">
               <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 shrink-0" />
-              <span className="truncate">Băm SHA-256 • Tiêu chuẩn X.509 • NĐ 130/2018/NĐ-CP</span>
+              <span className="truncate">Chứng thư số công cộng CA2 • Nghị định 130/2018/NĐ-CP</span>
             </span>
             <span className="text-slate-400 shrink-0 pl-1">[Minh họa]</span>
           </div>
@@ -155,64 +155,32 @@ export function HeroProductShowcase() {
       </div>
 
       {/* ========================================================= */}
-      {/* LAYER 2: SMARTPHONE MOCKUP (CA2 Remote Signing App) */}
+      {/* LAYER 2: SMARTPHONE FRAME (Official Sanitized CA2 Remote Signing Screen) */}
       {/* ========================================================= */}
       <div
-        className="absolute -bottom-3 sm:-bottom-6 -right-1 sm:-right-4 w-[170px] sm:w-[210px] rounded-[24px] sm:rounded-[28px] border-4 border-slate-800 bg-slate-900 p-1 shadow-2xl ring-1 ring-white/20 z-20 transition-transform duration-300 hover:scale-102"
+        className="mt-4 sm:mt-0 sm:absolute sm:-bottom-6 sm:-right-3 w-[180px] sm:w-[195px] mx-auto sm:mx-0 rounded-[26px] border-4 border-slate-800 bg-slate-900 p-1 shadow-2xl ring-1 ring-white/20 z-20 transition-transform duration-300 hover:scale-102"
         data-visual="smartphone-mockup"
       >
-        {/* Dynamic Island / Speaker */}
-        <div className="h-2.5 sm:h-3 w-14 sm:w-16 bg-slate-800 mx-auto rounded-full mb-1 flex items-center justify-center">
-          <div className="h-1 sm:h-1.5 w-1 sm:w-1.5 rounded-full bg-slate-950/80 mr-1" />
-        </div>
-
-        {/* Screen Interface: Real CA2 Remote Signing Layout */}
-        <div className="rounded-[18px] sm:rounded-[22px] bg-background border border-border p-2 sm:p-2.5 space-y-1.5 sm:space-y-2 text-left">
-          {/* Header */}
-          <div className="flex items-center justify-between border-b border-border/60 pb-1">
-            <div className="flex items-center gap-1">
-              <Smartphone className="h-3 w-3 text-primary" />
-              <span className="font-mono text-[9px] font-bold text-primary">CA2 REMOTE</span>
-            </div>
-            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          </div>
-
-          {/* Verification Step */}
-          <div className="space-y-0.5">
-            <div className="text-[10px] font-bold text-foreground leading-tight">
-              Xác thực ký số từ xa
-            </div>
-            <div className="text-[8px] sm:text-[9px] text-muted-foreground truncate font-mono">
-              Hop_dong_2026.pdf
-            </div>
-          </div>
-
-          {/* Biometrics Check */}
-          <div className="rounded-md bg-primary-50/70 border border-primary/15 p-1.5 flex items-center gap-1.5">
-            <div className="h-5 w-5 rounded bg-primary text-white flex items-center justify-center shrink-0">
-              <Fingerprint className="h-3 w-3" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[8px] sm:text-[9px] font-bold text-primary-700 truncate">Sinh trắc học</div>
-              <div className="text-[7px] sm:text-[8px] text-muted-foreground truncate">Khóa HSM an toàn</div>
-            </div>
-          </div>
-
-          {/* Confirm Button */}
-          <div className="w-full bg-primary text-white text-[9px] sm:text-[10px] font-bold py-1 sm:py-1.5 rounded-md shadow-xs flex items-center justify-center gap-1 cursor-default">
-            <Check className="h-2.5 w-2.5" />
-            <span>Xác nhận ký</span>
-          </div>
+        <div className="relative rounded-[20px] overflow-hidden bg-white border border-border/60 aspect-[400/665]">
+          <Image
+            src="/images/official/ca2-remote-signing-screen.webp"
+            alt="Giao diện ứng dụng CA2 Remote Signing trên điện thoại: đăng nhập bằng mã PIN hoặc Face ID (tài khoản mẫu đã che dữ liệu cá nhân)"
+            width={400}
+            height={867}
+            priority
+            sizes="(max-width: 640px) 180px, 195px"
+            className="w-full h-full object-cover object-top"
+          />
         </div>
       </div>
 
       {/* ========================================================= */}
-      {/* LAYER 3: FLOATING CARDS (2-3 Cards) */}
+      {/* LAYER 3: FLOATING CARDS (Verified / Neutral Labels Only) */}
       {/* ========================================================= */}
-      
-      {/* Floating Card 1: Thông báo ký số (Kết quả: "Đã ký số thành công") - Top Left */}
+
+      {/* Floating Card 1: Thông báo ký số (Kết quả: "Ký số thành công") - Top Left */}
       <div
-        className="absolute -top-3 sm:-top-5 -left-1 sm:-left-5 rounded-xl border border-emerald-200/90 bg-white/95 backdrop-blur-md p-2 sm:p-2.5 shadow-xl shadow-emerald-500/10 flex items-center gap-2.5 z-20 animate-floating-card-1 max-w-[190px] sm:max-w-xs"
+        className="absolute -top-3 sm:-top-5 -left-1 sm:-left-5 rounded-xl border border-emerald-200/90 bg-white/95 backdrop-blur-md p-2 sm:p-2.5 shadow-xl shadow-emerald-500/10 flex items-center gap-2.5 z-20 animate-floating-card-1 max-w-[200px] sm:max-w-xs"
         role="status"
         aria-label="Thông báo kết quả ký số"
       >
@@ -224,15 +192,15 @@ export function HeroProductShowcase() {
             <span>Ký số thành công</span>
             <span className="text-[8px] font-mono text-emerald-700 bg-emerald-50 px-1 rounded font-semibold">ĐÃ KÝ</span>
           </div>
-          <div className="text-[9px] sm:text-[10px] text-muted-foreground truncate font-mono">
-            Dấu thời gian TSA RFC 3161
+          <div className="text-[9px] sm:text-[10px] text-muted-foreground truncate">
+            Trạng thái văn bản (Minh họa)
           </div>
         </div>
       </div>
 
       {/* Floating Card 2: Thẻ chứng thư số mẫu - Bottom Left */}
       <div
-        className="absolute -bottom-2 sm:-bottom-4 left-1 sm:left-4 rounded-xl border border-blue-200/90 bg-white/95 backdrop-blur-md p-2 sm:p-2.5 shadow-xl shadow-primary/10 flex items-start gap-2 z-20 animate-floating-card-2 max-w-[185px] sm:max-w-[215px]"
+        className="hidden sm:flex absolute -bottom-4 left-4 rounded-xl border border-blue-200/90 bg-white/95 backdrop-blur-md p-2.5 shadow-xl shadow-primary/10 items-start gap-2 z-20 animate-floating-card-2 max-w-[220px]"
         role="region"
         aria-label="Thông tin chứng thư số minh họa"
       >
@@ -253,22 +221,22 @@ export function HeroProductShowcase() {
         </div>
       </div>
 
-      {/* Floating Card 3: Trạng thái xác thực bảo mật eKYC / HSM - Top Right (Visible on >= sm) */}
+      {/* Floating Card 3: Phương thức đăng nhập khớp ảnh ứng dụng thật - Top Right */}
       <div
-        className="hidden sm:flex absolute -top-4 right-6 rounded-xl border border-primary/20 bg-white/95 backdrop-blur-md p-2 shadow-lg shadow-primary/5 items-center gap-2 z-10 max-w-[190px]"
+        className="hidden sm:flex absolute -top-4 right-6 rounded-xl border border-primary/20 bg-white/95 backdrop-blur-md p-2 shadow-lg shadow-primary/5 items-center gap-2 z-10 max-w-[210px]"
         role="status"
-        aria-label="Trạng thái xác thực bảo mật"
+        aria-label="Phương thức xác thực trên ứng dụng"
       >
         <div className="h-6 w-6 rounded-md bg-primary-50 text-primary flex items-center justify-center shrink-0">
           <ShieldCheck className="h-3.5 w-3.5" />
         </div>
         <div className="min-w-0 text-left">
           <div className="text-[10px] font-bold text-foreground flex items-center gap-1">
-            <span>Đã xác thực</span>
+            <span>Xác thực ứng dụng</span>
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
           </div>
           <div className="text-[8px] text-muted-foreground truncate font-mono">
-            Khóa HSM • eKYC CCCD
+            Đăng nhập Face ID • Mã PIN
           </div>
         </div>
       </div>
