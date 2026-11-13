@@ -1,10 +1,14 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { draftMode } from "next/headers";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, ChevronRight, ArrowLeft, Tag, AlertTriangle } from "lucide-react";
-import { getPostBySlug, getPostList } from "@/lib/content";
+import { getPostBySlug, getPostList, isStrapiContentSource } from "@/lib/content";
+
+export const instant = false;
 
 export async function generateStaticParams() {
   const posts = await getPostList();
@@ -17,7 +21,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const isStrapi = isStrapiContentSource();
+  if (isStrapi) await connection();
+  const preview = isStrapi ? await draftMode() : { isEnabled: false };
+  const post = await getPostBySlug(slug, { status: preview.isEnabled ? "draft" : "published" });
   if (!post) return { title: "Không tìm thấy bài viết" };
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
@@ -43,6 +50,7 @@ export async function generateMetadata({
         },
       ],
     },
+    robots: preview.isEnabled ? { index: false, follow: false } : undefined,
   };
 }
 
@@ -52,7 +60,10 @@ export default async function NewsDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await getPostBySlug(slug);
+  const isStrapi = isStrapiContentSource();
+  if (isStrapi) await connection();
+  const preview = isStrapi ? await draftMode() : { isEnabled: false };
+  const post = await getPostBySlug(slug, { status: preview.isEnabled ? "draft" : "published" });
   if (!post) notFound();
 
   return (

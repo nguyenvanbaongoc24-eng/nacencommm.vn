@@ -1,0 +1,14 @@
+{
+  "kind": "collectionType", "collectionName": "documents",
+  "info": { "singularName": "document", "pluralName": "documents", "displayName": "Document", "description": "Approved downloadable document" },
+  "options": { "draftAndPublish": true }, "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "type": { "type": "enumeration", "enum": ["guide", "form", "policy", "technical", "other"], "required": true },
+    "version": { "type": "string", "required": true }, "effectiveDate": { "type": "date", "required": true },
+    "checksumSha256": { "type": "string", "required": true, "minLength": 64, "maxLength": 64 },
+    "file": { "type": "media", "multiple": false, "required": true, "allowedTypes": ["files"] },
+    "documentStatus": { "type": "enumeration", "enum": ["Draft", "Approved", "Expired"], "default": "Draft", "required": true },
+    "owner": { "type": "string", "required": true }, "approver": { "type": "string", "required": true }
+  }
+}

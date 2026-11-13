@@ -1,0 +1,11 @@
+{
+  "collectionName": "components_content_ctas",
+  "info": { "displayName": "Call to action", "description": "[MẪU] Homepage call to action" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "description": { "type": "text" },
+    "label": { "type": "string", "required": true },
+    "url": { "type": "string", "required": true }
+  }
+}

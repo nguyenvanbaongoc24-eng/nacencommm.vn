@@ -2,7 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
 
-const allowedScopes = new Set(["products", "posts", "certificates"]);
+const allowedScopes = new Set(["products", "posts", "certificates", "homepage"]);
 
 function hasValidSecret(provided: string | null, expected: string): boolean {
   if (!provided) return false;
@@ -34,9 +34,11 @@ export async function POST(request: NextRequest) {
     revalidateTag("strapi:posts", "max");
     revalidatePath("/news/[slug]", "page");
     revalidatePath("/news-list");
-  } else {
+  } else if (scope === "certificates") {
     revalidateTag("strapi:certificates", "max");
     revalidatePath("/introduce");
+  } else {
+    revalidatePath("/");
   }
   revalidatePath("/sitemap.xml");
 

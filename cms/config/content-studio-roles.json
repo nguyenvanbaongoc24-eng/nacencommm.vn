@@ -1,0 +1,5 @@
+{
+  "Admin": ["create", "read", "update", "publish", "delete", "configure"],
+  "Editor": ["create", "read", "update", "publish"],
+  "Creator": ["create", "read", "update-own-draft"]
+}

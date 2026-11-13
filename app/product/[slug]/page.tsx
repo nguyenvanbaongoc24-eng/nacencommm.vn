@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
+import { draftMode } from "next/headers";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
@@ -25,8 +26,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  if (isStrapiContentSource()) await connection();
-  const product = await getProductBySlug(slug);
+  const isStrapi = isStrapiContentSource();
+  if (isStrapi) await connection();
+  const preview = isStrapi ? await draftMode() : { isEnabled: false };
+  const product = await getProductBySlug(slug, { status: preview.isEnabled ? "draft" : "published" });
 
   if (!product) {
     return {
@@ -59,6 +62,7 @@ export async function generateMetadata({
         },
       ],
     },
+    robots: preview.isEnabled ? { index: false, follow: false } : undefined,
   };
 }
 
@@ -68,8 +72,10 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  if (isStrapiContentSource()) await connection();
-  const product = await getProductBySlug(slug);
+  const isStrapi = isStrapiContentSource();
+  if (isStrapi) await connection();
+  const preview = isStrapi ? await draftMode() : { isEnabled: false };
+  const product = await getProductBySlug(slug, { status: preview.isEnabled ? "draft" : "published" });
 
   if (!product) {
     notFound();

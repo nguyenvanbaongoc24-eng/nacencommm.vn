@@ -1,0 +1,9 @@
+{
+  "collectionName": "components_content_rich_texts",
+  "info": { "displayName": "Rich text section", "description": "[MẪU] Editorial homepage section" },
+  "options": {},
+  "attributes": {
+    "title": { "type": "string" },
+    "body": { "type": "blocks", "required": true }
+  }
+}
