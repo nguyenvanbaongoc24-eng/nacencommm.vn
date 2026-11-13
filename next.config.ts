@@ -1,9 +1,21 @@
 import type { NextConfig } from "next";
 
+const strapiUrl = new URL(process.env.STRAPI_URL || "http://127.0.0.1:1337");
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: strapiUrl.protocol.replace(":", "") as "http" | "https",
+        hostname: strapiUrl.hostname,
+        port: strapiUrl.port,
+        pathname: "/uploads/**",
+      },
+    ],
+  },
   async headers() {
     return [
       {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, Newspaper } from "lucide-react";
-import postsData from "@/data/mock/posts.json";
+import { getPostList } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Tin tức, Kiến thức & Quy định Chữ ký số | Nacencomm",
@@ -23,7 +23,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function NewsListPage() {
+export default async function NewsListPage() {
+  const posts = await getPostList();
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -46,7 +47,7 @@ export default function NewsListPage() {
 
           {/* Articles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {postsData.map((post) => (
+            {posts.map((post) => (
               <article
                 key={post.id}
                 className="flex flex-col justify-between rounded-2xl bg-card p-6 border border-border hover:border-primary/40 hover:shadow-lg transition-all"

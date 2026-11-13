@@ -1,9 +1,10 @@
 import type { MetadataRoute } from "next";
-import productsData from "@/data/mock/products.json";
+import { connection } from "next/server";
 import solutionsData from "@/data/mock/solutions.json";
-import postsData from "@/data/mock/posts.json";
+import { getPostList, getProducts, isStrapiContentSource } from "@/lib/content";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  if (isStrapiContentSource()) await connection();
   const baseUrl = "https://nacencomm.vn";
   const now = new Date();
 
@@ -54,7 +55,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
 
   // Dynamic Product routes
-  const productRoutes: MetadataRoute.Sitemap = productsData.map((prod) => ({
+  const products = await getProducts();
+  const productRoutes: MetadataRoute.Sitemap = products.map((prod) => ({
     url: `${baseUrl}/product/${prod.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
@@ -70,7 +72,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }));
 
   // Dynamic Post/News routes
-  const postRoutes: MetadataRoute.Sitemap = postsData.map((post) => ({
+  const posts = await getPostList();
+  const postRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
     url: `${baseUrl}/news/${post.slug}`,
     lastModified: now,
     changeFrequency: "monthly",

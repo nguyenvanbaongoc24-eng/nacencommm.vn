@@ -27,5 +27,10 @@ assert.equal(schemas.product.attributes.seo.component, 'shared.seo');
 assert.equal(schemas.post.attributes.thumbnail.type, 'media');
 assert.equal(schemas.certificate.attributes.document.type, 'media');
 assert.equal(schemas.certificate.attributes.verificationStatus.default, 'pending_verification');
+assert.deepEqual(schemas.pricingPlan.attributes.approvalStatus.enum, ['Draft', 'Approved']);
+assert.equal(schemas.pricingPlan.attributes.approvalStatus.default, 'Draft');
+assert.equal(schemas.pricingPlan.attributes.effectiveFrom.required, true);
+assert.equal(schemas.pricingPlan.attributes.publicVisible.default, false);
+assert.equal(schemas.pricingPlan.attributes.vatIncluded.default, false);
 
 console.log('Schema contract PASS: Product, PricingPlan, Certificate and Post.');

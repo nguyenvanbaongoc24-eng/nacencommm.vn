@@ -4,12 +4,10 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, ChevronRight, ArrowLeft, Tag, AlertTriangle } from "lucide-react";
-import postsData from "@/data/mock/posts.json";
-import { Post } from "@/types/content";
-
-const posts: Post[] = postsData as Post[];
+import { getPostBySlug, getPostList } from "@/lib/content";
 
 export async function generateStaticParams() {
+  const posts = await getPostList();
   return posts.map((p) => ({ slug: p.slug }));
 }
 
@@ -19,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = await getPostBySlug(slug);
   if (!post) return { title: "Không tìm thấy bài viết" };
 
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
@@ -54,7 +52,7 @@ export default async function NewsDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = posts.find((p) => p.slug === slug);
+  const post = await getPostBySlug(slug);
   if (!post) notFound();
 
   return (

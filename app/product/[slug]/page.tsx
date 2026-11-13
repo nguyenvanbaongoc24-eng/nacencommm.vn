@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
@@ -6,16 +7,15 @@ import { Footer } from "@/components/layout/Footer";
 import { PricingTable } from "@/components/product/PricingTable";
 import { buttonVariants } from "@/components/ui/button";
 import { ShieldCheck, CheckCircle2, ChevronRight, ArrowRight, HelpCircle } from "lucide-react";
-import productsData from "@/data/mock/products.json";
-import { Product } from "@/types/content";
+import { getProductBySlug, getProductStaticParams, isStrapiContentSource } from "@/lib/content";
 
-const products: Product[] = productsData as Product[];
+// Strapi pricing validity is checked at request time; Next 16 Cache Components
+// requires explicit blocking for this server-only dynamic boundary.
+export const instant = false;
 
 // Generate Static Params for SSG / SEO
 export async function generateStaticParams() {
-  return products.map((p) => ({
-    slug: p.slug,
-  }));
+  return getProductStaticParams();
 }
 
 // Generate Dynamic Metadata with canonical, og, title, description
@@ -25,7 +25,8 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  if (isStrapiContentSource()) await connection();
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     return {
@@ -67,7 +68,8 @@ export default async function ProductDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = products.find((p) => p.slug === slug);
+  if (isStrapiContentSource()) await connection();
+  const product = await getProductBySlug(slug);
 
   if (!product) {
     notFound();

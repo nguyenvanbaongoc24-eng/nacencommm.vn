@@ -16,6 +16,16 @@
     "durationMonths": { "type": "integer", "required": true, "min": 1 },
     "priceVnd": { "type": "decimal" },
     "priceDisplay": { "type": "string", "required": true },
+    "approvalStatus": {
+      "type": "enumeration",
+      "enum": ["Draft", "Approved"],
+      "default": "Draft",
+      "required": true
+    },
+    "effectiveFrom": { "type": "date", "required": true },
+    "effectiveTo": { "type": "date" },
+    "publicVisible": { "type": "boolean", "default": false, "required": true },
+    "vatIncluded": { "type": "boolean", "default": false, "required": true },
     "discountPercent": { "type": "integer", "min": 0, "max": 100 },
     "isPopular": { "type": "boolean", "default": false },
     "features": { "type": "json", "required": true },
