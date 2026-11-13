@@ -57,11 +57,10 @@ export function ProductFaqAccordion({
         </div>
 
         {/* Accessible Accordion list */}
-        <div className="space-y-3" role="list">
+        <div className="space-y-3">
           {faq.map((item, index) => (
             <details
               key={index}
-              role="listitem"
               className="group rounded-xl border border-border bg-card p-5 shadow-xs transition-colors open:border-primary/40 open:shadow-sm"
             >
               <summary

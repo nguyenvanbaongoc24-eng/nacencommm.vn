@@ -1,0 +1,53 @@
+{
+  "timestamp": "2026-11-13T09:04:04.099Z",
+  "results": [
+    {
+      "page": "home",
+      "route": "/",
+      "perf": 95,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    },
+    {
+      "page": "product",
+      "route": "/product/chu-ky-so-tu-xa",
+      "perf": 93,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    },
+    {
+      "page": "quote",
+      "route": "/quote",
+      "perf": 99,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    },
+    {
+      "page": "support",
+      "route": "/support",
+      "perf": 98,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    },
+    {
+      "page": "solution",
+      "route": "/solution",
+      "perf": 98,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    },
+    {
+      "page": "chon-giai-phap",
+      "route": "/chon-giai-phap",
+      "perf": 99,
+      "a11y": 100,
+      "bp": 81,
+      "cls": 0
+    }
+  ]
+}

@@ -49,7 +49,7 @@ export function ContactDock() {
           href={SITE_CONFIG.zaloUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0068FF] shadow-lg ring-1 ring-border/80 hover:bg-[#0068FF] hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#0068FF]"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-card text-primary shadow-lg ring-1 ring-border/80 hover:bg-primary hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary"
           aria-label="Chat tư vấn qua Zalo"
         >
           <span className="font-bold text-sm">Z</span>
@@ -90,7 +90,7 @@ export function ContactDock() {
             href={SITE_CONFIG.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-[#0068FF]/10 text-[#0068FF] text-xs font-semibold border border-[#0068FF]/20"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-primary text-xs font-bold border border-primary/30"
             aria-label="Chat Zalo"
           >
             <span className="font-bold text-xs">Zalo</span>

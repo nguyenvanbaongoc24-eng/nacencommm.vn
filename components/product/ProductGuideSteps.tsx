@@ -62,7 +62,7 @@ export function ProductGuideSteps({ productName }: ProductGuideStepsProps) {
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">
-                    <span className="text-2xl font-black text-primary/30">
+                    <span className="text-2xl font-black text-primary/80" aria-label={`Bước ${item.step}`}>
                       {item.step}
                     </span>
                     <div className="h-10 w-10 rounded-xl bg-primary-50 border border-primary-100 flex items-center justify-center text-primary">
