@@ -1,0 +1,42 @@
+# Báo cáo sửa workflow image CMS
+
+Ngày 2026-11-13. Phạm vi: workflow CI/CD của CMS development/staging. Không
+triển khai Strapi, không thay đổi DNS, Render hay production.
+
+## Sự cố ban đầu
+
+Run GitHub Actions `43409291200` cho commit `938d263` có trạng thái
+`completed / failure`, với `jobs: []`. Lệnh `gh run view 43409291200 --json ...`
+trả về nguyên văn phần liên quan:
+
+```json
+{"conclusion":"failure","databaseId":43409291200,"jobs":[],"status":"completed","workflowName":".github/workflows/cms-image.yml"}
+```
+
+`gh api .../check-runs` không có annotation của workflow; endpoint log của run
+trả HTTP `404`. Vì GitHub từ chối workflow trước khi tạo job, không có raw job
+log nào để trích thêm. `actionlint` 1.17.0 tái hiện nguyên văn lỗi cấu hình:
+
+```text
+.github/workflows/cms-image.yml:50:13: context "secrets" is not allowed here. available contexts are "github", "inputs", "needs", "vars". see https://docs.github.com/en/actions/learn-github-actions/contexts#context-availability for more details [expression]
+50 |     if: ${{ secrets.RENDER_DEPLOY_HOOK_URL != '' }}
+   |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+## Kiểm tra dịch vụ GitHub
+
+- Repository là private; owner là GitHub User.
+- Actions đang bật: `enabled: true`, `allowed_actions: all`.
+- Quyền workflow mặc định là `read`; workflow yêu cầu riêng `contents: read` và
+  `packages: write`.
+- Giữ log/artifact: 90 ngày.
+- Endpoint Actions billing của user trả HTTP `404` cho token Git hiện có. Không
+  có bằng chứng API về thông báo thanh toán/hạn mức, và cũng không khẳng định
+  quota còn lại.
+
+## Sửa đổi
+
+Workflow đã bỏ `secrets` khỏi `job.if`. Job Render luôn chạy sau image job và
+chỉ kiểm URL trong shell qua biến môi trường; nếu secret chưa đặt, nó in thông
+báo skip và thành công. Token/URL không được echo. Image GHCR dùng tên lowercase,
+tag SHA bất biến và tag theo nhánh (`baseline` hoặc `main`).
