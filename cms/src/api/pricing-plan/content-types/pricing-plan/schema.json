@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pricing_plans",
+  "info": {
+    "singularName": "pricing-plan",
+    "pluralName": "pricing-plans",
+    "displayName": "Pricing Plan",
+    "description": "A purchasable or quote-only product plan"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "durationMonths": { "type": "integer", "required": true, "min": 1 },
+    "priceVnd": { "type": "decimal" },
+    "priceDisplay": { "type": "string", "required": true },
+    "discountPercent": { "type": "integer", "min": 0, "max": 100 },
+    "isPopular": { "type": "boolean", "default": false },
+    "features": { "type": "json", "required": true },
+    "includedTokens": { "type": "string" },
+    "product": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product.product",
+      "inversedBy": "pricingPlans",
+      "required": true
+    }
+  }
+}

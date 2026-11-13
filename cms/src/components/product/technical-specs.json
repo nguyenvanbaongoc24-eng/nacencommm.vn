@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_product_technical_specs",
+  "info": {
+    "displayName": "Technical specifications",
+    "description": "Technical product details mapped to the current frontend contract"
+  },
+  "options": {},
+  "attributes": {
+    "encryption": {
+      "type": "string"
+    },
+    "supportedDevices": {
+      "type": "json"
+    },
+    "compliance": {
+      "type": "json"
+    },
+    "hardwareSecurity": {
+      "type": "string"
+    }
+  }
+}

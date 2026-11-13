@@ -1,0 +1,52 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product",
+    "description": "Public product catalogue entry"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "shortName": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "tagline": { "type": "string", "required": true },
+    "description": { "type": "text", "required": true },
+    "category": {
+      "type": "enumeration",
+      "enum": ["digital-signature", "electronic-invoice", "security-solution"],
+      "required": true
+    },
+    "badge": { "type": "string" },
+    "targetAudience": { "type": "json" },
+    "highlights": { "type": "json" },
+    "technicalSpecs": { "type": "component", "component": "product.technical-specs", "repeatable": false },
+    "faq": { "type": "component", "component": "product.faq-item", "repeatable": true },
+    "relatedSolutionSlugs": { "type": "json" },
+    "coverImage": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
+    "seo": { "type": "component", "component": "shared.seo", "repeatable": false },
+    "pricingPlans": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::pricing-plan.pricing-plan",
+      "mappedBy": "product"
+    },
+    "certificates": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::certificate.certificate",
+      "inversedBy": "products"
+    },
+    "posts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::post.post",
+      "mappedBy": "relatedProduct"
+    }
+  }
+}

@@ -10,10 +10,20 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Quy tắc cho agent — nacencomm.vn (redesign)
 
-## Phạm vi
-- **Chỉ sửa lớp giao diện**: `app/**` (page, layout, metadata), `components/**`, `lib/utils.ts`, `app/globals.css`, `public/**`, `data/mock/**`, tài liệu (`DESIGN.md`, `research/**`).
-- **Không làm** (dành cho Codex/backend sau): kết nối Strapi/CMS, API server, route handler xử lý dữ liệu, phân quyền/đăng nhập, xử lý form phía server, Server Actions ghi dữ liệu.
-- Dữ liệu hiển thị lấy từ `data/mock/*.json`. Giữ cấu trúc JSON ổn định để sau này thay bằng CMS.
+## Phạm vi và phân công
+
+### Antigravity
+- Phụ trách UI, UX, responsive, component và style trong `app/**`, `components/**`, `lib/utils.ts`, `app/globals.css`, `public/**` và `data/mock/**`.
+- Không sửa backend, database, authentication hoặc API server nếu không được giao trong task cụ thể.
+
+### Codex
+- Phụ trách Strapi development/staging, data model, data fetching server-side, validation server-side, testing và SEO kỹ thuật khi chủ dự án phê duyệt task cụ thể.
+- Không tự thay đổi giao diện đã được duyệt, `DESIGN.md`, hoặc ghi đè thay đổi của Antigravity.
+- Cấm dùng credential, database, token, migration hoặc endpoint ghi của production; không deploy, DNS/hosting hoặc push nếu chưa được yêu cầu.
+
+### Quy tắc chung
+- Dữ liệu hiển thị giữ `data/mock/*.json` làm contract/fallback trong development cho đến khi integration được phê duyệt.
+- Không triển khai route handler, Server Action hoặc form server-side nếu task chưa nêu rõ.
 
 ## Bảo mật
 - **Không bao giờ commit `.env`, `.env.local`, `.env.*`** (trừ `.env.example` chỉ chứa khóa rỗng/giá trị mẫu).
