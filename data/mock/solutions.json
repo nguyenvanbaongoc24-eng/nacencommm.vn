@@ -2,37 +2,79 @@
   {
     "id": "sol-sme",
     "slug": "doanh-nghiep-sme",
-    "title": "Giải pháp Số cho Doanh nghiệp SME",
+    "title": "Giải pháp Khởi tạo Doanh nghiệp & Vận hành SME",
     "subtitle": "Trọn bộ công cụ pháp lý số khởi tạo và vận hành doanh nghiệp an toàn",
-    "summary": "Bộ giải pháp kết hợp Chữ ký số USB Token/Remote Signing cùng Hóa đơn điện tử giúp doanh nghiệp vừa và nhỏ hoàn thành 100% nghĩa vụ thuế và ký duyệt giao dịch không giấy tờ.",
+    "summary": "Bộ giải pháp kết hợp Chữ ký số USB Token hoặc Remote Signing cùng Hóa đơn điện tử giúp doanh nghiệp vừa và nhỏ hoàn thành 100% nghĩa vụ thuế và ký duyệt giao dịch không giấy tờ.",
     "icon": "building-2",
+    "targetAudiences": ["doanh-nghiep-sme", "ke-toan"],
     "challenges": [
-      "Tốn kém chi phí in ấn, lưu chuyển hợp đồng giấy",
+      "Tốn kém chi phí in ấn, chuyển phát nhanh hợp đồng giấy tờ",
       "Kế toán thường xuyên bị chậm thời hạn nộp tờ khai thuế",
       "Lãnh đạo đi công tác không thể ký duyệt văn bản gấp"
     ],
     "solutionBenefits": [
-      "Tiết kiệm đến 80% chi phí hành chính và chuyển phát nhanh",
-      "Ký số từ xa ngay trên điện thoại khi đi công tác",
-      "Tương thích hoàn toàn các cổng thuế điện tử và bảo hiểm xã hội"
+      "Tối ưu chi phí hành chính và thời gian lưu chuyển văn bản",
+      "Ký số từ xa ngay trên thiết bị di động khi đi công tác",
+      "Tương thích hoàn toàn các cổng thuế điện tử, hải quan và bảo hiểm xã hội"
     ],
-    "recommendedProductSlugs": ["chu-ky-so-tu-xa", "chu-ky-so-usb-token", "hoa-don-dien-tu"]
+    "recommendedProductSlugs": ["chu-ky-so-usb-token", "chu-ky-so-tu-xa", "hoa-don-dien-tu"]
+  },
+  {
+    "id": "sol-ke-toan",
+    "slug": "ke-toan-tai-chinh",
+    "title": "Giải pháp Ký số cho Bộ phận Kế toán & Tài chính",
+    "subtitle": "Khai thuế điện tử, nộp BHXH và phát hành hóa đơn an toàn, đúng hạn",
+    "summary": "Tối ưu hóa quy trình làm việc của kế toán viên với USB Token CA2 bền bỉ, tích hợp trực tiếp phần mềm kế toán và phần mềm phát hành hóa đơn điện tử.",
+    "icon": "calculator",
+    "targetAudiences": ["ke-toan"],
+    "challenges": [
+      "Áp lực nộp tờ khai thuế và báo cáo tài chính vào cao điểm cuối quý",
+      "Nguy cơ gián đoạn do hỏng hóc token hoặc lỗi driver trên máy tính kế toán",
+      "Phức tạp khi chuyển giao quyền ký giữa kế toán trưởng và giám đốc"
+    ],
+    "solutionBenefits": [
+      "Cắm là nhận (Plug & Play) với driver CA2 Token Manager tự động nhận diện",
+      "Phát hành hóa đơn điện tử hàng loạt với chữ ký số doanh nghiệp",
+      "Hỗ trợ kỹ thuật 24/7 trực tiếp qua tổng đài 1900 54 54 07 và UltraViewer"
+    ],
+    "recommendedProductSlugs": ["chu-ky-so-usb-token", "hoa-don-dien-tu"]
+  },
+  {
+    "id": "sol-lanh-dao",
+    "slug": "ban-lanh-dao",
+    "title": "Giải pháp Ký số Cơ động cho Ban Lãnh đạo & Điều hành",
+    "subtitle": "Ký duyệt văn bản mọi lúc mọi nơi trên điện thoại với bảo mật sinh trắc học",
+    "summary": "Giải phóng người điều hành khỏi phụ thuộc vào máy tính bàn và USB cứng. Ứng dụng CA2 Remote Signing cho phép phê duyệt hợp đồng, lệnh thanh toán ngân hàng ngay trên thiết bị di động với chuẩn xác thực SCAL2.",
+    "icon": "shield-check",
+    "targetAudiences": ["lanh-dao"],
+    "challenges": [
+      "Thường xuyên đi công tác, không mang theo máy tính cài sẵn token cứng",
+      "Rủi ro thất lạc, mất cắp thiết bị USB Token chứa khóa bí mật",
+      "Cần phê duyệt khẩn cấp các hợp đồng kinh tế và tờ trình nội bộ"
+    ],
+    "solutionBenefits": [
+      "Ký số đám mây không cần thiết bị phần cứng rời cắm vào máy tính",
+      "Xác thực an toàn hai yếu tố qua sinh trắc học Face ID / Vân tay",
+      "Nhật ký ký số minh bạch, lưu vết lịch sử giao dịch rõ ràng"
+    ],
+    "recommendedProductSlugs": ["chu-ky-so-tu-xa", "hop-dong-dien-tu"]
   },
   {
     "id": "sol-enterprise",
     "slug": "tap-doan-tai-chinh",
-    "title": "Giải pháp cho Ngân hàng & Tổ chức Tài chính",
-    "subtitle": "Ký số tập trung khối lượng lớn đạt tiêu chuẩn an ninh phần cứng FIPS 140-2 Level 3",
-    "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử hàng triệu lượt mỗi ngày.",
+    "title": "Giải pháp Ký số Tự động Hàng loạt cho Hệ thống Lớn",
+    "subtitle": "Hạ tầng HSM ký số tập trung khối lượng lớn đạt chuẩn an ninh phần cứng FIPS 140-2",
+    "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử tự động với lưu lượng cao.",
     "icon": "landmark",
+    "targetAudiences": ["he-thong-lon"],
     "challenges": [
-      "Khối lượng giao dịch ký duyệt cực lớn cần xử lý tự động trong giây lát",
-      "Yêu cầu nghiêm ngặt của Ngân hàng Nhà nước về an toàn bảo mật mật mã",
-      "Nguy cơ bị khiếu nại về thời điểm xác lập giao dịch"
+      "Khối lượng giao dịch ký duyệt lớn cần xử lý tự động trong tích tắc",
+      "Yêu cầu khắt khe của ngành tài chính - ngân hàng về an toàn mật mã",
+      "Nguy cơ bị khiếu nại về thời điểm xác lập giao dịch điện tử"
     ],
     "solutionBenefits": [
-      "Tốc độ ký hàng nghìn chứng từ/giây qua API chuẩn RESTful",
-      "Bảo mật phần cứng đạt chuẩn quốc tế FIPS và eIDAS",
+      "Tốc độ ký hàng nghìn chứng từ/giây qua kết nối API chuẩn",
+      "Bảo mật phần cứng chuyên dụng HSM cô lập khóa bí mật tuyệt đối",
       "Dấu thời gian TSA chuẩn RFC 3161 chống chối bỏ thời điểm giao dịch"
     ],
     "recommendedProductSlugs": ["chu-ky-so-hsm-1", "dich-vu-dau-thoi-gian"]

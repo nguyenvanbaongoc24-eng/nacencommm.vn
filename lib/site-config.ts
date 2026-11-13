@@ -10,4 +10,5 @@ export const SITE_CONFIG = {
   contactEmail: "contact@nacencomm.vn",
   domain: "nacencomm.vn",
   supportUrl: "/support",
+  zaloUrl: "https://zalo.me/1900545407",
 } as const;

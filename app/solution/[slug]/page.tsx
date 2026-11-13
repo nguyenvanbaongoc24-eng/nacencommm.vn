@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { buttonVariants } from "@/components/ui/button";
+import { PrimaryCtaPair } from "@/components/cta/PrimaryCtaPair";
 import { ShieldCheck, ChevronRight, CheckCircle2, ArrowRight } from "lucide-react";
 import solutionsData from "@/data/mock/solutions.json";
 import productsData from "@/data/mock/products.json";
@@ -111,17 +111,13 @@ export default async function SolutionDetailPage({
               </p>
             )}
 
-            <div className="pt-2 flex justify-center gap-3">
-              <Link
-                href={`/quote?solution=${sol.slug}`}
-                className={buttonVariants({
-                  size: "lg",
-                  className: "bg-primary hover:bg-primary-hover text-white font-semibold px-6 py-2.5 rounded-lg inline-flex items-center gap-2",
-                })}
-              >
-                <span>Nhận báo giá giải pháp này</span>
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+            <div className="pt-2 flex justify-center">
+              <PrimaryCtaPair
+                solutionSlug={sol.slug}
+                quoteLabel="Xem báo giá giải pháp"
+                consultLabel="Nhận tư vấn"
+                layout="row"
+              />
             </div>
           </div>
         </section>

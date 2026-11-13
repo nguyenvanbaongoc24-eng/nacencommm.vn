@@ -4,8 +4,9 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PricingTable } from "@/components/product/PricingTable";
-import { buttonVariants } from "@/components/ui/button";
-import { ShieldCheck, CheckCircle2, ChevronRight, ArrowRight, HelpCircle } from "lucide-react";
+import { PrimaryCtaPair } from "@/components/cta/PrimaryCtaPair";
+import { ProductFaqAccordion } from "@/components/product/ProductFaqAccordion";
+import { ShieldCheck, CheckCircle2, ChevronRight } from "lucide-react";
 import productsData from "@/data/mock/products.json";
 import { Product } from "@/types/content";
 
@@ -130,27 +131,12 @@ export default async function ProductDetailPage({
                   </p>
                 )}
 
-                <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
-                  <Link
-                    href={`/quote?product=${product.slug}`}
-                    className={buttonVariants({
-                      size: "lg",
-                      className: "bg-primary hover:bg-primary-hover text-white text-base font-semibold px-6 py-3 rounded-lg shadow-sm inline-flex items-center gap-2",
-                    })}
-                  >
-                    <span>Yêu cầu báo giá</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                  <Link
-                    href="#pricing"
-                    className={buttonVariants({
-                      variant: "outline",
-                      size: "lg",
-                      className: "border-input hover:bg-surface text-foreground text-base font-medium px-6 py-3 rounded-lg",
-                    })}
-                  >
-                    Xem bảng gói dịch vụ
-                  </Link>
+                <div className="pt-2">
+                  <PrimaryCtaPair
+                    productSlug={product.slug}
+                    quoteLabel="Xem báo giá"
+                    consultLabel="Nhận tư vấn"
+                  />
                 </div>
               </div>
 
@@ -200,38 +186,12 @@ export default async function ProductDetailPage({
           productSlug={product.slug}
         />
 
-        {/* Product FAQs Section */}
-        {product.faq && product.faq.length > 0 && (
-          <section className="py-12 sm:py-16 bg-white">
-            <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
-              <div className="text-center space-y-2">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
-                  <HelpCircle className="h-3.5 w-3.5" />
-                  <span>HỖ TRỢ THẮC MẮC</span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                  Câu hỏi thường gặp về {product.shortName}
-                </h2>
-              </div>
-
-              <div className="space-y-4">
-                {product.faq.map((item, index) => (
-                  <div
-                    key={index}
-                    className="rounded-xl border border-border bg-surface/40 p-5 space-y-2"
-                  >
-                    <h3 className="text-base font-bold text-foreground">
-                      {item.question}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {item.answer}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
+        {/* Product FAQs Section using accessible accordion */}
+        <ProductFaqAccordion
+          faq={product.faq}
+          productShortName={product.shortName}
+          productSlug={product.slug}
+        />
       </main>
 
       <Footer />

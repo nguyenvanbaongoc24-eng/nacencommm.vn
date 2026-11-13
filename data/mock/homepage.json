@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Nhà cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2",
     "title": "Chữ ký số hợp pháp, an toàn cho mọi giao dịch số",
-    "description": "Nền tảng ký số từ xa (Remote Signing), USB Token và HSM đạt chuẩn Nghị định 130/2018/NĐ-CP và tiêu chuẩn bảo mật eIDAS. Tích hợp hóa đơn điện tử, hải quan và thuế điện tử trong 15 phút.",
+    "description": "Nền tảng ký số từ xa (Remote Signing), USB Token và HSM đạt chuẩn Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT. Tích hợp hóa đơn điện tử, hải quan và thuế điện tử dễ dàng, an toàn.",
     "primaryCta": {
       "text": "Nhận tư vấn",
       "href": "#consult-form"
@@ -11,7 +11,7 @@
       "text": "Xem báo giá",
       "href": "#compare-section"
     },
-    "trustMicro": "Giấy phép Bộ TT&TT số 414/GP-BTTTT • Chuẩn eIDAS & ISO 27001 • Hỗ trợ 24/7",
+    "trustMicro": "Giấy phép Bộ TT&TT số 414/GP-BTTTT • Nghị định 130/2018/NĐ-CP • Hotline 1900 54 54 07",
     "signedDocMock": {
       "isDemo": true,
       "demoLabel": "MẪU MINH HỌA GIAO DIỆN KÝ SỐ",
@@ -30,31 +30,31 @@
       {
         "name": "Bộ Thông tin và Truyền thông",
         "standard": "Giấy phép 414/GP-BTTTT",
-        "detail": "Cấp phép dịch vụ chứng thực chữ ký số công cộng CA2 đến năm 2030",
+        "detail": "Cấp phép dịch vụ chứng thực chữ ký số công cộng CA2 đến năm 2030 (Đã kiểm chứng)",
         "icon": "shield-check"
       },
       {
-        "name": "Hệ thống An toàn Thông tin",
-        "standard": "ISO/IEC 27001:2013",
-        "detail": "Quản lý an toàn thông tin toàn diện cho trung tâm dữ liệu và khóa bí mật CA",
-        "icon": "lock"
-      },
-      {
-        "name": "Quy trình Phát triển Phần mềm",
-        "standard": "CMMI-DEV Level 3",
-        "detail": "Kiểm soát chất lượng và quy trình phát triển giải pháp an ninh mật mã",
-        "icon": "award"
-      },
-      {
-        "name": "Chuẩn Kỹ thuật Chữ ký số",
-        "standard": "ETSI EN 319 Series",
-        "detail": "Quy chuẩn kỹ thuật châu Âu cho định dạng chữ ký số và dấu thời gian",
+        "name": "Hành lang Pháp lý Ký số",
+        "standard": "Nghị định 130/2018/NĐ-CP",
+        "detail": "Tuân thủ quy định thi hành Luật Giao dịch điện tử về chữ ký số và dịch vụ chứng thực số",
         "icon": "file-check"
       },
       {
-        "name": "Định hướng Chuẩn Tin cậy",
+        "name": "Quy chuẩn Kỹ thuật Quốc gia",
+        "standard": "Thông tư 16/2019/TT-BTTTT",
+        "detail": "Đáp ứng quy chuẩn kỹ thuật bắt buộc cho dịch vụ ký số từ xa (Remote Signing)",
+        "icon": "shield-check"
+      },
+      {
+        "name": "[MẪU ĐANG XÁC THỰC] An toàn Thông tin",
+        "standard": "ISO/IEC 27001:2013",
+        "detail": "Hệ thống quản lý an toàn thông tin trung tâm dữ liệu (Đang hoàn tất đối chiếu)",
+        "icon": "lock"
+      },
+      {
+        "name": "[MẪU ĐANG XÁC THỰC] Định hướng Chuẩn Tin cậy",
         "standard": "eIDAS / EU Trust Mark",
-        "detail": "Tương thích mô hình bảo vệ khóa ký số từ xa mức độ cao SCAL2",
+        "detail": "Tương thích mô hình bảo vệ khóa ký số từ xa mức độ cao SCAL2 (Đang xác thực)",
         "icon": "shield"
       }
     ]
@@ -282,7 +282,7 @@
   },
   "closingCta": {
     "title": "Sẵn sàng chuyển đổi số an toàn với Chữ ký số Nacencomm CA2?",
-    "description": "Để lại thông tin doanh nghiệp, chuyên viên tư vấn an ninh số của Nacencomm sẽ liên hệ hỗ trợ bạn chọn giải pháp ký số tối ưu nhất trong vòng 15 phút làm việc.",
+    "description": "Để lại thông tin doanh nghiệp, chuyên viên tư vấn an ninh số của Nacencomm sẽ liên hệ hỗ trợ bạn chọn giải pháp ký số tối ưu nhất trong thời gian sớm nhất.",
     "hotlineNote": "Tổng đài hỗ trợ kỹ thuật và nghiệp vụ 24/7: 1900 54 54 07 • Email: support@cavn.vn"
   }
 }

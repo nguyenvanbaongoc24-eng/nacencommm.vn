@@ -1,6 +1,6 @@
 /**
  * Content Models for Nacencomm Web & Strapi CMS headless backend
- * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate.
+ * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate, DocumentItem.
  */
 
 // ==========================================
@@ -68,6 +68,8 @@ export interface Product {
 // ==========================================
 // 4. Solution Model (Ngành / Đối tượng)
 // ==========================================
+export type Audience = "ke-toan" | "lanh-dao" | "he-thong-lon" | "doanh-nghiep-sme";
+
 export interface Solution {
   id: string;
   slug: string; // Đường dẫn SEO tĩnh (VD: "doanh-nghiep-sme", "ngan-hang-tai-chinh", "ho-kinh-doanh")
@@ -75,6 +77,7 @@ export interface Solution {
   subtitle: string;
   summary: string;
   icon: string; // Tên Lucide icon
+  targetAudiences?: Audience[]; // Taxonomy đối tượng nội bộ
   challenges: string[]; // Các bài toán / thách thức doanh nghiệp gặp phải
   solutionBenefits: string[]; // Lợi ích giải pháp mang lại
   recommendedProductSlugs: string[]; // Danh sách slug sản phẩm khuyến nghị đi kèm
@@ -146,6 +149,24 @@ export interface SalesRep {
   department: "Kinh doanh Doanh nghiệp" | "Hỗ trợ Kỹ thuật CA2" | "Đại lý Ủy quyền";
   avatarUrl?: string;
   isActive: boolean;
+}
+
+// ==========================================
+// 7.5. Document Item Model (Thư viện tài liệu /support/documents)
+// ==========================================
+export interface DocumentItem {
+  id: string;
+  title: string;
+  type: "bieu-mau" | "quy-che" | "van-ban-phap-ly" | "huong-dan-ky-thuat";
+  typeLabel: string;
+  version: string;
+  effectiveDate: string;
+  fileSize: string;
+  checksum: string; // Mã băm SHA-256
+  fileUrl?: string;
+  status: "published" | "sample" | "archived";
+  isSample?: boolean;
+  description?: string;
 }
 
 // ==========================================

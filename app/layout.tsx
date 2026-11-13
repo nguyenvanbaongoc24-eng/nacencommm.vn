@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { ContactDock } from "@/components/layout/ContactDock";
 import "./globals.css";
 
 const headingFont = Plus_Jakarta_Sans({
@@ -119,6 +120,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
+        <ContactDock />
       </body>
     </html>
   );
