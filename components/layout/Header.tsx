@@ -58,7 +58,7 @@ export function Header() {
                 className="block p-2 rounded-lg hover:bg-muted text-sm"
               >
                 <div className="font-semibold text-foreground">Ký số từ xa (Remote)</div>
-                <div className="text-xs text-muted-foreground">Ký trên mobile, chuẩn eIDAS</div>
+                <div className="text-xs text-muted-foreground">Ký trên mobile, chuẩn pháp luật giao dịch điện tử</div>
               </Link>
               <Link
                 href="/product/chu-ky-so-usb-token"

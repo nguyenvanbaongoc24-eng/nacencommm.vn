@@ -57,7 +57,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
               Nhà cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Dịch vụ CA2 được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP-BTTTT, vận hành tuân thủ Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT cho giải pháp ký số từ xa.
+              Dịch vụ CA2 được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP‑BTTTT, vận hành tuân thủ Nghị định 130/2018/NĐ‑CP và Thông tư 16/2019/TT‑BTTTT cho giải pháp ký số từ xa.
             </p>
           </div>
         </div>

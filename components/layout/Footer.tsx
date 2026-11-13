@@ -106,8 +106,8 @@ export function Footer() {
           <div className="space-y-3">
             <div className="text-sm font-semibold text-white uppercase tracking-wider">Pháp lý & An ninh</div>
             <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
-              <p>Giấy phép cung cấp dịch vụ CKS số 414/GP-BTTTT do Bộ TT&TT cấp.</p>
-              <p>Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.</p>
+              <p>Giấy phép cung cấp dịch vụ CKS số 414/GP‑BTTTT do Bộ TT&TT cấp.</p>
+              <p>Tuân thủ Nghị định 130/2018/NĐ‑CP, Thông tư 16/2019/TT‑BTTTT và tiêu chuẩn an toàn EU pháp luật giao dịch điện tử.</p>
             </div>
             <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">
               <Shield className="h-4 w-4" />

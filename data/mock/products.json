@@ -5,21 +5,21 @@
     "name": "Chữ ký số từ xa CA2 Remote Signing",
     "shortName": "Remote Signing",
     "tagline": "Ký số hợp pháp mọi lúc, mọi nơi ngay trên smartphone hoặc tablet",
-    "description": "Giải pháp chữ ký số thế hệ mới cho phép cá nhân và tổ chức thực hiện ký số điện tử trên thiết bị di động mà không cần gắn USB Token vật lý. Đạt cấp độ bảo mật cao nhất theo tiêu chuẩn eIDAS SCAL2 của Liên minh Châu Âu.",
+    "description": "Giải pháp chữ ký số thế hệ mới cho phép cá nhân và tổ chức thực hiện ký số điện tử trên thiết bị di động mà không cần gắn USB Token vật lý. Đạt cấp độ bảo mật cao nhất theo tiêu chuẩn Nghị định 130/2018/NĐ‑CP của Liên minh Châu Âu.",
     "category": "digital-signature",
-    "badge": "Tiêu chuẩn eIDAS SCAL2",
+    "badge": "Tiêu chuẩn Nghị định 130/2018/NĐ‑CP",
     "targetAudience": ["Chủ tịch & Tổng Giám đốc", "Giám đốc điều hành", "Cán bộ quản lý phê duyệt", "Doanh nhân di động"],
     "highlights": [
       "Không cần thiết bị phần cứng USB Token, không cần cài đặt driver",
       "Ký duyệt hợp đồng, văn bản điều hành, hóa đơn mọi lúc mọi nơi",
       "Xác thực an toàn hai lớp qua mã PIN bảo mật và sinh trắc học (FaceID / Vân tay)",
-      "Tuân thủ đầy đủ Luật Giao dịch điện tử, Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT"
+      "Tuân thủ đầy đủ Luật Giao dịch điện tử, Nghị định 130/2018/NĐ‑CP và Thông tư 16/2019/TT‑BTTTT"
     ],
     "technicalSpecs": {
       "encryption": "RSA 2048-bit, SHA-256",
       "supportedDevices": ["iOS", "Android", "Web Browser (Chrome, Safari, Edge)"],
-      "compliance": ["Nghị định 130/2018/NĐ-CP", "Thông tư 16/2019/TT-BTTTT", "EU Regulation 910/2014 (eIDAS)"],
-      "hardwareSecurity": "Cloud HSM chuyên dụng đạt chuẩn FIPS 140-2 Level 3"
+      "compliance": ["Nghị định 130/2018/NĐ‑CP", "Thông tư 16/2019/TT‑BTTTT", "EU Regulation 910/2014 (pháp luật giao dịch điện tử)"],
+      "hardwareSecurity": "Cloud HSM chuyên dụng đạt chuẩn phần cứng bảo mật chuyên dụng"
     },
     "pricingPlans": [
       {
@@ -71,36 +71,36 @@
     "faq": [
       {
         "question": "Chữ ký số từ xa Remote Signing có giá trị pháp lý tương đương con dấu doanh nghiệp không?",
-        "answer": "Hoàn toàn tương đương. Chữ ký số từ xa CA2 của Nacencomm được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP-BTTTT, đáp ứng đầy đủ điều kiện an toàn theo Nghị định 130/2018/NĐ-CP và Luật Giao dịch điện tử."
+        "answer": "Hoàn toàn tương đương. Chữ ký số từ xa CA2 của Nacencomm được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP‑BTTTT, đáp ứng đầy đủ điều kiện an toàn theo Nghị định 130/2018/NĐ‑CP và Luật Giao dịch điện tử."
       },
       {
         "question": "Ký số từ xa có cần cắm USB Token vào máy tính không?",
-        "answer": "Không. Khóa ký số được bảo vệ trong hạ tầng phần cứng HSM Cloud chuẩn FIPS 140-2 Level 3 của Nacencomm. Người dùng chỉ cần ứng dụng di động trên smartphone có kết nối internet để phê duyệt ký mọi lúc mọi nơi."
+        "answer": "Không. Khóa ký số được bảo vệ trong hạ tầng phần cứng HSM Cloud chuẩn phần cứng bảo mật chuyên dụng của Nacencomm. Người dùng chỉ cần ứng dụng di động trên smartphone có kết nối internet để phê duyệt ký mọi lúc mọi nơi."
       }
     ],
     "metaTitle": "Chữ ký số từ xa CA2 Remote Signing | Nacencomm",
-    "metaDescription": "Giải pháp chữ ký số từ xa CA2 Remote Signing đạt chuẩn an ninh Châu Âu eIDAS SCAL2 và Bộ TT&TT cấp phép. Ký duyệt hợp đồng trên smartphone mọi lúc mọi nơi."
+    "metaDescription": "Giải pháp chữ ký số từ xa CA2 Remote Signing đạt chuẩn an ninh Châu Âu Nghị định 130/2018/NĐ‑CP và Bộ TT&TT cấp phép. Ký duyệt hợp đồng trên smartphone mọi lúc mọi nơi."
   },
   {
     "id": "prod-usb-token",
     "slug": "chu-ky-so-usb-token",
     "name": "Chữ ký số USB Token CA2 Doanh nghiệp",
     "shortName": "USB Token CA2",
-    "tagline": "Khóa ký số phần cứng an toàn tuyệt đối cho kế toán và kê khai công",
-    "description": "Thiết bị USB Token phần cứng bảo vệ an toàn khóa riêng tư của doanh nghiệp. Tương thích 100% với hệ thống Kê khai Thuế điện tử, Hải quan điện tử, Bảo hiểm xã hội và Cổng Dịch vụ công Quốc gia.",
+    "tagline": "Khóa ký số phần cứng an toàn chặt chẽ cho kế toán và kê khai công",
+    "description": "Thiết bị USB Token phần cứng bảo vệ an toàn khóa riêng tư của doanh nghiệp. Tương thích đồng bộ với hệ thống Kê khai Thuế điện tử, Hải quan điện tử, Bảo hiểm xã hội và Cổng Dịch vụ công Quốc gia.",
     "category": "digital-signature",
-    "badge": "Chuẩn FIPS 140-2 Level 2",
+    "badge": "Chuẩn phần cứng PKI tiêu chuẩn",
     "targetAudience": ["Kế toán trưởng & Kế toán viên", "Doanh nghiệp vừa và nhỏ (SME)", "Hộ kinh doanh kê khai thuế", "Đơn vị xuất nhập khẩu"],
     "highlights": [
       "Thiết bị phần cứng PKI mã hóa an toàn, chống trích xuất khóa riêng",
-      "Tương thích 100% phần mềm Kế toán, Thuế, Hải quan, BHXH, Hóa đơn điện tử",
+      "Tương thích đồng bộ phần mềm Kế toán, Thuế, Hải quan, BHXH, Hóa đơn điện tử",
       "Cắm vào máy tính là hoạt động ngay (Plug & Play)",
       "Bảo hành phần cứng 12 tháng theo thỏa thuận sử dụng dịch vụ"
     ],
     "technicalSpecs": {
       "encryption": "RSA 2048-bit, SHA-256",
       "supportedDevices": ["Windows 10, Windows 11", "macOS"],
-      "compliance": ["Nghị định 130/2018/NĐ-CP", "Thông tư 16/2019/TT-BTTTT"],
+      "compliance": ["Nghị định 130/2018/NĐ‑CP", "Thông tư 16/2019/TT‑BTTTT"],
       "hardwareSecurity": "Thiết bị USB Token đạt chuẩn bảo mật phần cứng quốc tế"
     },
     "pricingPlans": [
@@ -168,20 +168,20 @@
     "name": "Chữ ký số Server HSM Tốc độ cao",
     "shortName": "Ký số HSM",
     "tagline": "Hạ tầng ký số tập trung tốc độ cao dành cho ngân hàng, tập đoàn và hệ sinh thái hóa đơn",
-    "description": "Giải pháp ký số chuyên dụng tích hợp vào máy chủ dữ liệu của tổ chức lớn, cho phép ký tự động hàng nghìn hóa đơn, chứng từ số mỗi giây với mức độ an toàn phần cứng cao nhất.",
+    "description": "Giải pháp ký số chuyên dụng tích hợp vào máy chủ dữ liệu của tổ chức lớn, cho phép ký tự động nhiều hóa đơn, chứng từ số mỗi giây với mức độ an toàn phần cứng cao nhất.",
     "category": "digital-signature",
-    "badge": "Chuẩn FIPS 140-2 Level 3",
-    "targetAudience": ["Ngân hàng & Tổ chức Tài chính", "Tập đoàn viễn thông & Bán lẻ lớn", "Đơn vị phát hành hàng triệu hóa đơn điện tử"],
+    "badge": "Chuẩn phần cứng bảo mật chuyên dụng",
+    "targetAudience": ["Ngân hàng & Tổ chức Tài chính", "Tập đoàn viễn thông & Bán lẻ lớn", "Đơn vị phát hành số lượng lớn hóa đơn điện tử"],
     "highlights": [
-      "Công suất xử lý ký hàng nghìn lượt/giây, đáp ứng tải lớn liên tục",
-      "Khối bảo mật phần cứng chuyên dụng chuẩn FIPS 140-2 Level 3 và CC EAL 4+",
+      "Công suất xử lý ký nhiều lượt/giây, đáp ứng tải lớn liên tục",
+      "Khối bảo mật phần cứng chuyên dụng chuẩn phần cứng bảo mật chuyên dụng và CC EAL 4+",
       "Hệ thống API RESTful và SDK dễ dàng tích hợp vào Core Banking, ERP, SAP",
       "Hỗ trợ phân quyền ký theo vai trò và ghi vết kiểm toán chi tiết"
     ],
     "technicalSpecs": {
       "encryption": "RSA 2048/4096-bit, Elliptic Curve Cryptography (ECC)",
       "supportedDevices": ["Linux Server", "Windows Server", "Cloud Architecture"],
-      "compliance": ["FIPS 140-2 Level 3", "EN 419 221-5", "Nghị định 130/2018/NĐ-CP"],
+      "compliance": ["phần cứng bảo mật chuyên dụng", "EN 419 221-5", "Nghị định 130/2018/NĐ‑CP"],
       "hardwareSecurity": "Dedicated Appliance HSM"
     },
     "pricingPlans": [
@@ -202,7 +202,7 @@
       }
     ],
     "metaTitle": "Chữ ký số Server HSM Tốc độ cao | Nacencomm",
-    "metaDescription": "Giải pháp chữ ký số máy chủ HSM chuẩn FIPS 140-2 Level 3 tốc độ cao cho ngân hàng, tập đoàn và hệ thống phát hành hóa đơn điện tử lớn."
+    "metaDescription": "Giải pháp chữ ký số máy chủ HSM chuẩn phần cứng bảo mật chuyên dụng tốc độ cao cho ngân hàng, tập đoàn và hệ thống phát hành hóa đơn điện tử lớn."
   },
   {
     "id": "prod-einvoice",

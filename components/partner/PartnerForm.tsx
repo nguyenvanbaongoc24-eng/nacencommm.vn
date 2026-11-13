@@ -15,6 +15,7 @@ export function PartnerForm() {
     city: "Hà Nội",
     businessField: "Đại lý Phần mềm / Kế toán",
     notes: "",
+    consentPrivacy: false,
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
@@ -28,6 +29,9 @@ export function PartnerForm() {
     }
     if (!formData.email.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
       errs.email = "Email không hợp lệ";
+    }
+    if (!formData.consentPrivacy) {
+      errs.consentPrivacy = "Quý khách vui lòng đồng ý với chính sách bảo vệ dữ liệu cá nhân để tiếp tục";
     }
     setErrors(errs);
     return Object.keys(errs).length === 0;
@@ -183,6 +187,43 @@ export function PartnerForm() {
           placeholder="Mô tả số lượng khách hàng tiềm năng hoặc yêu cầu chính sách đặc thù..."
           className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
         />
+      </div>
+
+      {/* Privacy Policy Consent Checkbox (P0.3) */}
+      <div className="space-y-1 pt-1">
+        <label className="flex items-start gap-2.5 cursor-pointer text-xs text-muted-foreground leading-relaxed">
+          <input
+            type="checkbox"
+            id="partner-consent-privacy"
+            checked={formData.consentPrivacy}
+            onChange={(e) => {
+              setFormData({ ...formData, consentPrivacy: e.target.checked });
+              if (e.target.checked) setErrors((prev) => {
+                const next = { ...prev };
+                delete next.consentPrivacy;
+                return next;
+              });
+            }}
+            className="mt-0.5 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary cursor-pointer"
+          />
+          <span>
+            Tôi đã đọc và đồng ý với{" "}
+            <a
+              href="/policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary underline hover:text-primary-hover"
+            >
+              Chính sách bảo vệ dữ liệu cá nhân
+            </a>{" "}
+            của Nacencomm theo Nghị định 13/2023/NĐ‑CP. <span className="text-destructive">*</span>
+          </span>
+        </label>
+        {errors.consentPrivacy && (
+          <p role="alert" className="text-xs text-destructive font-medium pl-6">
+            {errors.consentPrivacy}
+          </p>
+        )}
       </div>
 
       <div className="pt-2">

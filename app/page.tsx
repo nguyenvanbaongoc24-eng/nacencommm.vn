@@ -5,8 +5,8 @@ import { AudienceQuickSelect } from "@/components/home/AudienceQuickSelect";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
 import { RegistrationSteps } from "@/components/home/RegistrationSteps";
 import { TrustBadges } from "@/components/home/TrustBadges";
+import { ApplicationScenarios } from "@/components/home/ApplicationScenarios";
 import { KnowledgeNews } from "@/components/home/KnowledgeNews";
-import { CustomerStories } from "@/components/home/CustomerStories";
 import { ClosingCta } from "@/components/home/ClosingCta";
 
 // Structured typed mock data from data/mock/homepage.json
@@ -34,10 +34,10 @@ export default function Home() {
         {/* Section 5: Khối tin cậy & căn cứ pháp lý (bg-white), chỉ hiển thị mục đã xác thực theo claims-register */}
         <TrustBadges data={homepageData.trustBadges} />
 
-        {/* Section 6: Câu chuyện khách hàng theo phân khúc (bg-surface) kèm ảnh chân dung minh họa B2B */}
-        <CustomerStories data={homepageData.customerStories} />
+        {/* Section 6: Kịch bản ứng dụng chữ ký số trong doanh nghiệp (bg-surface) - Thay thế cho CustomerStories */}
+        <ApplicationScenarios />
 
-        {/* Section 7: Tin tức kiến thức & cẩm nang nghiệp vụ (bg-white) */}
+        {/* Section 7: Tin tức kiến thức & cẩm nang nghiệp vụ (bg-white) - Mặc định ẩn bài mẫu ở production */}
         <KnowledgeNews data={homepageData.knowledgeNews} />
 
         {/* Section 8: CTA cuối cùng với form tư vấn trực tiếp & hotline 1900 54 54 07 (bg-navy text-white) */}

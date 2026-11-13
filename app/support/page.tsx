@@ -249,7 +249,7 @@ export default function SupportPage() {
                   </div>
                   <h3 className="text-base font-bold text-foreground">Ký số Từ xa CA2 Mobile</h3>
                   <p className="text-xs text-muted-foreground leading-relaxed">
-                    Ứng dụng ký số trên smartphone qua công nghệ Cloud PKI. Xác thực bằng Face ID/Vân tay và mã OTP theo chuẩn SCAL2.
+                    Ứng dụng ký số trên smartphone qua công nghệ Cloud PKI. Xác thực bằng Face ID/Vân tay và mã OTP theo chuẩn an toàn.
                   </p>
                   <ul className="text-xs space-y-1.5 text-muted-foreground">
                     <li className="flex items-center gap-1.5">
@@ -335,7 +335,7 @@ export default function SupportPage() {
                   Khám phá Thư viện Biểu mẫu & Quy chế CP/CPS
                 </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                  Bao gồm Giấy đề nghị cấp chứng thư số công cộng (BM-01), đề nghị thay đổi thông tin (BM-02), Quy chế vận hành CA2 CP/CPS v1.6, Giấy phép 414/GP-BTTTT và cẩm nang SDK tích hợp. Mọi tệp đều có mã kiểm tra tính toàn vẹn SHA-256.
+                  Bao gồm Giấy đề nghị cấp chứng thư số công cộng (BM-01), đề nghị thay đổi thông tin (BM-02), Quy chế vận hành CA2 CP/CPS v1.6, Giấy phép 414/GP‑BTTTT và cẩm nang SDK tích hợp. Mọi tệp đều có mã kiểm tra tính toàn vẹn SHA-256.
                 </p>
               </div>
 

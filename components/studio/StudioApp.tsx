@@ -1039,7 +1039,7 @@ export function StudioApp() {
                   <h4 className="text-sm font-bold text-white">Ký số từ xa CA2 Remote Signing</h4>
                   <div className="text-xs text-slate-400 space-y-1">
                     <div>• Ký không cần token phần cứng trên Mobile/Tablet</div>
-                    <div>• Chuẩn eIDAS SCAL2 và Thông tư 16/2019/TT-BTTTT</div>
+                    <div>• Chuẩn an toàn kỹ thuật và Thông tư 16/2019/TT‑BTTTT</div>
                     <div>• Tích hợp linh hoạt ERP, Hóa đơn điện tử, e-Office</div>
                   </div>
                   <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">
@@ -1051,8 +1051,8 @@ export function StudioApp() {
                   <div className="text-[11px] font-mono text-emerald-400 uppercase">Mẫu Tổ chức Lớn 03</div>
                   <h4 className="text-sm font-bold text-white">Hạ tầng HSM Máy chủ Ký số Tập trung</h4>
                   <div className="text-xs text-slate-400 space-y-1">
-                    <div>• Tốc độ ký hàng triệu giao dịch / ngày</div>
-                    <div>• Chuẩn bảo mật phần cứng FIPS 140-2 Level 3</div>
+                    <div>• Tốc độ ký giao dịch khối lượng lớn</div>
+                    <div>• Chuẩn phần cứng bảo mật chuyên dụng</div>
                     <div>• Triển khai On-Premise hoặc Dedicated Cloud</div>
                   </div>
                   <div className="pt-2 border-t border-slate-800 text-[11px] text-slate-400">

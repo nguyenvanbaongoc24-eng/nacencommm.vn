@@ -18,6 +18,12 @@ interface KnowledgeNewsData {
 }
 
 export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
+  // P0.5: Chỉ hiển thị các bài viết mẫu khi NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1"
+  const showSample = process.env.NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1";
+  if (!showSample) {
+    return null;
+  }
+
   const getArticleIcon = (index: number) => {
     switch (index) {
       case 0:

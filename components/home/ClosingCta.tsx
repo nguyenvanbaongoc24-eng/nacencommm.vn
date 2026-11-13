@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { PhoneCall, ShieldCheck, Send, CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -17,13 +16,21 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
     company: "",
     phone: "",
     solution: "remote-signing",
+    consentPrivacy: false,
   });
+  const [consentError, setConsentError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName || !formData.phone) return;
+
+    if (!formData.consentPrivacy) {
+      setConsentError("Quý khách vui lòng đồng ý với chính sách bảo vệ dữ liệu cá nhân để tiếp tục");
+      return;
+    }
+    setConsentError("");
 
     setIsSubmitting(true);
     // Simulate instantaneous client-side mock submission
@@ -39,7 +46,9 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
       company: "",
       phone: "",
       solution: "remote-signing",
+      consentPrivacy: false,
     });
+    setConsentError("");
     setIsSuccess(false);
   };
 
@@ -53,40 +62,51 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
 
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full relative z-10" data-visual="consult-form-grid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: CTA Messaging & Hotline */}
+          {/* Left Column: CTA Messaging & 3 Key Benefits */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold backdrop-blur font-mono border border-white/15">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold backdrop-blur border border-white/15">
               <ShieldCheck className="h-4 w-4 text-accent-cyan" />
               <span>BẢO MẬT & PHÁP LÝ TOÀN DIỆN CHO DOANH NGHIỆP</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-normal text-white leading-[1.25] [text-wrap:pretty]">
               {data.title}
             </h2>
 
-            <p className="text-base text-navy-muted leading-relaxed max-w-xl">
+            <p className="text-base text-navy-muted leading-relaxed max-w-xl [text-wrap:pretty]">
               {data.description}
             </p>
 
-            {/* Consultation Advisory Visual */}
-            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-4 shadow-lg group max-w-md">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg flex items-center justify-center">
-                <Image
-                  src="/images/campaign/closing-cta-1440.webp"
-                  alt="Minh họa trung tâm tư vấn và hỗ trợ kỹ thuật khách hàng 24/7"
-                  width={600}
-                  height={340}
-                  unoptimized
-                  loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
+            {/* 3 Key Benefits with Icons (Replacing empty preview box) */}
+            <div className="grid grid-cols-1 gap-3.5 pt-2">
+              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center text-accent-cyan shrink-0 mt-0.5">
+                  <ShieldCheck className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-white">Pháp lý đảm bảo 100%</div>
+                  <div className="text-xs text-navy-muted mt-0.5">Giấy phép 414/GP&#8209;BTTTT của Bộ TT&#8209;BTTTT có giá trị tới năm 2030.</div>
+                </div>
               </div>
-              <div className="mt-3 flex items-center justify-between text-xs text-navy-muted border-t border-white/10 pt-2 font-mono">
-                <span className="flex items-center gap-1.5 text-accent-cyan text-[11px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan animate-pulse" />
-                  <span>Kênh hỗ trợ kỹ thuật 24/7</span>
-                </span>
-                <span className="text-[10px] text-white/60">Tiếp nhận tức thời</span>
+
+              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center text-accent-cyan shrink-0 mt-0.5">
+                  <PhoneCall className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-white">Tổng đài hỗ trợ kỹ thuật 24/7</div>
+                  <div className="text-xs text-navy-muted mt-0.5">Đội ngũ kỹ sư an ninh số túc trực giải quyết sự cố mở khóa, cài đặt từ xa.</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10">
+                <div className="h-8 w-8 rounded-lg bg-white/10 flex items-center justify-center text-accent-cyan shrink-0 mt-0.5">
+                  <CheckCircle2 className="h-4 w-4" />
+                </div>
+                <div>
+                  <div className="text-sm font-bold text-white">Tương thích toàn diện</div>
+                  <div className="text-xs text-navy-muted mt-0.5">Tích hợp mượt mà với Thuế, Hải quan, BHXH, Hóa đơn điện tử và cổng Dịch vụ công.</div>
+                </div>
               </div>
             </div>
 
@@ -105,7 +125,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                   </a>
                 </div>
               </div>
-              <p className="text-xs text-navy-muted/80 font-mono">
+              <p className="text-xs text-navy-muted/80">
                 {data.hotlineNote}
               </p>
             </div>
@@ -202,14 +222,47 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                         id="solution"
                         value={formData.solution}
                         onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-[#0F244F] px-3.5 py-2.5 text-sm text-white focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
+                        className="w-full rounded-lg border border-white/20 bg-[#0F244F] px-3.5 py-2.5 text-xs sm:text-sm text-white focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
                       >
-                        <option value="remote-signing">Chữ ký số từ xa (Remote Signing)</option>
-                        <option value="usb-token">Chữ ký số USB Token CA2</option>
-                        <option value="hsm-server">Chữ ký số HSM Server</option>
-                        <option value="einvoice">Hóa đơn điện tử & Dấu thời gian TSA</option>
+                        <option value="remote-signing">Ký số từ xa (Remote Signing)</option>
+                        <option value="usb-token">Ký số USB Token CA2</option>
+                        <option value="hsm-server">Ký số Server HSM</option>
+                        <option value="einvoice">Hóa đơn điện tử & Dấu thời gian</option>
                       </select>
                     </div>
+                  </div>
+
+                  {/* Privacy Policy Consent Checkbox (P0.3 - Mandatory, not pre-ticked) */}
+                  <div className="space-y-1 pt-1">
+                    <label className="flex items-start gap-2.5 cursor-pointer text-xs text-navy-muted leading-relaxed">
+                      <input
+                        type="checkbox"
+                        id="closing-consent-privacy"
+                        checked={formData.consentPrivacy}
+                        onChange={(e) => {
+                          setFormData({ ...formData, consentPrivacy: e.target.checked });
+                          if (e.target.checked) setConsentError("");
+                        }}
+                        className="mt-0.5 h-4 w-4 rounded border-white/30 bg-white/10 text-primary focus:ring-accent-cyan cursor-pointer"
+                      />
+                      <span>
+                        Tôi đã đọc và đồng ý với{" "}
+                        <a
+                          href="/policy"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-accent-cyan underline hover:text-white"
+                        >
+                          Chính sách bảo vệ dữ liệu cá nhân
+                        </a>{" "}
+                        của Nacencomm theo Nghị định 13/2023/NĐ‑CP. <span className="text-destructive">*</span>
+                      </span>
+                    </label>
+                    {consentError && (
+                      <p role="alert" className="text-xs text-rose-300 font-medium pl-6">
+                        {consentError}
+                      </p>
+                    )}
                   </div>
 
                   <div className="pt-2">

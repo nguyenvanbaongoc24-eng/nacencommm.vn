@@ -55,13 +55,13 @@ Các ảnh thực tế đã được xử lý (che dữ liệu cá nhân, cắt 
 
 | STT | Tên tài sản | Đường dẫn | Dung lượng | Vị trí áp dụng | Nguồn gốc & Xử lý |
 | :---: | :--- | :--- | :---: | :--- | :--- |
-| **O1** | **USB Token CA2 (1x)** | `public/images/official/ca2-usb-token.webp` | **8.4 KB** | `/product/chu-ky-so-usb-token` | Ảnh do chủ dự án cung cấp. Cắt gọn, nền studio, xuất WebP quality 85. |
+| **O1** | **USB Token CA2 (1x)** | `public/images/official/ca2-usb-token.webp` | **8.4 KB** | `/product/chu-ky-so-usb-token`, So sánh | Ảnh do chủ dự án cung cấp. Cắt gọn, nền studio trong suốt, xuất WebP quality 85. |
 | **O2** | **USB Token CA2 (2x)** | `public/images/official/ca2-usb-token-2x.webp` | **16.0 KB** | `/product/chu-ky-so-usb-token` (HiDPI) | Bản 2x retina từ cùng ảnh gốc. |
 | **O3** | **Hộp sản phẩm Token** | `public/images/official/ca2-token-box-group.webp` | **62.6 KB** | `/product/chu-ky-so-usb-token` | 3 hộp + 3 token, ảnh chủ dự án cung cấp. |
 | **O4** | **App CA2 Remote Signing** | `public/images/official/ca2-remote-signing-screen.webp` | **17.3 KB** | Hero (`/`), `/product/chu-ky-so-tu-xa` | Ảnh chụp màn hình iPhone chính thức. Đã che: ID 597471 → `000000 (Mẫu)`, Dynamic Island. |
-| **O5** | **Chân dung B2B #1** | `public/images/official/customer-story-b2b-avatar-1.webp` | **11.8 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông, position attention. |
-| **O6** | **Chân dung B2B #2** | `public/images/official/customer-story-b2b-avatar-2.webp` | **13.8 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông. |
-| **O7** | **Chân dung B2B #3** | `public/images/official/customer-story-b2b-avatar-3.webp` | **14.9 KB** | Section câu chuyện khách hàng (trang chủ) | Stock portrait, chủ dự án cung cấp. Crop vuông, position attention. |
+
+> **Ghi chú về các tệp ảnh chân dung (`customer-story-b2b-avatar-*.webp`)**:  
+> Theo yêu cầu của P0.1, toàn bộ 3 tệp ảnh chân dung này đã được **gỡ bỏ hoàn toàn khỏi dự án và git** (`git rm`). Nguồn gốc ban đầu của các ảnh này là ảnh người mẫu thương mại (stock photo), KHÔNG PHẢI khách hàng thật hay đại diện pháp lý của đối tác Nacencomm. Do đó, việc xóa bỏ và thay bằng khối "Kịch bản ứng dụng" (mô tả quy trình nghiệp vụ thuần túy không ảnh người, không tên khách hàng, không số liệu) bảo đảm tuân thủ nguyên tắc trung thực và bảo vệ thông tin.
 
 ## 4. Ảnh Chưa Có — Vẫn Giữ `<OfficialAssetSlot />` (Pending)
 

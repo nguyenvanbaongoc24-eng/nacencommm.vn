@@ -23,7 +23,7 @@ type AudienceFilter = "all" | Audience;
 const AUDIENCE_TABS: { id: AudienceFilter; label: string; description: string }[] = [
   { id: "all", label: "Tất cả mô hình", description: "Toàn bộ giải pháp số hóa cho doanh nghiệp" },
   { id: "ke-toan", label: "Kế toán & Tài chính", description: "Khai thuế, nộp BHXH & hóa đơn điện tử" },
-  { id: "lanh-dao", label: "Ban Lãnh đạo", description: "Ký duyệt cơ động trên điện thoại, SCAL2" },
+  { id: "lanh-dao", label: "Ban Lãnh đạo", description: "Ký duyệt cơ động trên điện thoại, an toàn" },
   { id: "he-thong-lon", label: "Hệ thống Lớn", description: "Ký tự động hàng loạt với Server HSM & TSA" },
   { id: "doanh-nghiep-sme", label: "Doanh nghiệp SME", description: "Gói khởi tạo và vận hành số trọn bộ" },
 ];

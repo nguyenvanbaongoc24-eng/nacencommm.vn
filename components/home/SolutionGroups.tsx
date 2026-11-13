@@ -100,7 +100,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                     <Server className="h-3.5 w-3.5 text-primary shrink-0" />
                     <span>Máy chủ HSM</span>
                   </div>
-                  <p className="text-[11px] text-muted-foreground">Xử lý hàng triệu chữ ký / ngày</p>
+                  <p className="text-[11px] text-muted-foreground">Xử lý chữ ký số khối lượng lớn</p>
                 </div>
                 <div className="rounded-lg bg-surface p-3 border border-border/80 space-y-1">
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">

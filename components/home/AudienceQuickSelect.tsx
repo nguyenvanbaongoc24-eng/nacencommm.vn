@@ -34,7 +34,7 @@ const AUDIENCE_CARDS: AudienceItem[] = [
     id: "he-thong-lon",
     title: "Hệ thống lớn & Tập đoàn",
     audience: "Ngân hàng, Viễn thông, ERP",
-    desc: "Ký số tự động hàng chục nghìn chứng từ/giây qua máy chủ HSM đạt chuẩn FIPS 140-2.",
+    desc: "Ký số tự động hàng chục nghìn chứng từ/giây qua máy chủ HSM chuyên dụng.",
     productTag: "Ký số HSM Server",
     href: "/solution/tap-doan-tai-chinh",
     icon: "building",

@@ -30,14 +30,14 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
     <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>BẢNG SO SÁNH CÔNG NGHỆ CHỮ KÝ SỐ</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-normal [text-wrap:pretty]">
             {data.title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
+          <p className="text-base sm:text-lg text-muted-foreground [text-wrap:pretty]">
             {data.subtitle}
           </p>
         </div>
@@ -86,18 +86,10 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                   </div>
                 )}
 
-                {/* Price Tag: Only display "Từ ..." if approved price exists, otherwise "Liên hệ" */}
-                <div className="pt-3 pb-1 flex items-baseline justify-between border-b border-border/80">
-                  <span className="text-xs text-muted-foreground font-medium">Chi phí dịch vụ:</span>
-                  <span className="text-sm font-mono font-bold text-primary">
-                    Liên hệ nhận báo giá
-                  </span>
-                </div>
-
                 <div className="space-y-5">
                   {/* Clean Visual Header (No embedded text, light background, soft shadow) */}
                   <div className="space-y-3">
-                    <div className="relative h-36 w-full rounded-xl overflow-hidden border border-border/80 group shadow-xs bg-gradient-to-b from-white to-surface p-2 flex items-center justify-center">
+                    <div className="relative h-40 w-full rounded-xl overflow-hidden border border-border/80 group shadow-xs bg-gradient-to-b from-white to-surface p-4 flex items-center justify-center">
                       <Image
                         src={visual.src}
                         alt={visual.alt}
@@ -111,15 +103,15 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
 
                     <div className="flex items-center justify-between pt-1">
                       <div className="text-xs font-bold text-foreground">{visual.title}</div>
-                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground">
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground">
                         {visual.badge}
                       </span>
                     </div>
-                    <p className="text-[11px] text-muted-foreground leading-snug">{visual.desc}</p>
+                    <p className="text-xs text-muted-foreground leading-snug">{visual.desc}</p>
                   </div>
 
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-primary font-mono">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">
                       {opt.tag}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -129,57 +121,64 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
 
                   {/* Feature breakdown */}
                   <div className="space-y-4 pt-4 border-t border-border/80 text-xs sm:text-sm">
-                  <div>
-                    <div className="text-muted-foreground text-xs">Yêu cầu phần cứng</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.hardware}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Yêu cầu phần cứng</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.hardware}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Thiết bị hỗ trợ</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.devices}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Thiết bị hỗ trợ</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.devices}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Tốc độ & Trải nghiệm</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.speed}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Tốc độ & Trải nghiệm</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.speed}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Cơ chế an toàn</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.security}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Cơ chế an toàn</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.security}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Đối tượng sử dụng tối ưu</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.target}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Đối tượng sử dụng tối ưu</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.target}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Phương thức lưu trữ khóa</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.storage}</div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Phương thức lưu trữ khóa</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.storage}</div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="pt-8 mt-6 border-t border-border/80">
-                <Link
-                  href={opt.ctaHref || "#consult-form"}
-                  className={buttonVariants({
-                    variant: opt.isPopular ? "default" : "outline",
-                    className: `w-full justify-center gap-2 py-3 font-semibold ${
-                      opt.isPopular
-                        ? "bg-primary hover:bg-primary-hover text-white shadow-md"
-                        : "border-primary text-primary hover:bg-primary-50"
-                    }`,
-                  })}
-                >
-                  <span>{opt.ctaText || `Đăng ký ${opt.name}`}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="pt-8 mt-6 border-t border-border/80">
+                  <Link
+                    href={opt.ctaHref || "#consult-form"}
+                    className={buttonVariants({
+                      variant: opt.isPopular ? "default" : "outline",
+                      className: `w-full justify-center gap-2 py-3 font-semibold ${
+                        opt.isPopular
+                          ? "bg-primary hover:bg-primary-hover text-white shadow-md"
+                          : "border-primary text-primary hover:bg-primary-50"
+                      }`,
+                    })}
+                  >
+                    <span>{opt.ctaText || `Đăng ký ${opt.name}`}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+
+        {/* Global Price Note under 3 Cards (P1.10) */}
+        <div className="mt-8 text-center">
+          <p className="text-sm font-medium text-muted-foreground">
+            * <strong className="text-foreground">Chi phí dịch vụ:</strong> Liên hệ để nhận bảng báo giá chi tiết và chính sách ưu đãi theo từng kỳ hạn.
+          </p>
         </div>
       </div>
     </section>

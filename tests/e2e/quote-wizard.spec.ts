@@ -42,8 +42,15 @@ test.describe('QuoteWizard End-to-End Flow', () => {
     const zaloBtn = page.getByRole('radio', { name: 'Nhắn qua Zalo' });
     await zaloBtn.click();
 
-    // Gửi yêu cầu báo giá
+    // P0.3: Kiểm tra không gửi được khi chưa tick đồng ý xử lý dữ liệu cá nhân
     const submitBtn = page.getByRole('button', { name: /Gửi yêu cầu.*báo giá/i });
+    await submitBtn.click();
+    await expect(page.getByText('Quý khách vui lòng đồng ý với chính sách bảo vệ dữ liệu cá nhân')).toBeVisible();
+
+    // Tick chọn checkbox bảo mật
+    await page.locator('#quote-consent-privacy').check();
+
+    // Gửi yêu cầu báo giá sau khi đã đồng ý
     await submitBtn.click();
 
     // 4. Bước 4: Màn hình Thành công (Bản ghi Mock Lead)

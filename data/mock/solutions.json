@@ -4,7 +4,7 @@
     "slug": "doanh-nghiep-sme",
     "title": "Giải pháp Khởi tạo Doanh nghiệp & Vận hành SME",
     "subtitle": "Trọn bộ công cụ pháp lý số khởi tạo và vận hành doanh nghiệp an toàn",
-    "summary": "Bộ giải pháp kết hợp Chữ ký số USB Token hoặc Remote Signing cùng Hóa đơn điện tử giúp doanh nghiệp vừa và nhỏ hoàn thành 100% nghĩa vụ thuế và ký duyệt giao dịch không giấy tờ.",
+    "summary": "Bộ giải pháp kết hợp Chữ ký số USB Token hoặc Remote Signing cùng Hóa đơn điện tử giúp doanh nghiệp vừa và nhỏ hoàn thành đồng bộ nghĩa vụ thuế và ký duyệt giao dịch không giấy tờ.",
     "icon": "building-2",
     "targetAudiences": ["doanh-nghiep-sme", "ke-toan"],
     "challenges": [
@@ -44,7 +44,7 @@
     "slug": "ban-lanh-dao",
     "title": "Giải pháp Ký số Cơ động cho Ban Lãnh đạo & Điều hành",
     "subtitle": "Ký duyệt văn bản mọi lúc mọi nơi trên điện thoại với bảo mật sinh trắc học",
-    "summary": "Giải phóng người điều hành khỏi phụ thuộc vào máy tính bàn và USB cứng. Ứng dụng CA2 Remote Signing cho phép phê duyệt hợp đồng, lệnh thanh toán ngân hàng ngay trên thiết bị di động với chuẩn xác thực SCAL2.",
+    "summary": "Giải phóng người điều hành khỏi phụ thuộc vào máy tính bàn và USB cứng. Ứng dụng CA2 Remote Signing cho phép phê duyệt hợp đồng, lệnh thanh toán ngân hàng ngay trên thiết bị di động với chuẩn xác thực an toàn.",
     "icon": "shield-check",
     "targetAudiences": ["lanh-dao"],
     "challenges": [
@@ -63,7 +63,7 @@
     "id": "sol-enterprise",
     "slug": "tap-doan-tai-chinh",
     "title": "Giải pháp Ký số Tự động Hàng loạt cho Hệ thống Lớn",
-    "subtitle": "Hạ tầng HSM ký số tập trung khối lượng lớn đạt chuẩn an ninh phần cứng FIPS 140-2",
+    "subtitle": "Hạ tầng HSM ký số tập trung khối lượng lớn đạt chuẩn an ninh phần cứng phần cứng bảo mật",
     "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử tự động với lưu lượng cao.",
     "icon": "landmark",
     "targetAudiences": ["he-thong-lon"],
@@ -73,8 +73,8 @@
       "Nguy cơ bị khiếu nại về thời điểm xác lập giao dịch điện tử"
     ],
     "solutionBenefits": [
-      "Tốc độ ký hàng nghìn chứng từ/giây qua kết nối API chuẩn",
-      "Bảo mật phần cứng chuyên dụng HSM cô lập khóa bí mật tuyệt đối",
+      "Tốc độ ký nhiều chứng từ/giây qua kết nối API chuẩn",
+      "Bảo mật phần cứng chuyên dụng HSM cô lập khóa bí mật chặt chẽ",
       "Dấu thời gian TSA chuẩn RFC 3161 chống chối bỏ thời điểm giao dịch"
     ],
     "recommendedProductSlugs": ["chu-ky-so-hsm-1", "dich-vu-dau-thoi-gian"]

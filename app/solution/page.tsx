@@ -10,7 +10,7 @@ import { Solution } from "@/types/content";
 export const metadata: Metadata = {
   title: "Giải pháp Chữ ký số & An toàn Thông tin Doanh nghiệp | Nacencomm",
   description:
-    "Hệ sinh thái giải pháp chữ ký số và xác thực điện tử toàn diện cho kế toán, ban lãnh đạo, doanh nghiệp SME và hệ thống tập đoàn lớn theo chuẩn eIDAS và Bộ TT&TT.",
+    "Hệ sinh thái giải pháp chữ ký số và xác thực điện tử toàn diện cho kế toán, ban lãnh đạo, doanh nghiệp SME và hệ thống tập đoàn lớn theo chuẩn pháp luật giao dịch điện tử và Bộ TT&TT.",
   alternates: {
     canonical: "/solution",
   },

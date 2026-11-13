@@ -8,16 +8,9 @@ import { SITE_CONFIG } from "@/lib/site-config";
 /**
  * ContactDock - Floating quick contact toolbar
  * 
- * Provides 3 fast contact actions:
- * 1. Hotline: Call official CA2 support (1900 54 54 07)
- * 2. Zalo: Direct chat via official Zalo channel
- * 3. Nhận tư vấn: Direct link to consultation quote wizard (/quote?mode=tu-van)
- * 
- * Compliance & Design rules:
- * - Hidden on /quote and /studio to avoid form obstruction.
- * - Mobile safe: compact bottom-right floating stack, high z-index (z-40), does not obscure critical buttons.
- * - Respects prefers-reduced-motion (motion-reduce:transition-none).
- * - Accessible labels (WCAG AA).
+ * P1.9:
+ * - Desktop: Bộ 3 nút tròn nhỏ gọn (gọi hotline, chat Zalo, nhận tư vấn) có tooltip rõ ràng, đặt góc dưới phải không che hero.
+ * - Mobile (<640px): Thanh dưới màn hình gọn gàng cố định (fixed bottom bar), chia đều các hành động, không che nội dung.
  */
 export function ContactDock() {
   const pathname = usePathname();
@@ -33,52 +26,83 @@ export function ContactDock() {
   }
 
   return (
-    <aside
-      aria-label="Kênh liên hệ nhanh"
-      className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2 print:hidden"
-    >
-      {/* 1. Hotline Action */}
-      <a
-        href={SITE_CONFIG.hotlineTel}
-        className="group flex items-center gap-2 rounded-full bg-white/95 text-foreground px-3.5 py-2 text-xs font-semibold shadow-md ring-1 ring-border/80 hover:bg-surface hover:ring-primary/40 focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200 motion-reduce:transition-none"
-        aria-label={`Gọi hotline hỗ trợ ${SITE_CONFIG.hotline}`}
-        title={`Gọi hotline hỗ trợ: ${SITE_CONFIG.hotline} (24/7)`}
+    <>
+      {/* Desktop View: Bộ nút tròn nổi góc phải dưới */}
+      <aside
+        aria-label="Kênh liên hệ nhanh"
+        className="hidden sm:flex fixed bottom-6 right-6 z-40 flex-col items-end gap-3 print:hidden"
       >
-        <span className="hidden sm:inline text-muted-foreground group-hover:text-primary transition-colors motion-reduce:transition-none">
-          Hotline: <strong className="text-foreground">{SITE_CONFIG.hotline}</strong>
-        </span>
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-primary text-white shadow-sm">
-          <PhoneCall className="h-3.5 w-3.5" aria-hidden="true" />
-        </div>
-      </a>
+        {/* Hotline */}
+        <a
+          href={SITE_CONFIG.hotlineTel}
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-primary shadow-lg ring-1 ring-border/80 hover:bg-primary hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary"
+          aria-label={`Gọi hotline ${SITE_CONFIG.hotline}`}
+        >
+          <PhoneCall className="h-5 w-5" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-13 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-xs font-semibold px-2.5 py-1 rounded-md whitespace-nowrap shadow-md">
+            Hotline: {SITE_CONFIG.hotline}
+          </span>
+        </a>
 
-      {/* 2. Zalo Chat Action */}
-      <a
-        href={SITE_CONFIG.zaloUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group flex items-center gap-2 rounded-full bg-white/95 text-foreground px-3.5 py-2 text-xs font-semibold shadow-md ring-1 ring-border/80 hover:bg-surface hover:ring-primary/40 focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-200 motion-reduce:transition-none"
-        aria-label="Chat tư vấn qua Zalo"
-        title="Chat tư vấn qua Zalo CA2"
-      >
-        <span className="hidden sm:inline text-muted-foreground group-hover:text-primary transition-colors motion-reduce:transition-none">
-          Zalo tư vấn
-        </span>
-        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#0068FF] text-white shadow-sm font-bold text-[11px]">
-          Z
-        </div>
-      </a>
+        {/* Zalo */}
+        <a
+          href={SITE_CONFIG.zaloUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#0068FF] shadow-lg ring-1 ring-border/80 hover:bg-[#0068FF] hover:text-white transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-[#0068FF]"
+          aria-label="Chat tư vấn qua Zalo"
+        >
+          <span className="font-bold text-sm">Z</span>
+          <span className="pointer-events-none absolute right-13 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-xs font-semibold px-2.5 py-1 rounded-md whitespace-nowrap shadow-md">
+            Chat Zalo tư vấn
+          </span>
+        </a>
 
-      {/* 3. Nhận tư vấn Action */}
-      <Link
-        href="/quote?mode=tu-van"
-        className="group flex items-center gap-2 rounded-full bg-primary text-white px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-lg hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-all duration-200 motion-reduce:transition-none"
-        aria-label="Đăng ký nhận tư vấn và báo giá"
-        title="Đăng ký nhận tư vấn và báo giá miễn phí"
+        {/* Nhận tư vấn */}
+        <Link
+          href="/quote?mode=tu-van"
+          className="group relative flex h-11 w-11 items-center justify-center rounded-full bg-primary text-white shadow-xl hover:bg-primary-hover transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+          aria-label="Đăng ký nhận tư vấn và báo giá"
+        >
+          <MessageSquare className="h-5 w-5" aria-hidden="true" />
+          <span className="pointer-events-none absolute right-13 opacity-0 group-hover:opacity-100 transition-opacity bg-slate-900 text-white text-xs font-semibold px-2.5 py-1 rounded-md whitespace-nowrap shadow-md">
+            Nhận tư vấn & Báo giá
+          </span>
+        </Link>
+      </aside>
+
+      {/* Mobile View (< 640px): Thanh đáy gọn gàng không che nút hay form */}
+      <aside
+        aria-label="Kênh liên hệ nhanh di động"
+        className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border shadow-2xl px-3 py-2 flex items-center justify-between gap-2 print:hidden"
       >
-        <MessageSquare className="h-4 w-4" aria-hidden="true" />
-        <span>Nhận tư vấn</span>
-      </Link>
-    </aside>
+        <a
+          href={SITE_CONFIG.hotlineTel}
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-foreground text-xs font-semibold border border-border"
+          aria-label={`Gọi hotline ${SITE_CONFIG.hotline}`}
+        >
+          <PhoneCall className="h-3.5 w-3.5 text-primary" />
+          <span>{SITE_CONFIG.hotline}</span>
+        </a>
+
+        <a
+          href={SITE_CONFIG.zaloUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-[#0068FF]/10 text-[#0068FF] text-xs font-semibold border border-[#0068FF]/20"
+          aria-label="Chat Zalo"
+        >
+          <span className="font-bold text-xs">Zalo</span>
+        </a>
+
+        <Link
+          href="/quote?mode=tu-van"
+          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-primary text-white text-xs font-bold shadow-xs"
+          aria-label="Nhận tư vấn"
+        >
+          <span>Nhận tư vấn</span>
+        </Link>
+      </aside>
+    </>
   );
 }

@@ -27,10 +27,10 @@ test.describe('Dynamic Content, CMS Resilience & State Screenshots', () => {
     // 3. Kiểm tra Table of Contents
     const toc = page.locator('nav[aria-label="Mục lục bài viết"]');
     await expect(toc).toBeVisible();
-    await expect(toc.getByText('1. Tổng quan Kiến trúc Mật mã & Chuẩn An toàn SCAL2')).toBeVisible();
+    await expect(toc.getByText('1. Tổng quan Kiến trúc Mật mã & Chuẩn An toàn')).toBeVisible();
 
     // 4. Kiểm tra BlocksRenderer các khối nội dung (sử dụng ID hợp lệ với tiền tố sec-)
-    const h2Target = page.locator('#sec-1-tong-quan-kien-truc-mat-ma-chuan-an-toan-scal2');
+    const h2Target = page.locator('#sec-1-tong-quan-kien-truc-mat-ma-chuan-an-toan-chu-ky-so');
     await expect(h2Target).toBeVisible();
 
     // 5. Kiểm tra CmsImage fallback cho ảnh thiếu

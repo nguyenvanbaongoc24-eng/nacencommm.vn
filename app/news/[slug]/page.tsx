@@ -114,14 +114,14 @@ export default async function NewsDetailPage({
           {/* Article Body */}
           <div className="prose prose-slate max-w-none text-sm sm:text-base leading-relaxed space-y-5 text-foreground">
             <p>
-              Trong bối cảnh đẩy mạnh chuyển đổi số quốc gia và hoàn thiện hành lang pháp lý về giao dịch điện tử theo Nghị định 130/2018/NĐ-CP, việc ứng dụng chữ ký số và giải pháp an ninh mật mã đã trở thành yêu cầu sống còn đối với mọi tổ chức, doanh nghiệp.
+              Trong bối cảnh đẩy mạnh chuyển đổi số quốc gia và hoàn thiện hành lang pháp lý về giao dịch điện tử theo Nghị định 130/2018/NĐ‑CP, việc ứng dụng chữ ký số và giải pháp an ninh mật mã đã trở thành yêu cầu sống còn đối với mọi tổ chức, doanh nghiệp.
             </p>
             <h2 className="text-xl font-bold text-foreground pt-4">1. Những nguyên tắc an toàn trọng yếu</h2>
             <p>
-              Đối với chữ ký số USB Token phần cứng, doanh nghiệp cần bảo vệ nghiêm ngặt mã PIN truy cập thiết bị, tuyệt đối không chia sẻ mã PIN qua các kênh chat công cộng và rút thiết bị khỏi máy tính sau khi hoàn tất phiên làm việc.
+              Đối với chữ ký số USB Token phần cứng, doanh nghiệp cần bảo vệ nghiêm ngặt mã PIN truy cập thiết bị, chặt chẽ không chia sẻ mã PIN qua các kênh chat công cộng và rút thiết bị khỏi máy tính sau khi hoàn tất phiên làm việc.
             </p>
             <p>
-              Đối với giải pháp Chữ ký số từ xa (Remote Signing), người dùng kích hoạt xác thực hai yếu tố kết hợp sinh trắc học (vân tay hoặc nhận diện khuôn mặt FaceID) nhằm đảm bảo tuân thủ tiêu chuẩn Sole Control Assurance Level 2 (SCAL2) của Châu Âu.
+              Đối với giải pháp Chữ ký số từ xa (Remote Signing), người dùng kích hoạt xác thực hai yếu tố kết hợp sinh trắc học (vân tay hoặc nhận diện khuôn mặt FaceID) nhằm đảm bảo tuân thủ tiêu chuẩn Sole Control Assurance Level 2 (an toàn) của Châu Âu.
             </p>
             <h2 className="text-xl font-bold text-foreground pt-4">2. Khuyến nghị từ Chuyên gia Nacencomm CA2</h2>
             <p>

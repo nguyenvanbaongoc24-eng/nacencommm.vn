@@ -40,21 +40,21 @@ export function Hero({ data }: { data: HeroData }) {
           {/* Left Column: Value Proposition & CTAs */}
           <div className="lg:col-span-6 space-y-6 text-left">
             {/* Overline Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold tracking-wide border border-primary/15 font-mono">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold tracking-wide border border-primary/15">
               <ShieldCheck className="h-4 w-4 text-primary shrink-0" />
               <span>{data.badge}</span>
             </div>
 
-            {/* Core H1 Headline: Optimized line wrap without trailing orphan words */}
-            <h1 className="text-[2.1rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-foreground leading-[1.2] tracking-tight max-w-xl [text-wrap:balance]">
+            {/* Core H1 Headline: Line wrap & letter spacing adjusted so accents do not collide */}
+            <h1 className="text-[2.1rem] sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold text-foreground leading-[1.25] tracking-normal max-w-xl [text-wrap:pretty]">
               {data.title.split(",")[0]},
-              <span className="text-primary block mt-1">
+              <span className="text-primary block mt-1.5">
                 {data.title.split(",")[1] || "cho mọi giao dịch số"}
               </span>
             </h1>
 
             {/* Sub-headline / Lead */}
-            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl">
+            <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-xl [text-wrap:pretty]">
               {data.description}
             </p>
 

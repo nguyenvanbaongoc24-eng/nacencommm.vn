@@ -1,16 +1,16 @@
 [
   {
     "id": "doc-gp-414",
-    "title": "Giấy phép Cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng số 414/GP-BTTTT",
+    "title": "Giấy phép Cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng số 414/GP‑BTTTT",
     "type": "van-ban-phap-ly",
     "typeLabel": "Văn bản pháp lý",
-    "version": "414/GP-BTTTT",
+    "version": "414/GP‑BTTTT",
     "effectiveDate": "31/08/2020",
     "fileSize": "1.2 MB",
     "checksum": "8f3b2a9e1c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f",
     "status": "published",
     "isSample": false,
-    "description": "Giấy phép số 414/GP-BTTTT do Bộ Thông tin và Truyền thông cấp ngày 31/08/2020, hiệu lực đến ngày 31/08/2030."
+    "description": "Giấy phép số 414/GP‑BTTTT do Bộ Thông tin và Truyền thông cấp ngày 31/08/2020, hiệu lực đến ngày 31/08/2030."
   },
   {
     "id": "doc-cp-cps-16",
@@ -36,7 +36,7 @@
     "checksum": "3b2a1f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1d0c9b8a7f6e5d4c3b2a",
     "status": "published",
     "isSample": false,
-    "description": "Quy định quy trình xác thực hai yếu tố, ký số đám mây và tiêu chuẩn an toàn thiết bị HSM tuân thủ Thông tư 16/2019/TT-BTTTT."
+    "description": "Quy định quy trình xác thực hai yếu tố, ký số đám mây và tiêu chuẩn an toàn thiết bị HSM tuân thủ Thông tư 16/2019/TT‑BTTTT."
   },
   {
     "id": "doc-dieu-kien-chung-41",
@@ -53,7 +53,7 @@
   },
   {
     "id": "doc-chinh-sach-bvdlcn",
-    "title": "Chính sách Bảo vệ Dữ liệu Cá nhân Nacencomm (Nghị định 13/2023/NĐ-CP)",
+    "title": "Chính sách Bảo vệ Dữ liệu Cá nhân Nacencomm (Nghị định 13/2023/NĐ‑CP)",
     "type": "quy-che",
     "typeLabel": "Quy chế & Chính sách",
     "version": "1.0",

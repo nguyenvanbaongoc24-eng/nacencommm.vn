@@ -111,7 +111,7 @@ const mockBlocksData: BlocksContent = [
     children: [
       {
         type: "text",
-        text: "1. Tổng quan Kiến trúc Mật mã & Chuẩn An toàn SCAL2",
+        text: "1. Tổng quan Kiến trúc Mật mã & Chuẩn An toàn Chữ ký số",
       },
     ],
   },
@@ -120,7 +120,7 @@ const mockBlocksData: BlocksContent = [
     children: [
       {
         type: "text",
-        text: "Hệ thống quản lý khóa tập trung trên thiết bị HSM đạt chuẩn FIPS 140-2 Level 3 bảo đảm cặp khóa bí mật của người ký số không bao giờ bị trích xuất hoặc can thiệp trái phép. Mọi thao tác ký kết đều cần xác thực 2 bước đa nhân tố.",
+        text: "Hệ thống quản lý khóa tập trung trên thiết bị HSM đạt chuẩn an toàn phần cứng mật mã bảo đảm cặp khóa bí mật của người ký số không bao giờ bị trích xuất hoặc can thiệp trái phép. Mọi thao tác ký kết đều cần xác thực 2 bước đa nhân tố.",
       },
     ],
   },
@@ -204,7 +204,7 @@ const mockBlocksData: BlocksContent = [
         children: [
           {
             type: "text",
-            text: "Nghị định 130/2018/NĐ-CP quy định chi tiết thi hành Luật Giao dịch điện tử về chữ ký số và dịch vụ chứng thực chữ ký số.",
+            text: "Nghị định 130/2018/NĐ‑CP quy định chi tiết thi hành Luật Giao dịch điện tử về chữ ký số và dịch vụ chứng thực chữ ký số.",
           },
         ],
       },
@@ -213,7 +213,7 @@ const mockBlocksData: BlocksContent = [
         children: [
           {
             type: "text",
-            text: "Thông tư 16/2019/TT-BTTTT quy định danh mục tiêu chuẩn kỹ thuật bắt buộc áp dụng cho chữ ký số.",
+            text: "Thông tư 16/2019/TT‑BTTTT quy định danh mục tiêu chuẩn kỹ thuật bắt buộc áp dụng cho chữ ký số.",
           },
         ],
       },
@@ -283,7 +283,7 @@ const signResult = await client.remoteSign({
     image: {
       url: "/images/products/remote-signing-1440.webp",
       alternativeText: "Sơ đồ kiến trúc giải pháp Chữ ký số từ xa CA2 Remote Signing",
-      caption: "Hình 1: Mô hình kiến trúc ký số tập trung SCAL2 với xác thực đa kênh di động.",
+      caption: "Hình 1: Mô hình kiến trúc ký số tập trung Nghị định 130 với xác thực đa kênh di động.",
       width: 1440,
       height: 900,
     },
@@ -362,7 +362,7 @@ export default async function TestBlocksPage() {
             </h2>
             <div className="space-y-3">
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight leading-tight break-words">
-                Giải pháp Chứng thực Chữ ký số Từ xa CA2 Remote Signing Tuân thủ Chuẩn SCAL2 Doanh nghiệp
+                Giải pháp Chứng thực Chữ ký số Từ xa CA2 Remote Signing Tuân thủ Chuẩn Nghị định 130 Doanh nghiệp
               </h1>
               <p className="text-sm text-muted-foreground break-all font-mono bg-muted p-2 rounded-md">
                 Chuỗi kỹ thuật không ngắt dòng: CHUKYSO_ENTERPRISE_AUTHENTICATION_CERTIFICATE_AUTHORITY_ROOT_X509_2026_VERY_LONG_STRING_VERIFICATION_HASH_OK
