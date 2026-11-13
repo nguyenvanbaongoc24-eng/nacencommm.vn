@@ -15,15 +15,19 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 ### Antigravity
 - Phụ trách UI, UX, responsive, component và style trong `app/**`, `components/**`, `lib/utils.ts`, `app/globals.css`, `public/**` và `data/mock/**`.
 - Không sửa backend, database, authentication hoặc API server nếu không được giao trong task cụ thể.
+- Sở hữu `components/**`, `app/globals.css`, `public/**`, `DESIGN.md` và mọi quyết định giao diện.
 
 ### Codex
 - Phụ trách Strapi development/staging, data model, data fetching server-side, validation server-side, testing và SEO kỹ thuật khi chủ dự án phê duyệt task cụ thể.
-- Không tự thay đổi giao diện đã được duyệt, `DESIGN.md`, hoặc ghi đè thay đổi của Antigravity.
-- Cấm dùng credential, database, token, migration hoặc endpoint ghi của production; không deploy, DNS/hosting hoặc push nếu chưa được yêu cầu.
+- Chỉ được sửa `cms/**`, `lib/content/**`, `lib/api/**`, `app/api/**`, `scripts/**`, `tests/integration/**`, `docs/**`, `research/**`, `.env.example`; trong `app/**/page.tsx` chỉ được sửa phần lấy dữ liệu và metadata, không sửa giao diện.
+- Không sửa `components/**`, `app/globals.css`, `public/**`, `DESIGN.md` hoặc giao diện đã được Antigravity duyệt. Nếu cần đổi giao diện, ghi yêu cầu trong `docs/` và chờ chủ dự án/Antigravity xử lý.
+- Tuyệt đối không tác động `nacencomm.vn`, `strapi.nacencomm.vn` hay production dưới bất kỳ hình thức nào: không dùng secret/token/database/migration/endpoint ghi production, không deploy, đổi DNS/hosting hoặc push khi chưa được yêu cầu.
+- Không commit secret hoặc `.env`; không xóa database development hay tài khoản Administrator; không tự điền giá hoặc số liệu pháp lý.
 
 ### Quy tắc chung
 - Dữ liệu hiển thị giữ `data/mock/*.json` làm contract/fallback trong development cho đến khi integration được phê duyệt.
 - Không triển khai route handler, Server Action hoặc form server-side nếu task chưa nêu rõ.
+- Bảng giá và tài liệu thật chỉ được nhập qua script từ tệp CSV đã được Nacencomm phê duyệt.
 
 ## Bảo mật
 - **Không bao giờ commit `.env`, `.env.local`, `.env.*`** (trừ `.env.example` chỉ chứa khóa rỗng/giá trị mẫu).
