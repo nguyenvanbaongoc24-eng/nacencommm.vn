@@ -109,17 +109,21 @@ export default async function ProductDetailPage({
                   </div>
                 )}
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-tight">
+                <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight leading-tight break-words">
                   {product.name}
                 </h1>
 
-                <p className="text-base sm:text-lg text-primary font-medium leading-relaxed">
-                  {product.tagline}
-                </p>
+                {product.tagline && (
+                  <p className="text-base sm:text-lg text-primary font-medium leading-relaxed">
+                    {product.tagline}
+                  </p>
+                )}
 
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  {product.description}
-                </p>
+                {product.description && (
+                  <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                    {product.description}
+                  </p>
+                )}
 
                 <div className="flex flex-col sm:flex-row gap-3.5 pt-2">
                   <Link
@@ -146,38 +150,40 @@ export default async function ProductDetailPage({
               </div>
 
               {/* Product Feature Highlights Box */}
-              <div className="lg:col-span-5">
-                <div className="rounded-2xl border border-border bg-card p-6 shadow-md space-y-5">
-                  <h2 className="text-base font-bold text-foreground pb-2 border-b border-border/80">
-                    Tính năng & Năng lực Nổi bật
-                  </h2>
+              {Array.isArray(product.highlights) && product.highlights.length > 0 && (
+                <div className="lg:col-span-5">
+                  <div className="rounded-2xl border border-border bg-card p-6 shadow-md space-y-5">
+                    <h2 className="text-base font-bold text-foreground pb-2 border-b border-border/80">
+                      Tính năng & Năng lực Nổi bật
+                    </h2>
 
-                  <ul className="space-y-3.5 text-xs sm:text-sm">
-                    {product.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2.5">
-                        <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                        <span className="text-foreground leading-snug">{h}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    <ul className="space-y-3.5 text-xs sm:text-sm">
+                      {product.highlights.map((h, i) => (
+                        <li key={i} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 text-success shrink-0 mt-0.5" />
+                          <span className="text-foreground leading-snug">{h}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                  {product.targetAudience && product.targetAudience.length > 0 && (
-                    <div className="pt-3 border-t border-border/80">
-                      <div className="text-xs text-muted-foreground mb-2 font-medium">Đối tượng phù hợp:</div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {product.targetAudience.map((aud, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-md bg-surface text-foreground text-xs font-medium border border-border"
-                          >
-                            {aud}
-                          </span>
-                        ))}
+                    {Array.isArray(product.targetAudience) && product.targetAudience.length > 0 && (
+                      <div className="pt-3 border-t border-border/80">
+                        <div className="text-xs text-muted-foreground mb-2 font-medium">Đối tượng phù hợp:</div>
+                        <div className="flex flex-wrap gap-1.5">
+                          {product.targetAudience.map((aud, i) => (
+                            <span
+                              key={i}
+                              className="px-2.5 py-1 rounded-md bg-surface text-foreground text-xs font-medium border border-border"
+                            >
+                              {aud}
+                            </span>
+                          ))}
+                        </div>
                       </div>
-                    </div>
-                  )}
+                    )}
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
           </div>
         </section>

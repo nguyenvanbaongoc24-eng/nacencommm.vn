@@ -147,3 +147,92 @@ export interface SalesRep {
   avatarUrl?: string;
   isActive: boolean;
 }
+
+// ==========================================
+// 8. Strapi 5 Media & Blocks Editor (bổ sung cho dữ liệu CMS thật)
+// ==========================================
+
+/** Ảnh/tệp media trả về từ Strapi 5 (Media Library). Mọi trường đều có thể thiếu. */
+export interface CmsMedia {
+  url?: string | null;
+  alternativeText?: string | null;
+  caption?: string | null;
+  width?: number | null;
+  height?: number | null;
+  mime?: string | null;
+}
+
+/** Nút văn bản trong Blocks editor (hỗ trợ đậm, nghiêng, gạch chân, gạch ngang, mã). */
+export interface BlocksTextNode {
+  type: "text";
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strikethrough?: boolean;
+  code?: boolean;
+}
+
+export interface BlocksLinkNode {
+  type: "link";
+  url: string;
+  children: BlocksTextNode[];
+}
+
+export type BlocksInlineNode = BlocksTextNode | BlocksLinkNode;
+
+export interface BlocksListItemNode {
+  type: "list-item";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksParagraphBlock {
+  type: "paragraph";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksHeadingBlock {
+  type: "heading";
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksListBlock {
+  type: "list";
+  format: "ordered" | "unordered";
+  children: Array<BlocksListItemNode | BlocksListBlock>;
+}
+
+export interface BlocksQuoteBlock {
+  type: "quote";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksCodeBlock {
+  type: "code";
+  language?: string;
+  children: BlocksTextNode[];
+}
+
+export interface BlocksImageBlock {
+  type: "image";
+  image: CmsMedia;
+  children?: BlocksInlineNode[];
+}
+
+export type BlocksNode =
+  | BlocksParagraphBlock
+  | BlocksHeadingBlock
+  | BlocksListBlock
+  | BlocksQuoteBlock
+  | BlocksCodeBlock
+  | BlocksImageBlock;
+
+/** Nội dung trường "Rich text (Blocks)" của Strapi 5. */
+export type BlocksContent = BlocksNode[];
+
+/** Trường mở rộng tùy chọn cho Post khi dữ liệu đến từ Strapi (không phá vỡ mock hiện tại). */
+export interface PostCmsExtras {
+  body?: BlocksContent | null;
+  cover?: CmsMedia | null;
+}
