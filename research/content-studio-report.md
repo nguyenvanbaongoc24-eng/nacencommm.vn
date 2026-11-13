@@ -41,3 +41,10 @@ secret hoặc database production.
    memory Render vì 460 MB không đủ cho build admin trên máy kiểm tra.
 4. Handoff UI cho VAT/ngày hiệu lực, cover image và trang download Document vẫn
    thuộc Antigravity theo AGENTS; không sửa `components/**`.
+
+## Gitleaks sau commit
+
+Gitleaks 8.30.1 quét union lịch sử `main`, `integration/baseline` và toàn bộ
+`feat/codex-*` (bao gồm nhánh Content Studio): **47 commits scanned, 0 phát
+hiện**. JSON report ở ngoài repository:
+`C:\Users\LENOVO\.codex\reports\nacencomm-gitleaks-20261113-final.json`.
