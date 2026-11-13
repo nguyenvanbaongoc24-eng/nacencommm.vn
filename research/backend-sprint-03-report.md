@@ -33,6 +33,19 @@ database production nào được sử dụng.
 | D — Public API | `GET /api/products` không token trả **403**; cùng endpoint với token read-only thử nghiệm trả **200** và 1 Product published. Token được tạo custom chỉ có `find`/`findOne` cho Product, PricingPlan, Post, Certificate. | Pass |
 | E — quality gate | `node --experimental-strip-types --test tests/integration/strapi-content.test.mjs`: **4/4 pass**; `npm --prefix cms run test:schemas`: pass; `npm run lint`: pass; `npm run build`: pass (28 static/partial pages); `npm --prefix cms run build`: pass. | Pass |
 
+### Làm rõ A và đối chiếu Playwright
+
+Mục A của Sprint 03 là **REST/seed cô lập**, không phải thao tác giao diện Strapi
+Admin: Strapi local seed dữ liệu `[MẪU]`, API token custom đọc dữ liệu, rồi Next
+render trang Product. Quy trình Admin đầy đủ 10 phút đã bổ sung tại
+`docs/manual-acceptance.md`.
+
+Đối chiếu test radio-focus của QuoteWizard (`keyboard-navigation.spec.ts`) bằng
+production server và mock mode cho kết quả: `integration/baseline` **1/1 pass**,
+`feat/codex-strapi-integration` **1/1 pass**. Lần trước fail chỉ khi chạy Next
+dev/HMR và không tái hiện trên production build; không có regression từ
+`lib/content` hoặc lý do để thay đổi giao diện Antigravity.
+
 ## Playwright
 
 Chạy với mock mode, `STUDIO_DEMO=1`, local server `localhost:3001`: **4/5
@@ -67,3 +80,13 @@ focus nêu trên.
 - Tất cả server thử nghiệm đã được dừng sau kiểm tra.
 - Cảnh báo còn lại của Next về convention `middleware` deprecation là có sẵn;
   không sửa trong Sprint backend để tránh ảnh hưởng phạm vi AG.
+
+## Quét Gitleaks trước merge/push
+
+Gitleaks 8.30.1 đã quét toàn bộ lịch sử union của `main`,
+`integration/baseline`, `feat/codex-isolated-strapi`,
+`feat/codex-strapi-content-model`, `feat/codex-strapi-next-integration` và
+`feat/codex-strapi-integration`: **45 commits scanned, 0 phát hiện**. Báo cáo
+JSON chỉ nằm ngoài repository tại
+`C:\Users\LENOVO\.codex\reports\nacencomm-gitleaks-20261113-post-sprint03.json`.
+Không in hoặc commit giá trị bí mật. Không push đã được thực hiện.
