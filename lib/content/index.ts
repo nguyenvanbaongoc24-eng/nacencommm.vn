@@ -1,0 +1,70 @@
+import productsData from "@/data/mock/products.json";
+import postsData from "@/data/mock/posts.json";
+import certificatesData from "@/data/mock/certificates.json";
+import type { ContentCertificate, ContentPost, ContentProduct, ContentSource } from "./types";
+import { ContentConfigurationError } from "./types";
+import { certificateQuery, fetchStrapiCollection, postQuery, productQuery } from "./strapi/client";
+import { mapCertificate, mapPost, mapProduct } from "./strapi/mappers";
+
+function source(): ContentSource {
+  const configured = process.env.CONTENT_SOURCE ?? "mock";
+  if (configured === "mock" || configured === "strapi") return configured;
+  throw new ContentConfigurationError("CONTENT_SOURCE must be either mock or strapi.");
+}
+
+export function isStrapiContentSource(): boolean {
+  return source() === "strapi";
+}
+
+/**
+ * Cache Components requires at least one build-time param. These are route
+ * candidates only: rendered data still follows CONTENT_SOURCE at request time.
+ */
+export function getProductStaticParams(): Array<{ slug: string }> {
+  return (productsData as ContentProduct[]).map(({ slug }) => ({ slug }));
+}
+
+function strapiUrl(): string {
+  const url = process.env.STRAPI_URL;
+  if (!url) throw new ContentConfigurationError("STRAPI_URL is required when CONTENT_SOURCE=strapi.");
+  return url;
+}
+
+export async function getProducts(): Promise<ContentProduct[]> {
+  if (source() === "mock") return productsData as ContentProduct[];
+  const response = await fetchStrapiCollection<unknown>("products", productQuery(), ["strapi:products"]);
+  return response.data.map((entry) => mapProduct(entry, strapiUrl()));
+}
+
+export async function getProductBySlug(slug: string): Promise<ContentProduct | null> {
+  if (source() === "mock") return (productsData as ContentProduct[]).find((product) => product.slug === slug) ?? null;
+  const query = productQuery();
+  query.set("filters[slug][$eq]", slug);
+  query.set("pagination[pageSize]", "1");
+  const response = await fetchStrapiCollection<unknown>("products", query, [`strapi:product:${slug}`, "strapi:products"]);
+  return response.data[0] ? mapProduct(response.data[0], strapiUrl()) : null;
+}
+
+export async function getPostList(): Promise<ContentPost[]> {
+  if (source() === "mock") return postsData as ContentPost[];
+  const response = await fetchStrapiCollection<unknown>("posts", postQuery(), ["strapi:posts"]);
+  return response.data.map((entry) => mapPost(entry, strapiUrl()));
+}
+
+export async function getPostBySlug(slug: string): Promise<ContentPost | null> {
+  if (source() === "mock") return (postsData as ContentPost[]).find((post) => post.slug === slug) ?? null;
+  const query = postQuery();
+  query.set("filters[slug][$eq]", slug);
+  query.set("pagination[pageSize]", "1");
+  const response = await fetchStrapiCollection<unknown>("posts", query, [`strapi:post:${slug}`, "strapi:posts"]);
+  return response.data[0] ? mapPost(response.data[0], strapiUrl()) : null;
+}
+
+export async function getCertificates(): Promise<ContentCertificate[]> {
+  if (source() === "mock") return certificatesData as ContentCertificate[];
+  const response = await fetchStrapiCollection<unknown>("certificates", certificateQuery(), ["strapi:certificates"]);
+  return response.data.map((entry) => mapCertificate(entry, strapiUrl()));
+}
+
+export type { ContentCertificate, ContentPost, ContentPricingPlan, ContentProduct } from "./types";
+export { ContentConfigurationError, ContentUnavailableError } from "./types";

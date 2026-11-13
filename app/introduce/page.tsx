@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Building, ShieldCheck } from "lucide-react";
-import certificatesData from "@/data/mock/certificates.json";
+import { getCertificates } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
@@ -22,7 +22,8 @@ export const metadata: Metadata = {
   },
 };
 
-export default function IntroducePage() {
+export default async function IntroducePage() {
+  const certificates = await getCertificates();
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -66,7 +67,7 @@ export default function IntroducePage() {
               </h2>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {certificatesData.map((cert) => (
+                {certificates.map((cert) => (
                   <div
                     key={cert.id}
                     className="rounded-xl border border-border bg-surface/50 p-6 space-y-3"
