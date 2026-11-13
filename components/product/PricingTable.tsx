@@ -14,7 +14,8 @@ export function PricingTable({ plans = [], productName, productSlug }: PricingTa
   const hasPlans = Array.isArray(plans) && plans.length > 0;
 
   return (
-    <section id="pricing" className="py-12 sm:py-16 bg-surface border-y border-border">
+    <section id="bang-gia" className="py-12 sm:py-16 bg-surface border-y border-border scroll-mt-20 relative">
+      <span id="pricing" className="absolute -top-20" aria-hidden="true" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">

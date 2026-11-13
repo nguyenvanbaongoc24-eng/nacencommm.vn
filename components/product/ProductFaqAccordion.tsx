@@ -36,7 +36,7 @@ export function ProductFaqAccordion({
       id="faq"
       aria-label="Câu hỏi thường gặp"
       aria-labelledby="faq-heading"
-      className={cn("py-12 sm:py-16 bg-surface/50 border-t border-border", className)}
+      className={cn("py-12 sm:py-16 bg-surface/50 border-t border-border scroll-mt-20", className)}
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
         {/* Header Section */}
