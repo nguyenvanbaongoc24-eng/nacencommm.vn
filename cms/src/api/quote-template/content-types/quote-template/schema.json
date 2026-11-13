@@ -1,0 +1,10 @@
+{
+  "kind": "collectionType", "collectionName": "quote_templates",
+  "info": { "singularName": "quote-template", "pluralName": "quote-templates", "displayName": "Quote Template", "description": "Internal quotation template" },
+  "options": { "draftAndPublish": true }, "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true }, "subject": { "type": "string", "required": true },
+    "body": { "type": "blocks", "required": true }, "owner": { "type": "string", "required": true },
+    "audiences": { "type": "relation", "relation": "manyToMany", "target": "api::audience.audience", "inversedBy": "quoteTemplates" }
+  }
+}

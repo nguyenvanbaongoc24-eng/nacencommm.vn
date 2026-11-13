@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { seedDemoContent } from './seed/demo-content';
+import { seedContentStudioDemo } from './seed/content-studio-demo';
 
 export default {
   /**
@@ -19,5 +20,6 @@ export default {
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await seedDemoContent(strapi);
+    await seedContentStudioDemo(strapi);
   },
 };

@@ -59,8 +59,8 @@ export async function fetchStrapiCollection<T>(
   throw new ContentUnavailableError(`Strapi is unavailable after ${MAX_ATTEMPTS} attempts: ${detail}`);
 }
 
-export const productQuery = () => {
-  const query = new URLSearchParams({ "status": "published" });
+export const productQuery = (status: "published" | "draft" = "published") => {
+  const query = new URLSearchParams({ status });
   ["name", "shortName", "slug", "tagline", "description", "category", "badge", "targetAudience", "highlights", "relatedSolutionSlugs", "publishedAt"].forEach((field, index) =>
     query.append(`fields[${index}]`, field),
   );
@@ -82,8 +82,8 @@ export const productQuery = () => {
   return query;
 };
 
-export const postQuery = () => {
-  const query = new URLSearchParams({ "status": "published" });
+export const postQuery = (status: "published" | "draft" = "published") => {
+  const query = new URLSearchParams({ status });
   ["title", "slug", "category", "summary", "publishedDate", "readTime", "author", "tags", "publishedAt"].forEach((field, index) =>
     query.append(`fields[${index}]`, field),
   );

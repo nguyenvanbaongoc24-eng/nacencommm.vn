@@ -1,0 +1,8 @@
+{
+  "kind": "singleType", "collectionName": "homepage_sections",
+  "info": { "singularName": "homepage-section", "pluralName": "homepage-sections", "displayName": "Homepage Section", "description": "Composable homepage sections" },
+  "options": { "draftAndPublish": true }, "pluginOptions": {},
+  "attributes": {
+    "sections": { "type": "dynamiczone", "components": ["content.hero", "content.rich-text", "content.cta"], "required": true }
+  }
+}

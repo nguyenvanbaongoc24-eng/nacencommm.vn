@@ -30,30 +30,32 @@ function strapiUrl(): string {
   return url;
 }
 
-export async function getProducts(): Promise<ContentProduct[]> {
+type ContentQueryOptions = { status?: "published" | "draft" };
+
+export async function getProducts(options: ContentQueryOptions = {}): Promise<ContentProduct[]> {
   if (source() === "mock") return productsData as ContentProduct[];
-  const response = await fetchStrapiCollection<unknown>("products", productQuery(), ["strapi:products"]);
+  const response = await fetchStrapiCollection<unknown>("products", productQuery(options.status), ["strapi:products"]);
   return response.data.map((entry) => mapProduct(entry, strapiUrl()));
 }
 
-export async function getProductBySlug(slug: string): Promise<ContentProduct | null> {
+export async function getProductBySlug(slug: string, options: ContentQueryOptions = {}): Promise<ContentProduct | null> {
   if (source() === "mock") return (productsData as ContentProduct[]).find((product) => product.slug === slug) ?? null;
-  const query = productQuery();
+  const query = productQuery(options.status);
   query.set("filters[slug][$eq]", slug);
   query.set("pagination[pageSize]", "1");
   const response = await fetchStrapiCollection<unknown>("products", query, [`strapi:product:${slug}`, "strapi:products"]);
   return response.data[0] ? mapProduct(response.data[0], strapiUrl()) : null;
 }
 
-export async function getPostList(): Promise<ContentPost[]> {
+export async function getPostList(options: ContentQueryOptions = {}): Promise<ContentPost[]> {
   if (source() === "mock") return postsData as ContentPost[];
-  const response = await fetchStrapiCollection<unknown>("posts", postQuery(), ["strapi:posts"]);
+  const response = await fetchStrapiCollection<unknown>("posts", postQuery(options.status), ["strapi:posts"]);
   return response.data.map((entry) => mapPost(entry, strapiUrl()));
 }
 
-export async function getPostBySlug(slug: string): Promise<ContentPost | null> {
+export async function getPostBySlug(slug: string, options: ContentQueryOptions = {}): Promise<ContentPost | null> {
   if (source() === "mock") return (postsData as ContentPost[]).find((post) => post.slug === slug) ?? null;
-  const query = postQuery();
+  const query = postQuery(options.status);
   query.set("filters[slug][$eq]", slug);
   query.set("pagination[pageSize]", "1");
   const response = await fetchStrapiCollection<unknown>("posts", query, [`strapi:post:${slug}`, "strapi:posts"]);

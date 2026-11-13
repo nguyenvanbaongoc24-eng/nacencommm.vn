@@ -1,0 +1,13 @@
+# Never place development state or secrets in a build context.
+node_modules
+.cache
+.tmp
+build
+dist
+.strapi
+types/generated
+.env
+.env.*
+!.env.example
+public/uploads
+npm-debug.log*

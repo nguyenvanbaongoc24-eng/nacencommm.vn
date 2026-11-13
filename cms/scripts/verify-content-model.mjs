@@ -8,9 +8,16 @@ const schemas = {
   pricingPlan: readJson('src/api/pricing-plan/content-types/pricing-plan/schema.json'),
   certificate: readJson('src/api/certificate/content-types/certificate/schema.json'),
   post: readJson('src/api/post/content-types/post/schema.json'),
+  banner: readJson('src/api/banner/content-types/banner/schema.json'),
+  promoBanner: readJson('src/api/promo-banner/content-types/promo-banner/schema.json'),
+  homepageSection: readJson('src/api/homepage-section/content-types/homepage-section/schema.json'),
+  quoteTemplate: readJson('src/api/quote-template/content-types/quote-template/schema.json'),
+  document: readJson('src/api/document/content-types/document/schema.json'),
+  audience: readJson('src/api/audience/content-types/audience/schema.json'),
+  solution: readJson('src/api/solution/content-types/solution/schema.json'),
 };
 
-for (const [name, schema] of Object.entries(schemas)) {
+for (const [name, schema] of Object.entries(schemas).filter(([name]) => name !== 'homepageSection')) {
   assert.equal(schema.kind, 'collectionType', `${name} must be a collection type`);
   assert.equal(schema.options.draftAndPublish, true, `${name} must use Draft & Publish`);
 }
@@ -32,5 +39,19 @@ assert.equal(schemas.pricingPlan.attributes.approvalStatus.default, 'Draft');
 assert.equal(schemas.pricingPlan.attributes.effectiveFrom.required, true);
 assert.equal(schemas.pricingPlan.attributes.publicVisible.default, false);
 assert.equal(schemas.pricingPlan.attributes.vatIncluded.default, false);
+assert.equal(schemas.homepageSection.kind, 'singleType');
+assert.equal(schemas.homepageSection.attributes.sections.type, 'dynamiczone');
+assert.deepEqual(schemas.document.attributes.checksumSha256.required, true);
+assert.equal(schemas.document.attributes.file.type, 'media');
+assert.equal(schemas.document.attributes.approver.required, true);
+assert.equal(schemas.audience.attributes.products.relation, 'manyToMany');
+assert.equal(schemas.audience.attributes.solutions.relation, 'manyToMany');
+assert.equal(schemas.solution.attributes.audiences.relation, 'manyToMany');
+for (const key of ['banner', 'promoBanner', 'quoteTemplate', 'document', 'audience', 'solution']) assert.equal(schemas[key].options.draftAndPublish, true);
+
+const roles = readJson('config/content-studio-roles.json');
+assert.deepEqual(roles.Admin, ['create', 'read', 'update', 'publish', 'delete', 'configure']);
+assert.deepEqual(roles.Editor, ['create', 'read', 'update', 'publish']);
+assert.deepEqual(roles.Creator, ['create', 'read', 'update-own-draft']);
 
 console.log('Schema contract PASS: Product, PricingPlan, Certificate and Post.');
