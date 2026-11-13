@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+# Build the Strapi admin once, then run it from a smaller non-root image.
+FROM node:24-bookworm-slim AS dependencies
+WORKDIR /opt/strapi
+COPY package.json package-lock.json ./
+RUN npm ci
+
+FROM dependencies AS build
+COPY . ./
+ENV NODE_ENV=production
+RUN npm run build && npm prune --omit=dev
+
+FROM node:24-bookworm-slim AS runtime
+ENV NODE_ENV=production \
+    HOST=0.0.0.0 \
+    PORT=1337
+WORKDIR /opt/strapi
+RUN groupadd --system strapi && useradd --system --gid strapi --create-home strapi
+COPY --from=build --chown=strapi:strapi /opt/strapi/package.json /opt/strapi/package-lock.json ./
+COPY --from=build --chown=strapi:strapi /opt/strapi/node_modules ./node_modules
+COPY --from=build --chown=strapi:strapi /opt/strapi/dist ./dist
+COPY --from=build --chown=strapi:strapi /opt/strapi/config ./config
+COPY --from=build --chown=strapi:strapi /opt/strapi/public ./public
+RUN mkdir -p .tmp && chown strapi:strapi .tmp
+USER strapi
+EXPOSE 1337
+CMD ["npm", "run", "start"]
