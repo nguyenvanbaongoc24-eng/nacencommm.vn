@@ -38,7 +38,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
           </h2>
         </div>
 
-        {/* Security & Cryptographic Trust Architecture Banner */}
+        {/* Verified Cryptographic Legal Baseline */}
         <div className="mb-10 rounded-2xl border border-border bg-gradient-to-r from-surface via-white to-surface p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-white to-surface border border-border shadow-xs p-2 flex items-center justify-center">
             <Image
@@ -52,40 +52,42 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
             />
           </div>
           <div className="space-y-1.5 text-left">
-            <span className="text-xs font-mono font-bold text-primary uppercase">TIÊU CHUẨN AN TOÀN THÔNG TIN & PHÁP LÝ TOÀN VẸN</span>
+            <span className="text-xs font-mono font-bold text-primary uppercase">CĂN CỨ PHÁP LÝ & QUY CHUẨN KỸ THUẬT QUỐC GIA</span>
             <h3 className="text-lg sm:text-xl font-bold text-foreground">
-              Bảo mật mật mã học đa tầng — Tuân thủ chuẩn quốc tế
+              Nhà cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2
             </h3>
             <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Mọi giải pháp ký số và dữ liệu chứng thư được mã hóa phần cứng theo tiêu chuẩn FIPS 140-2, kiểm soát an toàn thông tin theo ISO/IEC 27001:2013 và quy định Luật Giao dịch điện tử.
+              Dịch vụ CA2 được Bộ Thông tin và Truyền thông cấp phép theo Giấy phép số 414/GP-BTTTT, vận hành tuân thủ Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT cho giải pháp ký số từ xa.
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.badges.map((badge, index) => (
-            <div
-              key={index}
-              className="flex flex-col justify-between p-4 rounded-xl bg-surface/70 border border-border/80 hover:border-primary/40 hover:bg-white hover:shadow-sm transition-all duration-200"
-            >
-              <div className="space-y-2 text-left">
-                <div className="inline-flex rounded-lg bg-primary-50 p-2 shrink-0 border border-primary/10">
-                  {getIcon(badge.icon)}
-                </div>
-                <div>
-                  <div className="text-xs font-bold text-primary font-mono">
-                    {badge.standard}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
+          {data.badges
+            .filter((badge) => !badge.name.includes("MẪU ĐANG XÁC THỰC"))
+            .map((badge, index) => (
+              <div
+                key={index}
+                className="flex flex-col justify-between p-6 rounded-2xl bg-surface/70 border border-border/80 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all duration-200"
+              >
+                <div className="space-y-3 text-left">
+                  <div className="inline-flex rounded-lg bg-primary-50 p-2.5 shrink-0 border border-primary/10">
+                    {getIcon(badge.icon)}
                   </div>
-                  <div className="text-sm font-bold text-foreground leading-snug mt-0.5">
-                    {badge.name}
+                  <div>
+                    <div className="text-xs font-bold text-primary font-mono">
+                      {badge.standard}
+                    </div>
+                    <div className="text-base font-bold text-foreground leading-snug mt-1">
+                      {badge.name}
+                    </div>
                   </div>
+                  <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                    {badge.detail}
+                  </p>
                 </div>
-                <p className="text-xs text-muted-foreground leading-relaxed">
-                  {badge.detail}
-                </p>
               </div>
-            </div>
-          ))}
+            ))}
         </div>
       </div>
     </section>

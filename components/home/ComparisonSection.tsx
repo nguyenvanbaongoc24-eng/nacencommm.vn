@@ -54,9 +54,9 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                 desc: "Không cần cắm thiết bị phần cứng",
               },
               {
-                src: "/images/products/usb-token-1440.webp",
-                alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
-                badge: "USB Token",
+                src: "/images/official/ca2-usb-token.webp",
+                alt: "Thiết bị phần cứng USB Token CA2 vỏ đen chính thức",
+                badge: "USB Token CA2",
                 title: "Thiết bị phần cứng PKI",
                 desc: "Khóa bí mật lưu trữ an toàn trong chip",
               },
@@ -85,6 +85,14 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                     Khuyên dùng 2026
                   </div>
                 )}
+
+                {/* Price Tag: Only display "Từ ..." if approved price exists, otherwise "Liên hệ" */}
+                <div className="pt-3 pb-1 flex items-baseline justify-between border-b border-border/80">
+                  <span className="text-xs text-muted-foreground font-medium">Chi phí dịch vụ:</span>
+                  <span className="text-sm font-mono font-bold text-primary">
+                    Liên hệ nhận báo giá
+                  </span>
+                </div>
 
                 <div className="space-y-5">
                   {/* Clean Visual Header (No embedded text, light background, soft shadow) */}
