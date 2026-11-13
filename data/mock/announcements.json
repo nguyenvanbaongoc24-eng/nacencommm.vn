@@ -1,0 +1,12 @@
+[
+  {
+    "id": "promo-sme-2026",
+    "badge": "CHƯƠNG TRÌNH 2026",
+    "message": "Trợ lực chuyển đổi số: Ưu đãi chứng thư số CA2 khi đăng ký gói giải pháp tổ chức",
+    "linkText": "Đăng ký tư vấn",
+    "linkUrl": "/quote?mode=tu-van",
+    "startDate": "2026-01-01T00:00:00Z",
+    "endDate": "2026-12-31T23:59:59Z",
+    "isActive": true
+  }
+]
