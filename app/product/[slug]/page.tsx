@@ -6,6 +6,7 @@ import { Footer } from "@/components/layout/Footer";
 import { PricingTable } from "@/components/product/PricingTable";
 import { PrimaryCtaPair } from "@/components/cta/PrimaryCtaPair";
 import { ProductFaqAccordion } from "@/components/product/ProductFaqAccordion";
+import { OfficialAssetSlot } from "@/components/ui/OfficialAssetSlot";
 import { ShieldCheck, CheckCircle2, ChevronRight } from "lucide-react";
 import productsData from "@/data/mock/products.json";
 import { Product } from "@/types/content";
@@ -140,9 +141,38 @@ export default async function ProductDetailPage({
                 </div>
               </div>
 
-              {/* Product Feature Highlights Box */}
+              {/* Product Feature Highlights & Hardware/App Asset Slot */}
               {Array.isArray(product.highlights) && product.highlights.length > 0 && (
-                <div className="lg:col-span-5">
+                <div className="lg:col-span-5 space-y-4">
+                  {/* Slot for official real product photo / app screenshot */}
+                  <OfficialAssetSlot
+                    title={
+                      product.slug === "chu-ky-so-usb-token"
+                        ? "Ảnh chụp thiết bị phần cứng USB Token CA2 thực tế"
+                        : product.slug === "chu-ky-so-tu-xa"
+                        ? "Ảnh chụp màn hình thực tế ứng dụng CA2 Remote Signing"
+                        : product.slug.includes("hsm")
+                        ? "Ảnh chụp thực tế máy chủ bảo mật phần cứng HSM Server"
+                        : `Ảnh chụp màn hình / giao diện thực tế ${product.name}`
+                    }
+                    category={
+                      product.slug === "chu-ky-so-usb-token" || product.slug.includes("hsm")
+                        ? "hardware"
+                        : "product"
+                    }
+                    aspectRatio="16/9"
+                    recommendedSize={
+                      product.slug === "chu-ky-so-usb-token" ? "1200 x 800 px" : "1080 x 2340 px"
+                    }
+                    description={
+                      product.slug === "chu-ky-so-usb-token"
+                        ? "Chụp sản phẩm thật thiết bị USB Token CA2 (vỏ đen, logo CA2), nền trong suốt hoặc trắng studio"
+                        : product.slug === "chu-ky-so-tu-xa"
+                        ? "Ảnh chụp giao diện ứng dụng ký số di động CA2 Remote Signing hoạt động trên iOS / Android"
+                        : "Ảnh chụp màn hình sản phẩm hoặc thiết bị phần cứng chính thức từ phòng thương hiệu Nacencomm"
+                    }
+                  />
+
                   <div className="rounded-2xl border border-border bg-card p-6 shadow-md space-y-5">
                     <h2 className="text-base font-bold text-foreground pb-2 border-b border-border/80">
                       Tính năng & Năng lực Nổi bật
