@@ -77,3 +77,14 @@ build sạch. Demo seed được chuyển sang `cms/scripts/seed/`, không còn 
 `src/index.ts`, bị exclude khỏi CMS build, và chỉ chạy explicit bằng
 `SEED_DEMO=1 npm run seed:demo` ngoài production. `npm run test:seed` xác nhận
 `NODE_ENV=production` chặn trước khi Strapi được load.
+
+Run `43577394661` sau thay đổi này đã qua type generation, nhưng dừng với
+lỗi nguyên văn:
+
+```text
+Error: The upload folder (/opt/strapi/public/uploads) doesn't exist or is not accessible. Please make sure it exists.
+```
+
+`.dockerignore` cố ý không đưa local upload vào image context. Dockerfile tạo thư mục
+rỗng `public/uploads` trong build stage trước type generation; không thêm media hay data
+development vào image.

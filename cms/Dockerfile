@@ -10,7 +10,12 @@ COPY . ./
 ENV NODE_ENV=production
 # The declarations are generated from the schemas in this clean build context.
 # They are ignored locally, so no stale declaration can mask a schema change.
-RUN npm run strapi -- ts:generate-types && npm run build && npm prune --omit=dev
+# Uploads are deliberately excluded from the image context, but Strapi's Upload
+# plugin requires the empty runtime directory while generating declarations.
+RUN mkdir -p public/uploads \
+  && npm run strapi -- ts:generate-types \
+  && npm run build \
+  && npm prune --omit=dev
 
 FROM node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production \
