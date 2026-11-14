@@ -63,3 +63,6 @@ __pycache__/
 # playwright
 /test-results/
 /playwright-report/
+
+# raw design assets
+Design/

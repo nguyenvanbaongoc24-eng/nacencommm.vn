@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ClipboardList, ShieldCheck, Zap } from "lucide-react";
 
 interface StepItem {
@@ -26,7 +27,23 @@ export function RegistrationSteps({ data }: { data: RegistrationStepsData }) {
 
   return (
     <section id="register-steps" className="section py-16 sm:py-20 lg:py-24 bg-navy text-white relative overflow-hidden">
-      {/* Background glow subtle */}
+      {/* Background Abstract Tech Wave (ba5e7bf5) & Glow */}
+      <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 639px)" srcSet="/images/backgrounds/tech-wave-bg-390.webp" type="image/webp" />
+          <source media="(max-width: 1023px)" srcSet="/images/backgrounds/tech-wave-bg-768.webp" type="image/webp" />
+          <img
+            src="/images/backgrounds/tech-wave-bg-1440.webp"
+            alt=""
+            loading="lazy"
+            width={1440}
+            height={810}
+            className="w-full h-full object-cover object-center mix-blend-screen"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-navy/80" />
+      </div>
+
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/20 blur-[120px] rounded-full pointer-events-none"
         aria-hidden="true"
@@ -67,6 +84,23 @@ export function RegistrationSteps({ data }: { data: RegistrationStepsData }) {
               <p className="text-sm text-navy-muted leading-relaxed">
                 {item.desc}
               </p>
+
+              {index === 2 && (
+                <div className="mt-4 pt-3 border-t border-white/10">
+                  <div className="relative aspect-video w-full rounded-lg overflow-hidden border border-white/15 bg-black/20">
+                    <Image
+                      src="/images/official/ca2-token-box-real-390.webp"
+                      alt="Hộp và thiết bị USB Token CA2 chính thức"
+                      width={390}
+                      height={245}
+                      className="w-full h-full object-cover object-center"
+                    />
+                    <span className="absolute bottom-1.5 right-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/60 text-white/90">
+                      Ảnh thiết bị thực tế
+                    </span>
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </div>

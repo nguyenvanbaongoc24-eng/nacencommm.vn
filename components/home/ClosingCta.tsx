@@ -54,7 +54,23 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
 
   return (
     <section id="consult-form" className="section relative overflow-hidden bg-navy text-white py-16 sm:py-20 lg:py-24">
-      {/* Background Subtle Gradient Glow */}
+      {/* Background Abstract Tech Wave (ba5e7bf5) & Glow */}
+      <div className="absolute inset-0 pointer-events-none opacity-20 overflow-hidden" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 639px)" srcSet="/images/backgrounds/tech-wave-bg-390.webp" type="image/webp" />
+          <source media="(max-width: 1023px)" srcSet="/images/backgrounds/tech-wave-bg-768.webp" type="image/webp" />
+          <img
+            src="/images/backgrounds/tech-wave-bg-1440.webp"
+            alt=""
+            loading="lazy"
+            width={1440}
+            height={810}
+            className="w-full h-full object-cover object-center mix-blend-screen"
+          />
+        </picture>
+        <div className="absolute inset-0 bg-navy/80" />
+      </div>
+
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/20 blur-[120px] rounded-full pointer-events-none"
         aria-hidden="true"

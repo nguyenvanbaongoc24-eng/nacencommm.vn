@@ -1,0 +1,66 @@
+[
+  {
+    "slug": "mau",
+    "isSample": true,
+    "status": "active",
+    "badge": "[CHIẾN DỊCH MẪU]",
+    "title": "Chương trình Trợ lực Số hóa Doanh nghiệp 2026",
+    "subtitle": "Gói giải pháp đồng hành cùng tổ chức, doanh nghiệp tối ưu quy trình ký số và phát hành chứng từ điện tử an toàn, đúng quy chuẩn pháp lý.",
+    "heroBg": "/images/backgrounds/tech-wave-bg-1440.webp",
+    "primaryCta": {
+      "text": "Đăng ký nhận tư vấn ngay",
+      "href": "#dang-ky-tu-van"
+    },
+    "secondaryCta": {
+      "text": "Khám phá giải pháp",
+      "href": "/chon-giai-phap"
+    },
+    "benefits": [
+      {
+        "icon": "shield",
+        "title": "Pháp lý chuẩn mực",
+        "description": "Chứng thư số công cộng CA2 được cấp phép theo Giấy phép 414/GP‑BTTTT của Bộ Thông tin và Truyền thông, có giá trị pháp lý đầy đủ theo quy định của pháp luật."
+      },
+      {
+        "icon": "zap",
+        "title": "Kích hoạt tinh gọn",
+        "description": "Thủ tục thẩm định hồ sơ theo quy trình chuẩn, hỗ trợ bàn giao thiết bị hoặc cấp phát giải pháp ký số kịp thời."
+      },
+      {
+        "icon": "headphones",
+        "title": "Hỗ trợ đồng hành 24/7",
+        "description": "Đội ngũ chuyên viên giàu kinh nghiệm hỗ trợ cài đặt, tích hợp hệ thống và giải đáp nghiệp vụ qua tổng đài 1900 54 54 07."
+      }
+    ],
+    "relatedProducts": [
+      {
+        "slug": "chu-ky-so-tu-xa",
+        "name": "Ký số từ xa (Remote Signing)",
+        "tagline": "Ký số không cần USB Token trên điện thoại di động và máy tính bảng",
+        "badge": "Linh hoạt di động",
+        "href": "/product/chu-ky-so-tu-xa"
+      },
+      {
+        "slug": "chu-ky-so-usb-token",
+        "name": "Chữ ký số USB Token",
+        "tagline": "Thiết bị phần cứng an toàn cho kế toán kê khai Thuế, Hải quan, BHXH",
+        "badge": "Tiêu chuẩn ngành",
+        "href": "/product/chu-ky-so-usb-token"
+      }
+    ],
+    "faq": [
+      {
+        "question": "Chương trình áp dụng cho những đối tượng khách hàng nào?",
+        "answer": "Chương trình thiết kế hỗ trợ tất cả các doanh nghiệp thành lập mới, doanh nghiệp SME, các đơn vị hành chính sự nghiệp và hộ kinh doanh có nhu cầu ứng dụng chữ ký số và chuyển đổi số chứng từ."
+      },
+      {
+        "question": "Hồ sơ cần chuẩn bị để tham gia chương trình gồm những gì?",
+        "answer": "Doanh nghiệp chỉ cần chuẩn bị bản sao Giấy phép đăng ký kinh doanh và Căn cước công dân của Người đại diện theo pháp luật hoặc Người được ủy quyền hợp pháp theo đúng quy định."
+      },
+      {
+        "question": "Sau khi gửi thông tin, bao lâu tôi sẽ nhận được tư vấn?",
+        "answer": "Chuyên viên tư vấn của Nacencomm sẽ liên hệ trực tiếp qua số điện thoại đăng ký trong khung giờ làm việc hành chính để hướng dẫn chi tiết phương án phù hợp."
+      }
+    ]
+  }
+]

@@ -1,6 +1,6 @@
 import { CheckCircle2, ShieldCheck, ArrowRight } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
-import { HeroProductShowcase } from "@/components/home/HeroProductShowcase";
+import { HeroPhotoStage } from "@/components/home/HeroPhotoStage";
 
 interface HeroData {
   badge: string;
@@ -91,9 +91,9 @@ export function Hero({ data }: { data: HeroData }) {
             </div>
           </div>
 
-          {/* Right Column: Layered SaaS Product Showcase (Browser + Smartphone + Floating Cards) */}
-          <div className="lg:col-span-6 relative pt-4 lg:pt-0" data-visual="hero-signed-document">
-            <HeroProductShowcase />
+          {/* Right Column: Hero Photo Stage (Ảnh người phía phải, 3 thẻ nổi giao diện thật) */}
+          <div className="lg:col-span-6 relative pt-4 lg:pt-0" data-visual="hero-photo-stage hero-signed-document">
+            <HeroPhotoStage />
           </div>
         </div>
       </div>

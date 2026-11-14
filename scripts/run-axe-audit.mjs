@@ -8,7 +8,8 @@ const pages = [
   { name: 'quote', url: 'http://localhost:3000/quote' },
   { name: 'support', url: 'http://localhost:3000/support' },
   { name: 'solution', url: 'http://localhost:3000/solution' },
-  { name: 'chon-giai-phap', url: 'http://localhost:3000/chon-giai-phap' }
+  { name: 'chon-giai-phap', url: 'http://localhost:3000/chon-giai-phap' },
+  { name: 'campaign-mau', url: 'http://localhost:3000/uu-dai/mau' }
 ];
 
 const axePath = path.resolve('node_modules/axe-core/axe.min.js');
