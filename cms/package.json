@@ -12,6 +12,8 @@
     "start": "strapi start",
     "strapi": "strapi",
     "test:schemas": "node scripts/verify-content-model.mjs",
+    "test:seed": "node --test scripts/seed/seed-guard.test.mjs",
+    "seed:demo": "node scripts/seed/run-demo.mjs",
     "upgrade": "npx @strapi/upgrade latest",
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },

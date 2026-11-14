@@ -39,6 +39,8 @@
     // Do not include test files
     "**/*.test.*",
     // Do not include plugins in the server compilation
-    "src/plugins/**"
+    "src/plugins/**",
+    // Development-only seed runner is never part of the server build.
+    "scripts/seed/**"
   ]
 }

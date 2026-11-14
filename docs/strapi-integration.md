@@ -68,6 +68,7 @@ chưa cấu hình secret trả 503.
 
 ## Seeder thử nghiệm
 
-Chạy CMS với `SEED_DEMO_CONTENT=true` để tạo data hư cấu có nhãn `[MẪU]`. Seeder
+Chỉ chạy explicit `SEED_DEMO=1 npm --prefix cms run seed:demo` để tạo data hư cấu
+có nhãn `[MẪU]`. Seeder
 idempotent và không chép dữ liệu khách hàng hoặc production. Không bật biến này
 trên production.

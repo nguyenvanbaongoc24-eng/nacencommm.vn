@@ -1,7 +1,3 @@
-import type { Core } from '@strapi/strapi';
-import { seedDemoContent } from './seed/demo-content';
-import { seedContentStudioDemo } from './seed/content-studio-demo';
-
 export default {
   /**
    * An asynchronous register function that runs before
@@ -18,8 +14,5 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    await seedDemoContent(strapi);
-    await seedContentStudioDemo(strapi);
-  },
+  async bootstrap() {},
 };

@@ -1,46 +1,25 @@
-import type { Core } from '@strapi/strapi';
 import { writeFile } from 'node:fs/promises';
 
 const PRODUCT_UID = 'api::product.product';
 const PLAN_UID = 'api::pricing-plan.pricing-plan';
 const CERTIFICATE_UID = 'api::certificate.certificate';
 const POST_UID = 'api::post.post';
+const HOMEPAGE_UID = 'api::homepage-section.homepage-section';
 const DEMO_PRODUCT_SLUG = 'demo-ky-so-noi-bo';
 
-type DocumentEntry = { documentId: string };
-
-type ContentApiTokenService = {
-  getByName: (name: string) => Promise<unknown>;
-  create: (attributes: {
-    kind: 'content-api';
-    name: string;
-    description: string;
-    type: 'custom';
-    lifespan: null;
-    permissions: string[];
-  }) => Promise<{ accessKey: string }>;
-};
-
-async function ensureDemoReadToken(strapi: Core.Strapi) {
-  const outputPath = process.env.SEED_DEMO_TOKEN_OUTPUT;
+async function ensureDemoReadToken(strapi, env) {
+  const outputPath = env.SEED_DEMO_TOKEN_OUTPUT;
   if (!outputPath) return;
 
-  const admin = strapi as Core.Strapi & {
-    admin: { services: { 'api-token-content-api': ContentApiTokenService } };
-  };
-  const tokenService = admin.admin.services['api-token-content-api'];
+  const tokenService = strapi.admin.services['api-token-content-api'];
   const name = '[MẪU] Integration read-only token';
   const existing = await tokenService.getByName(name);
   if (existing) return;
 
-  const allowedModels = [
-    'api::product.product',
-    'api::pricing-plan.pricing-plan',
-    'api::post.post',
-    'api::certificate.certificate',
-  ];
-  const validActions = admin.contentAPI.permissions.providers.action.keys();
-  const permissions = allowedModels.flatMap((model) => [`${model}.find`, `${model}.findOne`])
+  const allowedModels = [PRODUCT_UID, PLAN_UID, POST_UID, CERTIFICATE_UID];
+  const validActions = strapi.contentAPI.permissions.providers.action.keys();
+  const permissions = allowedModels
+    .flatMap((model) => [`${model}.find`, `${model}.findOne`])
     .filter((action) => validActions.includes(action));
   const token = await tokenService.create({
     kind: 'content-api',
@@ -51,45 +30,20 @@ async function ensureDemoReadToken(strapi: Core.Strapi) {
     permissions,
   });
 
-  // Runtime-only ignored file for the local test process; never log or commit its value.
   await writeFile(outputPath, token.accessKey, { encoding: 'utf8', mode: 0o600 });
 }
 
-/**
- * Seeds one clearly fictional, published catalogue set for local development.
- * It is opt-in and idempotent: it never edits user-created content or production data.
- */
-export async function seedDemoContent(strapi: Core.Strapi) {
-  if (process.env.SEED_DEMO_CONTENT !== 'true') {
-    return;
-  }
-
-  await ensureDemoReadToken(strapi);
-
+async function seedProductCatalogue(strapi) {
   const existing = await strapi.db.query(PRODUCT_UID).findOne({
     where: { slug: DEMO_PRODUCT_SLUG },
     select: ['id'],
   });
-
   if (existing) {
-    const demoCertificate = (await strapi.db.query(CERTIFICATE_UID).findOne({
-      where: { standardCode: 'DEMO-ONLY-2026' },
-      select: ['documentId'],
-    })) as DocumentEntry | null;
-
-    if (demoCertificate) {
-      await strapi.documents(CERTIFICATE_UID).update({
-        documentId: demoCertificate.documentId,
-        data: { verificationStatus: 'active' },
-        status: 'published',
-      });
-    }
-
-    strapi.log.info(`[demo-seed] Skipped existing ${DEMO_PRODUCT_SLUG}; verified demo certificate field mapping.`);
+    strapi.log.info(`[demo-seed] Skipped existing ${DEMO_PRODUCT_SLUG}.`);
     return;
   }
 
-  const certificate = (await strapi.documents(CERTIFICATE_UID).create({
+  const certificate = await strapi.documents(CERTIFICATE_UID).create({
     data: {
       name: '[MẪU] Chứng nhận minh họa môi trường phát triển',
       issuer: '[MẪU] Phòng kiểm thử nội bộ',
@@ -105,9 +59,9 @@ export async function seedDemoContent(strapi: Core.Strapi) {
       },
     },
     status: 'published',
-  })) as DocumentEntry;
+  });
 
-  const productDraft = (await strapi.documents(PRODUCT_UID).create({
+  const productDraft = await strapi.documents(PRODUCT_UID).create({
     data: {
       name: '[MẪU] Giải pháp ký số nội bộ — Bản minh họa',
       shortName: 'Ký số Demo',
@@ -124,12 +78,7 @@ export async function seedDemoContent(strapi: Core.Strapi) {
         compliance: ['[MẪU] Internal test data'],
         hardwareSecurity: '[MẪU] Không áp dụng',
       },
-      faq: [
-        {
-          question: '[MẪU] Đây có phải sản phẩm thương mại không?',
-          answer: '[MẪU] Không. Đây là nội dung giả lập để kiểm thử môi trường Strapi development.',
-        },
-      ],
+      faq: [{ question: '[MẪU] Đây có phải sản phẩm thương mại không?', answer: '[MẪU] Không. Đây là nội dung giả lập để kiểm thử môi trường Strapi development.' }],
       certificates: { connect: [certificate.documentId] },
       seo: {
         metaTitle: '[MẪU] Sản phẩm | Development',
@@ -138,13 +87,13 @@ export async function seedDemoContent(strapi: Core.Strapi) {
       },
     },
     status: 'draft',
-  })) as DocumentEntry;
+  });
 
-  const product = (await strapi.documents(PRODUCT_UID).update({
+  const product = await strapi.documents(PRODUCT_UID).update({
     documentId: productDraft.documentId,
     data: { tagline: '[MẪU] Đã tạo, chỉnh sửa và xuất bản trong Strapi development.' },
     status: 'published',
-  })) as DocumentEntry;
+  });
 
   await strapi.documents(PLAN_UID).create({
     data: {
@@ -163,18 +112,13 @@ export async function seedDemoContent(strapi: Core.Strapi) {
     status: 'published',
   });
 
-  const postDraft = (await strapi.documents(POST_UID).create({
+  const postDraft = await strapi.documents(POST_UID).create({
     data: {
       title: '[MẪU] Bài viết minh họa cho Strapi development',
       slug: 'bai-viet-minh-hoa-strapi-development',
       category: 'Hướng dẫn kỹ thuật',
       summary: '[MẪU] Bài viết hư cấu để kiểm thử Draft & Publish, Block editor, SEO và liên kết Product.',
-      content: [
-        {
-          type: 'paragraph',
-          children: [{ type: 'text', text: '[MẪU] Nội dung này chỉ dùng cho môi trường development.' }],
-        },
-      ],
+      content: [{ type: 'paragraph', children: [{ type: 'text', text: '[MẪU] Nội dung này chỉ dùng cho môi trường development.' }] }],
       publishedDate: '2026-11-12',
       readTime: '1 phút đọc',
       author: '[MẪU] Nhóm kiểm thử nội bộ',
@@ -187,8 +131,37 @@ export async function seedDemoContent(strapi: Core.Strapi) {
       },
     },
     status: 'draft',
-  })) as DocumentEntry;
+  });
 
   await strapi.documents(POST_UID).publish({ documentId: postDraft.documentId });
-  strapi.log.info('[demo-seed] Created, edited and published fictional Product, PricingPlan, Certificate and Post.');
+}
+
+async function seedContentStudio(strapi) {
+  const entries = [
+    ['api::banner.banner', 'title', '[MẪU] Banner Content Studio', { title: '[MẪU] Banner Content Studio', content: '[MẪU] Nội dung banner development.', linkLabel: '[MẪU] Xem thêm', linkUrl: '/product/demo-ky-so-noi-bo', publicVisible: false }],
+    ['api::promo-banner.promo-banner', 'title', '[MẪU] Promo Content Studio', { title: '[MẪU] Promo Content Studio', content: '[MẪU] Khuyến nghị thử nghiệm.', linkLabel: '[MẪU] Chi tiết', linkUrl: '/quote', promotionCode: '[MẪU]-ONLY', publicVisible: false }],
+    ['api::solution.solution', 'slug', 'giai-phap-mau-content-studio', { name: '[MẪU] Giải pháp Content Studio', slug: 'giai-phap-mau-content-studio', summary: '[MẪU] Dữ liệu development.' }],
+    ['api::audience.audience', 'slug', 'doi-tuong-mau-content-studio', { name: '[MẪU] Đối tượng Content Studio', slug: 'doi-tuong-mau-content-studio', description: '[MẪU] Taxonomy development.' }],
+    ['api::quote-template.quote-template', 'name', '[MẪU] Mẫu báo giá Content Studio', { name: '[MẪU] Mẫu báo giá Content Studio', subject: '[MẪU] Subject', body: [{ type: 'paragraph', children: [{ type: 'text', text: '[MẪU] Nội dung mẫu báo giá.' }] }], owner: '[MẪU] Content Studio' }],
+  ];
+
+  for (const [uid, key, value, data] of entries) {
+    const exists = await strapi.db.query(uid).findOne({ where: { [key]: value }, select: ['id'] });
+    if (!exists) await strapi.documents(uid).create({ data, status: 'draft' });
+  }
+
+  const homepage = await strapi.documents(HOMEPAGE_UID).findFirst({ status: 'draft' });
+  if (!homepage) {
+    await strapi.documents(HOMEPAGE_UID).create({
+      data: { sections: [{ __component: 'content.hero', eyebrow: '[MẪU]', title: '[MẪU] Homepage Content Studio', description: '[MẪU] Nội dung draft.' }] },
+      status: 'draft',
+    });
+  }
+}
+
+export async function seedDemoContent(strapi, env) {
+  await ensureDemoReadToken(strapi, env);
+  await seedProductCatalogue(strapi);
+  await seedContentStudio(strapi);
+  strapi.log.info('[demo-seed] Created fictional [MẪU] development content.');
 }
