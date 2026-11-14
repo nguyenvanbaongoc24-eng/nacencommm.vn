@@ -62,3 +62,18 @@ ERROR: process "/bin/sh -c npm run build && npm prune --omit=dev" did not comple
 Vì build thất bại trước lệnh push, không có digest, kích thước image hay package
 GHCR mới để kiểm tra privacy. Đây là lỗi type trong CMS seed, không phải lỗi
 workflow. Nó nằm ngoài phạm vi cho phép sửa workflow của lượt này.
+
+## Chẩn đoán và sửa type/seed
+
+`cms/types/generated/**` không được Git theo dõi (`cms/.gitignore` bỏ qua
+`types/generated/`). Schema thực sự có `Certificate.verificationStatus` và
+`Product.tagline`; sau khi chạy `strapi ts:generate-types`, hai field đều có
+trong generated declarations. Docker checkout sạch trước đó không sinh lại
+file này, nên Strapi dùng declaration stale.
+
+Dockerfile nay chạy `npm run strapi -- ts:generate-types` trước `npm run build`.
+Generated types tiếp tục không commit; đây là source-of-truth từ schema trong mỗi
+build sạch. Demo seed được chuyển sang `cms/scripts/seed/`, không còn import từ
+`src/index.ts`, bị exclude khỏi CMS build, và chỉ chạy explicit bằng
+`SEED_DEMO=1 npm run seed:demo` ngoài production. `npm run test:seed` xác nhận
+`NODE_ENV=production` chặn trước khi Strapi được load.

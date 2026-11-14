@@ -8,7 +8,9 @@ RUN npm ci
 FROM dependencies AS build
 COPY . ./
 ENV NODE_ENV=production
-RUN npm run build && npm prune --omit=dev
+# The declarations are generated from the schemas in this clean build context.
+# They are ignored locally, so no stale declaration can mask a schema change.
+RUN npm run strapi -- ts:generate-types && npm run build && npm prune --omit=dev
 
 FROM node:24-bookworm-slim AS runtime
 ENV NODE_ENV=production \
