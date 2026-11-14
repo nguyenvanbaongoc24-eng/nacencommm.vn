@@ -1,19 +1,25 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("PHẦN D: Navigation, Announcement Banner & Footer Enhancements", () => {
-  test("1. AnnouncementBanner is visible and can be dismissed", async ({ page }) => {
+  test("1. AnnouncementBanner behavior (sample content gate & dismiss)", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/");
 
     const banner = page.locator('aside[aria-label="Thông báo và chương trình ưu đãi"]');
-    await expect(banner).toBeVisible();
-    await expect(banner.getByText("CHƯƠNG TRÌNH 2026")).toBeVisible();
+    const isSampleMode = process.env.NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1";
+    if (isSampleMode) {
+      await expect(banner).toBeVisible();
+      await expect(banner.getByText("[MẪU]")).toBeVisible();
 
-    const closeBtn = banner.locator('button[aria-label="Đóng thông báo"]');
-    await expect(closeBtn).toBeVisible();
-    await closeBtn.click();
+      const closeBtn = banner.locator('button[aria-label="Đóng thông báo"]');
+      await expect(closeBtn).toBeVisible();
+      await closeBtn.click();
 
-    await expect(banner).toBeHidden();
+      await expect(banner).toBeHidden();
+    } else {
+      // Ở production mặc định tắt để không hiển thị ưu đãi/khuyến mãi chưa duyệt
+      await expect(banner).toBeHidden();
+    }
   });
 
   test("2. Desktop Mega Menu opens on interaction and closes with Escape", async ({ page }) => {
@@ -97,7 +103,7 @@ test.describe("PHẦN D: Navigation, Announcement Banner & Footer Enhancements",
     await expect(footer.getByText("Phạm Văn Bạch")).toBeVisible();
     await expect(footer.getByText("Phan Đăng Lưu")).toBeVisible();
     await expect(footer.getByText("1900 54 54 07")).toBeVisible();
-    await expect(footer.getByText("support@cavn.vn")).toBeVisible();
+    await expect(footer.getByText("Gửi yêu cầu hỗ trợ")).toBeVisible();
 
     // Policy link
     const policyLink = footer.locator('a[href="/policy"]').first();

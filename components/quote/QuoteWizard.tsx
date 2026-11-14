@@ -518,7 +518,7 @@ export function QuoteWizard() {
       {/* Step 4: Gửi thành công (Success State - Giả lập Mock Lead) */}
       {currentStep === 4 && submissionResult && (
         <div className="py-8 text-center space-y-5 animate-wizard-step">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
             <span>Môi trường thử nghiệm giao diện (Mock Mode)</span>
           </div>

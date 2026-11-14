@@ -25,7 +25,7 @@ export default function ErrorBoundary({
         </div>
 
         <div className="space-y-2">
-          <span className="text-xs font-mono font-bold tracking-widest text-destructive uppercase">
+          <span className="text-xs font-bold tracking-widest text-destructive uppercase">
             Gián đoạn tải nội dung
           </span>
           <h1 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">

@@ -21,55 +21,63 @@ async function processImages() {
   console.log('🚀 Bắt đầu xử lý hình ảnh tối ưu bằng sharp cho PHẦN G...\n');
 
   // 1. Hero Photo (171dcef6: Doanh nhân cầm smartphone ký số)
-  // Gốc: 1672 x 941 (người ở bên phải x: 900-1672)
+  // Gốc: 1672 x 941 (người ở vùng x: 530 - 1280, tâm người x ~ 904, y ~ 528)
   console.log('1. Xử lý ảnh HeroPhotoStage (171dcef6)...');
   const heroInput = 'Design/171dcef6-2187-4ae7-9fa0-177f21ad3f34.png';
   
-  // 1440w: giữ toàn cảnh để người ở bên phải, nền sáng bên trái
+  // 1440w Desktop: Dùng toàn bộ độ phân giải gốc 1672x941 với độ sắc nét cao (> 2x display size ~ 608px)
   await sharp(heroInput)
-    .resize(1440, 810, { fit: 'cover', position: 'right' })
-    .webp({ quality: 82, effort: 6 })
+    .resize(1672, 941, { fit: 'cover', position: 'right' })
+    .webp({ quality: 85, effort: 6 })
     .toFile('public/images/hero/hero-person-1440.webp');
 
-  // 768w: tablet crop
+  // 768w Tablet: Giữ tỉ lệ chuẩn tablet, người ở bên phải
   await sharp(heroInput)
-    .resize(768, 512, { fit: 'cover', position: 'right' })
-    .webp({ quality: 80, effort: 6 })
+    .resize(960, 540, { fit: 'cover', position: 'right' })
+    .webp({ quality: 82, effort: 6 })
     .toFile('public/images/hero/hero-person-768.webp');
 
-  // 390w: mobile art direction - crop chặt vào người doanh nhân cầm điện thoại
-  // Extract phần người bên phải (từ x: 800 đến 1672) để người không bị trôi ra khỏi màn hình
+  // 390w Mobile: Cắt chuẩn trọng tâm người (x: 530 đến 1280) để khuôn mặt và điện thoại luôn nằm trọn trong khung hình
   await sharp(heroInput)
-    .extract({ left: 820, top: 0, width: 852, height: 941 })
-    .resize(390, 480, { fit: 'cover', position: 'top' })
-    .webp({ quality: 80, effort: 6 })
+    .extract({ left: 530, top: 0, width: 750, height: 941 })
+    .resize(450, 560, { fit: 'cover', position: 'top' })
+    .webp({ quality: 82, effort: 6 })
     .toFile('public/images/hero/hero-person-390.webp');
 
   // 2. Audience Cards (de1648c4, bb5c80fb, d36e10a5, 24b0f1a6)
   // Cùng tỉ lệ 16:9, cùng bo góc
   console.log('2. Xử lý 4 ảnh AudienceQuickSelect...');
   const audienceList = [
-    { key: 'ke-toan', file: 'Design/de1648c4-9325-4fa3-b49e-809634c661e4.png', pos: 'center' },
-    { key: 'lanh-dao', file: 'Design/bb5c80fb-329d-49aa-a7d1-17fd4929cab9.png', pos: 'right' },
-    { key: 'he-thong', file: 'Design/d36e10a5-ed14-4263-ae5d-d5dee6ebf67e.png', pos: 'center' },
-    { key: 'sme', file: 'Design/24b0f1a6-bd69-4cac-b088-d3a12bcf324c.png', pos: 'right' },
+    { key: 'ke-toan', file: 'Design/de1648c4-9325-4fa3-b49e-809634c661e4.png', pos: 'center', enhance: false },
+    { key: 'lanh-dao', file: 'Design/bb5c80fb-329d-49aa-a7d1-17fd4929cab9.png', pos: 'right', enhance: false },
+    // d36e10a5: Phòng máy chủ - tăng độ sáng 18% và bão hòa 15% để đồng điệu với tone sáng 3 ảnh còn lại
+    { key: 'he-thong', file: 'Design/d36e10a5-ed14-4263-ae5d-d5dee6ebf67e.png', pos: 'center', enhance: true },
+    { key: 'sme', file: 'Design/24b0f1a6-bd69-4cac-b088-d3a12bcf324c.png', pos: 'right', enhance: false },
   ];
 
   for (const aud of audienceList) {
+    let pipeline = sharp(aud.file);
+    if (aud.enhance) {
+      pipeline = pipeline.modulate({ brightness: 1.18, saturation: 1.15 });
+    }
+
     // 1440 (desktop card: 800x450)
-    await sharp(aud.file)
+    await pipeline
+      .clone()
       .resize(800, 450, { fit: 'cover', position: aud.pos })
       .webp({ quality: 82, effort: 6 })
       .toFile(`public/images/audience/audience-${aud.key}-1440.webp`);
 
     // 768 (tablet card: 600x338)
-    await sharp(aud.file)
+    await pipeline
+      .clone()
       .resize(600, 338, { fit: 'cover', position: aud.pos })
       .webp({ quality: 80, effort: 6 })
       .toFile(`public/images/audience/audience-${aud.key}-768.webp`);
 
     // 390 (mobile card: 390x220)
-    await sharp(aud.file)
+    await pipeline
+      .clone()
       .resize(390, 220, { fit: 'cover', position: aud.pos })
       .webp({ quality: 80, effort: 6 })
       .toFile(`public/images/audience/audience-${aud.key}-390.webp`);

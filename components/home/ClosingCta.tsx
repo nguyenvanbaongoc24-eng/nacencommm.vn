@@ -152,7 +152,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
             <div className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
               {isSuccess ? (
                 <div className="text-center py-8 space-y-4 animate-success-card">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs uppercase tracking-wider font-semibold">
                     <span>Mô phỏng thử nghiệm (Mock Demo)</span>
                   </div>
                   <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/30">

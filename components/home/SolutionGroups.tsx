@@ -37,7 +37,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
     <section id="solutions" className="section py-16 sm:py-20 lg:py-24 bg-surface">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="solutions-grid">
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             NHÓM GIẢI PHÁP CHỮ KÝ SỐ & BẢO MẬT
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
@@ -68,7 +68,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
 
             {/* Ecosystem Architecture & Pillars */}
             <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
                 <Zap className="h-3.5 w-3.5 text-primary" />
                 <span>LIÊN THÔNG ĐỒNG BỘ TOÀN DOANH NGHIỆP</span>
               </div>
@@ -170,7 +170,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                     <div className="h-10 w-10 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
                       {getIcon(group.icon)}
                     </div>
-                    <span className="text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground uppercase">
+                    <span className="text-[10px] font-semibold tracking-wider px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground uppercase">
                       {categoryBadge}
                     </span>
                   </div>
@@ -210,7 +210,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
         {/* Extended Solutions Ecosystem: eContract, TPPOS, Bitdefender */}
         <div className="mt-12 pt-10 border-t border-border/80">
           <div className="text-center mb-8 space-y-2">
-            <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider bg-primary-50 px-3 py-1 rounded-full">
+            <span className="text-xs font-bold text-primary uppercase tracking-wider bg-primary-50 px-3 py-1 rounded-full">
               GIẢI PHÁP MỞ RỘNG & ĐỐI TÁC TIN CẬY
             </span>
             <h3 className="text-xl sm:text-2xl font-bold text-foreground">
@@ -234,7 +234,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-semibold text-primary uppercase">GIAO KẾT ĐA BÊN</span>
+                  <span className="text-[10px] font-semibold text-primary uppercase">GIAO KẾT ĐA BÊN</span>
                   <h4 className="text-base font-bold text-foreground">Hợp đồng điện tử (eContract)</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Quy trình ký hợp đồng kinh tế và lao động không giấy tờ, pháp lý vững chắc theo Luật Giao dịch điện tử.
@@ -264,7 +264,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">BÁN LẺ & F&B</span>
+                  <span className="text-[10px] font-bold text-amber-800 uppercase">BÁN LẺ & F&B</span>
                   <h4 className="text-base font-bold text-foreground">Quản lý bán hàng TPPOS</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Phần mềm quản trị điểm bán, xuất hóa đơn điện tử khởi tạo từ máy tính tiền trực tiếp theo Thông tư 78.
@@ -294,7 +294,7 @@ export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
                   />
                 </div>
                 <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase">AN NINH DOANH NGHIỆP</span>
+                  <span className="text-[10px] font-bold text-emerald-800 uppercase">AN NINH DOANH NGHIỆP</span>
                   <h4 className="text-base font-bold text-foreground">Bảo mật điểm cuối Bitdefender</h4>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     Bảo vệ toàn diện hệ thống máy trạm, máy chủ và chống mã độc tống tiền (ransomware) cho doanh nghiệp.

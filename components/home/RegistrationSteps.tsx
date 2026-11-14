@@ -51,7 +51,7 @@ export function RegistrationSteps({ data }: { data: RegistrationStepsData }) {
 
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full relative z-10" data-visual="registration-steps-flow">
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold font-mono border border-white/15">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold border border-white/15">
             QUY TRÌNH THỦ TỤC CHUẨN MỰC
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white tracking-tight">
@@ -95,7 +95,7 @@ export function RegistrationSteps({ data }: { data: RegistrationStepsData }) {
                       height={245}
                       className="w-full h-full object-cover object-center"
                     />
-                    <span className="absolute bottom-1.5 right-1.5 text-[9px] font-mono px-1.5 py-0.5 rounded bg-black/60 text-white/90">
+                    <span className="absolute bottom-1.5 right-1.5 text-[9px] px-1.5 py-0.5 rounded bg-black/60 text-white/90 font-medium">
                       Ảnh thiết bị thực tế
                     </span>
                   </div>

@@ -15,7 +15,7 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-3">
-            <span className="text-xs font-mono font-bold tracking-widest text-primary uppercase">
+            <span className="text-xs font-bold tracking-widest text-primary uppercase">
               Mã lỗi 404
             </span>
             <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">

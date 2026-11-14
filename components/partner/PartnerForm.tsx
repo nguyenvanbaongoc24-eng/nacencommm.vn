@@ -51,7 +51,7 @@ export function PartnerForm() {
   if (submitted) {
     return (
       <div className="rounded-2xl border border-border bg-card p-8 shadow-sm text-center space-y-4">
-        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider font-mono">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider">
           <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
           <span>Mô phỏng thử nghiệm (Mock Demo)</span>
         </div>

@@ -39,9 +39,9 @@ test.describe('PHẦN G: Landing Chiến Dịch & Hình Ảnh (/uu-dai/mau & Tra
 
     // 3 Key Benefits
     await expect(page.getByText('Lợi ích khi tham gia giải pháp cùng Nacencomm')).toBeVisible();
-    await expect(page.getByText('Pháp lý chuẩn mực')).toBeVisible();
-    await expect(page.getByText('Kích hoạt tinh gọn')).toBeVisible();
-    await expect(page.getByText('Hỗ trợ đồng hành 24/7')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Pháp lý chuẩn mực' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Kích hoạt tinh gọn' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Hỗ trợ đồng hành 24/7' })).toBeVisible();
 
     // Related Products
     await expect(page.getByText('Hệ sinh thái chữ ký số CA2 ứng dụng trong chương trình')).toBeVisible();

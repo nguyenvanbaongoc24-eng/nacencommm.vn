@@ -33,7 +33,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
     <section className="section border-y border-border bg-white py-12 lg:py-16">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="trust-badges-grid">
         <div className="text-center mb-8">
-          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
+          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase">
             {data.title}
           </h2>
         </div>
@@ -52,7 +52,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
             />
           </div>
           <div className="space-y-1.5 text-left">
-            <span className="text-xs font-mono font-bold text-primary uppercase">CĂN CỨ PHÁP LÝ & QUY CHUẨN KỸ THUẬT QUỐC GIA</span>
+            <span className="text-xs font-bold text-primary uppercase">CĂN CỨ PHÁP LÝ & QUY CHUẨN KỸ THUẬT QUỐC GIA</span>
             <h3 className="text-lg sm:text-xl font-bold text-foreground">
               Nhà cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2
             </h3>
@@ -75,7 +75,7 @@ export function TrustBadges({ data }: { data: TrustBadgesData }) {
                     {getIcon(badge.icon)}
                   </div>
                   <div>
-                    <div className="text-xs font-bold text-primary font-mono">
+                    <div className="text-xs font-bold text-primary">
                       {badge.standard}
                     </div>
                     <div className="text-base font-bold text-foreground leading-snug mt-1">

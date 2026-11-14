@@ -39,10 +39,10 @@ export function HeroPhotoStage() {
           <img
             src="/images/hero/hero-person-1440.webp"
             alt="Doanh nhân phê duyệt ký số an toàn trên thiết bị di động"
-            width={1440}
-            height={810}
+            width={1672}
+            height={941}
             fetchPriority="high"
-            className="w-full h-[340px] sm:h-[420px] lg:h-[480px] object-cover object-right sm:object-center transform hover:scale-[1.01] transition-transform duration-500"
+            className="w-full h-[360px] sm:h-[420px] lg:h-[480px] object-cover object-top sm:object-right transform hover:scale-[1.01] transition-transform duration-500"
           />
         </picture>
 
@@ -73,9 +73,9 @@ export function HeroPhotoStage() {
               </div>
             </div>
           </div>
-          <div className="pt-1.5 border-t border-border/60 flex items-center justify-between text-[11px] text-muted-foreground">
-            <span>CA2 Remote Signing</span>
-            <span className="font-mono text-emerald-600 font-bold">Chứng thư hợp lệ</span>
+          <div className="pt-2 border-t border-border/60 flex flex-col gap-0.5 text-[11px]">
+            <span className="text-muted-foreground font-medium">CA2 Remote Signing</span>
+            <span className="text-emerald-600 font-semibold">Chứng thư số hợp lệ</span>
           </div>
         </aside>
 
@@ -97,9 +97,9 @@ export function HeroPhotoStage() {
             <p className="text-[11px] text-muted-foreground leading-snug">
               Face ID &bull; Mã PIN bảo mật
             </p>
-            <div className="mt-1 flex items-center gap-1 text-[10px] text-primary font-semibold">
+            <div className="mt-1 flex items-center gap-1 text-[10px] text-emerald-600 font-semibold">
               <CheckCircle2 className="h-3 w-3" />
-              <span>Khớp mẫu app CA2</span>
+              <span>Đã xác thực danh tính</span>
             </div>
           </div>
         </aside>
@@ -109,7 +109,7 @@ export function HeroPhotoStage() {
         {/* ========================================================= */}
         <aside
           aria-label="Minh họa chứng thư số công cộng CA2"
-          className="hidden sm:flex absolute bottom-6 left-6 rounded-xl border border-border/90 bg-white/95 backdrop-blur-md p-3 shadow-lg items-center gap-2.5 max-w-[220px]"
+          className="hidden sm:flex absolute bottom-6 left-6 rounded-xl border border-border/90 bg-white/95 backdrop-blur-md p-3 shadow-lg items-center gap-2.5 max-w-[240px]"
         >
           <div className="h-8 w-8 rounded-lg bg-primary-50 text-primary flex items-center justify-center shrink-0 border border-primary/15">
             <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -118,8 +118,8 @@ export function HeroPhotoStage() {
             <div className="text-xs font-bold text-foreground truncate">
               Chứng thư số CA2
             </div>
-            <div className="text-[11px] text-muted-foreground font-mono truncate">
-              GP 414/GP&#8209;BTTTT
+            <div className="text-[11px] text-muted-foreground truncate">
+              Chứng thư số hợp lệ — minh họa
             </div>
           </div>
         </aside>

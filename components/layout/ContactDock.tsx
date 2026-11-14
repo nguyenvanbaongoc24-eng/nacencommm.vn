@@ -71,37 +71,37 @@ export function ContactDock() {
         </Link>
       </aside>
 
-      {/* Mobile View (< 640px): Thanh đáy gọn gàng không che nút hay form (nhường chỗ cho MobileStickyCta trên trang sản phẩm) */}
+      {/* Mobile View (< 640px): Thanh đáy mỏng gọn gàng cố định, có safe-area padding và chữ nowrap */}
       {!pathname.startsWith("/product") && (
         <aside
           aria-label="Kênh liên hệ nhanh di động"
-          className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border shadow-2xl px-3 py-2 flex items-center justify-between gap-2 print:hidden"
+          className="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-border shadow-lg px-3 py-1.5 pb-[calc(0.5rem+env(safe-area-inset-bottom,0px))] flex items-center justify-between gap-2 print:hidden"
         >
           <a
             href={SITE_CONFIG.hotlineTel}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-foreground text-xs font-semibold border border-border"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-foreground text-xs font-semibold border border-border whitespace-nowrap truncate"
             aria-label={`Gọi hotline ${SITE_CONFIG.hotline}`}
           >
-            <PhoneCall className="h-3.5 w-3.5 text-primary" />
-            <span>{SITE_CONFIG.hotline}</span>
+            <PhoneCall className="h-3.5 w-3.5 text-primary shrink-0" />
+            <span className="whitespace-nowrap font-medium">{SITE_CONFIG.hotline}</span>
           </a>
 
           <a
             href={SITE_CONFIG.zaloUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-primary text-xs font-bold border border-primary/30"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-surface text-primary text-xs font-bold border border-primary/30 whitespace-nowrap"
             aria-label="Chat Zalo"
           >
-            <span className="font-bold text-xs">Zalo</span>
+            <span className="font-bold text-xs whitespace-nowrap">Zalo tư vấn</span>
           </a>
 
           <Link
             href="/quote?mode=tu-van"
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-primary text-white text-xs font-bold shadow-xs"
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-primary text-white text-xs font-bold shadow-xs whitespace-nowrap"
             aria-label="Nhận tư vấn"
           >
-            <span>Nhận tư vấn</span>
+            <span className="whitespace-nowrap">Nhận tư vấn</span>
           </Link>
         </aside>
       )}

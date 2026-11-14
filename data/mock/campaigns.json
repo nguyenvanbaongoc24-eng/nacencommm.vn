@@ -38,14 +38,16 @@
         "name": "Ký số từ xa (Remote Signing)",
         "tagline": "Ký số không cần USB Token trên điện thoại di động và máy tính bảng",
         "badge": "Linh hoạt di động",
-        "href": "/product/chu-ky-so-tu-xa"
+        "href": "/product/chu-ky-so-tu-xa",
+        "imageSrc": "/images/official/ca2-token-closeup-real-768.webp"
       },
       {
         "slug": "chu-ky-so-usb-token",
         "name": "Chữ ký số USB Token",
         "tagline": "Thiết bị phần cứng an toàn cho kế toán kê khai Thuế, Hải quan, BHXH",
         "badge": "Tiêu chuẩn ngành",
-        "href": "/product/chu-ky-so-usb-token"
+        "href": "/product/chu-ky-so-usb-token",
+        "imageSrc": "/images/official/ca2-token-box-real-768.webp"
       }
     ],
     "faq": [

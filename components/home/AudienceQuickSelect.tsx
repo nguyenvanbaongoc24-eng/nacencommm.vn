@@ -18,7 +18,7 @@ const AUDIENCE_CARDS: AudienceItem[] = [
     id: "ke-toan",
     title: "Kế toán & Tài chính",
     audience: "Kế toán viên, Kế toán trưởng",
-    desc: "Kê khai Thuế, Hải quan, BHXH và phát hành HĐĐT ổn định, cắm USB Token là ký ngay.",
+    desc: "Kê khai Thuế, Hải quan, BHXH và phát hành HĐĐT an toàn, cắm USB Token là ký ngay.",
     productTag: "USB Token CA2",
     href: "/solution/ke-toan-tai-chinh",
     icon: "calculator",
@@ -29,7 +29,7 @@ const AUDIENCE_CARDS: AudienceItem[] = [
     id: "lanh-dao",
     title: "Lãnh đạo & Quản trị",
     audience: "Giám đốc, Quản lý phê duyệt",
-    desc: "Ký hợp đồng, chứng từ mọi lúc mọi nơi trên điện thoại, không cần USB Token vật lý.",
+    desc: "Ký duyệt hợp đồng và văn bản mọi lúc trên điện thoại, không cần USB Token vật lý.",
     productTag: "Remote Signing",
     href: "/solution?audience=lanh-dao",
     icon: "briefcase",
@@ -40,7 +40,7 @@ const AUDIENCE_CARDS: AudienceItem[] = [
     id: "he-thong-lon",
     title: "Hệ thống lớn & Tập đoàn",
     audience: "Ngân hàng, Viễn thông, ERP",
-    desc: "Ký số tự động khối lượng lớn chứng từ qua máy chủ HSM chuyên dụng.",
+    desc: "Ký số tự động khối lượng lớn qua máy chủ HSM chuyên dụng, bảo vệ toàn vẹn dữ liệu.",
     productTag: "Ký số HSM Server",
     href: "/solution/tap-doan-tai-chinh",
     icon: "building",
@@ -51,7 +51,7 @@ const AUDIENCE_CARDS: AudienceItem[] = [
     id: "sme",
     title: "Doanh nghiệp vừa và nhỏ",
     audience: "SME, Startup, Hộ kinh doanh",
-    desc: "Giải pháp trọn gói tiết kiệm chi phí, thủ tục kích hoạt nhanh, hỗ trợ kỹ thuật 24/7.",
+    desc: "Gói giải pháp trọn gói tối ưu chi phí, thủ tục kích hoạt nhanh, hỗ trợ kỹ thuật 24/7.",
     productTag: "Combo Doanh nghiệp",
     href: "/solution/doanh-nghiep-sme",
     icon: "store",
@@ -78,11 +78,11 @@ export function AudienceQuickSelect() {
     <section id="audience-select" className="section py-14 sm:py-18 lg:py-20 bg-surface border-b border-border/80">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2.5">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             <span>ĐỊNH HƯỚNG THEO NHU CẦU NGHIỆP VỤ</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
-            Chọn nhanh giải pháp theo vai trò & nhu cầu
+            Chọn nhanh giải pháp theo vai trò &amp; nhu cầu
           </h2>
           <p className="text-sm sm:text-base text-muted-foreground">
             Mỗi vị trí công việc có đặc thù vận hành riêng — Nacencomm thiết kế gói giải pháp chuyên biệt tương ứng
@@ -94,9 +94,9 @@ export function AudienceQuickSelect() {
             <Link
               key={card.id}
               href={card.href}
-              className="group flex flex-col justify-between rounded-2xl bg-card p-5 border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-200"
+              className="group flex flex-col justify-between h-full rounded-2xl bg-card p-5 border border-border hover:border-primary/50 hover:shadow-lg transition-all duration-200"
             >
-              <div className="space-y-3.5">
+              <div className="flex-1 flex flex-col space-y-3.5">
                 {/* Thumbnail Image with aspect-video & rounded-xl */}
                 <div className="relative aspect-video w-full rounded-xl overflow-hidden bg-muted border border-border/60">
                   <picture>
@@ -120,7 +120,7 @@ export function AudienceQuickSelect() {
                     />
                   </picture>
                   <div className="absolute top-2.5 right-2.5">
-                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-primary border border-border/80 shadow-xs">
+                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/95 backdrop-blur-xs text-primary border border-border/80 shadow-xs">
                       {card.productTag}
                     </span>
                   </div>
@@ -142,7 +142,7 @@ export function AudienceQuickSelect() {
                   </div>
                 </div>
 
-                <p className="text-xs text-muted-foreground leading-relaxed line-clamp-2">
+                <p className="text-xs text-muted-foreground leading-relaxed flex-1">
                   {card.desc}
                 </p>
               </div>

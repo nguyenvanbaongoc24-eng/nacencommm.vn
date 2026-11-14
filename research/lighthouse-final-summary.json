@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-11-14T09:07:28.041Z",
+  "timestamp": "2026-11-14T11:14:29.036Z",
   "results": [
     {
       "page": "home",
       "route": "/",
-      "perf": 96,
+      "perf": 95,
       "a11y": 100,
       "bp": 81,
       "cls": 0
@@ -20,7 +20,7 @@
     {
       "page": "solution",
       "route": "/solution",
-      "perf": 98,
+      "perf": 97,
       "a11y": 100,
       "bp": 81,
       "cls": 0
@@ -28,7 +28,7 @@
     {
       "page": "product",
       "route": "/product/chu-ky-so-tu-xa",
-      "perf": 93,
+      "perf": 88,
       "a11y": 100,
       "bp": 81,
       "cls": 0

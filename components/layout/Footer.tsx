@@ -1,11 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Phone, Mail, MapPin, FileText, ChevronRight } from "lucide-react";
+import { ShieldCheck, Phone, MapPin, FileText, ChevronRight } from "lucide-react";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 export function Footer() {
   return (
-    <footer className="bg-navy text-navy-muted border-t border-navy/40" aria-label="Chân trang">
+    <footer className="bg-navy text-navy-muted border-t border-navy/40 pb-16 sm:pb-0" aria-label="Chân trang">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Cột 1: Thông tin doanh nghiệp & Giấy phép pháp lý đã xác thực */}
@@ -46,12 +46,12 @@ export function Footer() {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="h-4 w-4 text-primary-300 shrink-0" aria-hidden="true" />
+                <FileText className="h-4 w-4 text-primary-300 shrink-0" aria-hidden="true" />
                 <span>
-                  <strong>Email hỗ trợ:</strong>{" "}
-                  <a href={`mailto:${SITE_CONFIG.supportEmail}`} className="text-white hover:underline">
-                    {SITE_CONFIG.supportEmail}
-                  </a>
+                  <strong>Hỗ trợ trực tuyến:</strong>{" "}
+                  <Link href="/quote?mode=tu-van" className="text-white hover:underline">
+                    Gửi yêu cầu hỗ trợ &amp; tư vấn
+                  </Link>
                 </span>
               </div>
             </div>

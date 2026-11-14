@@ -1,5 +1,6 @@
 import { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import {
   ShieldCheck,
@@ -9,7 +10,10 @@ import {
   ChevronRight,
   ArrowRight,
   ChevronDown,
-  AlertCircle
+  AlertCircle,
+  FileCheck2,
+  Lock,
+  PhoneCall
 } from "lucide-react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -72,7 +76,7 @@ export default async function CampaignPage({ params }: PageProps) {
       {/* Global Navigation Header (includes announcement banner) */}
       <Header />
 
-      <main className="flex-1">
+      <main className="flex-1 pb-16 sm:pb-0">
         {/* Breadcrumb Navigation */}
         <div className="border-b border-border/80 bg-surface/50 py-3">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -90,9 +94,9 @@ export default async function CampaignPage({ params }: PageProps) {
           </div>
         </div>
 
-        {/* 1. BannerTemplate Hero: HTML Overlay on Text-Free Background Image */}
+        {/* 1. BannerTemplate Hero: HTML Overlay on Text-Free Background Image + Floating Cards */}
         <section className="relative overflow-hidden bg-navy text-white py-16 sm:py-24 lg:py-28">
-          {/* Text-Free Background Image (ba5e7bf5) for tablet/desktop */}
+          {/* Text-Free Background Image for tablet/desktop */}
           <div className="absolute inset-0 pointer-events-none opacity-25 overflow-hidden hidden sm:block" aria-hidden="true">
             <picture>
               <source media="(max-width: 1023px)" srcSet="/images/backgrounds/tech-wave-bg-768.webp" type="image/webp" />
@@ -117,7 +121,7 @@ export default async function CampaignPage({ params }: PageProps) {
 
           <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 text-center space-y-6">
             {campaign.isSample && (
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold font-mono border border-amber-500/30">
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 text-xs font-semibold border border-amber-500/30">
                 <AlertCircle className="h-3.5 w-3.5" />
                 <span>{campaign.badge}</span>
               </div>
@@ -131,7 +135,7 @@ export default async function CampaignPage({ params }: PageProps) {
               {campaign.subtitle}
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
               <a
                 href={campaign.primaryCta.href}
                 className="rounded-lg bg-primary hover:bg-primary-hover text-white text-base font-semibold px-6 py-3.5 shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center gap-2"
@@ -146,6 +150,39 @@ export default async function CampaignPage({ params }: PageProps) {
                 {campaign.secondaryCta.text}
               </Link>
             </div>
+
+            {/* 3 Floating Glassmorphism Cards: Verified Feature Pillars */}
+            <div className="pt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5 max-w-3xl mx-auto text-left">
+              <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 backdrop-blur-md p-3.5 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary/30 text-white">
+                  <FileCheck2 className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-white">Chứng thư số hợp lệ</p>
+                  <p className="text-[11px] text-white/70 truncate">Xác thực danh tính điện tử</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 backdrop-blur-md p-3.5 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/30 text-emerald-200">
+                  <ShieldCheck className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-white">CA2 Remote Signing</p>
+                  <p className="text-[11px] text-white/70 truncate">Ký số an toàn không Token</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 rounded-xl border border-white/15 bg-white/10 backdrop-blur-md p-3.5 shadow-sm">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-primary-light/30 text-cyan-200">
+                  <Lock className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-white">An toàn mật mã</p>
+                  <p className="text-[11px] text-white/70 truncate">Chống giả mạo chứng từ</p>
+                </div>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -153,7 +190,7 @@ export default async function CampaignPage({ params }: PageProps) {
         <section className="py-16 sm:py-20 bg-surface border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
-              <span className="text-xs font-bold font-mono uppercase tracking-wider text-primary">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 GIÁ TRỊ CỐT LÕI
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -182,11 +219,11 @@ export default async function CampaignPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* 3. Related Products Section */}
+        {/* 3. Related Products Section (Cards + Verified Photos to Eliminate Whitespace) */}
         <section className="py-16 sm:py-20 bg-background border-b border-border">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
-              <span className="text-xs font-bold font-mono uppercase tracking-wider text-primary">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 SẢN PHẨM TRỌNG TÂM
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -198,18 +235,31 @@ export default async function CampaignPage({ params }: PageProps) {
               {campaign.relatedProducts.map((prod) => (
                 <div
                   key={prod.slug}
-                  className="rounded-2xl border border-border bg-card p-6 shadow-xs flex flex-col justify-between space-y-4 hover:border-primary/40 hover:shadow-md transition-all"
+                  className="group rounded-2xl border border-border bg-card p-6 shadow-xs flex flex-col justify-between space-y-4 hover:border-primary/40 hover:shadow-md transition-all"
                 >
-                  <div className="space-y-3">
-                    <span className="inline-block text-[11px] font-mono font-semibold px-2.5 py-1 rounded-full bg-primary-50 text-primary border border-primary/20">
-                      {prod.badge}
-                    </span>
-                    <h3 className="text-xl font-bold text-foreground">
-                      {prod.name}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {prod.tagline}
-                    </p>
+                  <div className="space-y-4">
+                    {prod.imageSrc && (
+                      <div className="relative aspect-16/9 w-full rounded-xl overflow-hidden bg-surface-raised border border-border/50">
+                        <Image
+                          src={prod.imageSrc}
+                          alt={prod.name}
+                          width={768}
+                          height={432}
+                          className="w-full h-full object-cover object-center group-hover:scale-102 transition-transform duration-300"
+                        />
+                      </div>
+                    )}
+                    <div className="space-y-2">
+                      <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-primary-50 text-primary border border-primary/20">
+                        {prod.badge}
+                      </span>
+                      <h3 className="text-xl font-bold text-foreground">
+                        {prod.name}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">
+                        {prod.tagline}
+                      </p>
+                    </div>
                   </div>
 
                   <div className="pt-4 border-t border-border/60">
@@ -227,10 +277,64 @@ export default async function CampaignPage({ params }: PageProps) {
           </div>
         </section>
 
-        {/* 4. Consultation Form with Privacy Consent Checkbox */}
+        {/* 4. Consultation Form with Privacy Consent & Side Info Checklist */}
         <section id="dang-ky-tu-van" className="py-16 sm:py-20 bg-surface border-b border-border scroll-mt-20">
-          <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <CampaignConsultForm />
+          <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+              {/* Left Column: Context & Direct Contact */}
+              <div className="lg:col-span-5 space-y-6">
+                <div className="space-y-3">
+                  <span className="text-xs font-bold uppercase tracking-wider text-primary">
+                    ĐĂNG KÝ TRỰC TUYẾN
+                  </span>
+                  <h2 className="text-2xl sm:text-3xl font-bold text-foreground leading-snug">
+                    Nhận tư vấn giải pháp chữ ký số phù hợp nhất
+                  </h2>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    Điền thông tin cơ bản để đội ngũ chuyên viên Nacencomm liên hệ trao đổi phương án kỹ thuật và hỗ trợ thủ tục cấp phát chứng thư số nhanh chóng.
+                  </p>
+                </div>
+
+                <div className="space-y-3.5 pt-2">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm text-foreground">
+                      <strong className="font-semibold">Tư vấn đúng nhu cầu:</strong> Chọn giải pháp Token phần cứng hoặc Ký số từ xa theo mô hình vận hành của đơn vị.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm text-foreground">
+                      <strong className="font-semibold">Hồ sơ pháp lý chuẩn mực:</strong> Hướng dẫn thẩm định theo đúng quy chuẩn CA công cộng.
+                    </p>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+                    <p className="text-xs sm:text-sm text-foreground">
+                      <strong className="font-semibold">Hỗ trợ kỹ thuật kịp thời:</strong> Trợ giúp cài đặt, kiểm tra môi trường ký và tích hợp phần mềm.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="rounded-xl border border-primary/20 bg-primary-50/60 p-4 space-y-1.5">
+                  <div className="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider">
+                    <PhoneCall className="h-4 w-4" />
+                    <span>Hỗ trợ tư vấn trực tiếp</span>
+                  </div>
+                  <p className="text-base font-bold text-foreground">
+                    Hotline: <a href="tel:1900545407" className="text-primary hover:underline">1900 54 54 07</a>
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Thời gian làm việc: Giờ hành chính (Thứ 2 – Thứ 6)
+                  </p>
+                </div>
+              </div>
+
+              {/* Right Column: Form */}
+              <div className="lg:col-span-7">
+                <CampaignConsultForm />
+              </div>
+            </div>
           </div>
         </section>
 
@@ -238,7 +342,7 @@ export default async function CampaignPage({ params }: PageProps) {
         <section className="py-16 sm:py-20 bg-background">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-10 space-y-2">
-              <span className="text-xs font-bold font-mono uppercase tracking-wider text-primary">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">
                 HỎI ĐÁP CHƯƠNG TRÌNH
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground">

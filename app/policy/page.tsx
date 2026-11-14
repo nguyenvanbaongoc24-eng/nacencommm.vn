@@ -170,8 +170,8 @@ export default function PolicyPage() {
                       <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-50 text-primary-700">
                         {doc.categoryLabel}
                       </span>
-                      <span className="text-xs font-mono font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded">
-                        Mã hiệu: {doc.code}
+                      <span className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded">
+                        Mã hiệu: <span className="font-mono">{doc.code}</span>
                       </span>
                       <span className="text-xs text-muted-foreground">
                         Hiệu lực: {doc.effectiveDate}

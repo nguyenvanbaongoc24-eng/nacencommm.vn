@@ -37,7 +37,10 @@ export function AnnouncementBanner() {
   const isStoredDismissed = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const [localDismissed, setLocalDismissed] = useState(false);
 
-  if (isStoredDismissed || localDismissed || !activeBanner) {
+  // G-FIX 2: Tắt mặc định ở production. Chỉ hiển thị khi NEXT_PUBLIC_SHOW_SAMPLE_CONTENT=1
+  const isSampleEnabled = process.env.NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1";
+
+  if (!isSampleEnabled || isStoredDismissed || localDismissed || !activeBanner) {
     return null;
   }
 
@@ -57,7 +60,7 @@ export function AnnouncementBanner() {
         <div className="flex-1 flex items-center justify-center gap-2.5 flex-wrap text-center sm:text-left">
           <span className="inline-flex items-center gap-1 bg-primary text-white font-bold text-[10px] px-2 py-0.5 rounded-full uppercase tracking-wider">
             <Bell className="h-3 w-3" aria-hidden="true" />
-            <span>{activeBanner.badge}</span>
+            <span>{activeBanner.badge.includes("[MẪU]") ? activeBanner.badge : `[MẪU] ${activeBanner.badge}`}</span>
           </span>
           <span className="font-medium text-slate-200">
             {activeBanner.message}

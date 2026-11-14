@@ -34,7 +34,7 @@ export function CustomerStats({ data }: { data: CustomerStatsData }) {
     <section className="section py-16 sm:py-20 lg:py-24 bg-white border-y border-border">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="customer-stats-grid">
         <div className="text-center mb-14">
-          <div className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
+          <div className="text-xs font-semibold tracking-widest text-primary uppercase">
             {data.title}
           </div>
         </div>
