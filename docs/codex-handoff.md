@@ -36,7 +36,8 @@ Endpoint xử lý tiếp nhận thông tin yêu cầu báo giá từ khách hàn
 
 ### 2.0 Hợp đồng cuối để nối form
 
-`QuoteWizard` và các form tư vấn gửi JSON tới `/api/leads`, kèm header
+`QuoteWizard`, form tư vấn trang chủ, form đối tác và từng landing chiến dịch gửi
+JSON tới `/api/leads`, kèm header
 `Content-Type: application/json` và một `Idempotency-Key` ngẫu nhiên 16–128 ký
 tự cho mỗi lần bấm gửi. Header này phải được giữ lại khi UI retry cùng một lần
 gửi, và tạo mới sau khi người dùng sửa rồi gửi lại.
@@ -55,8 +56,10 @@ gửi, và tạo mới sau khi người dùng sửa rồi gửi lại.
   "notes": "[MẪU] Nội dung tùy chọn",
   "sourcePage": "/product/ma-san-pham-hop-le",
   "utm": { "source": "[MẪU]" },
+  "turnstileToken": "token-tu-Cloudflare-widget",
+  "website": "",
   "consent": true,
-  "consentVersion": "privacy-YYYY-MM-DD"
+  "consentVersion": "gia-tri-tu-NEXT_PUBLIC_LEAD_CONSENT_VERSION"
 }
 ```
 
@@ -70,11 +73,19 @@ và `productSlug`; bản lưu canonical là `fullName`, `phone`, `message`,
 3. `sourcePage` lấy pathname hiện tại, UTM là các chuỗi tối đa 120 ký tự.
 4. Trạng thái gửi/đã gửi/lỗi và chống bấm lặp; không hiện tên Sales, token,
    lỗi Strapi hoặc dữ liệu nội bộ.
+5. Dùng **cùng một hằng build-time** `NEXT_PUBLIC_LEAD_CONSENT_VERSION` cho
+   text/legal version và payload; production từ chối khi hằng này trống hoặc
+   payload không khớp.
+6. Render widget bằng `NEXT_PUBLIC_TURNSTILE_SITE_KEY`; callback thành công đặt
+   `turnstileToken`, callback hết hạn/lỗi xóa token và yêu cầu người dùng làm
+   mới challenge. Không gửi form khi chưa có token ở production.
 
 Phản hồi thành công là `{ "success": true, "replayed": false, "message": "..." }`
 với HTTP 201; retry có cùng khóa trả HTTP 200 và `replayed: true`. Lỗi input trả
-400 cùng danh sách tên trường an toàn; 429 là giới hạn tần suất; 503 là lỗi dịch
-vụ chung. UI chỉ hiển thị `message`, không suy luận nguyên nhân nội bộ.
+400 cùng danh sách tên trường an toàn; `TURNSTILE_FAILED` là token hết hạn/không
+hợp lệ; 409 `REQUEST_IN_PROGRESS` cần giữ trạng thái chờ rồi retry cùng key;
+429 là giới hạn tần suất; 503 là lỗi dịch vụ chung. UI chỉ hiển thị `message`,
+không suy luận nguyên nhân nội bộ.
 
 Origin browser chỉ được chấp nhận khi nằm trong `LEAD_ALLOWED_ORIGINS`; local là
 `http://localhost:3000`. CORS không thay thế kiểm soát truy cập server/proxy.
