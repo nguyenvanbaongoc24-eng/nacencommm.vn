@@ -208,6 +208,22 @@ Lưu trữ thông tin khách hàng tiềm năng gửi từ Form báo giá 3 bư�
 | `status` | Enum | Không (Default: `new`) | `new`, `contacted`, `qualified`, `quoted`, `closed` |
 | `assignedRepId` | String (Relation) | Không (Optional) | Chuyên viên kinh doanh tiếp nhận |
 
+#### Contract backend hiện hành (Lead API v2)
+
+Schema Strapi thực tế tại
+[`cms/src/api/lead/content-types/lead/schema.json`](../cms/src/api/lead/content-types/lead/schema.json)
+được ưu tiên hơn bảng legacy ở trên. Lead v2 tắt Draft & Publish và thêm bắt
+buộc `consentVersion`, `consentAt`, `retentionUntil`, `idempotencyKey` private
+và `accessLog` private. Trạng thái dùng các mã `new`, `contacted`,
+`consulting`, `won`, `not_suitable`, `spam` (nhãn Admin lần lượt: Mới, Đã liên
+hệ, Đang tư vấn, Chốt, Không phù hợp, Spam). Sản phẩm/giải pháp quan tâm được
+lưu dưới `productInterests`/`solutionInterests`; nguồn là `sourcePage` + `utm`.
+
+`assignedSalesUserId` là khóa scope quyền Sales, không được trả về form công
+khai. Chi tiết payload form và validation nằm tại
+[`docs/codex-handoff.md`](./codex-handoff.md); hướng dẫn retention/quyền riêng
+tư nằm tại [`docs/privacy-notes.md`](./privacy-notes.md).
+
 ---
 
 ### 2.6 `Certificate` (Giấy phép & Chứng chỉ Pháp lý)

@@ -1,0 +1,50 @@
+{
+  "kind": "collectionType",
+  "collectionName": "leads",
+  "info": {
+    "singularName": "lead",
+    "pluralName": "leads",
+    "displayName": "Lead",
+    "description": "Private consented sales enquiry. This content type is never public."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fullName": { "type": "string", "required": true, "minLength": 2, "maxLength": 100 },
+    "phone": { "type": "string", "required": true, "minLength": 10, "maxLength": 12 },
+    "email": { "type": "email", "required": true },
+    "companyName": { "type": "string", "required": true, "minLength": 3, "maxLength": 255 },
+    "taxId": { "type": "string", "required": true, "maxLength": 14 },
+    "productInterests": { "type": "json", "required": true },
+    "solutionInterests": { "type": "json" },
+    "sourcePage": { "type": "string", "maxLength": 200 },
+    "utm": { "type": "json" },
+    "message": { "type": "text", "maxLength": 2000 },
+    "preferredContactChannel": {
+      "type": "enumeration",
+      "enum": ["phone", "zalo", "email"],
+      "required": true
+    },
+    "consentVersion": { "type": "string", "required": true, "maxLength": 64 },
+    "consentAt": { "type": "datetime", "required": true },
+    "status": {
+      "type": "enumeration",
+      "enum": ["new", "contacted", "consulting", "won", "not_suitable", "spam"],
+      "default": "new",
+      "required": true
+    },
+    "assignedTo": { "type": "string", "maxLength": 100 },
+    "assignedSalesUserId": { "type": "string", "maxLength": 64 },
+    "branch": {
+      "type": "enumeration",
+      "enum": ["ha_noi", "ho_chi_minh"],
+      "required": true
+    },
+    "internalNotes": { "type": "text", "maxLength": 4000 },
+    "retentionUntil": { "type": "datetime", "required": true },
+    "idempotencyKey": { "type": "string", "required": true, "unique": true, "private": true, "maxLength": 128 },
+    "accessLog": { "type": "json", "private": true }
+  }
+}

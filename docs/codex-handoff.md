@@ -28,6 +28,57 @@ Hiện tại toàn bộ lớp giao diện (Frontend) đang hoạt động 100% d
 
 Endpoint xử lý tiếp nhận thông tin yêu cầu báo giá từ khách hàng doanh nghiệp.
 
+> **Hợp đồng hiện hành (Lead API v2):** phần này thay thế payload/phản hồi cũ
+> bên dưới khi Antigravity nối form. Route chỉ chạy server-side, ghi vào Strapi
+> bằng `STRAPI_LEAD_API_TOKEN` có đúng quyền `create` Lead. Không có Server
+> Action, không có gọi trực tiếp từ trình duyệt đến Strapi, không có fallback
+> mock khi Strapi lỗi.
+
+### 2.0 Hợp đồng cuối để nối form
+
+`QuoteWizard` và các form tư vấn gửi JSON tới `/api/leads`, kèm header
+`Content-Type: application/json` và một `Idempotency-Key` ngẫu nhiên 16–128 ký
+tự cho mỗi lần bấm gửi. Header này phải được giữ lại khi UI retry cùng một lần
+gửi, và tạo mới sau khi người dùng sửa rồi gửi lại.
+
+```json
+{
+  "productSlug": "ma-san-pham-hop-le",
+  "solutionInterests": ["ma-giai-phap-tuy-chon"],
+  "companyName": "[MẪU] Doanh nghiệp",
+  "taxId": "0101234567",
+  "representativeName": "[MẪU] Người liên hệ",
+  "city": "Hà Nội",
+  "phoneNumber": "0912345678",
+  "email": "demo@example.test",
+  "preferredContactChannel": "phone",
+  "notes": "[MẪU] Nội dung tùy chọn",
+  "sourcePage": "/product/ma-san-pham-hop-le",
+  "utm": { "source": "[MẪU]" },
+  "consent": true,
+  "consentVersion": "privacy-YYYY-MM-DD"
+}
+```
+
+Route tạm chấp nhận alias sẵn có `representativeName`, `phoneNumber`, `notes`
+và `productSlug`; bản lưu canonical là `fullName`, `phone`, `message`,
+`productInterests`. UI **cần bổ sung**, nhưng Codex không tự sửa giao diện:
+
+1. Checkbox consent bắt buộc, link tới chính sách sau khi pháp chế duyệt và
+   `consentVersion` đúng phiên bản câu chữ đang hiển thị.
+2. Trường ẩn honeypot `website`, không điền từ UI hợp lệ; chỉ gửi nếu rỗng.
+3. `sourcePage` lấy pathname hiện tại, UTM là các chuỗi tối đa 120 ký tự.
+4. Trạng thái gửi/đã gửi/lỗi và chống bấm lặp; không hiện tên Sales, token,
+   lỗi Strapi hoặc dữ liệu nội bộ.
+
+Phản hồi thành công là `{ "success": true, "replayed": false, "message": "..." }`
+với HTTP 201; retry có cùng khóa trả HTTP 200 và `replayed: true`. Lỗi input trả
+400 cùng danh sách tên trường an toàn; 429 là giới hạn tần suất; 503 là lỗi dịch
+vụ chung. UI chỉ hiển thị `message`, không suy luận nguyên nhân nội bộ.
+
+Origin browser chỉ được chấp nhận khi nằm trong `LEAD_ALLOWED_ORIGINS`; local là
+`http://localhost:3000`. CORS không thay thế kiểm soát truy cập server/proxy.
+
 ### 2.1 Request Schema
 - **Method:** `POST`
 - **Content-Type:** `application/json`

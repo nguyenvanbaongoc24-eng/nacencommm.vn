@@ -1,0 +1,22 @@
+{
+  "notice": "[MẪU] Cấu hình local. Thay bằng tệp đã được Nacencomm phê duyệt trước khi dùng ngoài development.",
+  "fallback": {
+    "assigneeKey": "sample-general-queue",
+    "assigneeName": "[MẪU] Hàng đợi tư vấn chung",
+    "branch": "ha_noi"
+  },
+  "routes": [
+    {
+      "productSlug": "chu-ky-so-tu-xa",
+      "branch": "ha_noi",
+      "assigneeKey": "sample-hn-remote",
+      "assigneeName": "[MẪU] Tư vấn Remote Hà Nội"
+    },
+    {
+      "productSlug": "hoa-don-dien-tu",
+      "branch": "ho_chi_minh",
+      "assigneeKey": "sample-hcm-invoice",
+      "assigneeName": "[MẪU] Tư vấn Hóa đơn TP.HCM"
+    }
+  ]
+}

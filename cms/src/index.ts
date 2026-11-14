@@ -1,3 +1,14 @@
+import type { Core } from '@strapi/strapi';
+
+const leadAssignedSalesCondition = {
+  displayName: 'Lead is assigned to the current Sales user',
+  name: 'lead-assigned-sales-user',
+  plugin: 'nacencomm-lead',
+  handler(user: { id: string | number }) {
+    return { assignedSalesUserId: String(user.id) };
+  },
+};
+
 export default {
   /**
    * An asynchronous register function that runs before
@@ -5,7 +16,9 @@ export default {
    *
    * This gives you an opportunity to extend code.
    */
-  register(/* { strapi }: { strapi: Core.Strapi } */) {},
+  register({ strapi }: { strapi: Core.Strapi }) {
+    strapi.admin.services.permission.conditionProvider.register(leadAssignedSalesCondition);
+  },
 
   /**
    * An asynchronous bootstrap function that runs before
