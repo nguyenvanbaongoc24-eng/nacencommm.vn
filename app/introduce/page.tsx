@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { OfficialAssetSlot } from "@/components/ui/OfficialAssetSlot";
 import { Building, ShieldCheck } from "lucide-react";
 import certificatesData from "@/data/mock/certificates.json";
 
@@ -55,8 +56,19 @@ export default function IntroducePage() {
                 Công ty Cổ phần Công nghệ Thẻ Nacencomm có tiền thân từ Trung tâm Ứng dụng Công nghệ Nacencomm thuộc Bộ Khoa học và Công nghệ (thành lập từ năm 1996). Với hơn 25 năm kinh nghiệm trong ngành thẻ thông minh và an toàn thông tin, Nacencomm là một trong những đơn vị đầu tiên tại Việt Nam được Bộ Thông tin và Truyền thông cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng với thương hiệu CA2.
               </p>
               <p>
-                Hiện nay, hệ thống chứng thực CA2 đáp ứng đầy đủ hành lang pháp lý của Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và các chuẩn mực bảo mật tiên tiến quốc tế như eIDAS SCAL2, ETSI và ISO/IEC 27001:2013.
+                Hiện nay, hệ thống chứng thực CA2 đáp ứng đầy đủ hành lang pháp lý của Nghị định 130/2018/NĐ‑CP, Thông tư 16/2019/TT‑BTTTT và các chuẩn mực bảo mật tiên tiến quốc tế như Nghị định 130, ETSI và ISO/IEC 27001:2013.
               </p>
+
+              {/* Slot for official headquarters photo */}
+              <div className="pt-4 max-w-2xl">
+                <OfficialAssetSlot
+                  title="Ảnh chụp trụ sở tòa nhà văn phòng làm việc Nacencomm"
+                  category="person"
+                  aspectRatio="16/9"
+                  recommendedSize="1600 x 1000 px"
+                  description="Ảnh chụp tòa nhà văn phòng chính thức của Công ty Cổ phần Công nghệ Thẻ Nacencomm tại Hà Nội"
+                />
+              </div>
             </div>
 
             {/* Legal Certificates Section (H2 hierarchy) */}

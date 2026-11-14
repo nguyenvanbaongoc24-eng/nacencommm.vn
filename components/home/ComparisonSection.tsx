@@ -30,14 +30,14 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
     <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
             <span>BẢNG SO SÁNH CÔNG NGHỆ CHỮ KÝ SỐ</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-normal [text-wrap:pretty]">
             {data.title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
+          <p className="text-base sm:text-lg text-muted-foreground [text-wrap:pretty]">
             {data.subtitle}
           </p>
         </div>
@@ -47,28 +47,25 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
           {data.options.map((opt, index) => {
             const productVisuals = [
               {
-                src: "/images/products/product-remote-signing-3d.png",
-                alt: "Minh họa chữ ký số từ xa Remote Signing",
-                badge: "Cloud SCAL2",
+                src: "/images/products/remote-signing-1440.webp",
+                alt: "Minh họa giải pháp ký số từ xa qua ứng dụng di động",
+                badge: "Cloud PKI",
                 title: "Ký số trên Mobile",
-                desc: "Không cần cắm USB Token",
-                badgeStyle: "text-primary bg-primary-50 border-primary/20",
+                desc: "Không cần cắm thiết bị phần cứng",
               },
               {
-                src: "/images/products/product-usb-token-3d.png",
-                alt: "Minh họa USB Token chữ ký số PKI",
-                badge: "FIPS 140-2",
-                title: "Thiết bị phần cứng CA2",
-                desc: "Khóa bí mật phần cứng PKI",
-                badgeStyle: "text-accent-cyan bg-blue-950 border-blue-800",
+                src: "/images/official/ca2-usb-token.webp",
+                alt: "Thiết bị phần cứng USB Token CA2 vỏ đen chính thức",
+                badge: "USB Token CA2",
+                title: "Thiết bị phần cứng PKI",
+                desc: "Khóa bí mật lưu trữ an toàn trong chip",
               },
               {
-                src: "/images/products/product-hsm-3d.png",
-                alt: "Minh họa máy chủ ký số HSM Enterprise",
-                badge: "Enterprise 2U",
-                title: "Máy chủ HSM Dedicated",
-                desc: "Công suất hàng triệu lượt ký/ngày",
-                badgeStyle: "text-emerald-400 bg-emerald-950/80 border-emerald-800",
+                src: "/images/products/hsm-server-1440.webp",
+                alt: "Minh họa máy chủ ký số HSM doanh nghiệp tốc độ cao",
+                badge: "HSM Server",
+                title: "Máy chủ HSM chuyên dụng",
+                desc: "Xử lý ký số tập trung tốc độ cao",
               },
             ];
 
@@ -90,33 +87,31 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
                 )}
 
                 <div className="space-y-5">
-                  {/* Dedicated 3D Product Visual Header (Pure visual asset, no embedded text) */}
-                  <div className="relative mb-5 h-36 w-full rounded-xl overflow-hidden border border-border group shadow-sm bg-surface">
-                    <Image
-                      src={visual.src}
-                      alt={visual.alt}
-                      width={400}
-                      height={220}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/30 to-transparent p-3 flex flex-col justify-between">
-                      <div className="flex items-center justify-between">
-                        <span className={`text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded border ${visual.badgeStyle}`}>
-                          {visual.badge}
-                        </span>
-                        <span className="text-[9px] font-mono text-slate-300 bg-black/60 px-1.5 py-0.5 rounded">
-                          3D Visual
-                        </span>
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-white">{visual.title}</div>
-                        <div className="text-[11px] text-slate-300">{visual.desc}</div>
-                      </div>
+                  {/* Clean Visual Header (No embedded text, light background, soft shadow) */}
+                  <div className="space-y-3">
+                    <div className="relative h-40 w-full rounded-xl overflow-hidden border border-border/80 group shadow-xs bg-gradient-to-b from-white to-surface p-4 flex items-center justify-center">
+                      <Image
+                        src={visual.src}
+                        alt={visual.alt}
+                        width={300}
+                        height={180}
+                        unoptimized
+                        loading="lazy"
+                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
+                      />
                     </div>
+
+                    <div className="flex items-center justify-between pt-1">
+                      <div className="text-xs font-bold text-foreground">{visual.title}</div>
+                      <span className="text-xs font-semibold px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground">
+                        {visual.badge}
+                      </span>
+                    </div>
+                    <p className="text-xs text-muted-foreground leading-snug">{visual.desc}</p>
                   </div>
 
                   <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-primary font-mono">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-primary">
                       {opt.tag}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-1">
@@ -126,57 +121,64 @@ export function ComparisonSection({ data }: { data: ComparisonData }) {
 
                   {/* Feature breakdown */}
                   <div className="space-y-4 pt-4 border-t border-border/80 text-xs sm:text-sm">
-                  <div>
-                    <div className="text-muted-foreground text-xs">Yêu cầu phần cứng</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.hardware}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Yêu cầu phần cứng</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.hardware}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Thiết bị hỗ trợ</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.devices}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Thiết bị hỗ trợ</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.devices}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Tốc độ & Trải nghiệm</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.speed}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Tốc độ & Trải nghiệm</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.speed}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Cơ chế an toàn</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.security}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Cơ chế an toàn</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.security}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Đối tượng sử dụng tối ưu</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.target}</div>
-                  </div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Đối tượng sử dụng tối ưu</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.target}</div>
+                    </div>
 
-                  <div>
-                    <div className="text-muted-foreground text-xs">Phương thức lưu trữ khóa</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.storage}</div>
+                    <div>
+                      <div className="text-muted-foreground text-xs">Phương thức lưu trữ khóa</div>
+                      <div className="font-semibold text-foreground mt-0.5">{opt.features.storage}</div>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="pt-8 mt-6 border-t border-border/80">
-                <Link
-                  href={opt.ctaHref || "#consult-form"}
-                  className={buttonVariants({
-                    variant: opt.isPopular ? "default" : "outline",
-                    className: `w-full justify-center gap-2 py-3 font-semibold ${
-                      opt.isPopular
-                        ? "bg-primary hover:bg-primary-hover text-white shadow-md"
-                        : "border-primary text-primary hover:bg-primary-50"
-                    }`,
-                  })}
-                >
-                  <span>{opt.ctaText || `Đăng ký ${opt.name}`}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
+                <div className="pt-8 mt-6 border-t border-border/80">
+                  <Link
+                    href={opt.ctaHref || "#consult-form"}
+                    className={buttonVariants({
+                      variant: opt.isPopular ? "default" : "outline",
+                      className: `w-full justify-center gap-2 py-3 font-semibold ${
+                        opt.isPopular
+                          ? "bg-primary hover:bg-primary-hover text-white shadow-md"
+                          : "border-primary text-primary hover:bg-primary-50"
+                      }`,
+                    })}
+                  >
+                    <span>{opt.ctaText || `Đăng ký ${opt.name}`}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
+
+        {/* Global Price Note under 3 Cards (P1.10) */}
+        <div className="mt-8 text-center">
+          <p className="text-sm font-medium text-muted-foreground">
+            * <strong className="text-foreground">Chi phí dịch vụ:</strong> Liên hệ để nhận bảng báo giá chi tiết và chính sách ưu đãi theo từng kỳ hạn.
+          </p>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 /**
  * Content Models for Nacencomm Web & Strapi CMS headless backend
- * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate.
+ * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate, DocumentItem.
  */
 
 // ==========================================
@@ -68,6 +68,8 @@ export interface Product {
 // ==========================================
 // 4. Solution Model (Ngành / Đối tượng)
 // ==========================================
+export type Audience = "ke-toan" | "lanh-dao" | "he-thong-lon" | "doanh-nghiep-sme";
+
 export interface Solution {
   id: string;
   slug: string; // Đường dẫn SEO tĩnh (VD: "doanh-nghiep-sme", "ngan-hang-tai-chinh", "ho-kinh-doanh")
@@ -75,6 +77,7 @@ export interface Solution {
   subtitle: string;
   summary: string;
   icon: string; // Tên Lucide icon
+  targetAudiences?: Audience[]; // Taxonomy đối tượng nội bộ
   challenges: string[]; // Các bài toán / thách thức doanh nghiệp gặp phải
   solutionBenefits: string[]; // Lợi ích giải pháp mang lại
   recommendedProductSlugs: string[]; // Danh sách slug sản phẩm khuyến nghị đi kèm
@@ -146,4 +149,111 @@ export interface SalesRep {
   department: "Kinh doanh Doanh nghiệp" | "Hỗ trợ Kỹ thuật CA2" | "Đại lý Ủy quyền";
   avatarUrl?: string;
   isActive: boolean;
+}
+
+// ==========================================
+// 7.5. Document Item Model (Thư viện tài liệu /support/documents)
+// ==========================================
+export interface DocumentItem {
+  id: string;
+  title: string;
+  type: "bieu-mau" | "quy-che" | "van-ban-phap-ly" | "huong-dan-ky-thuat";
+  typeLabel: string;
+  version: string;
+  effectiveDate: string;
+  fileSize: string;
+  checksum: string; // Mã băm SHA-256
+  fileUrl?: string;
+  status: "published" | "sample" | "archived";
+  isSample?: boolean;
+  description?: string;
+}
+
+// ==========================================
+// 8. Strapi 5 Media & Blocks Editor (bổ sung cho dữ liệu CMS thật)
+// ==========================================
+
+/** Ảnh/tệp media trả về từ Strapi 5 (Media Library). Mọi trường đều có thể thiếu. */
+export interface CmsMedia {
+  url?: string | null;
+  alternativeText?: string | null;
+  caption?: string | null;
+  width?: number | null;
+  height?: number | null;
+  mime?: string | null;
+}
+
+/** Nút văn bản trong Blocks editor (hỗ trợ đậm, nghiêng, gạch chân, gạch ngang, mã). */
+export interface BlocksTextNode {
+  type: "text";
+  text: string;
+  bold?: boolean;
+  italic?: boolean;
+  underline?: boolean;
+  strikethrough?: boolean;
+  code?: boolean;
+}
+
+export interface BlocksLinkNode {
+  type: "link";
+  url: string;
+  children: BlocksTextNode[];
+}
+
+export type BlocksInlineNode = BlocksTextNode | BlocksLinkNode;
+
+export interface BlocksListItemNode {
+  type: "list-item";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksParagraphBlock {
+  type: "paragraph";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksHeadingBlock {
+  type: "heading";
+  level: 1 | 2 | 3 | 4 | 5 | 6;
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksListBlock {
+  type: "list";
+  format: "ordered" | "unordered";
+  children: Array<BlocksListItemNode | BlocksListBlock>;
+}
+
+export interface BlocksQuoteBlock {
+  type: "quote";
+  children: BlocksInlineNode[];
+}
+
+export interface BlocksCodeBlock {
+  type: "code";
+  language?: string;
+  children: BlocksTextNode[];
+}
+
+export interface BlocksImageBlock {
+  type: "image";
+  image: CmsMedia;
+  children?: BlocksInlineNode[];
+}
+
+export type BlocksNode =
+  | BlocksParagraphBlock
+  | BlocksHeadingBlock
+  | BlocksListBlock
+  | BlocksQuoteBlock
+  | BlocksCodeBlock
+  | BlocksImageBlock;
+
+/** Nội dung trường "Rich text (Blocks)" của Strapi 5. */
+export type BlocksContent = BlocksNode[];
+
+/** Trường mở rộng tùy chọn cho Post khi dữ liệu đến từ Strapi (không phá vỡ mock hiện tại). */
+export interface PostCmsExtras {
+  body?: BlocksContent | null;
+  cover?: CmsMedia | null;
 }

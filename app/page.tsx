@@ -1,12 +1,11 @@
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/home/Hero";
-import { TrustBadges } from "@/components/home/TrustBadges";
-import { SolutionGroups } from "@/components/home/SolutionGroups";
+import { AudienceQuickSelect } from "@/components/home/AudienceQuickSelect";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
 import { RegistrationSteps } from "@/components/home/RegistrationSteps";
-import { CustomerStats } from "@/components/home/CustomerStats";
-import { CustomerStories } from "@/components/home/CustomerStories";
+import { TrustBadges } from "@/components/home/TrustBadges";
+import { ApplicationScenarios } from "@/components/home/ApplicationScenarios";
 import { KnowledgeNews } from "@/components/home/KnowledgeNews";
 import { ClosingCta } from "@/components/home/ClosingCta";
 
@@ -20,31 +19,28 @@ export default function Home() {
       <Header />
 
       <main className="flex-1">
-        {/* 1. Hero: Một thông điệp với hai CTA (Nhận tư vấn, Xem báo giá) & Hướng 1 "Tài liệu đã ký" */}
+        {/* Section 1: Hero (bg-white / gradient sáng) với 2 CTA chính và showcase sản phẩm xếp lớp */}
         <Hero data={homepageData.hero} />
 
-        {/* 2. Dải giấy phép và chứng nhận (ISO, CMMI, ETSI, EU Trust Mark + Bộ TT&TT) */}
-        <TrustBadges data={homepageData.trustBadges} />
+        {/* Section 2: Chọn nhanh theo đối tượng (bg-surface) */}
+        <AudienceQuickSelect />
 
-        {/* 3. Bốn nhóm giải pháp */}
-        <SolutionGroups data={homepageData.solutionGroups} />
-
-        {/* 4. Bảng so sánh chữ ký số từ xa, USB Token, HSM */}
+        {/* Section 3: Ba loại chữ ký số trong khối so sánh (bg-white) với giá "Liên hệ nhận báo giá" và ảnh token thật */}
         <ComparisonSection data={homepageData.comparison} />
 
-        {/* 5. Quy trình đăng ký 3 bước */}
+        {/* Section 4: Quy trình đăng ký chuẩn mực 3 bước (bg-navy text-white) */}
         <RegistrationSteps data={homepageData.registrationSteps} />
 
-        {/* 6. Số liệu khách hàng & quy mô năng lực */}
-        <CustomerStats data={homepageData.customerStats} />
+        {/* Section 5: Khối tin cậy & căn cứ pháp lý (bg-white), chỉ hiển thị mục đã xác thực theo claims-register */}
+        <TrustBadges data={homepageData.trustBadges} />
 
-        {/* 7. Câu chuyện khách hàng (Minh họa phân khúc B2B) */}
-        <CustomerStories data={homepageData.customerStories} />
+        {/* Section 6: Kịch bản ứng dụng chữ ký số trong doanh nghiệp (bg-surface) - Thay thế cho CustomerStories */}
+        <ApplicationScenarios />
 
-        {/* 8. Tin kiến thức & cẩm nang nghiệp vụ */}
+        {/* Section 7: Tin tức kiến thức & cẩm nang nghiệp vụ (bg-white) - Mặc định ẩn bài mẫu ở production */}
         <KnowledgeNews data={homepageData.knowledgeNews} />
 
-        {/* 9. CTA cuối kèm form tư vấn trực tiếp */}
+        {/* Section 8: CTA cuối cùng với form tư vấn trực tiếp & hotline 1900 54 54 07 (bg-navy text-white) */}
         <ClosingCta data={homepageData.closingCta} />
       </main>
 

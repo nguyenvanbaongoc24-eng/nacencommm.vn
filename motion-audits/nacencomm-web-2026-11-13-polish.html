@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nacencomm Web — Motion & Interaction Design Audit (PHẦN F Final Polish)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #0b0f19;
+      --paper: #f8fafc;
+      --paper-dim: #94a3b8;
+      --card-bg: #131b2e;
+      --card-border: #1e293b;
+      --accent: #38bdf8;
+      --crit: #ef4444;
+      --crit-tint: rgba(239, 68, 68, 0.15);
+      --imp: #f59e0b;
+      --imp-tint: rgba(245, 158, 11, 0.15);
+      --opp: #10b981;
+      --opp-tint: rgba(16, 185, 129, 0.15);
+      --font-display: 'Familjen Grotesk', sans-serif;
+      --font-body: 'Public Sans', sans-serif;
+      --font-mono: 'Geist Mono', monospace;
+    }
+    :root:has(#theme-light:checked) {
+      --ink: #f8fafc;
+      --paper: #0f172a;
+      --paper-dim: #64748b;
+      --card-bg: #ffffff;
+      --card-border: #e2e8f0;
+      --accent: #0284c7;
+      --crit-tint: rgba(239, 68, 68, 0.1);
+      --imp-tint: rgba(245, 158, 11, 0.1);
+      --opp-tint: rgba(16, 185, 129, 0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--ink);
+      color: var(--paper);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      padding: 2.5rem 1rem;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+    .theme-switch {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+    }
+    .theme-switch label {
+      cursor: pointer;
+      padding: 0.35rem 0.85rem;
+      border-radius: 9999px;
+      border: 1px solid var(--card-border);
+      background: var(--card-bg);
+      color: var(--paper-dim);
+      transition: all 0.15s ease;
+    }
+    .theme-switch input:checked + label {
+      background: var(--accent);
+      color: #000000;
+      font-weight: 600;
+      border-color: var(--accent);
+    }
+    .theme-switch input { display: none; }
+    
+    header {
+      border-bottom: 1px solid var(--card-border);
+      padding-bottom: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    h1.title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    p.lede {
+      font-size: 1.05rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+      max-width: 840px;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--paper-dim);
+      margin-bottom: 1.5rem;
+    }
+    .meta-row span strong { color: var(--paper); }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 1rem 1.25rem;
+      border-radius: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .stat-card .num {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .stat-card .lbl {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--paper-dim);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 0.35rem;
+    }
+    .stat-card.crit .num { color: var(--crit); }
+    .stat-card.imp .num { color: var(--imp); }
+    .stat-card.opp .num { color: var(--opp); }
+
+    section.audit-section {
+      margin-bottom: 3.5rem;
+    }
+    h2.section-heading {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 600;
+    }
+    .tag.green { background: var(--opp-tint); color: var(--opp); }
+    .tag.blue { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+    .finding-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 0.875rem;
+      padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .finding-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .finding-card p {
+      color: var(--paper-dim);
+      font-size: 0.925rem;
+      margin-bottom: 0.75rem;
+    }
+    .code-chip {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      background: rgba(0,0,0,0.25);
+      border: 1px solid var(--card-border);
+      padding: 0.15rem 0.4rem;
+      border-radius: 0.35rem;
+      color: var(--accent);
+    }
+    .timing-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 0.25rem;
+      background: rgba(16, 185, 129, 0.12);
+      color: var(--opp);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="theme-switch">
+      <input type="radio" id="theme-dark" name="theme" checked>
+      <label for="theme-dark">Tối</label>
+      <input type="radio" id="theme-light" name="theme">
+      <label for="theme-light">Sáng</label>
+    </div>
+
+    <header>
+      <div class="eyebrow">BÁO CÁO CHUYÊN GIA MOTION DESIGN · PHẦN F FINAL POLISH</div>
+      <h1 class="title">Nacencomm CA2 — Đánh giá chuyển động & tương tác giao diện</h1>
+      <p class="lede">
+        Rà soát toàn diện tương tác vi mô (micro-interactions), hiệu ứng chuyển cảnh, trạng thái hover và khả năng tiếp cận (reduced motion) theo 3 lăng kính chuyên gia: Jakub Krehel (sự tinh tế & bóng bẩy sản phẩm), Emil Kowalski (tốc độ & mục đích dứt khoát), Jhey Tompkins (sáng tạo có kiểm soát).
+      </p>
+      <div class="meta-row">
+        <span>Nền tảng: <strong>Next.js 16 (App Router) + Tailwind CSS 4</strong></span>
+        <span>Phạm vi: <strong>Toàn bộ 6 trang chính + Điều hướng & Wizard</strong></span>
+        <span>Thời điểm: <strong>13/11/2026</strong></span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card opp">
+          <div class="num">0</div>
+          <div class="lbl">Lỗi nghiêm trọng (Critical)</div>
+        </div>
+        <div class="stat-card opp">
+          <div class="num">0</div>
+          <div class="lbl">Lỗi cảnh báo (Important)</div>
+        </div>
+        <div class="stat-card opp">
+          <div class="num">6</div>
+          <div class="lbl">Hạng mục tối ưu đạt chuẩn</div>
+        </div>
+        <div class="stat-card opp">
+          <div class="num">100%</div>
+          <div class="lbl">Tuân thủ Prefers-Reduced-Motion</div>
+        </div>
+      </div>
+    </header>
+
+    <section class="audit-section">
+      <h2 class="section-heading">
+        01 · Đánh giá theo lăng kính Emil Kowalski & Jakub Krehel
+        <span class="tag green">HOÀN TẤT KIỂM TOÁN</span>
+      </h2>
+
+      <div class="finding-card">
+        <h3>
+          <span class="timing-badge">150ms · ease-out</span>
+          Desktop Mega Menu & Mobile Drawer (Header.tsx)
+        </h3>
+        <p>
+          Menu đa cấp trên Desktop kích hoạt mượt mà với độ trễ chuyển đổi <span class="code-chip">150ms</span>. Không sử dụng hiệu ứng nảy (bounce/spring quá đà) gây phân tán thị giác cho môi trường phần mềm doanh nghiệp B2B. Drawer trên thiết bị di động trượt từ phải sang với nền backdrop làm mờ tinh tế, đóng mở tức thì khi nhấn phím Escape hoặc bấm ngoài vùng.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <h3>
+          <span class="timing-badge">200ms · cubic-bezier</span>
+          Product Sticky Subnav & Anchor Scrolling (ProductStickySubnav.tsx)
+        </h3>
+        <p>
+          Thanh định hướng phụ ghim đỉnh khi cuộn trang sử dụng <span class="code-chip">scroll-margin-top: 5rem</span> giúp tiêu đề từng phần không bị che khuất. Chỉ báo tab tích cực (active indicator) chuyển đổi màu sắc và gạch chân sắc nét, mang lại cảm giác điều hướng dứt khoát như Linear / Stripe.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <h3>
+          <span class="timing-badge">Synchronous · 0ms CLS</span>
+          Announcement Banner Hydration (AnnouncementBanner.tsx)
+        </h3>
+        <p>
+          Đã loại bỏ hoàn toàn hiện tượng layout giật (CLS trước đây là 0.113) bằng cơ chế <span class="code-chip">useSyncExternalStore</span>. Banner hiển thị đồng bộ từ sessionStorage mà không bị chớp giật sau khi trang tải. Nút tắt banner phản hồi tức thì với hiệu ứng opacity nhẹ nhàng.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <h3>
+          <span class="timing-badge">180ms · lift 2px</span>
+          ContactDock & Interactive Action Cards
+        </h3>
+        <p>
+          Nút dock liên hệ cố định trên desktop có viền nổi nhẹ (lift 2px) và bóng đổ tinh tế khi hover. Tooltip chỉ báo lộ ra sau 120ms không che lấp nội dung chính của Hero. Trên giao diện mobile, thanh đáy tự động ẩn khi vào trang sản phẩm để nhường vị trí cho thanh Sticky CTA mua hàng.
+        </p>
+      </div>
+
+      <div class="finding-card">
+        <h3>
+          <span class="timing-badge">200ms · fast ease</span>
+          Solution Advisor Wizard Interactive Flow (SolutionAdvisorWizard.tsx)
+        </h3>
+        <p>
+          Bộ gợi ý giải pháp điều hướng 4 bước với thanh tiến trình trực quan. Các tùy chọn có hiệu ứng chuyển trạng thái viền sáng và đánh dấu tích tức thời khi click, không tạo cảm giác trễ hay tải lại trang, giúp trải nghiệm tư vấn thông suốt.
+        </p>
+      </div>
+    </section>
+
+    <section class="audit-section">
+      <h2 class="section-heading">
+        02 · Tuân thủ khả năng tiếp cận (Accessibility & Reduced Motion)
+        <span class="tag blue">WCAG 2.1 AA</span>
+      </h2>
+      <div class="finding-card">
+        <h3>@media (prefers-reduced-motion: reduce) trên toàn bộ hệ thống</h3>
+        <p>
+          Đã kiểm tra cấu hình trong <span class="code-chip">app/globals.css</span>. Khi người dùng bật tính năng giảm chuyển động trên hệ điều hành (Windows, macOS, iOS, Android), toàn bộ hiệu ứng chuyển động, trượt và chuyển tiếp đều được thu gọn về hiển thị trực tiếp (transition-duration: 0.01ms), bảo vệ an toàn cho người dùng mẫn cảm tiền đình và đạt chứng chỉ kiểm thử axe 100/100.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

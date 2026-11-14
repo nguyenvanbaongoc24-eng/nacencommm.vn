@@ -1,0 +1,171 @@
+{
+  "questions": [
+    {
+      "id": "audience",
+      "question": "Bạn đang tìm kiếm giải pháp cho đối tượng hoặc vai trò nào?",
+      "description": "Giúp xác định đúng nghiệp vụ và thẩm quyền ký theo quy định pháp lý",
+      "options": [
+        {
+          "value": "leadership",
+          "label": "Lãnh đạo & Nhà quản lý",
+          "subtext": "Chủ tịch, Tổng Giám đốc, Giám đốc điều hành thường xuyên di chuyển"
+        },
+        {
+          "value": "accounting",
+          "label": "Bộ phận Kế toán - Tài chính",
+          "subtext": "Kê khai Thuế điện tử, Hải quan, Bảo hiểm xã hội và phát hành hóa đơn"
+        },
+        {
+          "value": "enterprise_system",
+          "label": "Khối Công nghệ & Tích hợp Hệ thống",
+          "subtext": "Ngân hàng, tập đoàn, chuỗi bán lẻ cần ký số tự động trên máy chủ"
+        },
+        {
+          "value": "sme",
+          "label": "Doanh nghiệp vừa và nhỏ / Hộ kinh doanh",
+          "subtext": "Cần giải pháp nhanh gọn, dễ sử dụng, tương thích mọi phần mềm"
+        }
+      ]
+    },
+    {
+      "id": "device",
+      "question": "Bạn có nhu cầu thực hiện ký số chủ yếu trên thiết bị nào?",
+      "description": "Lựa chọn công nghệ lưu trữ khóa ký số phù hợp với thói quen làm việc",
+      "options": [
+        {
+          "value": "mobile",
+          "label": "Điện thoại thông minh & Máy tính bảng",
+          "subtext": "Ký mọi lúc mọi nơi qua ứng dụng di động, không cần cắm USB Token"
+        },
+        {
+          "value": "desktop",
+          "label": "Máy tính để bàn hoặc Laptop cá nhân",
+          "subtext": "Cắm thiết bị phần cứng bảo vệ khóa riêng tư vào cổng USB"
+        },
+        {
+          "value": "server",
+          "label": "Hệ thống Máy chủ tập trung (Server / Cloud)",
+          "subtext": "Ký tự động qua API kết nối vào phần mềm ERP, Core Banking, Hóa đơn"
+        }
+      ]
+    },
+    {
+      "id": "volume",
+      "question": "Quy mô số lượng tài liệu hoặc hóa đơn cần ký hàng tháng?",
+      "description": "Cân đối công suất xử lý mật mã để bảo đảm hoạt động thông suốt",
+      "options": [
+        {
+          "value": "low",
+          "label": "Dưới 200 văn bản / tháng",
+          "subtext": "Phù hợp ký duyệt hợp đồng, quyết định nội bộ và báo cáo thuế định kỳ"
+        },
+        {
+          "value": "medium",
+          "label": "Từ 200 đến 1.000 văn bản / tháng",
+          "subtext": "Phù hợp doanh nghiệp thương mại, dịch vụ phát hành hóa đơn vừa phải"
+        },
+        {
+          "value": "high",
+          "label": "Khối lượng lớn liên tục",
+          "subtext": "Khối lượng chứng từ, hóa đơn lớn mỗi ngày cần xử lý tốc độ cao"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "question": "Đơn vị của bạn có cần tích hợp phần mềm chuyên dụng không?",
+      "description": "Xác định khả năng tương thích với hạ tầng công nghệ hiện có",
+      "options": [
+        {
+          "value": "standalone",
+          "label": "Sử dụng độc lập với phần mềm có sẵn",
+          "subtext": "Chỉ cần ký trực tiếp trên file PDF, Word, Excel hoặc cổng Dịch vụ công"
+        },
+        {
+          "value": "api",
+          "label": "Cần kết nối API / SDK vào phần mềm quản lý nội bộ",
+          "subtext": "Tích hợp ký số vào phần mềm kế toán, ERP, CRM, phần mềm văn phòng điện tử"
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "condition": {
+        "device": "server"
+      },
+      "resultProductSlug": "chu-ky-so-hsm-1",
+      "productName": "Chữ ký số Server HSM Tốc độ cao",
+      "rationale": "Bạn có nhu cầu ký số trên máy chủ hoặc tích hợp API xử lý khối lượng lớn tài liệu. Thiết bị HSM phần cứng chuyên dụng đáp ứng tối ưu công suất ký nhiều chứng từ mỗi giây với độ bảo mật cao nhất.",
+      "highlightFeatures": [
+        "Khối phần cứng bảo mật chuyên dụng đạt chuẩn quốc tế",
+        "Tích hợp API RESTful và SDK Java/.NET vào máy chủ",
+        "Ký phát hành tự động không phụ thuộc thao tác thủ công"
+      ]
+    },
+    {
+      "condition": {
+        "audience": "enterprise_system",
+        "volume": "high"
+      },
+      "resultProductSlug": "chu-ky-so-hsm-1",
+      "productName": "Chữ ký số Server HSM Tốc độ cao",
+      "rationale": "Quy mô tài liệu lớn của tổ chức đòi hỏi hạ tầng ký số tập trung. HSM Server giúp tối ưu hóa thời gian xử lý và lưu vết kiểm toán chặt chẽ theo Giấy phép 414/GP‑BTTTT.",
+      "highlightFeatures": [
+        "Xử lý ký song song chịu tải lớn liên tục",
+        "Bảo đảm an toàn khóa ký theo Thông tư 16/2019/TT‑BTTTT",
+        "Hỗ trợ kỹ thuật chuyên biệt từ Nacencomm"
+      ]
+    },
+    {
+      "condition": {
+        "device": "mobile"
+      },
+      "resultProductSlug": "chu-ky-so-tu-xa",
+      "productName": "Chữ ký số từ xa CA2 Remote Signing",
+      "rationale": "Bạn ưu tiên sự linh hoạt ký trên điện thoại hoặc máy tính bảng mọi lúc mọi nơi. Công nghệ Remote Signing đạt chuẩn Nghị định 130/2018/NĐ‑CP giúp bạn phê duyệt văn bản hợp pháp mà không cần mang theo thiết bị USB Token vật lý.",
+      "highlightFeatures": [
+        "Ký duyệt ngay trên smartphone bằng mã PIN và sinh trắc học",
+        "Không cần cài đặt driver hay mang theo thiết bị phần cứng",
+        "Hợp pháp đầy đủ theo Luật Giao dịch điện tử"
+      ]
+    },
+    {
+      "condition": {
+        "audience": "leadership"
+      },
+      "resultProductSlug": "chu-ky-so-tu-xa",
+      "productName": "Chữ ký số từ xa CA2 Remote Signing",
+      "rationale": "Dành riêng cho lãnh đạo thường xuyên công tác và phê duyệt hồ sơ từ xa. Ứng dụng CA2 Remote Signing trên iOS/Android mang lại trải nghiệm ký số an toàn, bảo mật và kịp thời cho các quyết định điều hành.",
+      "highlightFeatures": [
+        "Ký số di động trên mọi hợp đồng kinh tế và tờ trình",
+        "Khóa riêng được bảo vệ an toàn trên hạ tầng Cloud HSM",
+        "Tuân thủ đầy đủ Giấy phép số 414/GP‑BTTTT của Bộ TT&TT"
+      ]
+    },
+    {
+      "condition": {
+        "audience": "accounting"
+      },
+      "resultProductSlug": "chu-ky-so-usb-token",
+      "productName": "Chữ ký số USB Token CA2 Doanh nghiệp",
+      "rationale": "Nhu cầu của kế toán đòi hỏi thiết bị ký số phần cứng cắm máy tính để kê khai Thuế, Hải quan, Bảo hiểm xã hội và phát hành hóa đơn. USB Token CA2 là giải pháp tiêu chuẩn, tương thích với tất cả phần mềm kế toán tại Việt Nam.",
+      "highlightFeatures": [
+        "Khóa phần cứng PKI mã hóa an toàn, chống sao chép khóa riêng",
+        "Tương thích Thuế điện tử eTax, Hải quan điện tử, BHXH",
+        "Bảo hành phần cứng 12 tháng, hỗ trợ kỹ thuật 24/7"
+      ]
+    },
+    {
+      "default": true,
+      "resultProductSlug": "chu-ky-so-usb-token",
+      "productName": "Chữ ký số USB Token CA2 Doanh nghiệp",
+      "rationale": "Giải pháp chữ ký số phổ biến và kinh tế nhất cho doanh nghiệp vừa và nhỏ, đáp ứng trọn vẹn mọi nghĩa vụ kê khai dịch vụ công trực tuyến và ký kết tài liệu điện tử theo chuẩn Nghị định 130/2018/NĐ‑CP.",
+      "highlightFeatures": [
+        "Cắm vào máy tính là hoạt động ngay (Plug & Play)",
+        "Đáp ứng chuẩn Giấy phép 414/GP‑BTTTT Bộ TT&TT",
+        "Chi phí đầu tư tiết kiệm, hỗ trợ cài đặt tận nơi qua mạng"
+      ]
+    }
+  ]
+}

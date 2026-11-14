@@ -7,8 +7,11 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components lib types",
+    "check:claims": "node scripts/check-claims.mjs",
     "test:redirects": "node scripts/test-redirects.mjs",
-    "test:e2e": "playwright test"
+    "test:unit": "tsx --test tests/unit/**/*.test.ts",
+    "test:e2e": "playwright test",
+    "test": "npm run check:claims && npm run test:unit"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -30,6 +33,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
   }
 }

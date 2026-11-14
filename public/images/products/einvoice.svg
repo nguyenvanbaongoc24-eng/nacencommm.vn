@@ -1,0 +1,50 @@
+
+<svg width="600" height="600" viewBox="0 0 600 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="inv-paper" x1="150" y1="100" x2="450" y2="500" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+    <filter id="inv-shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="25" stdDeviation="30" flood-color="#0055E6" flood-opacity="0.2"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#inv-shadow)">
+    <!-- Main Invoice Document Folio -->
+    <rect x="150" y="80" width="300" height="420" rx="20" fill="url(#inv-paper)" stroke="#E2E8F0" stroke-width="2"/>
+    
+    <!-- Top Brand Accent Bar -->
+    <path d="M150 100C150 88.9543 158.954 80 170 80H430C441.046 80 450 88.9543 450 100V120H150V100Z" fill="#0055E6"/>
+    
+    <!-- Abstract Invoice Content Lines -->
+    <rect x="190" y="150" width="120" height="12" rx="6" fill="#0055E6" fill-opacity="0.8"/>
+    <rect x="360" y="150" width="50" height="12" rx="6" fill="#94A3B8"/>
+    
+    <!-- Table Header & Rows -->
+    <rect x="190" y="190" width="220" height="24" rx="6" fill="#EEF4FF"/>
+    <rect x="190" y="230" width="140" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="370" y="230" width="40" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="190" y="255" width="160" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="370" y="255" width="40" height="8" rx="4" fill="#94A3B8"/>
+    <rect x="190" y="280" width="110" height="8" rx="4" fill="#CBD5E1"/>
+    <rect x="370" y="280" width="40" height="8" rx="4" fill="#94A3B8"/>
+    
+    <!-- QR Code / Data Matrix Abstract Box -->
+    <rect x="190" y="320" width="60" height="60" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="200" y="330" width="16" height="16" fill="#0A1B3D"/>
+    <rect x="224" y="330" width="16" height="16" fill="#0A1B3D"/>
+    <rect x="200" y="354" width="16" height="16" fill="#0A1B3D"/>
+    <rect x="224" y="354" width="8" height="8" fill="#0055E6"/>
+
+    <!-- TSA Timestamp Certificate Seal (RFC 3161) -->
+    <g transform="translate(370, 390)">
+      <circle cx="0" cy="0" r="44" fill="#0055E6" fill-opacity="0.12"/>
+      <circle cx="0" cy="0" r="34" fill="#0055E6" stroke="#FFFFFF" stroke-width="2"/>
+      <circle cx="0" cy="0" r="26" fill="none" stroke="#5CE1E6" stroke-dasharray="4 3" stroke-width="2"/>
+      <!-- Clock Icon / Verification -->
+      <circle cx="0" cy="0" r="14" fill="#FFFFFF"/>
+      <path d="M0 -7V0L5 3" stroke="#0055E6" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

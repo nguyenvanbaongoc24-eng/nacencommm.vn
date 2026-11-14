@@ -18,6 +18,12 @@ interface KnowledgeNewsData {
 }
 
 export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
+  // P0.5: Chỉ hiển thị các bài viết mẫu khi NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1"
+  const showSample = process.env.NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1";
+  if (!showSample) {
+    return null;
+  }
+
   const getArticleIcon = (index: number) => {
     switch (index) {
       case 0:
@@ -34,7 +40,7 @@ export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="knowledge-articles-grid">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
           <div className="space-y-3 max-w-2xl">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <BookOpen className="h-3.5 w-3.5 text-primary" />
               <span>CẨM NANG NGHIỆP VỤ & BẢO MẬT</span>
             </div>

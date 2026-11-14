@@ -35,6 +35,7 @@ export function QuoteWizard() {
     preferredContactChannel: "phone",
     notes: "",
   });
+  const [consentPrivacy, setConsentPrivacy] = useState(false);
 
   // Client-side Validation Error State
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -77,6 +78,10 @@ export function QuoteWizard() {
         errs.email = "Vui lòng nhập địa chỉ email nhận báo giá";
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         errs.email = "Địa chỉ email không hợp lệ";
+      }
+
+      if (!consentPrivacy) {
+        errs.consentPrivacy = "Quý khách vui lòng đồng ý với chính sách bảo vệ dữ liệu cá nhân để tiếp tục";
       }
     }
 
@@ -449,6 +454,36 @@ export function QuoteWizard() {
                 className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
+
+            {/* Privacy Policy Consent Checkbox (P0.3) */}
+            <div className="space-y-1 pt-2">
+              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-muted-foreground leading-relaxed">
+                <input
+                  type="checkbox"
+                  id="quote-consent-privacy"
+                  checked={consentPrivacy}
+                  onChange={(e) => setConsentPrivacy(e.target.checked)}
+                  className="mt-0.5 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary cursor-pointer"
+                />
+                <span>
+                  Tôi đã đọc và đồng ý với{" "}
+                  <a
+                    href="/policy"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-primary underline hover:text-primary-hover"
+                  >
+                    Chính sách bảo vệ dữ liệu cá nhân
+                  </a>{" "}
+                  của Nacencomm theo Nghị định 13/2023/NĐ‑CP. <span className="text-destructive">*</span>
+                </span>
+              </label>
+              {errors.consentPrivacy && (
+                <p role="alert" className="text-xs text-destructive font-medium pl-6">
+                  {errors.consentPrivacy}
+                </p>
+              )}
+            </div>
           </div>
 
           <div className="pt-6 flex justify-between items-center">
@@ -483,7 +518,7 @@ export function QuoteWizard() {
       {/* Step 4: Gửi thành công (Success State - Giả lập Mock Lead) */}
       {currentStep === 4 && submissionResult && (
         <div className="py-8 text-center space-y-5 animate-wizard-step">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider">
             <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
             <span>Môi trường thử nghiệm giao diện (Mock Mode)</span>
           </div>

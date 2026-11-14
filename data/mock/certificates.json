@@ -5,7 +5,7 @@
     "issuer": "Bộ Thông tin và Truyền thông",
     "issueDate": "31/08/2020",
     "expiryDate": "31/08/2030",
-    "standardCode": "Số 414/GP-BTTTT",
+    "standardCode": "Số 414/GP‑BTTTT",
     "description": "Giấy phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 cho cơ quan, tổ chức, cá nhân sử dụng trong các hoạt động công cộng.",
     "documentUrl": "https://strapi.nacencomm.vn/uploads/2_GIAY_PHEP_CUNG_CAP_DICH_VU_CKS_2020_6b4ddc3dca.pdf",
     "badgeIcon": "shield-check",
@@ -13,22 +13,22 @@
   },
   {
     "id": "cert-eidas",
-    "name": "Chứng nhận Tiêu chuẩn Châu Âu eIDAS SCAL2",
-    "issuer": "Tổ chức Đánh giá Tiêu chuẩn Châu Âu",
-    "issueDate": "TODO xác nhận",
+    "name": "[MẪU ĐANG XÁC THỰC] Chứng nhận Tiêu chuẩn Châu Âu eIDAS SCAL2",
+    "issuer": "Đang xác thực văn bản gốc",
+    "issueDate": "Đang đối chiếu",
     "standardCode": "eIDAS Regulation (EU) 910/2014 & ETSI TS 119 431",
-    "description": "Đáp ứng tiêu chuẩn Sole Control Assurance Level 2 (SCAL2) cho dịch vụ ký số từ xa an toàn cao nhất.",
+    "description": "[MẪU ĐANG XÁC THỰC] Định hướng đáp ứng tiêu chuẩn Sole Control Assurance Level 2 (SCAL2) cho dịch vụ ký số từ xa.",
     "badgeIcon": "award",
-    "status": "active"
+    "status": "sample"
   },
   {
     "id": "cert-iso-27001",
-    "name": "Hệ thống Quản lý An toàn Thông tin ISO/IEC 27001:2013",
-    "issuer": "TODO xác nhận",
-    "issueDate": "TODO xác nhận",
+    "name": "[MẪU ĐANG XÁC THỰC] Hệ thống Quản lý An toàn Thông tin ISO/IEC 27001:2013",
+    "issuer": "Đang xác thực văn bản gốc",
+    "issueDate": "Đang đối chiếu",
     "standardCode": "ISO/IEC 27001:2013",
-    "description": "Chứng nhận tiêu chuẩn quốc tế về quản lý và bảo vệ an toàn thông tin hạ tầng Trung tâm dữ liệu chứng thực số CA2.",
+    "description": "[MẪU ĐANG XÁC THỰC] Tiêu chuẩn quốc tế về quản lý và bảo vệ an toàn thông tin hạ tầng Trung tâm dữ liệu chứng thực số CA2.",
     "badgeIcon": "lock",
-    "status": "active"
+    "status": "sample"
   }
 ]
