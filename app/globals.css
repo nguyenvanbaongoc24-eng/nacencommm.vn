@@ -19,9 +19,12 @@
   --color-primary-300: var(--primary-300);
 
   --color-surface: var(--surface);
+  --color-paper: var(--paper);
   --color-navy: var(--navy);
   --color-navy-muted: var(--navy-muted);
   --color-accent-cyan: var(--accent-cyan);
+  --color-accent-green: var(--accent-green);
+  --color-accent-violet: var(--accent-violet);
 
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
@@ -44,42 +47,48 @@
   --radius-lg: calc(var(--radius) * 1.25);
   --radius-xl: calc(var(--radius) * 1.5);
   --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 3);
 }
 
 :root {
-  /* Nacencomm Design System Tokens (All WCAG AA Verified) */
+  /* Nacencomm Design System Tokens (Enterprise SaaS + Cyber Security) */
   --background: #ffffff;
-  --foreground: #0b1a33;
-  --surface: #f5f8fc;
+  --foreground: #0a1b3d;
+  --surface: #f6f8fc;
+  --paper: #f6f8fc;
 
-  --primary: #0055e6;
+  /* Master Colors */
+  --navy: #0a1b3d;
+  --navy-muted: #64748b;
+  --primary: #0b5fff;
   --primary-foreground: #ffffff;
-  --primary-hover: #0046bf;
-  --primary-700: #003a9e;
+  --primary-hover: #004fe6;
+  --primary-700: #0847c2;
   --primary-50: #eef4ff;
   --primary-300: #7fa8ff;
 
-  --navy: #0a1b3d;
-  --navy-muted: #b4c3de;
-  --accent-cyan: #5ce1e6;
+  /* Semantics: Exact tokens */
+  --accent-cyan: #19c2d8; /* Chỉ dùng cho trạng thái đã xác thực */
+  --accent-green: #12a56b; /* Chỉ cho 'ĐÃ KÝ SỐ' / hợp lệ */
+  --accent-violet: #6c4dff; /* Rất ít */
+  --success: #12a56b;
 
   --card: #ffffff;
-  --card-foreground: #0b1a33;
+  --card-foreground: #0a1b3d;
   --popover: #ffffff;
-  --popover-foreground: #0b1a33;
+  --popover-foreground: #0a1b3d;
 
   --secondary: #eef4ff;
-  --secondary-foreground: #003a9e;
-  --muted: #f5f8fc;
-  --muted-foreground: #4a5877;
+  --secondary-foreground: #0847c2;
+  --muted: #f6f8fc;
+  --muted-foreground: #475569;
 
-  --border: #dce3ee;
-  --input: #76849c;
-  --ring: #0055e6;
+  --border: #dbe4f0;
+  --input: #64748b;
+  --ring: #0b5fff;
 
-  --success: #0b7a4b;
-  --warning: #8a4b00;
-  --destructive: #c8102e;
+  --warning: #b45309;
+  --destructive: #dc2626;
 
   --radius: 0.5rem;
 }
@@ -88,17 +97,21 @@
   --background: #0a1b3d;
   --foreground: #ffffff;
   --surface: #0f244f;
+  --paper: #0f244f;
 
   --primary: #7fa8ff;
   --primary-foreground: #0a1b3d;
-  --primary-hover: #5ce1e6;
+  --primary-hover: #19c2d8;
   --primary-700: #eef4ff;
   --primary-50: #132a5a;
   --primary-300: #7fa8ff;
 
   --navy: #061127;
-  --navy-muted: #b4c3de;
-  --accent-cyan: #5ce1e6;
+  --navy-muted: #94a3b8;
+  --accent-cyan: #19c2d8;
+  --accent-green: #12a56b;
+  --accent-violet: #6c4dff;
+  --success: #12a56b;
 
   --card: #0f244f;
   --card-foreground: #ffffff;
@@ -108,13 +121,12 @@
   --secondary: #132a5a;
   --secondary-foreground: #7fa8ff;
   --muted: #132a5a;
-  --muted-foreground: #b4c3de;
+  --muted-foreground: #94a3b8;
 
   --border: #1e3a70;
   --input: #7fa8ff;
-  --ring: #5ce1e6;
+  --ring: #19c2d8;
 
-  --success: #10b981;
   --warning: #f59e0b;
   --destructive: #ef4444;
 }
@@ -136,29 +148,10 @@
 }
 
 /* ========================================================
-   Motion System: Jakub Krehel (primary), Emil Kowalski (secondary),
-   Jhey Tompkins (hero only). Respects prefers-reduced-motion.
+   Motion System: Quiet & Disciplined
+   Only user-initiated feedback (tabs, accordion, form submit,
+   replay button) + Single-run Hero Signing Moment.
    ======================================================== */
-
-@keyframes heroGlowPulse {
-  0%, 100% {
-    opacity: 0.35;
-  }
-  50% {
-    opacity: 0.65;
-  }
-}
-
-@keyframes heroCardEntrance {
-  from {
-    opacity: 0;
-    transform: translateY(14px) scale(0.99);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
 
 @keyframes drawerSlideDown {
   from {
@@ -209,32 +202,26 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-@keyframes successSettle {
-  from {
+@keyframes stampImpact {
+  0% {
     opacity: 0;
-    transform: scale(0.94);
+    transform: scale(1.35) rotate(-8deg);
   }
-  to {
+  70% {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(0.98) rotate(-3deg);
   }
-}
-
-.animate-hero-glow {
-  animation: heroGlowPulse 6s ease-in-out infinite;
-  will-change: opacity;
-}
-
-.animate-hero-card {
-  animation: heroCardEntrance 380ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(-3deg);
+  }
 }
 
 .animate-drawer {
-  animation: drawerSlideDown 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: drawerSlideDown 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 .animate-wizard-step {
@@ -250,35 +237,14 @@
 }
 
 .animate-tab-pane {
-  animation: tabPaneFadeIn 160ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: tabPaneFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.animate-success-card {
-  animation: successSettle 200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+.animate-stamp {
+  animation: stampImpact 320ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
 }
 
-@keyframes floatingCardSlow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-5px);
-  }
-}
-
-.animate-floating-card-1 {
-  animation: floatingCardSlow 7s ease-in-out infinite;
-}
-
-.animate-floating-card-2 {
-  animation: floatingCardSlow 8.5s ease-in-out infinite 1s;
-}
-
-.animate-floating-card-3 {
-  animation: floatingCardSlow 6.5s ease-in-out infinite 2s;
-}
-
-/* Accessibility: Strictly disable or minimize all transitions/animations when reduced motion is preferred */
+/* Accessibility: Strictly disable all transitions/animations when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -289,4 +255,3 @@
     scroll-behavior: auto !important;
   }
 }
-

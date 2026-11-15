@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import { Menu, X, ChevronDown, PhoneCall } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -23,17 +23,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <Link href="/" className="flex items-center gap-3">
-          <Image
-            src="/brand/nacencomm-logo.webp"
-            alt="Nacencomm CA2 Logo"
-            width={185}
-            height={40}
-            priority
-            unoptimized
-            className="h-9 sm:h-10 w-auto object-contain"
-          />
+        {/* Brand Logo - Vector SVG with Transparent Background */}
+        <Link href="/" className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
+          <BrandLogo variant="light" className="h-9 sm:h-10 w-auto" />
         </Link>
 
         {/* Desktop Navigation */}

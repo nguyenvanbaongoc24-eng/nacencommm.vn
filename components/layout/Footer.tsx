@@ -1,6 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Shield, Phone, Mail, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export function Footer() {
   return (
@@ -9,15 +9,8 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
-              <Image
-                src="/brand/nacencomm-logo.webp"
-                alt="Nacencomm CA2 Logo"
-                width={150}
-                height={32}
-                unoptimized
-                className="h-8 w-[150px] object-contain"
-              />
+            <div className="inline-block">
+              <BrandLogo variant="dark" className="h-9 w-auto" />
             </div>
             <p className="text-sm leading-relaxed text-navy-muted/90">
               Công ty Cổ phần Công nghệ Thẻ Nacencomm là một trong những đơn vị tiên phong được Bộ Thông tin và Truyền thông cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 tại Việt Nam.

@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
 import "./globals.css";
 
-const headingFont = Plus_Jakarta_Sans({
+const headingFont = Be_Vietnam_Pro({
   variable: "--font-heading",
   subsets: ["vietnamese", "latin"],
-  weight: ["500", "600", "700", "800"],
+  weight: ["600", "700", "800"],
   display: "swap",
 });
 
 const bodyFont = Be_Vietnam_Pro({
   variable: "--font-body",
   subsets: ["vietnamese", "latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600"],
   display: "swap",
 });
 
@@ -119,6 +120,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
+        <FloatingContactHub />
       </body>
     </html>
   );

@@ -1,87 +1,112 @@
-import Image from "next/image";
-import { ShieldCheck, Award, Lock, FileCheck2, Shield } from "lucide-react";
+import {
+  ShieldCheck,
+  Scale,
+  FileText,
+  Lock,
+  Award,
+  ShieldAlert,
+} from "lucide-react";
 
-interface TrustBadgeItem {
+interface LegalItem {
+  id: string;
   name: string;
-  standard?: string;
-  detail: string;
-  icon: string;
+  code: string;
+  desc: string;
+  icon: React.ReactNode;
 }
 
-interface TrustBadgesData {
-  title: string;
-  badges: TrustBadgeItem[];
-}
+const LEGAL_ITEMS: LegalItem[] = [
+  {
+    id: "license-414",
+    name: "Bộ Thông tin và Truyền thông",
+    code: "414/GP-BTTTT",
+    desc: "Giấy phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 có giá trị đến năm 2030.",
+    icon: <ShieldCheck className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: "decree-130",
+    name: "Chính phủ ban hành",
+    code: "NĐ 130/2018/NĐ-CP",
+    desc: "Quy định chi tiết thi hành Luật Giao dịch điện tử về chữ ký số và nhà cung cấp dịch vụ chứng thực.",
+    icon: <Scale className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: "circular-78",
+    name: "Bộ Tài chính & Tổng cục Thuế",
+    code: "TT 78/2021/TT-BTC & NĐ 123",
+    desc: "Quy chuẩn truyền nhận hóa đơn điện tử và xác thực mã cơ quan thuế.",
+    icon: <FileText className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: "iso-27001",
+    name: "Tổ chức Chứng nhận Quốc tế",
+    code: "ISO/IEC 27001:2013",
+    desc: "Hệ thống quản lý an toàn thông tin toàn diện cho hạ tầng trung tâm dữ liệu và khóa bí mật CA.",
+    icon: <Lock className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: "etsi-eidas",
+    name: "Viện Tiêu chuẩn Viễn thông Châu Âu",
+    code: "ETSI EN 319 & eIDAS",
+    desc: "Quy chuẩn kỹ thuật tương thích chữ ký số từ xa (Remote Signing) mức bảo vệ khóa SCAL2.",
+    icon: <Award className="h-5 w-5 text-primary" />,
+  },
+  {
+    id: "decree-13",
+    name: "Chính phủ ban hành",
+    code: "NĐ 13/2023/NĐ-CP",
+    desc: "Tuân thủ nghiêm ngặt quy định về bảo vệ dữ liệu cá nhân của người sử dụng chứng thư số.",
+    icon: <ShieldAlert className="h-5 w-5 text-primary" />,
+  },
+];
 
-export function TrustBadges({ data }: { data: TrustBadgesData }) {
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "shield-check":
-        return <ShieldCheck className="h-5 w-5 text-primary" />;
-      case "award":
-        return <Award className="h-5 w-5 text-primary" />;
-      case "lock":
-        return <Lock className="h-5 w-5 text-primary" />;
-      case "shield":
-        return <Shield className="h-5 w-5 text-primary" />;
-      default:
-        return <FileCheck2 className="h-5 w-5 text-primary" />;
-    }
-  };
+export function TrustBadges({ data }: { data?: { title?: string } } = {}) {
+  const sectionTitle = data?.title && !data.title.includes("CHỨNG NHẬN") ? data.title : "Cơ sở pháp lý & Tiêu chuẩn kỹ thuật";
 
   return (
-    <section className="section border-y border-border bg-white py-12 lg:py-16">
-      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="trust-badges-grid">
-        <div className="text-center mb-8">
-          <h2 className="text-xs font-semibold tracking-widest text-primary uppercase font-mono">
-            {data.title}
+    <section id="legal-section" className="section border-y border-border bg-white py-14 lg:py-18">
+      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="legal-compliance-block">
+        {/* Header */}
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
+            Hành lang pháp lý & Tiêu chuẩn kỹ thuật
+          </div>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-foreground tracking-tight">
+            {sectionTitle}
           </h2>
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            Chữ ký số Nacencomm CA2 được cấp phép chính thức bởi Bộ Thông tin và Truyền thông, đảm bảo 100% giá trị pháp lý tương đương chữ ký tay và con dấu doanh nghiệp.
+          </p>
         </div>
 
-        {/* Security & Cryptographic Trust Architecture Banner */}
-        <div className="mb-10 rounded-2xl border border-border bg-gradient-to-r from-surface via-white to-surface p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gradient-to-b from-white to-surface border border-border shadow-xs p-2 flex items-center justify-center">
-            <Image
-              src="/images/security/security-trust-1440.webp"
-              alt="Minh họa kiến trúc an ninh mật mã và bảo mật đa tầng"
-              width={200}
-              height={200}
-              unoptimized
-              loading="lazy"
-              className="h-full w-full object-contain"
-            />
-          </div>
-          <div className="space-y-1.5 text-left">
-            <span className="text-xs font-mono font-bold text-primary uppercase">TIÊU CHUẨN AN TOÀN THÔNG TIN & PHÁP LÝ TOÀN VẸN</span>
-            <h3 className="text-lg sm:text-xl font-bold text-foreground">
-              Bảo mật mật mã học đa tầng — Tuân thủ chuẩn quốc tế
-            </h3>
-            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-              Mọi giải pháp ký số và dữ liệu chứng thư được mã hóa phần cứng theo tiêu chuẩn FIPS 140-2, kiểm soát an toàn thông tin theo ISO/IEC 27001:2013 và quy định Luật Giao dịch điện tử.
-            </p>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-          {data.badges.map((badge, index) => (
+        {/* Unified 6-Item Legal Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+          {LEGAL_ITEMS.map((item) => (
             <div
-              key={index}
-              className="flex flex-col justify-between p-4 rounded-xl bg-surface/70 border border-border/80 hover:border-primary/40 hover:bg-white hover:shadow-sm transition-all duration-200"
+              key={item.id}
+              className="rounded-xl border border-border bg-surface/50 p-5 hover:bg-white hover:border-primary/40 hover:shadow-sm transition-all duration-200 flex flex-col justify-between"
             >
-              <div className="space-y-2 text-left">
-                <div className="inline-flex rounded-lg bg-primary-50 p-2 shrink-0 border border-primary/10">
-                  {getIcon(badge.icon)}
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <div className="h-10 w-10 rounded-lg bg-white border border-border/80 flex items-center justify-center shadow-xs">
+                    {item.icon}
+                  </div>
+                  <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded bg-primary-50 text-primary border border-primary/15">
+                    {item.code}
+                  </span>
                 </div>
+
                 <div>
-                  <div className="text-xs font-bold text-primary font-mono">
-                    {badge.standard}
+                  <div className="text-xs text-muted-foreground font-medium">
+                    {item.name}
                   </div>
-                  <div className="text-sm font-bold text-foreground leading-snug mt-0.5">
-                    {badge.name}
+                  <div className="text-sm font-bold text-foreground mt-0.5">
+                    {item.code}
                   </div>
                 </div>
+
                 <p className="text-xs text-muted-foreground leading-relaxed">
-                  {badge.detail}
+                  {item.desc}
                 </p>
               </div>
             </div>

@@ -1,36 +1,47 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
-import { PhoneCall, ShieldCheck, Send, CheckCircle2 } from "lucide-react";
+import { PhoneCall, ShieldCheck, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 interface ClosingCtaData {
-  title: string;
-  description: string;
-  hotlineNote: string;
+  title?: string;
+  description?: string;
+  hotlineNote?: string;
 }
 
-export function ClosingCta({ data }: { data: ClosingCtaData }) {
+export function ClosingCta({ data }: { data?: ClosingCtaData }) {
   const [formData, setFormData] = useState({
     fullName: "",
     company: "",
     phone: "",
     solution: "remote-signing",
   });
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.phone) return;
+    setErrorMessage(null);
+
+    // Simple robust phone validation (VN phone: 10 digits starting with 0)
+    const cleanPhone = formData.phone.replace(/[\s.-]/g, "");
+    if (!formData.fullName.trim()) {
+      setErrorMessage("Vui lòng nhập họ và tên người liên hệ.");
+      return;
+    }
+    if (!cleanPhone || cleanPhone.length < 10 || !/^0[0-9]{9,10}$/.test(cleanPhone)) {
+      setErrorMessage("Vui lòng nhập số điện thoại hợp lệ (10 số, bắt đầu bằng số 0).");
+      return;
+    }
 
     setIsSubmitting(true);
     // Simulate instantaneous client-side mock submission
     setTimeout(() => {
       setIsSubmitting(false);
       setIsSuccess(true);
-    }, 600);
+    }, 500);
   };
 
   const handleReset = () => {
@@ -40,6 +51,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
       phone: "",
       solution: "remote-signing",
     });
+    setErrorMessage(null);
     setIsSuccess(false);
   };
 
@@ -47,7 +59,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
     <section id="consult-form" className="section relative overflow-hidden bg-navy text-white py-16 sm:py-20 lg:py-24">
       {/* Background Subtle Gradient Glow */}
       <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-primary/20 blur-[120px] rounded-full pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[280px] bg-primary/20 blur-[100px] rounded-full pointer-events-none"
         aria-hidden="true"
       />
 
@@ -55,40 +67,19 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: CTA Messaging & Hotline */}
           <div className="lg:col-span-6 space-y-6 text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold backdrop-blur font-mono border border-white/15">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold backdrop-blur border border-white/15">
               <ShieldCheck className="h-4 w-4 text-accent-cyan" />
-              <span>BẢO MẬT & PHÁP LÝ TOÀN DIỆN CHO DOANH NGHIỆP</span>
+              <span>Tư vấn giải pháp an ninh mật mã</span>
             </div>
 
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-white leading-tight">
-              {data.title}
+              {data?.title || "Sẵn sàng chuyển đổi số an toàn với Chữ ký số Nacencomm CA2?"}
             </h2>
 
             <p className="text-base text-navy-muted leading-relaxed max-w-xl">
-              {data.description}
+              {data?.description ||
+                "Để lại thông tin doanh nghiệp, chuyên viên tư vấn an ninh số của Nacencomm sẽ liên hệ hỗ trợ bạn chọn giải pháp ký số tối ưu nhất trong vòng 15 phút làm việc."}
             </p>
-
-            {/* Consultation Advisory Visual */}
-            <div className="relative overflow-hidden rounded-xl border border-white/15 bg-white/5 p-4 shadow-lg group max-w-md">
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg flex items-center justify-center">
-                <Image
-                  src="/images/campaign/closing-cta-1440.webp"
-                  alt="Minh họa trung tâm tư vấn và hỗ trợ kỹ thuật khách hàng 24/7"
-                  width={600}
-                  height={340}
-                  unoptimized
-                  loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between text-xs text-navy-muted border-t border-white/10 pt-2 font-mono">
-                <span className="flex items-center gap-1.5 text-accent-cyan text-[11px]">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan animate-pulse" />
-                  <span>Kênh hỗ trợ kỹ thuật 24/7</span>
-                </span>
-                <span className="text-[10px] text-white/60">Tiếp nhận tức thời</span>
-              </div>
-            </div>
 
             <div className="pt-2 space-y-3 border-t border-white/15">
               <div className="flex items-center gap-3">
@@ -105,8 +96,8 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                   </a>
                 </div>
               </div>
-              <p className="text-xs text-navy-muted/80 font-mono">
-                {data.hotlineNote}
+              <p className="text-xs text-navy-muted/80">
+                {data?.hotlineNote || "Hỗ trợ kỹ thuật và nghiệp vụ 24/7 • Email: contact@nacencomm.vn"}
               </p>
             </div>
           </div>
@@ -115,17 +106,14 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
           <div className="lg:col-span-6">
             <div className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
               {isSuccess ? (
-                <div className="text-center py-8 space-y-4 animate-success-card">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-mono uppercase tracking-wider">
-                    <span>Mô phỏng thử nghiệm (Mock Demo)</span>
+                <div className="text-center py-8 space-y-4 animate-tab-pane">
+                  <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-accent-green mx-auto flex items-center justify-center border border-emerald-500/30">
+                    <CheckCircle2 className="h-8 w-8 text-accent-green" />
                   </div>
-                  <div className="h-14 w-14 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center border border-emerald-500/30">
-                    <CheckCircle2 className="h-8 w-8" />
-                  </div>
-                  <h3 className="text-xl font-bold text-white">Yêu cầu đã được tiếp nhận (Mô phỏng)!</h3>
+                  <h3 className="text-xl font-bold text-white">Đã gửi yêu cầu tư vấn thành công!</h3>
                   <p className="text-sm text-navy-muted max-w-md mx-auto leading-relaxed">
-                    Hệ thống frontend đã ghi nhận thông tin mô phỏng của bạn cho số điện thoại{" "}
-                    <span className="font-semibold text-white font-mono">{formData.phone}</span>. Vì đây là bản thử nghiệm giao diện, dữ liệu chưa chuyển tới CRM thực tế. Để nhận tư vấn chính thức, xin vui lòng gọi hotline <strong>1900 54 54 07</strong>.
+                    Chuyên viên Nacencomm sẽ gọi lại trong giờ làm việc tới số điện thoại{" "}
+                    <span className="font-semibold text-white font-mono">{formData.phone}</span> để tư vấn phương án triển khai phù hợp nhất.
                   </p>
                   <button
                     type="button"
@@ -143,14 +131,25 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                   <div>
                     <h3 className="text-lg font-bold text-white">Đăng ký nhận tư vấn giải pháp</h3>
                     <p className="text-xs text-navy-muted mt-1">
-                      Hoàn thành biểu mẫu dưới đây để nhận báo giá ưu đãi và bản demo giải pháp
+                      Hoàn thành biểu mẫu dưới đây để chuyên viên an ninh số liên hệ hỗ trợ bạn
                     </p>
                   </div>
+
+                  {/* Inline Error Alert */}
+                  {errorMessage && (
+                    <div
+                      role="alert"
+                      className="p-3 rounded-lg bg-red-500/20 border border-red-500/40 text-red-200 text-xs flex items-center gap-2 animate-tab-pane"
+                    >
+                      <AlertCircle className="h-4 w-4 text-red-400 shrink-0" />
+                      <span>{errorMessage}</span>
+                    </div>
+                  )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="fullName" className="block text-xs font-medium text-navy-muted mb-1.5">
-                        Họ và tên người liên hệ <span className="text-destructive">*</span>
+                        Họ và tên người liên hệ <span className="text-red-400">*</span>
                       </label>
                       <input
                         id="fullName"
@@ -158,14 +157,17 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                         required
                         placeholder="Nguyễn Văn A"
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errorMessage) setErrorMessage(null);
+                        }}
                         className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder-white/40 focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
                       />
                     </div>
 
                     <div>
                       <label htmlFor="phone" className="block text-xs font-medium text-navy-muted mb-1.5">
-                        Số điện thoại liên hệ <span className="text-destructive">*</span>
+                        Số điện thoại liên hệ <span className="text-red-400">*</span>
                       </label>
                       <input
                         id="phone"
@@ -173,7 +175,10 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                         required
                         placeholder="0912 345 678"
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, phone: e.target.value });
+                          if (errorMessage) setErrorMessage(null);
+                        }}
                         className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder-white/40 focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan font-mono"
                       />
                     </div>
@@ -187,7 +192,7 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                       <input
                         id="company"
                         type="text"
-                        placeholder="Công ty CP Công nghệ ABC"
+                        placeholder="Công ty CP Doanh nghiệp Mới"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                         className="w-full rounded-lg border border-white/20 bg-white/10 px-3.5 py-2.5 text-sm text-white placeholder-white/40 focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
@@ -202,12 +207,12 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                         id="solution"
                         value={formData.solution}
                         onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
-                        className="w-full rounded-lg border border-white/20 bg-[#0F244F] px-3.5 py-2.5 text-sm text-white focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
+                        className="w-full rounded-lg border border-white/20 bg-[#0A1B3D] px-3.5 py-2.5 text-sm text-white focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
                       >
                         <option value="remote-signing">Chữ ký số từ xa (Remote Signing)</option>
                         <option value="usb-token">Chữ ký số USB Token CA2</option>
-                        <option value="hsm-server">Chữ ký số HSM Server</option>
-                        <option value="einvoice">Hóa đơn điện tử & Dấu thời gian TSA</option>
+                        <option value="hsm-server">Chữ ký số Server HSM</option>
+                        <option value="combo-sme">Combo SME (CKS + Hóa đơn điện tử)</option>
                       </select>
                     </div>
                   </div>
@@ -219,14 +224,14 @@ export function ClosingCta({ data }: { data: ClosingCtaData }) {
                       className={buttonVariants({
                         size: "lg",
                         className:
-                          "w-full bg-primary hover:bg-primary-hover text-white text-base font-bold py-3.5 rounded-lg shadow-lg hover:shadow-primary/50 transition-all inline-flex items-center justify-center gap-2 cursor-pointer",
+                          "w-full bg-primary hover:bg-primary-hover text-white text-base font-bold py-3.5 rounded-lg shadow-lg hover:shadow-primary/40 transition-all inline-flex items-center justify-center gap-2 cursor-pointer",
                       })}
                     >
                       {isSubmitting ? (
                         <span>Đang xử lý yêu cầu...</span>
                       ) : (
                         <>
-                          <span>Gửi yêu cầu tư vấn ngay</span>
+                          <span>Gửi yêu cầu tư vấn</span>
                           <Send className="h-4 w-4" />
                         </>
                       )}

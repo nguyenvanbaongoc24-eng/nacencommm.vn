@@ -1,177 +1,217 @@
 import Link from "next/link";
-import Image from "next/image";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Sparkles, CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import {
+  RemoteSigningVector,
+  UsbTokenVector,
+  HsmServerVector,
+} from "@/components/home/illustrations/ProductIllustrations";
 
-interface OptionItem {
-  name: string;
-  tag: string;
-  isPopular: boolean;
-  features: {
-    hardware: string;
-    devices: string;
-    speed: string;
-    security: string;
-    target: string;
-    storage: string;
-  };
-  ctaText?: string;
-  ctaHref?: string;
+interface ComparisonRow {
+  label: string;
+  remote: string;
+  usb: string;
+  hsm: string;
 }
 
-interface ComparisonData {
-  title: string;
-  subtitle: string;
-  options: OptionItem[];
-}
+const COMPARISON_ROWS: ComparisonRow[] = [
+  {
+    label: "Thiết bị",
+    remote: "Không cần thiết bị (Ký qua Cloud HSM)",
+    usb: "USB Token phần cứng chuyên dụng",
+    hsm: "Máy chủ HSM chuyên dụng tại Datacenter",
+  },
+  {
+    label: "Phù hợp ai",
+    remote: "Lãnh đạo, giám đốc điều hành, cấp quản lý",
+    usb: "Kế toán viên, chuyên viên khai thuế, BHXH",
+    hsm: "Ngân hàng, bảo hiểm, sàn TMĐT, tập đoàn lớn",
+  },
+  {
+    label: "Tốc độ",
+    remote: "Phê duyệt tức thời mọi lúc trên di động",
+    usb: "Ký từng chứng từ trên máy tính có cắm Token",
+    hsm: "Hàng nghìn đến hàng vạn chứng từ/giây (Tự động)",
+  },
+  {
+    label: "Triển khai",
+    remote: "Kích hoạt online trong 15 phút, cài app",
+    usb: "Cắm trực tiếp cổng USB, cài đặt driver",
+    hsm: "Tích hợp hệ thống Backend qua API REST/SOAP",
+  },
+  {
+    label: "Bảo mật",
+    remote: "Chuẩn eIDAS SCAL2 + Sinh trắc học Face ID",
+    usb: "Chip PKI phần cứng chống sao chép khóa",
+    hsm: "Mô-đun phần cứng FIPS 140-2 Level 3 cao nhất",
+  },
+  {
+    label: "Chi phí",
+    remote: "Tối ưu cho cá nhân & doanh nghiệp di động",
+    usb: "Tiết kiệm nhất, phù hợp ngân sách mọi SME",
+    hsm: "Đầu tư hạ tầng doanh nghiệp theo quy mô giao dịch",
+  },
+];
 
-export function ComparisonSection({ data }: { data: ComparisonData }) {
+export function ComparisonSection({ data }: { data?: { title?: string; subtitle?: string } }) {
+  const title = data?.title || "So sánh 3 loại hình chữ ký số doanh nghiệp";
+  const subtitle = data?.subtitle || "Lựa chọn công nghệ ký số phù hợp nhất với quy mô hoạt động, thiết bị và yêu cầu pháp lý thực tế của bạn.";
+
   return (
-    <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white">
+    <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white border-y border-border">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
+        {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>BẢNG SO SÁNH CÔNG NGHỆ CHỮ KÝ SỐ</span>
+            <span>Đối chiếu công nghệ chữ ký số</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
-            {data.title}
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
+            {title}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
-            {data.subtitle}
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            {subtitle}
           </p>
         </div>
 
-        {/* 3 Option Cards Comparison */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
-          {data.options.map((opt, index) => {
-            const productVisuals = [
-              {
-                src: "/images/products/remote-signing-1440.webp",
-                alt: "Minh họa giải pháp ký số từ xa qua ứng dụng di động",
-                badge: "Cloud PKI",
-                title: "Ký số trên Mobile",
-                desc: "Không cần cắm thiết bị phần cứng",
-              },
-              {
-                src: "/images/products/usb-token-1440.webp",
-                alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
-                badge: "USB Token",
-                title: "Thiết bị phần cứng PKI",
-                desc: "Khóa bí mật lưu trữ an toàn trong chip",
-              },
-              {
-                src: "/images/products/hsm-server-1440.webp",
-                alt: "Minh họa máy chủ ký số HSM doanh nghiệp tốc độ cao",
-                badge: "HSM Server",
-                title: "Máy chủ HSM chuyên dụng",
-                desc: "Xử lý ký số tập trung tốc độ cao",
-              },
-            ];
-
-            const visual = productVisuals[index] || productVisuals[0];
-
-            return (
-              <div
-                key={index}
-                className={`flex flex-col justify-between rounded-2xl p-6 sm:p-8 border transition-all duration-200 relative ${
-                  opt.isPopular
-                    ? "border-primary shadow-xl shadow-primary/10 bg-gradient-to-b from-primary-50/40 to-white ring-2 ring-primary"
-                    : "border-border bg-card shadow-sm hover:border-primary/40 hover:shadow-md"
-                }`}
-              >
-                {opt.isPopular && (
-                  <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-primary text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider shadow">
-                    Khuyên dùng 2026
-                  </div>
-                )}
-
-                <div className="space-y-5">
-                  {/* Clean Visual Header (No embedded text, light background, soft shadow) */}
-                  <div className="space-y-3">
-                    <div className="relative h-36 w-full rounded-xl overflow-hidden border border-border/80 group shadow-xs bg-gradient-to-b from-white to-surface p-2 flex items-center justify-center">
-                      <Image
-                        src={visual.src}
-                        alt={visual.alt}
-                        width={300}
-                        height={180}
-                        unoptimized
-                        loading="lazy"
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="flex items-center justify-between pt-1">
-                      <div className="text-xs font-bold text-foreground">{visual.title}</div>
-                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground">
-                        {visual.badge}
-                      </span>
-                    </div>
-                    <p className="text-[11px] text-muted-foreground leading-snug">{visual.desc}</p>
-                  </div>
-
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-primary font-mono">
-                      {opt.tag}
-                    </span>
-                    <h3 className="text-xl sm:text-2xl font-bold text-foreground mt-1">
-                      {opt.name}
-                    </h3>
-                  </div>
-
-                  {/* Feature breakdown */}
-                  <div className="space-y-4 pt-4 border-t border-border/80 text-xs sm:text-sm">
-                  <div>
-                    <div className="text-muted-foreground text-xs">Yêu cầu phần cứng</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.hardware}</div>
-                  </div>
-
-                  <div>
-                    <div className="text-muted-foreground text-xs">Thiết bị hỗ trợ</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.devices}</div>
-                  </div>
-
-                  <div>
-                    <div className="text-muted-foreground text-xs">Tốc độ & Trải nghiệm</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.speed}</div>
-                  </div>
-
-                  <div>
-                    <div className="text-muted-foreground text-xs">Cơ chế an toàn</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.security}</div>
-                  </div>
-
-                  <div>
-                    <div className="text-muted-foreground text-xs">Đối tượng sử dụng tối ưu</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.target}</div>
-                  </div>
-
-                  <div>
-                    <div className="text-muted-foreground text-xs">Phương thức lưu trữ khóa</div>
-                    <div className="font-semibold text-foreground mt-0.5">{opt.features.storage}</div>
-                  </div>
-                </div>
-              </div>
-
-              <div className="pt-8 mt-6 border-t border-border/80">
-                <Link
-                  href={opt.ctaHref || "#consult-form"}
-                  className={buttonVariants({
-                    variant: opt.isPopular ? "default" : "outline",
-                    className: `w-full justify-center gap-2 py-3 font-semibold ${
-                      opt.isPopular
-                        ? "bg-primary hover:bg-primary-hover text-white shadow-md"
-                        : "border-primary text-primary hover:bg-primary-50"
-                    }`,
-                  })}
-                >
-                  <span>{opt.ctaText || `Đăng ký ${opt.name}`}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
+        {/* Unified 3-Product Illustration Cards (Same angle, same palette, transparent background) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-8">
+          {/* Column 1: Remote Signing */}
+          <div className="rounded-2xl border-2 border-primary bg-primary-50/20 p-5 sm:p-6 flex flex-col justify-between relative shadow-sm">
+            <div className="absolute -top-3 right-5 px-3 py-0.5 rounded-full bg-primary text-white text-[11px] font-bold tracking-wide">
+              Khuyên dùng cho Lãnh đạo
             </div>
-          );
-        })}
+            <div>
+              <div className="w-full aspect-[4/3] max-w-[200px] mx-auto mb-4 flex items-center justify-center">
+                <RemoteSigningVector />
+              </div>
+              <h3 className="text-lg font-bold text-foreground text-center">
+                Chữ ký số từ xa (Remote)
+              </h3>
+              <p className="text-xs text-muted-foreground text-center mt-1">
+                Ký trên smartphone, tablet không cần cắm thiết bị
+              </p>
+            </div>
+            <div className="pt-5 mt-4 border-t border-border/80">
+              <Link
+                href="/product/chu-ky-so-tu-xa"
+                className={buttonVariants({
+                  size: "sm",
+                  className: "w-full bg-primary hover:bg-primary-hover text-white font-semibold text-xs justify-center",
+                })}
+              >
+                <span>Xem chi tiết Remote</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Column 2: USB Token */}
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
+            <div>
+              <div className="w-full aspect-[4/3] max-w-[200px] mx-auto mb-4 flex items-center justify-center">
+                <UsbTokenVector />
+              </div>
+              <h3 className="text-lg font-bold text-foreground text-center">
+                USB Token CA2
+              </h3>
+              <p className="text-xs text-muted-foreground text-center mt-1">
+                Thiết bị phần cứng PKI an toàn cho Kế toán
+              </p>
+            </div>
+            <div className="pt-5 mt-4 border-t border-border/80">
+              <Link
+                href="/product/chu-ky-so-usb-token"
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "w-full border-border hover:bg-surface text-foreground font-semibold text-xs justify-center",
+                })}
+              >
+                <span>Xem chi tiết Token</span>
+              </Link>
+            </div>
+          </div>
+
+          {/* Column 3: HSM Server */}
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
+            <div>
+              <div className="w-full aspect-[4/3] max-w-[200px] mx-auto mb-4 flex items-center justify-center">
+                <HsmServerVector />
+              </div>
+              <h3 className="text-lg font-bold text-foreground text-center">
+                Ký số Server HSM
+              </h3>
+              <p className="text-xs text-muted-foreground text-center mt-1">
+                Máy chủ ký số tốc độ cao cho Hệ thống lớn
+              </p>
+            </div>
+            <div className="pt-5 mt-4 border-t border-border/80">
+              <Link
+                href="/product/chu-ky-so-hsm-1"
+                className={buttonVariants({
+                  variant: "outline",
+                  size: "sm",
+                  className: "w-full border-border hover:bg-surface text-foreground font-semibold text-xs justify-center",
+                })}
+              >
+                <span>Xem chi tiết HSM</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Real Detailed Comparison Matrix Table */}
+        <div className="rounded-2xl border border-border overflow-hidden bg-white shadow-xs">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs sm:text-sm border-collapse min-w-[640px]">
+              <thead>
+                <tr className="bg-surface/80 border-b border-border">
+                  <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-foreground w-[22%]">
+                    Tiêu chí đối chiếu
+                  </th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-primary w-[26%] bg-primary-50/40">
+                    Chữ ký số Từ xa (Remote)
+                  </th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-foreground w-[26%]">
+                    USB Token CA2
+                  </th>
+                  <th scope="col" className="py-3.5 px-4 sm:px-6 font-bold text-foreground w-[26%]">
+                    Ký số Server HSM
+                  </th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-border/70 text-slate-700">
+                {COMPARISON_ROWS.map((row, idx) => (
+                  <tr
+                    key={idx}
+                    className={idx % 2 === 0 ? "bg-white hover:bg-slate-50/60" : "bg-slate-50/30 hover:bg-slate-50"}
+                  >
+                    <td className="py-3.5 px-4 sm:px-6 font-bold text-navy">
+                      {row.label}
+                    </td>
+                    <td className="py-3.5 px-4 sm:px-6 font-medium text-foreground bg-primary-50/20">
+                      <div className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0 mt-0.5" />
+                        <span>{row.remote}</span>
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 sm:px-6">
+                      <div className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{row.usb}</span>
+                      </div>
+                    </td>
+                    <td className="py-3.5 px-4 sm:px-6">
+                      <div className="flex items-start gap-1.5">
+                        <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
+                        <span>{row.hsm}</span>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </section>

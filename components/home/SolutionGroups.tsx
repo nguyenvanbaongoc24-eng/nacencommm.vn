@@ -1,311 +1,302 @@
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
-import { Smartphone, KeyRound, Server, Receipt, ArrowRight, Check, Zap } from "lucide-react";
+import {
+  Calculator,
+  Briefcase,
+  Building2,
+  Server,
+  CheckCircle2,
+  ShieldCheck,
+  Smartphone,
+  KeyRound,
+  FileCheck,
+} from "lucide-react";
+import { buttonVariants } from "@/components/ui/button";
 
-interface SolutionItem {
+interface RoleSolution {
   id: string;
+  name: string;
+  badge: string;
   title: string;
-  desc: string;
-  icon: string;
-  highlights: string[];
-  href: string;
+  description: string;
+  icon: React.ReactNode;
+  recommendedProducts: {
+    name: string;
+    type: string;
+    href: string;
+    icon: React.ReactNode;
+  }[];
+  keyBenefits: string[];
+  ctaText: string;
+  ctaHref: string;
 }
 
-interface SolutionGroupsData {
-  title: string;
-  subtitle: string;
-  groups: SolutionItem[];
-}
+const ROLES: RoleSolution[] = [
+  {
+    id: "accountant",
+    name: "Kế toán & Tài chính",
+    badge: "Kê khai & Hóa đơn điện tử",
+    title: "Kê khai thuế, BHXH và xuất hóa đơn không gián đoạn",
+    description:
+      "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn tuyệt đối.",
+    icon: <Calculator className="h-5 w-5" />,
+    recommendedProducts: [
+      {
+        name: "Chữ ký số USB Token CA2",
+        type: "Khóa bảo mật PKI vật lý",
+        href: "/product/chu-ky-so-usb-token",
+        icon: <KeyRound className="h-4 w-4 text-primary" />,
+      },
+      {
+        name: "Hóa đơn điện tử & Dấu TSA",
+        type: "Chuẩn Tổng cục Thuế",
+        href: "/product/hoa-don-dien-tu",
+        icon: <FileCheck className="h-4 w-4 text-primary" />,
+      },
+    ],
+    keyBenefits: [
+      "Tương thích 100% cổng Thuế điện tử (thuedientu.gdt.gov.vn), Hải quan và BHXH",
+      "Khóa riêng mã hóa trong chip an toàn, chống sao chép và chống trích xuất",
+      "Hỗ trợ kỹ thuật từ xa 24/7 khi gặp sự cố cài đặt driver hay lỗi kết nối mạng",
+    ],
+    ctaText: "Xem gói USB Token cho Kế toán",
+    ctaHref: "/product/chu-ky-so-usb-token",
+  },
+  {
+    id: "executive",
+    name: "Lãnh đạo & Quản trị",
+    badge: "Phê duyệt di động",
+    title: "Phê duyệt văn bản và hợp đồng mọi lúc, không cần USB",
+    description:
+      "Giải phóng ban giám đốc và cấp quản lý khỏi bàn làm việc với giải pháp ký số từ xa (Remote Signing). Ký số hợp đồng kinh tế và tờ trình nội bộ ngay trên điện thoại di động với bảo mật Face ID chuẩn châu Âu.",
+    icon: <Briefcase className="h-5 w-5" />,
+    recommendedProducts: [
+      {
+        name: "Chữ ký số từ xa (Remote Signing)",
+        type: "Ký qua Cloud HSM trên Mobile",
+        href: "/product/chu-ky-so-tu-xa",
+        icon: <Smartphone className="h-4 w-4 text-primary" />,
+      },
+      {
+        name: "Hợp đồng điện tử eContract",
+        type: "Ký kết đa bên không giấy tờ",
+        href: "/solution/doanh-nghiep-sme",
+        icon: <FileCheck className="h-4 w-4 text-primary" />,
+      },
+    ],
+    keyBenefits: [
+      "Ký duyệt văn bản mọi nơi trên smartphone hoặc tablet mà không cần cắm USB",
+      "Xác thực sinh trắc học Face ID / Vân tay chuẩn tin cậy eIDAS SCAL2",
+      "Theo dõi lịch sử và tiến độ ký kết hợp đồng theo thời gian thực",
+    ],
+    ctaText: "Khám phá Remote Signing cho Lãnh đạo",
+    ctaHref: "/product/chu-ky-so-tu-xa",
+  },
+  {
+    id: "enterprise",
+    name: "Hệ thống lớn & Tập đoàn",
+    badge: "Hạ tầng ký số tập trung",
+    title: "Ký số tự động hàng triệu giao dịch với máy chủ HSM",
+    description:
+      "Hạ tầng chuyên dụng cho ngân hàng, fintech, sàn thương mại điện tử và tập đoàn bán lẻ. Xử lý ký số hàng loạt hóa đơn, sao kê và hợp đồng tín dụng qua API với độ trễ thấp và an toàn cấp độ cao nhất.",
+    icon: <Server className="h-5 w-5" />,
+    recommendedProducts: [
+      {
+        name: "Máy chủ ký số HSM Server",
+        type: "Phần cứng an ninh FIPS 140-2",
+        href: "/product/chu-ky-so-hsm-1",
+        icon: <Server className="h-4 w-4 text-primary" />,
+      },
+      {
+        name: "Dịch vụ Dấu thời gian TSA",
+        type: "Chuẩn thời gian RFC 3161",
+        href: "/product/hoa-don-dien-tu",
+        icon: <ShieldCheck className="h-4 w-4 text-primary" />,
+      },
+    ],
+    keyBenefits: [
+      "Công suất xử lý hàng nghìn chứng từ/giây qua RESTful API tốc độ cao",
+      "Mô-đun bảo mật phần cứng chuyên dụng đạt chứng chỉ quốc tế FIPS 140-2",
+      "Dấu thời gian TSA RFC 3161 đảm bảo tính bất biến và chống chối bỏ thời điểm",
+    ],
+    ctaText: "Nhận tư vấn kiến trúc HSM Server",
+    ctaHref: "#consult-form",
+  },
+  {
+    id: "sme",
+    name: "Doanh nghiệp vừa & nhỏ (SME)",
+    badge: "Trọn bộ khởi tạo",
+    title: "Khởi tạo nhanh chóng, tối ưu ngân sách cho doanh nghiệp mới",
+    description:
+      "Gói giải pháp toàn diện thiết kế riêng cho các công ty mới thành lập và doanh nghiệp SME: Tích hợp đầy đủ chữ ký số khai thuế ban đầu và hóa đơn điện tử khởi tạo, kích hoạt nhanh trong ngày.",
+    icon: <Building2 className="h-5 w-5" />,
+    recommendedProducts: [
+      {
+        name: "Gói tích hợp CKS + Hóa đơn điện tử",
+        type: "Combo tiết kiệm cho SME",
+        href: "/quote",
+        icon: <KeyRound className="h-4 w-4 text-primary" />,
+      },
+      {
+        name: "Chứng thư số cá nhân trong tổ chức",
+        type: "Phân quyền ký duyệt nội bộ",
+        href: "/product/chu-ky-so-tu-xa",
+        icon: <Smartphone className="h-4 w-4 text-primary" />,
+      },
+    ],
+    keyBenefits: [
+      "Tiết kiệm đến 80% chi phí chuyển phát văn bản và lưu trữ chứng từ giấy",
+      "Quy trình cấp phát hồ sơ số nhanh chóng, hoàn tất thủ tục trong 15 phút",
+      "Đội ngũ kỹ thuật viên hỗ trợ tận nơi hoặc qua UltraView/AnyDesk ngay khi cần",
+    ],
+    ctaText: "Xem bảng giá ưu đãi cho SME",
+    ctaHref: "#pricing-section",
+  },
+];
 
-export function SolutionGroups({ data }: { data: SolutionGroupsData }) {
-  const getIcon = (type: string) => {
-    switch (type) {
-      case "smartphone":
-        return <Smartphone className="h-6 w-6 text-primary" />;
-      case "key-round":
-        return <KeyRound className="h-6 w-6 text-primary" />;
-      case "server":
-        return <Server className="h-6 w-6 text-primary" />;
-      case "receipt":
-        return <Receipt className="h-6 w-6 text-primary" />;
-      default:
-        return <Smartphone className="h-6 w-6 text-primary" />;
-    }
-  };
+export function SolutionGroups({ data }: { data?: { title?: string; subtitle?: string } }) {
+  const [selectedRole, setSelectedRole] = useState<string>("accountant");
+  const activeRole = ROLES.find((r) => r.id === selectedRole) || ROLES[0];
+  const sectionTitle = data?.title ? "Lựa chọn giải pháp phù hợp với vị trí của bạn" : "Lựa chọn giải pháp phù hợp với vị trí của bạn";
+  const sectionSubtitle = data?.subtitle || "Mỗi vị trí trong doanh nghiệp có nhu cầu ký số và kiểm soát khác nhau. Hãy chọn vai trò của bạn để khám phá giải pháp tối ưu.";
 
   return (
     <section id="solutions" className="section py-16 sm:py-20 lg:py-24 bg-surface">
-      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="solutions-grid">
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
-            NHÓM GIẢI PHÁP CHỮ KÝ SỐ & BẢO MẬT
+      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="solutions-roles">
+        {/* Section Header */}
+        <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
+            Giải pháp chuyên biệt theo vai trò
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
-            {data.title}
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
+            {sectionTitle}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground">
-            {data.subtitle}
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
+            {sectionSubtitle}
           </p>
         </div>
 
-        {/* Connected Ecosystem Visual Hub */}
-        <div className="mb-12 overflow-hidden rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-sm">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Ecosystem Architecture Visual */}
-            <div className="lg:col-span-6 relative group">
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-gradient-to-b from-white to-surface border border-border shadow-xs p-4 flex items-center justify-center">
-                <Image
-                  src="/images/solutions/ecosystem-hub-1440.webp"
-                  alt="Sơ đồ minh họa hệ sinh thái kết nối các giải pháp giao dịch số"
-                  width={720}
-                  height={450}
-                  unoptimized
-                  loading="lazy"
-                  className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-                />
-              </div>
-            </div>
-
-            {/* Ecosystem Architecture & Pillars */}
-            <div className="lg:col-span-6 space-y-4">
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold font-mono">
-                <Zap className="h-3.5 w-3.5 text-primary" />
-                <span>LIÊN THÔNG ĐỒNG BỘ TOÀN DOANH NGHIỆP</span>
-              </div>
-              <h3 className="text-xl sm:text-2xl font-bold text-foreground tracking-tight">
-                Một hạ tầng xác thực — Bốn trụ cột giao dịch số an toàn
-              </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Hệ sinh thái Nacencomm CA2 vận hành trên lõi mật mã chuẩn quốc gia và quốc tế, kết nối liền mạch từ thiết bị cá nhân đến máy chủ trung tâm và cổng dịch vụ công thuế, hải quan, bảo hiểm xã hội.
-              </p>
-
-              {/* 4 Interactive Connected Pillars */}
-              <div className="grid grid-cols-2 gap-3 pt-2">
-                <div className="rounded-lg bg-surface p-3 border border-border/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <Smartphone className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>Ký số Di động</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Phê duyệt từ xa qua FaceID / PIN</p>
-                </div>
-                <div className="rounded-lg bg-surface p-3 border border-border/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <KeyRound className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>USB Token PKI</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Phần cứng chống sao chép khóa</p>
-                </div>
-                <div className="rounded-lg bg-surface p-3 border border-border/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <Server className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>Máy chủ HSM</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Xử lý hàng triệu chữ ký / ngày</p>
-                </div>
-                <div className="rounded-lg bg-surface p-3 border border-border/80 space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                    <Receipt className="h-3.5 w-3.5 text-primary shrink-0" />
-                    <span>Hóa đơn & Hợp đồng</span>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground">Chuẩn Thông tư 78 Tổng cục Thuế</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {data.groups.map((group) => {
-            const categoryBadge =
-              group.id === "remote-signing"
-                ? "NỀN TẢNG CLOUD"
-                : group.id === "usb-token"
-                ? "PHẦN CỨNG PKI"
-                : group.id === "hsm-enterprise"
-                ? "HẠ TẦNG ENTERPRISE"
-                : "NGHIỆP VỤ THUẾ";
-
-            const cardImages: Record<string, { src: string; alt: string }> = {
-              "remote-signing": {
-                src: "/images/products/remote-signing-1440.webp",
-                alt: "Minh họa giải pháp ký số từ xa qua ứng dụng di động",
-              },
-              "usb-token": {
-                src: "/images/products/usb-token-1440.webp",
-                alt: "Minh họa thiết bị phần cứng ký số bảo mật PKI",
-              },
-              "hsm-enterprise": {
-                src: "/images/products/hsm-server-1440.webp",
-                alt: "Minh họa máy chủ ký số doanh nghiệp tốc độ cao",
-              },
-              "einvoice-tsa": {
-                src: "/images/products/einvoice-1440.webp",
-                alt: "Minh họa quy trình phát hành hóa đơn điện tử và dấu thời gian",
-              },
-            };
-
-            const cardImg = cardImages[group.id];
-
-            return (
-              <div
-                key={group.id}
-                className="flex flex-col justify-between rounded-xl bg-card p-6 border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-200 group relative"
-              >
-                <div className="space-y-4">
-                  {cardImg && (
-                    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
-                      <Image
-                        src={cardImg.src}
-                        alt={cardImg.alt}
-                        width={360}
-                        height={225}
-                        unoptimized
-                        loading="lazy"
-                        className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                      />
+        {/* Role Selector Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Column: 4 Role Switcher Buttons */}
+          <div className="lg:col-span-5 flex flex-col gap-3" role="tablist" aria-label="Bộ chọn vai trò doanh nghiệp">
+            {ROLES.map((role) => {
+              const isSelected = role.id === selectedRole;
+              return (
+                <button
+                  key={role.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedRole(role.id)}
+                  className={`text-left p-4 sm:p-5 rounded-xl border transition-all duration-200 flex items-center justify-between gap-4 focus:outline-none focus:ring-2 focus:ring-primary ${
+                    isSelected
+                      ? "border-primary bg-white shadow-md shadow-primary/5 ring-1 ring-primary"
+                      : "border-border bg-white/70 hover:bg-white hover:border-slate-300"
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div
+                      className={`h-11 w-11 rounded-lg flex items-center justify-center shrink-0 transition-colors ${
+                        isSelected
+                          ? "bg-primary text-white"
+                          : "bg-surface text-navy"
+                      }`}
+                    >
+                      {role.icon}
                     </div>
-                  )}
-
-                  <div className="flex items-center justify-between">
-                    <div className="h-10 w-10 rounded-xl bg-primary-50 flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                      {getIcon(group.icon)}
+                    <div>
+                      <div className="text-xs font-semibold text-primary uppercase tracking-wide">
+                        {role.badge}
+                      </div>
+                      <div className="text-base font-bold text-foreground">
+                        {role.name}
+                      </div>
                     </div>
-                    <span className="text-[10px] font-mono font-semibold tracking-wider px-2 py-0.5 rounded bg-surface border border-border text-muted-foreground uppercase">
-                      {categoryBadge}
-                    </span>
                   </div>
 
-                  <h3 className="text-lg font-bold text-foreground group-hover:text-primary transition-colors">
-                    {group.title}
-                  </h3>
-
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {group.desc}
-                  </p>
-
-                  <ul className="space-y-2 pt-2 border-t border-border/70 text-xs text-foreground">
-                    {group.highlights.map((h, i) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <Check className="h-4 w-4 text-success shrink-0 mt-0.5" />
-                        <span>{h}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="pt-6 mt-4 border-t border-border/40">
-                  <Link
-                    href={group.href}
-                    className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform"
-                  >
-                    <span>Khám phá {group.title.split("(")[0].trim()}</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Extended Solutions Ecosystem: eContract, TPPOS, Bitdefender */}
-        <div className="mt-12 pt-10 border-t border-border/80">
-          <div className="text-center mb-8 space-y-2">
-            <span className="text-xs font-mono font-bold text-primary uppercase tracking-wider bg-primary-50 px-3 py-1 rounded-full">
-              GIẢI PHÁP MỞ RỘNG & ĐỐI TÁC TIN CẬY
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-              Tích hợp đa nền tảng trong hệ sinh thái số
-            </h3>
+                  <div className={`h-2 w-2 rounded-full transition-colors ${isSelected ? "bg-primary" : "bg-transparent"}`} />
+                </button>
+              );
+            })}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* eContract */}
-            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
-                  <Image
-                    src="/images/products/econtract-1440.webp"
-                    alt="Minh họa phần mềm hợp đồng điện tử eContract"
-                    width={400}
-                    height={250}
-                    unoptimized
-                    loading="lazy"
-                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-semibold text-primary uppercase">GIAO KẾT ĐA BÊN</span>
-                  <h4 className="text-base font-bold text-foreground">Hợp đồng điện tử (eContract)</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Quy trình ký hợp đồng kinh tế và lao động không giấy tờ, pháp lý vững chắc theo Luật Giao dịch điện tử.
-                  </p>
-                </div>
+          {/* Right Column: Tailored Solution Panel */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-border bg-white p-6 sm:p-8 shadow-sm animate-tab-pane">
+              {/* Badge & Title */}
+              <div className="space-y-2 mb-6">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
+                  <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                  <span>Dành riêng cho {activeRole.name}</span>
+                </span>
+                <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                  {activeRole.title}
+                </h3>
+                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
+                  {activeRole.description}
+                </p>
               </div>
-              <div className="pt-4 mt-3 border-t border-border/40">
-                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  <span>Xem giải pháp hợp đồng</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
 
-            {/* TPPOS */}
-            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
-                  <Image
-                    src="/images/products/tppos-pos-1440.webp"
-                    alt="Minh họa giải pháp quản lý bán hàng TPPOS"
-                    width={400}
-                    height={250}
-                    unoptimized
-                    loading="lazy"
-                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
+              {/* Recommended Products */}
+              <div className="mb-6 pt-4 border-t border-border/80">
+                <div className="text-xs font-bold text-muted-foreground mb-3">
+                  Sản phẩm khuyên dùng
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-amber-800 uppercase">BÁN LẺ & F&B</span>
-                  <h4 className="text-base font-bold text-foreground">Quản lý bán hàng TPPOS</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Phần mềm quản trị điểm bán, xuất hóa đơn điện tử khởi tạo từ máy tính tiền trực tiếp theo Thông tư 78.
-                  </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  {activeRole.recommendedProducts.map((prod, idx) => (
+                    <Link
+                      key={idx}
+                      href={prod.href}
+                      className="group p-3 rounded-xl border border-border bg-surface/50 hover:bg-surface hover:border-primary/40 transition-all flex items-center justify-between gap-3"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <div className="h-8 w-8 rounded-lg bg-white border border-border/70 flex items-center justify-center shrink-0">
+                          {prod.icon}
+                        </div>
+                        <div>
+                          <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                            {prod.name}
+                          </div>
+                          <div className="text-[11px] text-muted-foreground">
+                            {prod.type}
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
                 </div>
               </div>
-              <div className="pt-4 mt-3 border-t border-border/40">
-                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  <span>Khám phá điểm bán TPPOS</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </div>
 
-            {/* Bitdefender */}
-            <div className="rounded-xl border border-border bg-card p-5 hover:border-primary/40 hover:shadow-md transition-all group flex flex-col justify-between">
-              <div className="space-y-3">
-                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-lg bg-gradient-to-b from-white to-surface border border-border/60 p-2 flex items-center justify-center">
-                  <Image
-                    src="/images/security/bitdefender-cyber-1440.webp"
-                    alt="Minh họa an ninh mạng và bảo vệ điểm cuối doanh nghiệp"
-                    width={400}
-                    height={250}
-                    unoptimized
-                    loading="lazy"
-                    className="h-full w-full object-contain group-hover:scale-105 transition-transform duration-300"
-                  />
+              {/* Key Highlights / Benefits */}
+              <div className="mb-8 pt-4 border-t border-border/80">
+                <div className="text-xs font-bold text-muted-foreground mb-3">
+                  Ưu thế nghiệp vụ nổi bật
                 </div>
-                <div className="space-y-1">
-                  <span className="text-[10px] font-mono font-bold text-emerald-800 uppercase">AN NINH DOANH NGHIỆP</span>
-                  <h4 className="text-base font-bold text-foreground">Bảo mật điểm cuối Bitdefender</h4>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Bảo vệ toàn diện hệ thống máy trạm, máy chủ và chống mã độc tống tiền (ransomware) cho doanh nghiệp.
-                  </p>
-                </div>
+                <ul className="space-y-2.5">
+                  {activeRole.keyBenefits.map((benefit, idx) => (
+                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
+                      <CheckCircle2 className="h-4 w-4 text-accent-green shrink-0 mt-0.5" />
+                      <span>{benefit}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <div className="pt-4 mt-3 border-t border-border/40">
-                <Link href="/solution" className="inline-flex items-center gap-1.5 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                  <span>Giải pháp bảo mật mạng</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
+
+              {/* Action Button */}
+              <div className="pt-2">
+                <a
+                  href={activeRole.ctaHref}
+                  className={buttonVariants({
+                    size: "lg",
+                    className:
+                      "bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-6 py-3 rounded-lg inline-flex items-center transition-all shadow-sm",
+                  })}
+                >
+                  <span>{activeRole.ctaText}</span>
+                </a>
               </div>
             </div>
           </div>
