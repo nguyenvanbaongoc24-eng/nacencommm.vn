@@ -307,7 +307,7 @@ export function HeroCarousel() {
                 </div>
               </div>
             ) : active === 1 ? (
-              /* Slide 2: USB Token — Crisp High-Res Accountant + Horizontal USB CA2 + 2 Balanced Floating Cards */
+              /* Slide 2: USB Token — Full-height Crisp Accountant + Glass Pedestal USB CA2 + 2 Balanced Floating Cards */
               <div
                 className="relative w-full h-full flex items-end justify-end min-w-0"
                 key="slide-1"
@@ -315,34 +315,53 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* Middle Layer: Accountant with Laptop & USB Token (86% height, full retina resolution) */}
+                {/* Middle Layer: Accountant with Laptop & USB Token (full 86% height, max-w-none so portrait is same height as Slide 1/3/4) */}
                 <div
-                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto translate-x-2"
                   data-hero-person="1"
                 >
                   <Image
                     src="/images/people/person-accountant-laptop.webp"
                     alt="Kế toán viên sử dụng USB Token CA2 ký khai thuế trên laptop"
-                    width={640}
+                    width={720}
                     height={560}
-                    quality={92}
-                    sizes="(max-width: 768px) 320px, 640px"
-                    className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
+                    quality={94}
+                    sizes="(max-width: 768px) 360px, 720px"
+                    className="object-contain object-bottom h-full w-auto max-w-none drop-shadow-2xl"
                   />
                   <div className="absolute bottom-0 right-12 w-72 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* Front Product Graphic: Horizontal USB Token CA2 in Upper-Left open area with subtle ambient glow */}
-                <div className="hidden sm:block absolute top-[12%] left-0 z-15 w-[190px] xl:w-[225px] aspect-[1015/240] drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)] pointer-events-none">
-                  <div className="absolute -inset-3 rounded-2xl bg-accent-cyan/15 blur-xl -z-10" />
-                  <Image
-                    src="/images/solutions/usb-token-ca2-horizontal.webp"
-                    alt="USB Token CA2 phần cứng nằm ngang chữ CA2 đọc xuôi"
-                    fill
-                    quality={95}
-                    className="object-contain"
-                    sizes="225px"
-                  />
+                {/* Front Product Graphic: Horizontal USB Token CA2 in Sleek Illuminated Showcase Card at Upper-Left */}
+                <div
+                  data-ui-frame="true"
+                  className="hidden sm:flex absolute top-[6%] left-0 z-15 w-[225px] xl:w-[250px] rounded-2xl bg-gradient-to-br from-white/16 via-white/8 to-slate-900/85 border border-white/25 p-3 shadow-2xl flex-col gap-2 pointer-events-none"
+                >
+                  <div className="flex items-center justify-between text-[10px] font-semibold text-slate-200 px-0.5">
+                    <span className="inline-flex items-center gap-1.5 text-accent-cyan font-bold">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent-cyan" />
+                      USB Token CA2
+                    </span>
+                    <span className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-mono text-white/90">
+                      RSA 2048-bit
+                    </span>
+                  </div>
+                  <div className="relative w-full aspect-[1015/260] rounded-xl bg-gradient-to-r from-slate-100 via-white to-slate-100 p-2 shadow-inner flex items-center justify-center">
+                    <div className="relative w-full h-full">
+                      <Image
+                        src="/images/solutions/usb-token-ca2-horizontal.webp"
+                        alt="USB Token CA2 phần cứng nằm ngang chữ CA2 đọc xuôi"
+                        fill
+                        quality={95}
+                        className="object-contain drop-shadow-md"
+                        sizes="240px"
+                      />
+                    </div>
+                  </div>
+                  <div className="flex items-center justify-between text-[9px] text-slate-300 px-0.5">
+                    <span>Cổng Thuế • BHXH • Hải quan</span>
+                    <span className="text-emerald-400 font-semibold">Sẵn sàng ký</span>
+                  </div>
                 </div>
 
                 {/* Floating Card 1: Lower-Left below faceZone (bottom-[14%] left-0) */}
