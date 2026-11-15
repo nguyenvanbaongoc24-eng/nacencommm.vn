@@ -121,10 +121,10 @@
       "viewport": "desktop-1366x768",
       "foundPerson": true,
       "slide": 2,
-      "personHeight": 0,
+      "personHeight": 273,
       "faceZone": {
-        "top": 661,
-        "bottom": 661
+        "top": 388,
+        "bottom": 483.55
       },
       "cardCount": 2,
       "violations": [],
@@ -134,10 +134,10 @@
       "viewport": "desktop-1366x768",
       "foundPerson": true,
       "slide": 3,
-      "personHeight": 0,
+      "personHeight": 467.1875,
       "faceZone": {
-        "top": 661,
-        "bottom": 661
+        "top": 193.8125,
+        "bottom": 357.328125
       },
       "cardCount": 2,
       "violations": [],
@@ -251,10 +251,10 @@
       "viewport": "tablet-768x1024",
       "foundPerson": true,
       "slide": 3,
-      "personHeight": 0,
+      "personHeight": 304.6875,
       "faceZone": {
-        "top": 812.890625,
-        "bottom": 812.890625
+        "top": 508.203125,
+        "bottom": 614.84375
       },
       "cardCount": 2,
       "violations": [],
@@ -268,36 +268,168 @@
       "passed": true
     }
   ],
+  "productCarouselTests": [
+    {
+      "passed": true,
+      "cardCount": 9,
+      "tabNames": [
+        "Tất cả9",
+        "Chữ ký số & Chứng thực3",
+        "Hóa đơn, kế toán & Kê khai4",
+        "Bảo mật & Giải pháp liên kết2"
+      ],
+      "foundForbidden": [],
+      "dotsCount": 3,
+      "sampleCards": [
+        {
+          "title": "Nền tảng ký số CA2 Sign Platform",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        },
+        {
+          "title": "Dịch vụ Dấu thời gian CA2 TSA",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        },
+        {
+          "title": "Chứng thư số SSL cho Website",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        }
+      ]
+    }
+  ],
+  "productDetailPagesTests": [
+    {
+      "slug": "chu-ky-so-tu-xa",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-usb-token",
+      "status": 200,
+      "h1": "Chữ ký số USB Token CA2",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-hsm-1",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "nen-tang-ky-so",
+      "status": 200,
+      "h1": "Nền tảng ký số CA2 Sign Platform",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "dich-vu-dau-thoi-gian",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-cho-website",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "hoa-don-dien-tu",
+      "status": 200,
+      "h1": "Hóa đơn điện tử CA2 eInvoice",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "phan-mem-ke-toan",
+      "status": 200,
+      "h1": "Hóa đơn điện tử CA2 eInvoice",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "ke-khai-bao-hiem-xa-hoi",
+      "status": 200,
+      "h1": "Kê khai Bảo hiểm xã hội điện tử (eBH)",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "ca2-co-van",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "bitdefender",
+      "status": 200,
+      "h1": "Phần mềm bảo mật Bitdefender",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "tppos",
+      "status": 200,
+      "h1": "Phần mềm quản lý bán hàng TPPOS",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    }
+  ],
   "routeTransitionTests": [
     {
       "route": "Sản phẩm Remote Signing",
       "href": "/product/chu-ky-so-tu-xa",
-      "durationMs": 458,
+      "durationMs": 101,
       "passed": true
     },
     {
       "route": "Sản phẩm USB Token",
       "href": "/product/chu-ky-so-usb-token",
-      "durationMs": 372,
+      "durationMs": 43,
       "passed": true
     },
     {
       "route": "Báo giá",
       "href": "/quote",
-      "durationMs": 422,
+      "durationMs": 56,
       "passed": true
     },
     {
       "route": "Tin tức",
       "href": "/news-list",
-      "durationMs": 528,
-      "passed": false
+      "durationMs": 57,
+      "passed": true
     },
     {
       "route": "Giới thiệu",
       "href": "/introduce",
-      "durationMs": 605,
-      "passed": false
+      "durationMs": 72,
+      "passed": true
     }
   ],
   "longTasksTests": []

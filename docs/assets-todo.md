@@ -9,14 +9,13 @@ Danh sách các sản phẩm và thành phần giao diện hiện đang sử d�
 
 ## 1. Sản phẩm trong Danh mục Giải pháp Chữ ký số Toàn diện
 
+> [!NOTE]
+> 6 sản phẩm (Sign Platform, Kế toán, Kê khai BHXH, SSL, TSA, Bitdefender, TPPOS) đã được trích xuất và chuẩn hóa từ thư mục `Design/BỘ SP Phụ/` sang `public/images/products/` với tỉ lệ 16:10, tách nền sạch.
+> Riêng sản phẩm **CA2 CO-VAN** chưa có ảnh gốc trong bộ thiết kế.
+
 | STT | Tên sản phẩm | Đường dẫn | Trạng thái hiện tại | Yêu cầu ảnh minh họa cần bổ sung |
 | :--- | :--- | :--- | :--- | :--- |
-| 1 | **Nền tảng ký số (SignPlatform)** | `/product/sign-platform` | Khung gradient Cyan/Blue + Icon `Layers` | Mockup màn hình quản trị ký số tập trung đa nền tảng hoặc kiến trúc API tích hợp. |
-| 2 | **Phần mềm Kế toán** | `/product/phan-mem-ke-toan` | Khung gradient Slate/Blue + Icon `Calculator` | Giao diện phần mềm kế toán tích hợp ký hóa đơn và chứng từ một chạm. |
-| 3 | **Kê khai BHXH điện tử (eBH)** | `/product/bao-hiem-xa-hoi-dien-tu` | Khung gradient Green/Blue + Icon `ShieldCheck` | Giao diện nộp hồ sơ bảo hiểm xã hội điện tử có dấu ký số CA2. |
-| 4 | **CO-VAN Hải quan điện tử** | `/product/co-van-hai-quan` | Khung gradient Navy/Blue + Icon `Ship` | Mockup cổng truyền nhận tờ khai hải quan điện tử có chữ ký số. |
-| 5 | **Chứng thư số SSL/TLS** | `/product/chung-thu-so-ssl` | Khung gradient Emerald/Blue + Icon `Lock` | Hình ảnh minh họa chứng chỉ số website bảo mật 256-bit, thanh địa chỉ an toàn. |
-| 6 | **Dấu thời gian điện tử (TSA)** | `/product/dich-vu-dau-thoi-gian-tsa` | Khung gradient Amber/Navy + Icon `Clock` | Minh họa tem thời gian chuẩn RFC 3161 và chuỗi chứng chỉ thời gian thực. |
+| 1 | **CO-VAN Hải quan & Xuất xứ (CA2 CO-VAN)** | `/product/ca2-co-van` | Khung nền gradient cùng hệ + icon vector tàu hàng/tờ khai đồng bộ | **Cần ảnh minh họa CO-VAN, cùng phong cách bộ SP phụ**: Đề nghị bổ sung file ảnh minh họa quy trình kê khai C/O xuất xứ hàng hóa và tờ khai hải quan điện tử đồng bộ phong cách với 8 sản phẩm còn lại. Tuyệt đối không dùng ảnh của sản phẩm khác. |
 
 ---
 

@@ -73,3 +73,22 @@ Toàn bộ ảnh minh họa đã được xử lý tự động bằng thư vi�
 - `young-beautiful-girl-holding-book-while-smiling-white-background-high-quality-photo.jpg`
 - Ảnh phòng máy / văn phòng stock cũ: `1368f401`, `d36e10a5`, `24b0f1a6`, `171dcef6`, `bb5c80fb`, `de1648c4`
 - `ba5e7bf5-d6c3-4c89-a809-07e90867ac5f.png`
+
+---
+
+## 6. Bộ ảnh Sản phẩm Phụ (Thư mục `Design/BỘ SP Phụ` -> `public/images/products/`)
+
+Toàn bộ 9 ảnh đã được chuẩn hóa kích thước 800 × 500 px (tỉ lệ 16:10), tách nền bằng `rembg` để vật thể nằm trên nền trong suốt đồng nhất, cắt lề trống bằng sharp `.trim()`, vật thể chiếm 75–80% chiều cao khung hình:
+
+| File gốc (`Design/BỘ SP Phụ/`) | Tên xuất bản (`public/images/products/`) | Kích thước khung | Kích thước vật thể | Tỉ lệ vật thể / Khung | Dung lượng WebP | Trạng thái nền |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| `Bitdefender.png` | `bitdefender.webp` / `.png` | 800 × 500 | 720 × 376 | 75.2% | 45.0 KB | Tách nền rembg sạch, nền trong suốt |
+| `ebh.png` | `ke-khai-bhxh.webp` / `.png` | 800 × 500 | 468 × 390 | 78.0% | 25.8 KB | Nền trong suốt gốc, trim lề |
+| `Kế Toán.png` | `ke-toan.webp` / `.png` | 800 × 500 | 557 × 390 | 78.0% | 41.7 KB | Nền trong suốt gốc, trim lề |
+| `Sign Platform.png` | `sign-platform.webp` / `.png` | 800 × 500 | 487 × 390 | 78.0% | 27.6 KB | Nền trong suốt gốc, trim lề |
+| `SSL.png` | `ssl.webp` / `.png` | 800 × 500 | 659 × 390 | 78.0% | 36.2 KB | Nền trong suốt gốc, trim lề |
+| `TPPOS.png` | `tppos.webp` / `.png` | 800 × 500 | 585 × 390 | 78.0% | 45.7 KB | Nền trong suốt gốc, trim lề |
+| `TSA.png` | `tsa.webp` / `.png` | 800 × 500 | 451 × 390 | 78.0% | 35.2 KB | Tách nền rembg sạch, nền trong suốt |
+| `einvoice-ui.png` (Gốc sản phẩm) | `hoa-don-dien-tu.webp` / `.png` | 800 × 500 | 720 × 337 | 78.0% | 38.4 KB | Khung 16:10 giao diện hóa đơn |
+| Chưa có file ảnh gốc | `ca2-co-van.webp` / `.png` | 800 × 500 | 440 × 390 | 78.0% | 18.2 KB | Khung gradient + icon vector tàu hàng/tờ khai đồng bộ |
+

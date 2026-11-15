@@ -27,6 +27,8 @@ async function runTestSuite() {
     demoHeightTests: [],
     faceSafeZoneTests: [],
     mobileFloatingCardsTests: [],
+    productCarouselTests: [],
+    productDetailPagesTests: [],
     routeTransitionTests: [],
     longTasksTests: [],
   };
@@ -235,7 +237,107 @@ async function runTestSuite() {
   }
 
   // ──────────────────────────────────────────────────────────
-  // TEST 3: Route Transition Speed Test (<300ms for 5 routes)
+  // TEST 2b: Product Carousel & Supplementary Products Test
+  // ──────────────────────────────────────────────────────────
+  const prodContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const prodPage = await prodContext.newPage();
+  await prodPage.goto(BASE_URL, { waitUntil: "networkidle" });
+  await prodPage.waitForTimeout(500);
+
+  const carouselCheck = await prodPage.evaluate(() => {
+    const section = document.getElementById("products");
+    if (!section) return { passed: false, error: "Section #products not found" };
+
+    const text = section.innerText || "";
+    const forbiddenPhrases = [
+      "[CẦN NỘI DUNG",
+      "Placeholder",
+      "Chuẩn hóa giao thức CA2",
+      "08/09/010",
+      "[MẪU]",
+      "NỘI DUNG MẪU",
+    ];
+
+    const foundForbidden = forbiddenPhrases.filter((p) => text.includes(p));
+
+    // Check tabs
+    const tabButtons = Array.from(section.querySelectorAll('[role="tab"]'));
+    const tabNames = tabButtons.map((b) => b.textContent?.trim());
+
+    // Check cards in "all"
+    const cards = Array.from(section.querySelectorAll('[role="region"] > div'));
+    const cardData = cards.map((c) => {
+      const title = c.querySelector("h3")?.textContent?.trim() || "";
+      const hasImage = !!c.querySelector("img");
+      const features = c.querySelectorAll("ul li").length;
+      const buttons = c.querySelectorAll("a, button").length;
+      return { title, hasImage, features, buttons };
+    });
+
+    // Check pagination dots
+    const dots = section.querySelectorAll('[aria-label="Phân trang danh mục"] button');
+
+    return {
+      passed: foundForbidden.length === 0 && cards.length === 9 && dots.length <= 4,
+      cardCount: cards.length,
+      tabNames,
+      foundForbidden,
+      dotsCount: dots.length,
+      sampleCards: cardData.slice(0, 3),
+    };
+  });
+
+  results.productCarouselTests.push(carouselCheck);
+  if (!carouselCheck.passed) allTestsPassed = false;
+  await prodContext.close();
+
+  // ──────────────────────────────────────────────────────────
+  // TEST 2c: All 12 Product Detail Pages (HTTP 200, H1, Image)
+  // ──────────────────────────────────────────────────────────
+  const all12Slugs = [
+    "chu-ky-so-tu-xa",
+    "chu-ky-so-usb-token",
+    "chu-ky-so-hsm-1",
+    "nen-tang-ky-so",
+    "dich-vu-dau-thoi-gian",
+    "chu-ky-so-cho-website",
+    "hoa-don-dien-tu",
+    "phan-mem-ke-toan",
+    "ke-khai-bao-hiem-xa-hoi",
+    "ca2-co-van",
+    "bitdefender",
+    "tppos",
+  ];
+
+  const detailContext = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+  const detailPage = await detailContext.newPage();
+
+  for (const slug of all12Slugs) {
+    const url = `${BASE_URL}/product/${slug}`;
+    const resp = await detailPage.goto(url, { waitUntil: "domcontentloaded" });
+    const status = resp?.status() || 0;
+    const pageData = await detailPage.evaluate(() => {
+      const h1 = document.querySelector("h1")?.textContent?.trim() || "";
+      const heroImage = document.querySelector("section img");
+      const quoteBtn = Array.from(document.querySelectorAll("a")).some((a) =>
+        a.textContent?.includes("Nhận báo giá giải pháp này") || a.textContent?.includes("Yêu cầu báo giá")
+      );
+      return { h1, hasImage: !!heroImage, hasQuoteBtn: quoteBtn };
+    });
+
+    const passed = status === 200 && !!pageData.h1 && pageData.hasImage && pageData.hasQuoteBtn;
+    results.productDetailPagesTests.push({
+      slug,
+      status,
+      h1: pageData.h1,
+      hasImage: pageData.hasImage,
+      hasQuoteBtn: pageData.hasQuoteBtn,
+      passed,
+    });
+
+    if (!passed) allTestsPassed = false;
+  }
+  await detailContext.close();
   // ──────────────────────────────────────────────────────────
   const testContext = await browser.newContext({
     viewport: { width: 1440, height: 900 },
@@ -280,6 +382,8 @@ async function runTestSuite() {
   console.log(`Demo Height: ${results.demoHeightTests.filter((t) => t.passed).length}/${results.demoHeightTests.length} passed`);
   console.log(`Face Safe Zone: ${results.faceSafeZoneTests.filter((t) => t.passed).length}/${results.faceSafeZoneTests.length} passed`);
   console.log(`Mobile Cards Hidden: ${results.mobileFloatingCardsTests.filter((t) => t.passed).length}/${results.mobileFloatingCardsTests.length} passed`);
+  console.log(`Product Carousel: ${results.productCarouselTests.filter((t) => t.passed).length}/${results.productCarouselTests.length} passed`);
+  console.log(`Product 12 Detail Pages: ${results.productDetailPagesTests.filter((t) => t.passed).length}/${results.productDetailPagesTests.length} passed`);
   console.log(`Route Transitions: ${results.routeTransitionTests.filter((t) => t.passed).length}/${results.routeTransitionTests.length} passed`);
   console.log(`OVERALL PASSED: ${allTestsPassed}`);
 

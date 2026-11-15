@@ -26,7 +26,15 @@ export function PricingTable({ plans, productName, productSlug }: PricingTablePr
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+        <div
+          className={`grid gap-8 items-stretch ${
+            plans.length === 1
+              ? "max-w-md mx-auto grid-cols-1"
+              : plans.length === 2
+              ? "max-w-3xl mx-auto grid-cols-1 md:grid-cols-2"
+              : "grid-cols-1 md:grid-cols-3"
+          }`}
+        >
           {plans.map((plan) => {
             const isUnconfirmed = plan.priceDisplay.includes("TODO");
 

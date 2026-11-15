@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Image from "next/image";
 import { PhoneCall, ShieldCheck, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { ALL_PRODUCTS, PRODUCT_CATEGORIES } from "@/data/products";
 
 interface ClosingCtaData {
   title?: string;
@@ -12,15 +13,37 @@ interface ClosingCtaData {
 }
 
 export function ClosingCta({ data }: { data?: ClosingCtaData }) {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    company: "",
-    phone: "",
-    solution: "remote-signing",
+  const [formData, setFormData] = useState(() => {
+    let initialSol = "chu-ky-so-tu-xa";
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const prodParam = params.get("product");
+      if (prodParam && ALL_PRODUCTS.some((p) => p.slug === prodParam)) {
+        initialSol = prodParam;
+      }
+    }
+    return {
+      fullName: "",
+      company: "",
+      phone: "",
+      solution: initialSol,
+    };
   });
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+
+  // Sync when custom event or popstate occurs
+  useEffect(() => {
+    const handleSelectProduct = (e: Event) => {
+      const customEvent = e as CustomEvent<{ slug: string }>;
+      if (customEvent.detail?.slug) {
+        setFormData((prev) => ({ ...prev, solution: customEvent.detail.slug }));
+      }
+    };
+    window.addEventListener("select-consult-product", handleSelectProduct);
+    return () => window.removeEventListener("select-consult-product", handleSelectProduct);
+  }, []);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -50,7 +73,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
       fullName: "",
       company: "",
       phone: "",
-      solution: "remote-signing",
+      solution: "chu-ky-so-tu-xa",
     });
     setErrorMessage(null);
     setIsSuccess(false);
@@ -230,10 +253,15 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
                         onChange={(e) => setFormData({ ...formData, solution: e.target.value })}
                         className="w-full rounded-lg border border-white/20 bg-[#0A1B3D] px-3.5 py-2.5 text-sm text-white focus:border-accent-cyan focus:outline-none focus:ring-1 focus:ring-accent-cyan"
                       >
-                        <option value="remote-signing">Chữ ký số từ xa (Remote Signing)</option>
-                        <option value="usb-token">Chữ ký số USB Token CA2</option>
-                        <option value="hsm-server">Chữ ký số Server HSM</option>
-                        <option value="combo-sme">Combo SME (CKS + Hóa đơn điện tử)</option>
+                        {PRODUCT_CATEGORIES.filter((c) => c.id !== "all").map((cat) => (
+                          <optgroup key={cat.id} label={cat.name} className="bg-[#0A1B3D] font-semibold text-accent-cyan">
+                            {ALL_PRODUCTS.filter((p) => p.category === cat.id).map((p) => (
+                              <option key={p.slug} value={p.slug} className="text-white bg-[#061229]">
+                                {p.name}
+                              </option>
+                            ))}
+                          </optgroup>
+                        ))}
                       </select>
                     </div>
                   </div>

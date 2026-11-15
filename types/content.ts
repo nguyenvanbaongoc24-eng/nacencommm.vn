@@ -45,8 +45,13 @@ export interface Product {
   shortName: string; // Tên ngắn gọn (VD: "Remote Signing", "USB Token CA2")
   tagline: string; // Khẩu hiệu / Slogan ngắn gọn
   description: string; // Mô tả tổng quan năng lực nghiệp vụ
-  category: "digital-signature" | "electronic-invoice" | "security-solution";
+  category: "pki" | "invoice_accounting" | "security_integration" | "digital-signature" | "electronic-invoice" | "security-solution";
+  categoryName?: string;
+  kind?: "own" | "partner";
+  partnerName?: string;
   badge?: string; // Nhãn chứng chỉ (VD: "Chuẩn eIDAS SCAL2", "FIPS 140-2 Level 3")
+  image?: string;
+  imageAlt?: string;
   targetAudience: string[]; // Đối tượng sử dụng chính (Doanh nghiệp, Kế toán, Cá nhân...)
   highlights: string[]; // Danh sách điểm ưu việt nổi bật
   technicalSpecs?: {
@@ -63,6 +68,9 @@ export interface Product {
   relatedSolutionSlugs?: string[]; // Liên kết sang các giải pháp liên quan
   metaTitle: string; // Tiêu đề tối ưu SEO
   metaDescription: string; // Mô tả tối ưu SEO
+  order?: number;
+  sourceUrl?: string;
+  isCore?: boolean;
 }
 
 // ==========================================
