@@ -169,6 +169,13 @@ async redirects() {
 }
 ```
 
+> **Nguồn inventory hiện tại:** ngày 15/11/2026, sitemap công khai
+> `https://nacencomm.vn/sitemap.xml` không truy cập được bằng kênh GET read-only
+> của bước chuẩn bị này. Bảng fallback trong mục này là nguồn duy nhất đã dùng;
+> cần chủ sở hữu website xuất sitemap/analytics/backlink inventory và duyệt lại
+> manifest trước cutover. Script `npm run test:redirects` kiểm mỗi entry fallback
+> phải trả **301** trực tiếp tới đích tồn tại, không được có redirect chain.
+
 ### 4.4. Kiểm tra Tiêu chuẩn Kỹ thuật & Hạ tầng Cuối cùng
 - [ ] **Chứng chỉ SSL/TLS**: Đạt điểm A+ trên SSLLabs, cấu hình HSTS (HTTP Strict Transport Security).
 - [ ] **Tường lửa & WAF**: Cấu hình Cloudflare bảo vệ chống tấn công DDoS lớp 7 và rà quét bot độc hại.

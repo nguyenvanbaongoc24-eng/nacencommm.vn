@@ -1,0 +1,13 @@
+{
+  email {$CADDY_EMAIL}
+}
+
+{$WEB_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy web:3000
+}
+
+{$CMS_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy cms:1337
+}
