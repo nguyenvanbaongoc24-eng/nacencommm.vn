@@ -107,7 +107,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
           <div className="hidden lg:flex lg:col-span-3 flex-col items-center justify-end relative self-end">
             <div className="relative w-full max-w-[240px] aspect-[4/5]">
               <Image
-                src="/images/people/person-consultant-form.webp"
+                src="/images/people/person-consultant-headset.webp"
                 alt="Chuyên viên tư vấn giải pháp chữ ký số Nacencomm"
                 fill
                 className="object-contain object-bottom drop-shadow-2xl"

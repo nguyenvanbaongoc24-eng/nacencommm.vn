@@ -37,10 +37,28 @@ img_color = Image.fromarray(out_color, 'RGBA')
 img_color.save('public/brand/nacencomm-logo.png', 'PNG')
 img_color.save('public/brand/nacencomm-logo.webp', 'WEBP', quality=95)
 
-# Save white-text version (symbol blue + text white) for navy background
+# Save white-text version (symbol bright blue #3B7BFF + text white) for navy background
 split_x = 650 - x0
 out_white_text = np.copy(out_color)
+# Convert text to white
 out_white_text[:, split_x:, 0:3] = 255
+
+# Brighten the blue symbol for navy background: target #3B7BFF (59, 123, 255)
+sym_mask = (alpha > 0.1)
+sym_mask[:, split_x:] = False
+# Scale blue symbol colors towards #3B7BFF
+# Original blue is around [8, 77, 230], target is [59, 123, 255]
+for y in range(ch):
+    for x in range(split_x):
+        if sym_mask[y, x]:
+            a_val = out_white_text[y, x, 3] / 255.0
+            if a_val > 0.05:
+                # Interpolate to vibrant blue #3B7BFF
+                orig_b = out_white_text[y, x, 2]
+                out_white_text[y, x, 0] = int(min(255, out_white_text[y, x, 0] * 1.5 + 40))
+                out_white_text[y, x, 1] = int(min(255, out_white_text[y, x, 1] * 1.3 + 30))
+                out_white_text[y, x, 2] = 255
+
 img_white_text = Image.fromarray(out_white_text, 'RGBA')
 img_white_text.save('public/brand/nacencomm-logo-white.png', 'PNG')
 img_white_text.save('public/brand/nacencomm-logo-white.webp', 'WEBP', quality=95)
@@ -63,6 +81,8 @@ square_icon = Image.new('RGBA', (square_size, square_size), (0, 0, 0, 0))
 paste_x = (square_size - img_symbol.width) // 2
 paste_y = (square_size - img_symbol.height) // 2
 square_icon.paste(img_symbol, (paste_x, paste_y), img_symbol)
+square_icon.resize((512, 512), Image.Resampling.LANCZOS).save('public/brand/nacencomm-symbol.png', 'PNG')
+square_icon.resize((512, 512), Image.Resampling.LANCZOS).save('public/brand/nacencomm-symbol.webp', 'WEBP', quality=95)
 square_icon.resize((64, 64), Image.Resampling.LANCZOS).save('app/icon.png', 'PNG')
 square_icon.resize((32, 32), Image.Resampling.LANCZOS).save('public/favicon.ico')
 

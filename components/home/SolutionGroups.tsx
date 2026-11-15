@@ -46,7 +46,7 @@ const ROLES: RoleSolution[] = [
     description:
       "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn tuyệt đối.",
     icon: <Calculator className="h-5 w-5" />,
-    personImage: "/images/people/person-accountant-hero.webp",
+    personImage: "/images/people/person-accountant-role.webp",
     personAlt: "Kế toán viên doanh nghiệp sử dụng CA2",
     floatingBadge: "Kê khai Thuế & BHXH",
     recommendedProducts: [
@@ -79,7 +79,7 @@ const ROLES: RoleSolution[] = [
     description:
       "Giải phóng ban giám đốc và cấp quản lý khỏi bàn làm việc với giải pháp ký số từ xa (Remote Signing). Ký số hợp đồng kinh tế và tờ trình nội bộ ngay trên điện thoại di động với bảo mật Face ID chuẩn châu Âu.",
     icon: <Briefcase className="h-5 w-5" />,
-    personImage: "/images/people/person-leader-hero.webp",
+    personImage: "/images/people/person-leader-phone.webp",
     personAlt: "Lãnh đạo phê duyệt văn bản số",
     floatingBadge: "Phê duyệt Face ID",
     recommendedProducts: [
@@ -112,7 +112,7 @@ const ROLES: RoleSolution[] = [
     description:
       "Hạ tầng chuyên dụng cho ngân hàng, fintech, sàn thương mại điện tử và tập đoàn bán lẻ. Xử lý ký số hàng loạt hóa đơn, sao kê và hợp đồng tín dụng qua API với độ trễ thấp và an toàn cấp độ cao nhất.",
     icon: <Server className="h-5 w-5" />,
-    personImage: "/images/people/person-enterprise-hero.webp",
+    personImage: "/images/people/person-it-engineer.webp",
     personAlt: "Kỹ sư vận hành hệ thống ký số HSM",
     floatingBadge: "Chuẩn FIPS 140-2 L3",
     recommendedProducts: [
@@ -145,8 +145,8 @@ const ROLES: RoleSolution[] = [
     description:
       "Gói giải pháp toàn diện thiết kế riêng cho các công ty mới thành lập và doanh nghiệp SME: Tích hợp đầy đủ chữ ký số khai thuế ban đầu và hóa đơn điện tử khởi tạo, kích hoạt nhanh trong ngày.",
     icon: <Building2 className="h-5 w-5" />,
-    personImage: "/images/people/person-sme-role.webp",
-    personAlt: "Chủ doanh nghiệp vừa và nhỏ",
+    personImage: "/images/people/team-three-people.webp",
+    personAlt: "Đội ngũ chuyên nghiệp đại diện doanh nghiệp SME",
     floatingBadge: "Kích hoạt 15 phút",
     recommendedProducts: [
       {

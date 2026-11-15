@@ -31,8 +31,8 @@ const SLIDES: SlideData[] = [
       "Nền tảng ký số từ xa, USB Token và HSM tích hợp hóa đơn điện tử, hải quan và thuế trong 15 phút.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
     secondaryCta: { text: "Xem bảng giá", href: "#pricing-section" },
-    personImage: "/images/people/person-leader-hero.webp",
-    personAlt: "Lãnh đạo doanh nghiệp ký số từ xa trên máy tính bảng",
+    personImage: "/images/people/person-leader-phone.webp",
+    personAlt: "Lãnh đạo doanh nghiệp phê duyệt ký số từ xa trên điện thoại",
     bgClass: "from-[#0A1B3D] via-[#0D2554] to-[#0A1B3D]",
   },
   {
@@ -44,7 +44,7 @@ const SLIDES: SlideData[] = [
       "Thiết bị phần cứng PKI bảo vệ khóa riêng tư, tương thích 100% cổng Thuế điện tử, Hải quan và BHXH.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
     secondaryCta: { text: "Xem sản phẩm", href: "/product/chu-ky-so-usb-token" },
-    personImage: "/images/people/person-accountant-hero.webp",
+    personImage: "/images/people/person-accountant-laptop.webp",
     personAlt: "Kế toán viên sử dụng USB Token CA2 ký khai thuế",
     bgClass: "from-[#0A1B3D] via-[#0F2A5C] to-[#0A1B3D]",
   },
@@ -57,7 +57,7 @@ const SLIDES: SlideData[] = [
       "Máy chủ ký số HSM tốc độ cao, tích hợp API cho ngân hàng, bảo hiểm, sàn TMĐT và tập đoàn lớn.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
     secondaryCta: { text: "Xem giải pháp", href: "/product/chu-ky-so-hsm-1" },
-    personImage: "/images/people/person-enterprise-hero.webp",
+    personImage: "/images/people/person-it-engineer.webp",
     personAlt: "Chuyên viên IT quản trị hệ thống ký số tập trung HSM",
     bgClass: "from-[#0A1B3D] via-[#091832] to-[#0D2554]",
   },
@@ -70,8 +70,8 @@ const SLIDES: SlideData[] = [
       "[CẦN NỘI DUNG THẬT] Liên hệ để nhận báo giá ưu đãi combo chữ ký số và hóa đơn điện tử Smart Invoice cho doanh nghiệp.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
     secondaryCta: { text: "Xem bảng giá", href: "#pricing-section" },
-    personImage: "/images/people/person-consultant-form.webp",
-    personAlt: "Chuyên viên tư vấn giải pháp chữ ký số cho doanh nghiệp",
+    personImage: "/images/people/team-three-people.webp",
+    personAlt: "Đội ngũ chuyên gia Nacencomm CA2 đồng hành cùng doanh nghiệp",
     bgClass: "from-[#0A1B3D] via-[#10275A] to-[#0A1B3D]",
   },
 ];
@@ -255,55 +255,152 @@ export function HeroCarousel() {
             {/* Right: Visual */}
             <div className="lg:col-span-6 relative flex items-center justify-center min-h-[320px] lg:min-h-[420px]">
               {active === 0 ? (
-                /* Slide 1: Signing Moment Demo */
-                <div className="w-full max-w-xl">
-                  <SigningMomentDemo />
-                </div>
-              ) : (
-                /* Slides 2-4: Person image + floating UI cards */
+                /* Slide 1: Remote Signing with Leader Person + Phone App Mockup + Signing Moment Demo */
                 <div
-                  className="relative"
-                  key={slide.id}
+                  className="relative w-full flex flex-col sm:flex-row items-center justify-center gap-4 lg:gap-5"
+                  key="slide-0"
                   style={{
                     animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                   }}
                 >
-                  {slide.personImage && (
+                  {/* Phone frame with real app screenshot */}
+                  <div className="relative w-[130px] sm:w-[150px] aspect-[9/19] rounded-[1.75rem] border-4 border-slate-700 bg-slate-900 shadow-2xl overflow-hidden shrink-0 hidden sm:block">
+                    <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-10 h-2.5 bg-black rounded-full z-20" />
                     <Image
-                      src={slide.personImage}
-                      alt={slide.personAlt || ""}
-                      width={500}
-                      height={540}
-                      className="relative z-10 object-contain max-h-[420px] w-auto mx-auto drop-shadow-2xl"
-                      priority={active === 1}
-                      loading={active === 1 ? "eager" : "lazy"}
+                      src="/images/solutions/ui-remote-signing-form.webp"
+                      alt="Giao diện ứng dụng CA2 Remote Signing"
+                      fill
+                      className="object-cover"
+                      sizes="150px"
+                      priority
                     />
-                  )}
-                  {/* Floating card 1 */}
-                  {active === 1 && (
-                    <div className="absolute top-8 -left-4 sm:left-0 z-20 bg-white rounded-xl shadow-lg px-3 py-2.5 text-xs max-w-[160px] border border-slate-100">
-                      <div className="flex items-center gap-1.5 text-accent-green font-bold">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        Đã xác thực PKI
+                  </div>
+
+                  {/* Interactive Signing Moment Demo */}
+                  <div className="flex-1 w-full max-w-md">
+                    <SigningMomentDemo />
+                  </div>
+
+                  {/* Person Leader Phone */}
+                  <div className="relative hidden xl:block w-[150px] h-[360px] shrink-0">
+                    <Image
+                      src="/images/people/person-leader-phone.webp"
+                      alt="Lãnh đạo phê duyệt ký số từ xa"
+                      fill
+                      className="object-contain object-bottom drop-shadow-2xl"
+                      sizes="150px"
+                      priority
+                    />
+                  </div>
+                </div>
+              ) : active === 1 ? (
+                /* Slide 2: USB Token - Accountant with Laptop + Clean USB */
+                <div
+                  className="relative flex items-center justify-center"
+                  key="slide-1"
+                  style={{
+                    animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
+                  }}
+                >
+                  <Image
+                    src="/images/people/person-accountant-laptop.webp"
+                    alt="Kế toán viên sử dụng USB Token CA2 ký khai thuế"
+                    width={480}
+                    height={460}
+                    className="relative z-10 object-contain max-h-[380px] w-auto drop-shadow-2xl"
+                    priority
+                  />
+                  {/* Floating Clean USB Card */}
+                  <div className="absolute -bottom-2 right-0 sm:right-4 z-20 bg-white rounded-xl shadow-xl px-3 py-2 border border-slate-100 flex items-center gap-3">
+                    <div className="w-14 h-8 relative">
+                      <Image
+                        src="/images/solutions/usb-clean.webp"
+                        alt="USB Token CA2 phần cứng"
+                        fill
+                        className="object-contain"
+                        sizes="56px"
+                      />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-xs font-bold text-foreground">USB Token CA2</div>
+                      <div className="text-[10px] text-accent-green font-semibold flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3" /> Chuẩn FIPS 140-2
                       </div>
-                      <div className="text-[10px] text-muted-foreground mt-0.5 font-mono">SHA-256 / RSA 2048</div>
                     </div>
-                  )}
-                  {active === 2 && (
-                    <div className="absolute top-8 -right-2 sm:right-0 z-20 bg-white rounded-xl shadow-lg px-3 py-2.5 text-xs max-w-[180px] border border-slate-100">
-                      <div className="flex items-center gap-1.5 text-primary font-bold">
-                        <CheckCircle2 className="h-3.5 w-3.5" />
-                        API REST/SOAP
+                  </div>
+                  {/* PKI Status Card */}
+                  <div className="absolute top-6 left-0 sm:left-2 z-20 bg-white rounded-xl shadow-lg px-3 py-2 text-xs border border-slate-100">
+                    <div className="flex items-center gap-1.5 text-accent-green font-bold">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      Đã xác thực PKI
+                    </div>
+                    <div className="text-[10px] text-muted-foreground mt-0.5 font-mono">SHA-256 / RSA 2048</div>
+                  </div>
+                </div>
+              ) : active === 2 ? (
+                /* Slide 3: HSM Server - Male IT Engineer + HSM Appliance */
+                <div
+                  className="relative flex items-center justify-center"
+                  key="slide-2"
+                  style={{
+                    animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
+                  }}
+                >
+                  <Image
+                    src="/images/people/person-it-engineer.webp"
+                    alt="Kỹ sư bảo mật quản trị hệ thống ký số tập trung HSM"
+                    width={460}
+                    height={460}
+                    className="relative z-10 object-contain max-h-[380px] w-auto drop-shadow-2xl"
+                  />
+                  {/* Floating HSM Server Card */}
+                  <div className="absolute -bottom-2 left-0 sm:left-4 z-20 bg-white rounded-xl shadow-xl px-3 py-2 border border-slate-100 flex items-center gap-3">
+                    <div className="w-16 h-8 relative">
+                      <Image
+                        src="/images/solutions/hsm-server.webp"
+                        alt="Máy chủ ký số HSM"
+                        fill
+                        className="object-contain"
+                        sizes="64px"
+                      />
+                    </div>
+                    <div className="text-left">
+                      <div className="text-xs font-bold text-foreground">HSM Server</div>
+                      <div className="text-[10px] text-primary font-semibold flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3" /> FIPS 140-2 L3
                       </div>
-                      <div className="text-[10px] text-muted-foreground mt-0.5">FIPS 140-2 Level 3</div>
                     </div>
-                  )}
-                  {active === 3 && (
-                    <div className="absolute bottom-12 -left-2 sm:left-4 z-20 bg-white rounded-xl shadow-lg px-3 py-2.5 text-xs max-w-[180px] border border-slate-100">
-                      <div className="font-bold text-foreground">[CẦN NỘI DUNG THẬT]</div>
-                      <div className="text-[10px] text-muted-foreground mt-0.5">Placeholder ưu đãi</div>
+                  </div>
+                  {/* High Speed API Card */}
+                  <div className="absolute top-6 right-0 sm:right-2 z-20 bg-white rounded-xl shadow-lg px-3 py-2 text-xs border border-slate-100">
+                    <div className="flex items-center gap-1.5 text-primary font-bold">
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      API REST/SOAP
                     </div>
-                  )}
+                    <div className="text-[10px] text-muted-foreground mt-0.5">Tốc độ cao hàng nghìn ký/s</div>
+                  </div>
+                </div>
+              ) : (
+                /* Slide 4: Promo - Team of Three People */
+                <div
+                  className="relative flex items-center justify-center"
+                  key="slide-3"
+                  style={{
+                    animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
+                  }}
+                >
+                  <Image
+                    src="/images/people/team-three-people.webp"
+                    alt="Đội ngũ chuyên gia Nacencomm CA2 đồng hành cùng doanh nghiệp"
+                    width={500}
+                    height={460}
+                    className="relative z-10 object-contain max-h-[380px] w-auto drop-shadow-2xl"
+                  />
+                  {/* Placeholder Card */}
+                  <div className="absolute bottom-6 left-0 sm:left-4 z-20 bg-white rounded-xl shadow-xl px-3.5 py-2.5 text-xs border border-slate-100">
+                    <div className="font-bold text-foreground">[CẦN NỘI DUNG THẬT]</div>
+                    <div className="text-[10px] text-muted-foreground mt-0.5">Ưu đãi Combo Chữ ký số & Hóa đơn</div>
+                  </div>
                 </div>
               )}
             </div>
