@@ -112,8 +112,8 @@ const ROLES: RoleSolution[] = [
     description:
       "Hạ tầng chuyên dụng cho ngân hàng, fintech, sàn thương mại điện tử và tập đoàn bán lẻ. Xử lý ký số hàng loạt hóa đơn, sao kê và hợp đồng tín dụng qua API với độ trễ thấp và an toàn cấp độ cao nhất.",
     icon: <Server className="h-5 w-5" />,
-    personImage: "/images/people/person-it-engineer.webp",
-    personAlt: "Kỹ sư vận hành hệ thống ký số HSM",
+    personImage: "/images/people/person-enterprise-cto.webp",
+    personAlt: "Chuyên gia công nghệ tư vấn kiến trúc ký số tập trung HSM",
     floatingBadge: "Chuẩn FIPS 140-2 L3",
     recommendedProducts: [
       {
@@ -179,7 +179,7 @@ export function SolutionGroups({ data }: { data?: { title?: string; subtitle?: s
   const sectionSubtitle = data?.subtitle || "Mỗi vị trí trong doanh nghiệp có nhu cầu ký số và kiểm soát khác nhau. Hãy chọn vai trò của bạn để khám phá giải pháp tối ưu.";
 
   return (
-    <section id="solutions" className="section py-16 sm:py-20 lg:py-24 bg-surface">
+    <section id="solutions" className="snap-section section py-14 sm:py-18 lg:py-20 bg-surface flex flex-col justify-center scroll-mt-20">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="solutions-roles">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">

@@ -35,16 +35,25 @@ Tài liệu này ghi lại nguồn gốc, tên file gốc UUID từ thư mục `
 
 ---
 
-## 3. Bộ 3 hình minh họa So sánh công nghệ chữ ký số
+## 3. Bộ hình minh họa Sản phẩm & Quy trình (Đã xử lý Sharp Trim & Pad 5%)
 
-| Tên chuẩn hóa | File gốc | Tỉ lệ / Kích thước | Trạng thái | Vị trí sử dụng |
+Toàn bộ ảnh minh họa đã được xử lý tự động bằng thư viện `sharp` với lệnh `.trim()` để loại bỏ hoàn toàn phần lề trong suốt rỗng (nguyên nhân khiến vật thể bị nhỏ và lọt thỏm), sau đó bù lại 5% đệm viền đều nhau để không bị cấn mép:
+
+| Tên tài sản | Kích thước trước xử lý | Kích thước vùng vật thể thực tế | Kích thước xuất bản cuối (Pad 5%) | Tỷ lệ tối ưu trong khung |
 | :--- | :--- | :--- | :--- | :--- |
-| `remote-signing.webp` | `ad418aac-0897-4c90-852d-06a2d6013f08.png` | 2:1 (1200 x 600) | Trong suốt | Cột 1: Chữ ký số từ xa (Remote) |
-| `usb-clean.webp` | `5a8b58d5-fe79-4bc4-991f-0c65b9e3eaef.jpg` | 2:1 (1200 x 600) | Trong suốt | Cột 2: USB Token CA2 (Thay cho bản cũ có mạch điện) |
-| `hsm-server.webp` | `a6a0ebf0-b26e-4814-acd8-9937e34fe164.png` | 2:1 (1200 x 600) | Trong suốt | Cột 3: Ký số HSM Server |
+| `remote-signing.webp` | 1200 × 600 px | 365 × 323 px | **401 × 355 px** | Khung 4:3 / 16:10, vật thể chiếm ~78% chiều cao |
+| `hsm-server.webp` | 1200 × 600 px | 434 × 318 px | **478 × 350 px** | Khung 4:3 / 16:10, vật thể chiếm ~78% chiều cao |
+| `usb-token-ca2.webp` | 1200 × 600 px | 236 × 328 px | **260 × 360 px** | Khung so sánh |
+| `usb-clean.webp` | 1200 × 600 px | 73 × 308 px | **89 × 338 px** | Khung thiết bị đứng |
+| `usb-clean-rotated.webp` | N/A (Tạo mới) | 186 × 301 px | **205 × 331 px** | Xoay chéo -25°, lấp đầy khung ngang cân đối |
+| `einvoice-ui.webp` | 1540 × 720 px | 1538 × 720 px | **1692 × 792 px** | Khung trình duyệt CSS 16:10 / 16:9 |
+| `step-01-kyc-verify.webp` | 1200 × 675 px | 787 × 523 px | **865 × 575 px** | Khung 16:9 bước 1 quy trình |
+| `step-02-contract-issue.webp` | 1200 × 675 px | 816 × 524 px | **898 × 576 px** | Khung 16:9 bước 2 quy trình |
+| `step-03-token-package.webp` | 1200 × 675 px | 887 × 617 px | **975 × 679 px** | Khung 16:9 bước 3 quy trình |
 
-> **Lý do lựa chọn `usb-clean.webp` thay `usb-token-ca2.webp`**:
-> Bản `usb-token-ca2.webp` trước đây có nền vi mạch điện tử và hiệu ứng phát sáng neon glow đậm ("pattern công nghệ" dày). Bản `usb-clean.webp` được tách nền chuẩn xác từ ảnh chụp phần cứng sạch, đưa về tỉ lệ 2:1 đồng nhất với 2 cột còn lại, không còn pattern mạch điện và glow rực rỡ, tuân thủ đúng định hướng yên tĩnh kỷ luật.
+> **Lý do lựa chọn `usb-clean-rotated.webp`**:
+> Ảnh USB chụp thẳng đứng rất hẹp theo phương ngang (73px chiều rộng so với hơn 300px chiều cao). Khi đưa vào khung tỉ lệ 4:3 hoặc 16:10, vật thể bị lọt thỏm ở giữa. Bằng cách xoay chéo -25° và cắt lề sạch, thiết bị USB Token CA2 nằm trải rộng theo đường chéo, lấp đầy 75–80% chiều cao khung hình mà vẫn giữ nguyên chữ "CA2" rõ nét và không bị méo.
+
 
 ---
 

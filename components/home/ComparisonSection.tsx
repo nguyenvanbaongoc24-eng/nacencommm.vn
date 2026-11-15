@@ -54,13 +54,10 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
   const subtitle = data?.subtitle || "Lựa chọn công nghệ ký số phù hợp nhất với quy mô hoạt động, thiết bị và yêu cầu pháp lý thực tế của bạn.";
 
   return (
-    <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white border-y border-border">
+    <section id="compare-section" className="snap-section section py-14 sm:py-18 lg:py-20 bg-white border-y border-border scroll-mt-20 flex flex-col justify-center">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
-          <p className="text-sm font-semibold text-primary">
-            Đối chiếu công nghệ chữ ký số
-          </p>
+        <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
             {title}
           </h2>
@@ -69,7 +66,7 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
           </p>
         </div>
 
-        {/* Unified 3-Product Illustration Cards (Same angle, same palette, transparent background) */}
+        {/* Unified 3-Product Illustration Cards (4:3 ratio, trimmed objects taking ~80% height) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-8">
           {/* Column 1: Remote Signing */}
           <div className="rounded-2xl border-2 border-primary bg-primary-50/20 p-5 sm:p-6 flex flex-col justify-between relative shadow-sm">
@@ -77,12 +74,12 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
               Khuyên dùng cho Lãnh đạo
             </div>
             <div>
-              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
+              <div className="w-full aspect-[4/3] max-h-[220px] bg-slate-50/70 rounded-xl relative mb-4 flex items-center justify-center overflow-hidden p-3 border border-slate-100">
                 <Image
                   src="/images/solutions/remote-signing.webp"
                   alt="Chữ ký số từ xa trên điện thoại và máy tính bảng"
                   fill
-                  className="object-contain"
+                  className="object-contain p-2"
                   sizes="(max-width: 768px) 100vw, 33vw"
                   priority
                 />
@@ -107,15 +104,15 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
             </div>
           </div>
 
-          {/* Column 2: USB Token */}
+          {/* Column 2: USB Token (Rotated -25 deg for full horizontal frame coverage) */}
           <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
             <div>
-              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
+              <div className="w-full aspect-[4/3] max-h-[220px] bg-slate-50/70 rounded-xl relative mb-4 flex items-center justify-center overflow-hidden p-3 border border-slate-100">
                 <Image
-                  src="/images/solutions/usb-clean.webp"
+                  src="/images/solutions/usb-clean-rotated.webp"
                   alt="Thiết bị USB Token CA2 an toàn bảo mật"
                   fill
-                  className="object-contain"
+                  className="object-contain p-2"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
@@ -143,12 +140,12 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
           {/* Column 3: HSM Server */}
           <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
             <div>
-              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
+              <div className="w-full aspect-[4/3] max-h-[220px] bg-slate-50/70 rounded-xl relative mb-4 flex items-center justify-center overflow-hidden p-3 border border-slate-100">
                 <Image
                   src="/images/solutions/hsm-server.webp"
                   alt="Máy chủ ký số tập trung HSM tốc độ cao"
                   fill
-                  className="object-contain"
+                  className="object-contain p-2"
                   sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>

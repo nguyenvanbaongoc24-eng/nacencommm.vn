@@ -20,7 +20,15 @@ Danh sách các sản phẩm và thành phần giao diện hiện đang sử d�
 
 ---
 
-## 2. Thông tin & Số liệu Doanh nghiệp cần xác nhận
+## 2. Thiết bị & Chụp ảnh phần cứng bổ sung
+
+| Tên thiết bị | Trạng thái hiện tại | Yêu cầu cần tạo lại / bổ sung |
+| :--- | :--- | :--- |
+| **USB Token CA2 chụp chéo** | Đang dùng bản xoay tự động `usb-clean-rotated.webp` (-25°) | **Cần tạo lại USB nằm chéo, nền sạch**: Đề nghị cung cấp ảnh chụp studio thiết bị USB Token CA2 thực tế đặt nằm nghiêng góc 30-45 độ trên nền sáng để đạt độ chân thực tự nhiên cao nhất thay vì xoay phẳng phần mềm. |
+
+---
+
+## 3. Thông tin & Số liệu Doanh nghiệp cần xác nhận
 
 1. **Số lượng khách hàng "280.000+":**
    - Nguồn gốc: Trích xuất từ tài liệu truyền thông và website cũ `nacencomm.vn`.

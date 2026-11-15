@@ -52,6 +52,7 @@
 
 :root {
   /* Nacencomm Design System Tokens (Enterprise SaaS + Cyber Security) */
+  --header-h: 72px;
   --background: #ffffff;
   --foreground: #0a1b3d;
   --surface: #f6f8fc;
@@ -262,6 +263,35 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scroll Snap Proximity & Viewport Tuning ── */
+@media (max-width: 640px) {
+  :root {
+    --header-h: 64px;
+  }
+}
+
+html {
+  scroll-padding-top: var(--header-h);
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
+}
+
+.snap-section {
+  scroll-snap-align: start;
+  scroll-margin-top: var(--header-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-snap-type: none !important;
     scroll-behavior: auto !important;
   }
 }

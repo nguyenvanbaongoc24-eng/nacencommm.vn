@@ -57,7 +57,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
   };
 
   return (
-    <section id="consult-form" className="section relative overflow-hidden bg-navy text-white py-16 sm:py-20 lg:py-24">
+    <section id="consult-form" className="snap-section section relative overflow-hidden bg-navy text-white py-14 sm:py-18 lg:py-20 scroll-mt-20">
       {/* Background Subtle Gradient Glow */}
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[280px] bg-primary/20 blur-[100px] rounded-full pointer-events-none"

@@ -51,7 +51,7 @@ const PRODUCTS: Product[] = [
     name: "Chữ ký số USB Token CA2",
     tagline: "Thiết bị phần cứng PKI an toàn cho kế toán, kê khai thuế điện tử và bảo hiểm xã hội.",
     badge: "FIPS 140-2",
-    image: "/images/solutions/usb-clean.webp",
+    image: "/images/solutions/usb-clean-rotated.webp",
     fallbackIcon: <KeyRound className="h-16 w-16 text-primary" />,
     bgGradient: "from-slate-50 via-blue-50/40 to-indigo-50/30",
     href: "/product/chu-ky-so-usb-token",
@@ -243,7 +243,7 @@ export function ProductCarousel() {
   return (
     <section
       id="products"
-      className="py-16 sm:py-20 lg:py-24 bg-paper scroll-mt-20 border-b border-border/60"
+      className="snap-section py-14 sm:py-18 lg:py-20 bg-paper scroll-mt-20 border-b border-border/60 flex flex-col justify-center"
       aria-labelledby="products-heading"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
@@ -322,7 +322,7 @@ export function ProductCarousel() {
 
                 {/* Subject: Image or Standardized Fallback Icon */}
                 {p.image ? (
-                  <div className="relative h-[70%] max-h-[196px] w-full flex items-center justify-center">
+                  <div className="relative h-[78%] max-h-[220px] w-full flex items-center justify-center">
                     <Image
                       src={p.image}
                       alt={p.name}
@@ -332,7 +332,7 @@ export function ProductCarousel() {
                     />
                   </div>
                 ) : (
-                  <div className="relative h-[70%] max-h-[196px] w-full flex flex-col items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
+                  <div className="relative h-[78%] max-h-[220px] w-full flex flex-col items-center justify-center group-hover:scale-[1.03] transition-transform duration-300">
                     <div className="p-5 rounded-2xl bg-white/80 shadow-xs border border-white flex items-center justify-center">
                       {p.fallbackIcon}
                     </div>
