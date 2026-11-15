@@ -113,13 +113,14 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
 
             {/* Consultant Showcase & Key Commitments */}
             <div className="pt-2 flex flex-col sm:flex-row items-center sm:items-end gap-5">
-              <div className="relative w-36 h-48 sm:w-44 sm:h-56 shrink-0 flex items-end justify-center">
+              <div className="relative shrink-0 flex items-end justify-center">
                 <Image
                   src="/images/people/person-consultant-headset.webp"
                   alt="Chuyên viên tư vấn giải pháp chữ ký số Nacencomm CA2"
-                  fill
-                  className="object-contain object-bottom drop-shadow-2xl"
-                  sizes="180px"
+                  width={200}
+                  height={250}
+                  className="w-40 sm:w-48 h-auto object-contain object-bottom drop-shadow-2xl"
+                  sizes="(max-width: 640px) 160px, 192px"
                 />
                 <div className="absolute top-4 -left-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 px-3 py-1.5 text-xs text-white shadow-lg">
                   <div className="flex items-center gap-1.5 text-accent-cyan font-bold text-[11px]">
