@@ -1,47 +1,32 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
 import { Phone, MessageSquare, Headphones, X } from "lucide-react";
-
-// Authentic Official Zalo Vector Icon
-function ZaloIcon({ className = "h-5 w-5" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 48 48"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="24" cy="24" r="24" fill="#0068FF" />
-      <path
-        d="M34.2 28.9c-.4-.3-1.1-.6-2.1-1.1-.9-.5-1.5-.8-1.7-.8-.3 0-.5.2-.8.5l-.9 1.1c-.3.3-.5.4-.8.4s-.7-.2-1.4-.6c-1.5-.9-2.7-2.1-3.6-3.6-.4-.7-.5-1.2-.5-1.4 0-.3.1-.5.4-.8l1.1-.9c.3-.3.5-.5.5-.8 0-.2-.3-.8-.8-1.7-.5-1-.8-1.6-1.1-2-.3-.4-.6-.5-.9-.5-.3 0-.7.1-1.2.4-.9.6-1.5 1.4-1.7 2.3-.3 1.1-.2 2.6.5 4.3 1.3 3.1 3.5 5.8 6.4 7.6 1.9 1.2 3.6 1.8 5 1.8.6 0 1.2-.2 1.8-.5.7-.4 1.3-1 1.6-1.8.3-.7.4-1.2.4-1.5 0-.4-.2-.6-.6-.8z"
-        fill="#FFFFFF"
-      />
-      <text
-        x="24"
-        y="21"
-        fontFamily="system-ui, -apple-system, sans-serif"
-        fontWeight="900"
-        fontSize="12"
-        fill="#FFFFFF"
-        textAnchor="middle"
-      >
-        Zalo
-      </text>
-    </svg>
-  );
-}
+import { COMPANY_INFO } from "@/lib/company";
 
 export function FloatingContactHub() {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const firstItemRef = useRef<HTMLAnchorElement>(null);
+
+  // Focus first item when opened
+  useEffect(() => {
+    if (isOpen) {
+      requestAnimationFrame(() => {
+        firstItemRef.current?.focus();
+      });
+    }
+  }, [isOpen]);
 
   // Close on Outside Click or Escape
   useEffect(() => {
     function handleKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape" && isOpen) {
         setIsOpen(false);
+        triggerRef.current?.focus();
       }
     }
     function handleClickOutside(e: MouseEvent) {
@@ -60,88 +45,133 @@ export function FloatingContactHub() {
   return (
     <div
       ref={containerRef}
-      className="fixed bottom-5 right-5 z-40 flex flex-col items-end select-none"
+      className="fixed right-4 sm:right-5 z-40 flex flex-col items-end select-none"
+      style={{
+        bottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
+      }}
       role="region"
-      aria-label="Kênh liên hệ hỗ trợ"
+      aria-label="Kênh liên hệ hỗ trợ nhanh"
     >
-      {/* Expanded Quick Contact Menu */}
+      {/* Expanded Quick Contact Menu — Uniform width >=280px (288px), height 56px, gap 12px */}
       {isOpen && (
         <div
           id="contact-hub-menu"
           role="menu"
-          className="mb-3 flex flex-col gap-2.5 items-end animate-wizard-step"
+          aria-label="Các kênh liên hệ trực tiếp"
+          className="mb-3 flex flex-col gap-3 items-end animate-wizard-step"
         >
-          {/* Action 1: Gọi tổng đài */}
+          {/* Item 1: Tổng đài 24/7 */}
           <a
-            href="tel:1900545407"
+            ref={firstItemRef}
+            href={COMPANY_INFO.hotline.href}
             role="menuitem"
-            className="group flex items-center gap-3 bg-white text-navy px-3.5 py-2.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl transition-all"
-            title="Gọi ngay tổng đài 1900 54 54 07"
+            aria-label={`Gọi tổng đài 24/7: ${COMPANY_INFO.hotline.display}`}
+            className="group flex items-center justify-between gap-3 w-[288px] min-w-[280px] h-[56px] bg-white text-navy px-3.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
           >
-            <div className="text-right">
-              <div className="text-xs font-bold text-foreground">Tổng đài 24/7</div>
-              <div className="text-[11px] font-mono text-primary font-semibold">1900 54 54 07</div>
+            <div className="text-right flex-1 min-w-0">
+              <div className="text-xs font-bold text-foreground truncate">Tổng đài 24/7</div>
+              <div className="text-[11px] font-mono text-primary font-semibold truncate">
+                {COMPANY_INFO.hotline.display}
+              </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-primary-50 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-              <Phone className="h-4 w-4" />
+            <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+              <Phone className="h-5 w-5" />
             </div>
           </a>
 
-          {/* Action 2: Chat Zalo Official */}
+          {/* Item 2: Zalo Official Account */}
           <a
-            href="https://zalo.me/nacencomm"
+            href={COMPANY_INFO.socials.zalo.url}
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            className="group flex items-center gap-3 bg-white text-navy px-3.5 py-2.5 rounded-xl border border-border shadow-lg hover:border-blue-500 hover:shadow-xl transition-all"
-            title="Nhắn tin qua Zalo Official Account"
+            aria-label={COMPANY_INFO.socials.zalo.ariaLabel}
+            className="group flex items-center justify-between gap-3 w-[288px] min-w-[280px] h-[56px] bg-white text-navy px-3.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
           >
-            <div className="text-right">
-              <div className="text-xs font-bold text-foreground">Tư vấn qua Zalo</div>
-              <div className="text-[11px] text-muted-foreground">Phản hồi trong giờ làm việc</div>
+            <div className="text-right flex-1 min-w-0">
+              <div className="text-xs font-bold text-foreground truncate">Tư vấn qua Zalo</div>
+              <div className="text-[11px] text-muted-foreground truncate">
+                Zalo Official Account CA2
+              </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-[#0068FF]/10 flex items-center justify-center shrink-0">
-              <ZaloIcon className="h-6 w-6" />
+            <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <Image
+                src={COMPANY_INFO.socials.zalo.icon}
+                alt="Zalo"
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
+              />
             </div>
           </a>
 
-          {/* Action 3: Đặt lịch tư vấn / Chat */}
+          {/* Item 3: Facebook Messenger */}
           <a
-            href="#consult-form"
-            onClick={() => setIsOpen(false)}
+            href={COMPANY_INFO.socials.messenger.url}
+            target="_blank"
+            rel="noopener noreferrer"
             role="menuitem"
-            className="group flex items-center gap-3 bg-white text-navy px-3.5 py-2.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl transition-all"
-            title="Gửi yêu cầu chuyên viên gọi lại"
+            aria-label={COMPANY_INFO.socials.messenger.ariaLabel}
+            className="group flex items-center justify-between gap-3 w-[288px] min-w-[280px] h-[56px] bg-white text-navy px-3.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
           >
-            <div className="text-right">
-              <div className="text-xs font-bold text-foreground">Yêu cầu tư vấn</div>
-              <div className="text-[11px] text-muted-foreground">Chuyên viên gọi lại</div>
+            <div className="text-right flex-1 min-w-0">
+              <div className="text-xs font-bold text-foreground truncate">Chat Messenger</div>
+              <div className="text-[11px] text-muted-foreground truncate">
+                Fanpage Nacencomm CA2
+              </div>
             </div>
-            <div className="h-9 w-9 rounded-lg bg-emerald-50 text-success flex items-center justify-center shrink-0 group-hover:bg-success group-hover:text-white transition-colors">
-              <MessageSquare className="h-4 w-4" />
+            <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
+              <Image
+                src={COMPANY_INFO.socials.facebook.icon}
+                alt="Facebook Messenger"
+                width={24}
+                height={24}
+                className="h-6 w-6 object-contain"
+              />
             </div>
           </a>
+
+          {/* Item 4: Yêu cầu tư vấn (Brand blue on light background, AA contrast) */}
+          <Link
+            href="/#consult-form"
+            onClick={() => setIsOpen(false)}
+            role="menuitem"
+            aria-label="Yêu cầu chuyên viên tư vấn gọi lại"
+            className="group flex items-center justify-between gap-3 w-[288px] min-w-[280px] h-[56px] bg-white text-navy px-3.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
+          >
+            <div className="text-right flex-1 min-w-0">
+              <div className="text-xs font-bold text-foreground truncate">Yêu cầu tư vấn</div>
+              <div className="text-[11px] text-muted-foreground truncate">
+                Chuyên viên gọi lại ngay
+              </div>
+            </div>
+            <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
+              <MessageSquare className="h-5 w-5" />
+            </div>
+          </Link>
         </div>
       )}
 
-      {/* Main Floating Trigger Button */}
+      {/* Main Floating Trigger Button (>=48px touch target) */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setIsOpen(!isOpen)}
         aria-expanded={isOpen}
+        aria-haspopup="menu"
         aria-controls="contact-hub-menu"
-        aria-label={isOpen ? "Đóng menu hỗ trợ" : "Mở menu liên hệ hỗ trợ: Gọi điện, Zalo, Yêu cầu tư vấn"}
-        className={`h-12 w-12 sm:h-13 sm:w-13 rounded-2xl shadow-xl flex items-center justify-center transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
+        aria-label={
+          isOpen
+            ? "Đóng menu hỗ trợ"
+            : "Mở menu liên hệ hỗ trợ: Tổng đài 24/7, Zalo, Messenger, Yêu cầu tư vấn"
+        }
+        className={`h-12 w-12 sm:h-13 sm:w-13 rounded-2xl shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
           isOpen
             ? "bg-navy text-white hover:bg-slate-800"
             : "bg-primary text-white hover:bg-primary-hover shadow-primary/25"
         }`}
       >
-        {isOpen ? (
-          <X className="h-5 w-5" />
-        ) : (
-          <Headphones className="h-5 w-5" />
-        )}
+        {isOpen ? <X className="h-5 w-5" /> : <Headphones className="h-5 w-5" />}
       </button>
     </div>
   );

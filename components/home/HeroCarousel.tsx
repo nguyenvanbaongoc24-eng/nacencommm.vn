@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, ChevronLeft, ChevronRight, Pause, Play, ShieldCheck, KeyRound, Server, FileText } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Pause, Play, ShieldCheck, KeyRound } from "lucide-react";
 
 /* ──────────────────────────────────────────────────────────
    Slide data — 4 slides with distinct roles and verified copy
@@ -16,9 +16,9 @@ interface SlideData {
   description: string;
   primaryCta: { text: string; href: string };
   secondaryCta: { text: string; href: string };
-  personImage?: string;
-  personAlt?: string;
-  personMetaId?: string;
+  personImage: string;
+  personAlt: string;
+  personMetaId: string;
 }
 
 const SLIDES: SlideData[] = [
@@ -119,7 +119,8 @@ export function HeroCarousel() {
     return () => observer.disconnect();
   }, []);
 
-  const shouldAutoplay = !isPaused && !isHovered && !isFocused && isTabVisible && isInViewport && !prefersReducedMotion;
+  const shouldAutoplay =
+    !isPaused && !isHovered && !isFocused && isTabVisible && isInViewport && !prefersReducedMotion;
 
   const goNext = useCallback(() => {
     setActive((prev) => (prev + 1) % SLIDES.length);
@@ -179,13 +180,13 @@ export function HeroCarousel() {
         }}
       />
 
-      {/* Main Slide Content Container */}
-      <div className="relative z-10 mx-auto max-w-7xl h-full px-4 sm:px-6 lg:px-8 flex items-center w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center w-full py-4 min-w-0">
-          {/* Left Column: Headlines & CTAs (7 cols) */}
+      {/* Main Slide Content Container — padded >=96px on md/lg to stay clear of arrow buttons and >=88px bottom for dots */}
+      <div className="relative z-10 mx-auto max-w-7xl h-full px-6 md:px-24 pb-20 pt-4 flex items-center w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center w-full h-full min-w-0">
+          {/* Left Column: Headlines & CTAs (6 cols) */}
           <div
             key={`text-${slide.id}`}
-            className="lg:col-span-7 space-y-3 sm:space-y-5 text-left min-w-0"
+            className="lg:col-span-6 space-y-3 sm:space-y-4 text-left min-w-0 z-20"
             style={{
               animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
             }}
@@ -201,7 +202,7 @@ export function HeroCarousel() {
 
             {/* Headline with text-wrap: balance */}
             <h1
-              className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-[1.15]"
+              className="text-2xl sm:text-4xl xl:text-5xl font-extrabold tracking-tight leading-[1.15]"
               style={{ textWrap: "balance" }}
             >
               <span className="block text-white">{slide.headline}</span>
@@ -211,7 +212,7 @@ export function HeroCarousel() {
             </h1>
 
             {/* Description */}
-            <p className="text-xs sm:text-base lg:text-lg text-slate-200 leading-relaxed max-w-xl">
+            <p className="text-xs sm:text-sm xl:text-base text-slate-200 leading-relaxed max-w-lg">
               {slide.description}
             </p>
 
@@ -232,10 +233,10 @@ export function HeroCarousel() {
             </div>
           </div>
 
-          {/* Right Column: Visual Stage (5 cols) - Person Height ~85-88% of Stage */}
-          <div className="lg:col-span-5 relative h-[360px] sm:h-[450px] lg:h-[calc(100svh-var(--header-h,72px)-80px)] max-h-[660px] flex items-end justify-center min-w-0">
+          {/* Right Column: Visual Stage (6 cols) — Exactly 2 non-overlapping floating cards per slide */}
+          <div className="lg:col-span-6 relative h-[280px] sm:h-[360px] lg:h-full max-h-[620px] flex items-end justify-center min-w-0">
             {active === 0 ? (
-              /* Slide 1: Remote Signing - Leader + Large 3D Phone + Floating Cards */
+              /* Slide 1: Remote Signing — Leader + 3D Phone + 2 Floating Cards */
               <div
                 className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-0"
@@ -243,52 +244,38 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* 1. Back Layer: Subtle Document Preview Card */}
-                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
-                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
-                    <FileText className="h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold text-white truncate">Hợp đồng điện tử</div>
-                    <div className="text-[9px] text-accent-cyan truncate">#HD-2026/CA2</div>
-                  </div>
-                </div>
-
-                {/* 2. Middle Layer: Person (88% height of stage, head not cropped) */}
+                {/* Middle Layer: Person (86% height of stage, centered-right) */}
                 <div
-                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-center translate-x-4"
                   data-hero-person="0"
                 >
                   <Image
                     src="/images/people/person-leader-phone.webp"
                     alt="Lãnh đạo doanh nghiệp phê duyệt ký số từ xa trên điện thoại"
-                    width={520}
-                    height={600}
+                    width={480}
+                    height={560}
                     priority
-                    sizes="(max-width: 768px) 300px, 520px"
+                    sizes="(max-width: 768px) 260px, 480px"
                     className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
-
-                  {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-60 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* 3. Front Layer: Large 3D Phone Graphic (~32% stage height) at Front-Left */}
-                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[140px] sm:w-[170px] aspect-[9/16] drop-shadow-2xl transform -rotate-6 transition-transform hover:scale-105 pointer-events-none">
+                {/* Front Product Graphic: 3D Phone at Upper-Left */}
+                <div className="hidden sm:block absolute top-[8%] left-0 z-15 w-[105px] xl:w-[125px] aspect-[9/16] drop-shadow-2xl -rotate-6 pointer-events-none">
                   <Image
                     src="/images/solutions/remote-signing.webp"
                     alt="Điện thoại 3D ký số Remote Signing"
                     fill
                     className="object-contain"
-                    sizes="(max-width: 640px) 140px, 170px"
+                    sizes="125px"
                   />
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-28 h-3 bg-black/40 rounded-full blur-xs" />
                 </div>
 
-                {/* Front Floating Card A: Shoulder-Right Level (Outside face zone) */}
+                {/* Floating Card 1: Lower-Left below faceZone (bottom-[14%] left-0), clear of arrows & dots */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
                 >
                   <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <ShieldCheck className="h-4 w-4" />
@@ -303,10 +290,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Front Floating Card B: Waist-Right Level */}
+                {/* Floating Card 2: Lower-Right below faceZone (bottom-[14%]), >=88px above hero bottom */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                  className="hidden md:flex absolute bottom-[14%] right-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
                 >
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                   <div className="min-w-0">
@@ -320,28 +307,17 @@ export function HeroCarousel() {
                 </div>
               </div>
             ) : active === 1 ? (
-              /* Slide 2: USB Token - Accountant + Large Horizontal USB Token + Tax Card */
+              /* Slide 2: USB Token — Accountant + Horizontal USB CA2 + 2 Floating Cards below faceZone */
               <div
-                className="relative w-full h-full flex items-end justify-center min-w-0"
+                className="relative w-full h-full flex items-end justify-end min-w-0"
                 key="slide-1"
                 style={{
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* 1. Back Layer: Subtle Tax Form Sheet Card */}
-                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
-                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
-                    <FileText className="h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold text-white truncate">Tờ khai Thuế GTGT</div>
-                    <div className="text-[9px] text-accent-cyan truncate">Mẫu 01/GTGT</div>
-                  </div>
-                </div>
-
-                {/* 2. Middle Layer: Accountant with Laptop (88% height) */}
+                {/* Middle Layer: Accountant with Laptop & UI (86% height) */}
                 <div
-                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end"
                   data-hero-person="1"
                 >
                   <Image
@@ -349,30 +325,27 @@ export function HeroCarousel() {
                     alt="Kế toán viên sử dụng USB Token CA2 ký khai thuế trên laptop"
                     width={520}
                     height={560}
-                    sizes="(max-width: 768px) 300px, 520px"
+                    sizes="(max-width: 768px) 280px, 520px"
                     className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
-
-                  {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* 3. Front Layer: Large Horizontal USB Token (~32% height, connector pointing right) */}
-                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[190px] sm:w-[240px] aspect-[4/1] drop-shadow-2xl transform -rotate-6 transition-transform hover:scale-105 pointer-events-none">
+                {/* Front Product Graphic: Horizontal USB Token CA2 in Upper-Left open area */}
+                <div className="hidden sm:block absolute top-[8%] left-0 z-15 w-[185px] xl:w-[220px] aspect-[1015/240] drop-shadow-2xl pointer-events-none">
                   <Image
                     src="/images/solutions/usb-token-ca2-horizontal.webp"
-                    alt="USB Token CA2 phần cứng nằm ngang"
+                    alt="USB Token CA2 phần cứng nằm ngang chữ CA2 đọc xuôi"
                     fill
                     className="object-contain"
-                    sizes="(max-width: 640px) 190px, 240px"
+                    sizes="220px"
                   />
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-36 h-3 bg-black/40 rounded-full blur-xs" />
                 </div>
 
-                {/* Front Floating Card A: Shoulder-Right Level */}
+                {/* Floating Card 1: Lower-Left above Card 2, below faceZone (bottom-[30%] left-0) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                  className="hidden md:flex absolute bottom-[30%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
                 >
                   <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="h-4 w-4" />
@@ -387,10 +360,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Front Floating Card B: Waist-Right Level */}
+                {/* Floating Card 2: Lower-Left below Card 1 (bottom-[14%] left-0) — completely clear of face, laptop, and dashboard UI */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
                 >
                   <KeyRound className="h-4 w-4 text-primary shrink-0" />
                   <div className="min-w-0">
@@ -404,7 +377,7 @@ export function HeroCarousel() {
                 </div>
               </div>
             ) : active === 2 ? (
-              /* Slide 3: HSM Server - Engineer + Large 3D HSM Server + Batch Card */
+              /* Slide 3: HSM Server — Engineer + 3D HSM + 2 Floating Cards below faceZone */
               <div
                 className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-2"
@@ -412,51 +385,37 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* 1. Back Layer: Subtle HSM Monitoring Card */}
-                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
-                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
-                    <Server className="h-3.5 w-3.5" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[10px] font-bold text-white truncate">Cụm máy chủ HSM</div>
-                    <div className="text-[9px] text-accent-cyan truncate">SLA 99.9% Uptime</div>
-                  </div>
-                </div>
-
-                {/* 2. Middle Layer: IT Security Engineer (88% height) */}
+                {/* Middle Layer: IT Security Engineer (86% height, right-aligned) */}
                 <div
-                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto"
                   data-hero-person="2"
                 >
                   <Image
                     src="/images/people/person-it-engineer.webp"
                     alt="Kỹ sư bảo mật quản trị hệ thống ký số tập trung HSM"
-                    width={500}
-                    height={560}
-                    sizes="(max-width: 768px) 300px, 500px"
+                    width={480}
+                    height={550}
+                    sizes="(max-width: 768px) 260px, 480px"
                     className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
-
-                  {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-60 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* 3. Front Layer: Large 3D HSM Appliance Graphic (~32% height) */}
-                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[160px] sm:w-[200px] aspect-[4/3] drop-shadow-2xl transform -rotate-4 transition-transform hover:scale-105 pointer-events-none">
+                {/* Front Product Graphic: 3D HSM Server at Upper-Left */}
+                <div className="hidden sm:block absolute top-[8%] left-0 z-15 w-[140px] xl:w-[165px] aspect-[4/3] drop-shadow-2xl pointer-events-none">
                   <Image
                     src="/images/solutions/hsm-server.webp"
                     alt="Máy chủ ký số HSM 3D"
                     fill
                     className="object-contain"
-                    sizes="(max-width: 640px) 160px, 200px"
+                    sizes="165px"
                   />
-                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-32 h-3 bg-black/40 rounded-full blur-xs" />
                 </div>
 
-                {/* Front Floating Card A: Shoulder-Right Level */}
+                {/* Floating Card 1: Lower-Left below faceZone & below HSM (bottom-[14%] left-0) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
                 >
                   <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
                     <CheckCircle2 className="h-4 w-4" />
@@ -471,10 +430,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Front Floating Card B: Waist-Right Level */}
+                {/* Floating Card 2: Lower-Right below faceZone (bottom-[14%] right-0) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                  className="hidden md:flex absolute bottom-[14%] right-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
                 >
                   <KeyRound className="h-4 w-4 text-primary shrink-0" />
                   <div className="min-w-0">
@@ -488,27 +447,30 @@ export function HeroCarousel() {
                 </div>
               </div>
             ) : (
-              /* Slide 4: CA2 eInvoice - CSS Browser Frame + Consultant Person + Status Card */
+              /* Slide 4: CA2 eInvoice — CSS Browser Frame + Consultant + 2 Non-overlapping Floating Cards */
               <div
-                className="relative w-full h-full flex items-end justify-center min-w-0"
+                className="relative w-full h-full flex items-end justify-end min-w-0"
                 key="slide-3"
                 style={{
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* 1. Back/Middle Layer: CSS Browser Window Frame */}
-                <div className="absolute top-[8%] left-0 sm:left-4 z-5 w-[85%] max-w-[400px] bg-slate-900 rounded-2xl shadow-2xl border border-white/20 overflow-hidden flex flex-col min-w-0 opacity-90">
-                  <div className="px-3.5 py-2 bg-slate-800/95 border-b border-white/10 flex items-center justify-between min-w-0">
-                    <div className="flex items-center gap-1.5 shrink-0">
+                {/* Upper-Left Layer: CSS Browser Window Frame (does not overlap floating cards below) */}
+                <div
+                  data-ui-frame="true"
+                  className="hidden sm:flex absolute top-[6%] left-0 z-15 w-[240px] xl:w-[270px] bg-slate-900 rounded-xl shadow-2xl border border-white/20 overflow-hidden flex-col min-w-0"
+                >
+                  <div className="px-3 py-1.5 bg-slate-800/95 border-b border-white/10 flex items-center justify-between min-w-0">
+                    <div className="flex items-center gap-1 shrink-0">
                       <span className="h-2 w-2 rounded-full bg-red-500/80" />
                       <span className="h-2 w-2 rounded-full bg-amber-500/80" />
                       <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
                     </div>
-                    <div className="text-[10px] font-mono text-slate-300 truncate px-2">
-                      CA2 eInvoice — Hóa đơn điện tử
+                    <div className="text-[9px] font-mono text-slate-300 truncate px-1.5">
+                      CA2 eInvoice
                     </div>
-                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 whitespace-nowrap shrink-0">
-                      Thông tư 78
+                    <span className="text-[8px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 whitespace-nowrap shrink-0">
+                      TT 78
                     </span>
                   </div>
                   <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden">
@@ -517,33 +479,31 @@ export function HeroCarousel() {
                       alt="Giao diện phần mềm Hóa đơn điện tử CA2 eInvoice"
                       fill
                       className="object-cover object-top"
-                      sizes="(max-width: 1024px) 100vw, 400px"
+                      sizes="270px"
                     />
                   </div>
                 </div>
 
-                {/* 2. Middle Layer: Consultant Person (88% height, standing on right) */}
+                {/* Middle Layer: Consultant Person (86% height, standing on right) */}
                 <div
-                  className="relative z-10 h-[88%] w-auto flex items-end justify-end ml-auto"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto"
                   data-hero-person="3"
                 >
                   <Image
                     src="/images/people/person-consultant-headset.webp"
                     alt="Chuyên viên tư vấn triển khai Hóa đơn điện tử CA2 eInvoice"
-                    width={460}
-                    height={540}
-                    sizes="(max-width: 768px) 260px, 460px"
+                    width={450}
+                    height={530}
+                    sizes="(max-width: 768px) 250px, 450px"
                     className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
-
-                  {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 right-4 w-56 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 right-4 w-56 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* 3. Front Floating Card: Bottom-Left Level */}
+                {/* Floating Card 1: Below CSS Browser Window on Left (never overlaps browser frame) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-6 left-0 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
                 >
                   <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <ShieldCheck className="h-4 w-4" />
@@ -558,10 +518,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Front Floating Card: Waist-Right Level */}
+                {/* Floating Card 2: Lower-Right below shoulder (clear of face, arrows, and bottom dots) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                  className="hidden md:flex absolute bottom-[14%] right-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
                 >
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
                   <div className="min-w-0">
@@ -579,12 +539,12 @@ export function HeroCarousel() {
         </div>
       </div>
 
-      {/* Navigation arrows — visible on hover (desktop), always visible (mobile) */}
+      {/* Navigation arrows — z-30 higher than floating cards (z-20) */}
       <button
         type="button"
         onClick={goPrev}
         aria-label="Slide trước"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+        className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-30 h-11 w-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
         style={{ opacity: isHovered ? 1 : undefined }}
       >
         <ChevronLeft className="h-5 w-5" />
@@ -593,14 +553,17 @@ export function HeroCarousel() {
         type="button"
         onClick={goNext}
         aria-label="Slide tiếp theo"
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+        className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 h-11 w-11 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
         style={{ opacity: isHovered ? 1 : undefined }}
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Slide indicators / Dots */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      {/* Slide indicators / Dots — z-30 higher than floating cards (z-20) */}
+      <div
+        data-hero-dots="true"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2"
+      >
         {SLIDES.map((s, idx) => (
           <button
             key={s.id}

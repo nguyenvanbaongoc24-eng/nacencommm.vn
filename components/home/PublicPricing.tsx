@@ -74,7 +74,7 @@ const PRICING_TIERS: PricingTier[] = [
 
 export function PublicPricing() {
   return (
-    <section id="pricing-section" className="section py-16 sm:py-20 lg:py-24 bg-surface">
+    <section id="pricing-section" className="section py-16 sm:py-20 lg:py-24 bg-surface scroll-mt-24">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="public-pricing-grid">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">

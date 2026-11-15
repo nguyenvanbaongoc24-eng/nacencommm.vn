@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
+import { getOrganizationJsonLd } from "@/lib/company";
 import "./globals.css";
 
 const headingFont = Be_Vietnam_Pro({
@@ -71,38 +72,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "Công ty Cổ phần Công nghệ Thẻ Nacencomm",
-    alternateName: ["Nacencomm", "CA2", "Chữ ký số CA2"],
-    url: "https://nacencomm.vn",
-    logo: "https://nacencomm.vn/brand/nacencomm-logo.jpg",
-    description:
-      "Nhà cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 được Bộ Thông tin và Truyền thông cấp Giấy phép số 414/GP-BTTTT.",
-    contactPoint: [
-      {
-        "@type": "ContactPoint",
-        telephone: "+84-1900-545407",
-        contactType: "customer service",
-        areaServed: "VN",
-        availableLanguage: ["Vietnamese", "English"],
-      },
-      {
-        "@type": "ContactPoint",
-        telephone: "+84-24-3762-1262",
-        contactType: "technical support",
-        areaServed: "VN",
-        availableLanguage: ["Vietnamese"],
-      },
-    ],
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: "Số 2 Chùa Bộc, Trung Tự, Đống Đa",
-      addressLocality: "Hà Nội",
-      addressCountry: "VN",
-    },
-  };
+  const jsonLd = getOrganizationJsonLd();
 
   return (
     <html

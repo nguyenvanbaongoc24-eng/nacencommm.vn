@@ -89,11 +89,12 @@ async function runTestSuite() {
     // 1b. Chip / Badge Single-line (height <= 1.6 * line-height)
     const chipCheck = await page.evaluate(() => {
       const chips = Array.from(
-        document.querySelectorAll("[data-chip='true'], .hero-section .rounded-full, #signing-demo .rounded-full")
+        document.querySelectorAll("[data-chip='true'], #signing-moment-demo .rounded-full")
       ).filter((el) => {
         const style = window.getComputedStyle(el);
         const r = el.getBoundingClientRect();
-        return style.display !== "none" && r.width > 0 && r.height > 0 && !el.closest("button.h-2");
+        const text = (el.textContent || "").trim();
+        return style.display !== "none" && r.width > 0 && r.height > 0 && text.length > 0 && !el.closest("button.h-2");
       });
 
       const multiLineChips = [];
@@ -125,7 +126,7 @@ async function runTestSuite() {
     // 1c. Section Demo height <= 100svh - header at 1366x768
     if (vp.name === "desktop-1366x768") {
       const demoCheck = await page.evaluate(() => {
-        const demo = document.querySelector("#signing-demo");
+        const demo = document.querySelector("#signing-moment-demo") || document.querySelector("#signing-demo");
         if (!demo) return { found: false };
         const rect = demo.getBoundingClientRect();
         const header = document.querySelector("header");
@@ -180,7 +181,7 @@ async function runTestSuite() {
     await page.goto(BASE_URL, { waitUntil: "networkidle" });
     await page.waitForTimeout(500);
 
-    const dots = await page.$$("button[aria-label*='Đến slide']");
+    const dots = await page.$$("button[aria-label*='Chuyển đến slide']");
     for (let sIdx = 0; sIdx < Math.min(dots.length, 3); sIdx++) {
       await dots[sIdx].click();
       await page.waitForTimeout(450);

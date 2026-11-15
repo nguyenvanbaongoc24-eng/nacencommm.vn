@@ -27,7 +27,7 @@ export function TrustBanner() {
               </div>
               <div>
                 <div className="text-sm font-bold text-navy">Tập đoàn Hanel</div>
-                <div className="text-xs text-muted-foreground">Thành viên từ 1996</div>
+                <div className="text-xs text-muted-foreground">Đơn vị thành viên</div>
               </div>
             </div>
           </div>

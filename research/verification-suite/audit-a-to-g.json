@@ -1,0 +1,387 @@
+{
+  "heroFloatingCards": [
+    {
+      "viewport": "desktop-1366x768",
+      "slide": 1,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "slide": 2,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "slide": 3,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "slide": 4,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "slide": 1,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "slide": 2,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "slide": 3,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "slide": 4,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "slide": 1,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "slide": 2,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "slide": 3,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "slide": 4,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "slide": 1,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "slide": 2,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "slide": 3,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "slide": 4,
+      "cardCount": 2,
+      "issues": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-375x812",
+      "slide": 1,
+      "cardCount": 0,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "viewport": "mobile-375x812",
+      "slide": 2,
+      "cardCount": 0,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "viewport": "mobile-375x812",
+      "slide": 3,
+      "cardCount": 0,
+      "passed": true,
+      "issues": []
+    },
+    {
+      "viewport": "mobile-375x812",
+      "slide": 4,
+      "cardCount": 0,
+      "passed": true,
+      "issues": []
+    }
+  ],
+  "megaMenuAndMobileDrawer": [
+    {
+      "test": "desktop-mega-menu",
+      "expanded": true,
+      "panelWidth": 1120,
+      "itemCount": 13,
+      "partnerBadgeCount": 3,
+      "passed": true
+    },
+    {
+      "test": "mega-menu-esc-close",
+      "passed": true
+    }
+  ],
+  "floatingContactHub": [
+    {
+      "itemCount": 4,
+      "widths": [
+        288,
+        288,
+        288,
+        288
+      ],
+      "heights": [
+        56,
+        56,
+        56,
+        56
+      ],
+      "allSameSize": true,
+      "passed": true
+    }
+  ],
+  "logoBehavior": [
+    {
+      "scrollAfterLogoClick": 0,
+      "passed": true
+    }
+  ],
+  "companySingleSourceAndFooter": [
+    {
+      "hasDkkd": true,
+      "hasHeadOffice": true,
+      "hasHcmBranch": true,
+      "hasCopyright": true,
+      "hasOldAddress": false,
+      "socialLinks": [
+        {
+          "href": "https://www.facebook.com/nacencommca2",
+          "ariaLabel": "Theo dõi Nacencomm CA2 trên Facebook (mở trong tab mới)",
+          "rel": "noopener noreferrer",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "href": "https://zalo.me/1730859950817279444",
+          "ariaLabel": "Chat trực tiếp với Nacencomm CA2 qua Zalo Official Account (mở trong tab mới)",
+          "rel": "noopener noreferrer",
+          "width": 44,
+          "height": 44
+        },
+        {
+          "href": "https://m.me/415255525946954",
+          "ariaLabel": "Nhắn tin tư vấn qua Facebook Messenger (mở trong tab mới)",
+          "rel": "noopener noreferrer",
+          "width": 44,
+          "height": 44
+        }
+      ],
+      "hasYoutube": false,
+      "allTouchTargetsValid": true,
+      "hasOrgJsonLd": true,
+      "hasHanelTu1996": false,
+      "passed": true
+    }
+  ],
+  "navLinkAudit": [
+    {
+      "href": "/#solutions",
+      "type": "anchor",
+      "exists": true,
+      "scrollMarginTop": 72,
+      "passed": true
+    },
+    {
+      "href": "/#compare-section",
+      "type": "anchor",
+      "exists": true,
+      "scrollMarginTop": 72,
+      "passed": true
+    },
+    {
+      "href": "/#knowledge-news",
+      "type": "anchor",
+      "exists": true,
+      "scrollMarginTop": 72,
+      "passed": true
+    },
+    {
+      "href": "/#consult-form",
+      "type": "anchor",
+      "exists": true,
+      "scrollMarginTop": 72,
+      "passed": true
+    },
+    {
+      "href": "/#pricing-section",
+      "type": "anchor",
+      "exists": true,
+      "scrollMarginTop": 96,
+      "passed": true
+    },
+    {
+      "href": "/",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/chu-ky-so-tu-xa",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/chu-ky-so-usb-token",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/chu-ky-so-hsm-1",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/nen-tang-ky-so",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/dich-vu-dau-thoi-gian",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/chu-ky-so-cho-website",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/hoa-don-dien-tu",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/phan-mem-ke-toan",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/ke-khai-bao-hiem-xa-hoi",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/ca2-co-van",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/bitdefender",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/product/tppos",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/quote",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/support",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/news/hoa-don-dien-tu-nacencomm-giai-phap-ca2-einvoice",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/news/bitdefender-bao-mat-uu-dai-nacencomm",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/news/tppos-giai-phap-quan-ly-ban-hang-cho-nha-hang",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/news-list",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/introduce",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "href": "/policy",
+      "type": "route",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "featureFlagTienIch": {
+    "url": "/tien-ich",
+    "status": 404
+  }
+}

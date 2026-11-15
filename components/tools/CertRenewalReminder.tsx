@@ -41,7 +41,7 @@ export function CertRenewalReminder() {
         companyName: companyName || "Chưa cung cấp",
         taxId: taxCode || "Chưa cung cấp",
         phoneNumber: phone,
-        email: email || "info@nacencomm.vn",
+        email: email || "support@cavn.vn",
         city: "Toàn quốc",
         preferredContactChannel: "phone",
         notes: `Đăng ký lịch tự động nhắc gia hạn CKS: ${certType} (Hết hạn: ${expiryDate})`,

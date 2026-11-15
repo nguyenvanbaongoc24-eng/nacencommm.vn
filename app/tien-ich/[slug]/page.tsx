@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ChevronRight, ArrowLeft, BookOpen, HelpCircle } from "lucide-react";
 import { UTILITIES } from "@/data/utilities";
+import { SHOW_TOOLS } from "@/lib/company";
 import { GrossNetCalculator } from "@/components/tools/GrossNetCalculator";
 import { TaxCalendar } from "@/components/tools/TaxCalendar";
 import { CertRenewalReminder } from "@/components/tools/CertRenewalReminder";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { slug } = await params;
   const tool = UTILITIES.find((u) => u.slug === slug);
 
-  if (!tool) {
+  if (!SHOW_TOOLS || !tool) {
     return {
       title: "Không tìm thấy tiện ích | Nacencomm CA2",
     };
@@ -48,7 +49,7 @@ export default async function UtilityDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const tool = UTILITIES.find((u) => u.slug === slug);
 
-  if (!tool) {
+  if (!SHOW_TOOLS || !tool) {
     notFound();
   }
 

@@ -43,16 +43,17 @@ Toàn bộ ảnh minh họa đã được xử lý tự động bằng thư vi�
 | :--- | :--- | :--- | :--- | :--- |
 | `remote-signing.webp` | 1200 × 600 px | 365 × 323 px | **401 × 355 px** | Khung 4:3 / 16:10, vật thể chiếm ~78% chiều cao |
 | `hsm-server.webp` | 1200 × 600 px | 434 × 318 px | **478 × 350 px** | Khung 4:3 / 16:10, vật thể chiếm ~78% chiều cao |
-| `usb-token-ca2.webp` | 1200 × 600 px | 236 × 328 px | **260 × 360 px** | Khung so sánh |
-| `usb-clean.webp` | 1200 × 600 px | 73 × 308 px | **89 × 338 px** | Khung thiết bị đứng |
-| `usb-clean-rotated.webp` | N/A (Tạo mới) | 186 × 301 px | **205 × 331 px** | Xoay chéo -25°, lấp đầy khung ngang cân đối |
+| `usb-token-ca2-horizontal.webp` / `.png` | 1200 × 899 px (`5a8b58d5...jpg`) | 1015 × 240 px | **1015 × 240 px** | Khung ngang 0° (`sharp.rotate(90)` + `.trim()`), 1 đầu cắm hướng phải, 1 nắp rời bên phải, chữ "CA2" đọc xuôi từ trái sang phải |
+| `usb-token-ca2-horizontal-tilted.webp` / `.png` | 1200 × 899 px (`5a8b58d5...jpg`) | 1022 × 369 px | **1022 × 369 px** | Xoay nghiêng nhẹ -8° (`sharp.rotate(82)` + `.trim()`), chữ "CA2" đọc xuôi từ trái sang phải |
 | `einvoice-ui.webp` | 1540 × 720 px | 1538 × 720 px | **1692 × 792 px** | Khung trình duyệt CSS 16:10 / 16:9 |
 | `step-01-kyc-verify.webp` | 1200 × 675 px | 787 × 523 px | **865 × 575 px** | Khung 16:9 bước 1 quy trình |
 | `step-02-contract-issue.webp` | 1200 × 675 px | 816 × 524 px | **898 × 576 px** | Khung 16:9 bước 2 quy trình |
 | `step-03-token-package.webp` | 1200 × 675 px | 887 × 617 px | **975 × 679 px** | Khung 16:9 bước 3 quy trình |
 
-> **Lý do lựa chọn `usb-clean-rotated.webp`**:
-> Ảnh USB chụp thẳng đứng rất hẹp theo phương ngang (73px chiều rộng so với hơn 300px chiều cao). Khi đưa vào khung tỉ lệ 4:3 hoặc 16:10, vật thể bị lọt thỏm ở giữa. Bằng cách xoay chéo -25° và cắt lề sạch, thiết bị USB Token CA2 nằm trải rộng theo đường chéo, lấp đầy 75–80% chiều cao khung hình mà vẫn giữ nguyên chữ "CA2" rõ nét và không bị méo.
+> **Kiểm định tự động tài sản USB ngang (`usb-token-ca2-horizontal.png`)**:
+> - **Nguồn gốc**: File gốc `Design/5a8b58d5-fe79-4bc4-991f-0c65b9e3eaef.jpg` tách nền trắng ngoài, chỉ áp dụng `sharp.rotate(90)` (xoay 90° theo chiều kim đồng hồ) và `.trim()`, tuyệt đối không mirror/flip/composite.
+> - **Test (a) Độ tương quan đối xứng ngang (Mirror Symmetry Correlation)**: `r = 0.0016` (ngưỡng `< 0.9` → **PASS**, xác nhận 1 thân đen bên trái, 1 đầu cắm kim loại + 1 nắp bên phải, không bị lật gương/ghép đôi).
+> - **Test (b) Kiểm tra nhãn chữ "CA2"**: Crop vùng nhãn lưu tại `research/screenshots/usb-check.png` hiển thị rõ chữ **"CA2"** đọc xuôi từ trái sang phải, phương ngang 0°.
 
 
 ---

@@ -27,7 +27,7 @@ export function HouseholdBusinessTax() {
         companyName: "Hộ kinh doanh cá thể",
         taxId: "Chưa cung cấp",
         phoneNumber: emailOrPhone.includes("@") ? "0900000000" : emailOrPhone,
-        email: emailOrPhone.includes("@") ? emailOrPhone : "contact@nacencomm.vn",
+        email: emailOrPhone.includes("@") ? emailOrPhone : "support@cavn.vn",
         city: "Toàn quốc",
         preferredContactChannel: emailOrPhone.includes("@") ? "email" : "phone",
         notes: "Đăng ký nhận thông báo ra mắt Công cụ Tính thuế Hộ KD 2026",

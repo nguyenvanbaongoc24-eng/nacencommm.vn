@@ -121,7 +121,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
                 </div>
               </div>
               <p className="text-xs text-navy-muted/80">
-                {data?.hotlineNote || "Hỗ trợ kỹ thuật và nghiệp vụ 24/7 • Email: contact@nacencomm.vn"}
+                {data?.hotlineNote || "Hỗ trợ kỹ thuật và nghiệp vụ 24/7 • Email: support@cavn.vn"}
               </p>
             </div>
           </div>

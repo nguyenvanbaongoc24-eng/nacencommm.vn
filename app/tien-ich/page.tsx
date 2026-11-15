@@ -1,6 +1,8 @@
 import { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { UtilityDirectory } from "@/components/tools/UtilityDirectory";
 import { Sparkles, ShieldCheck } from "lucide-react";
+import { SHOW_TOOLS } from "@/lib/company";
 
 export const metadata: Metadata = {
   title: "Hub Tiện Ích Thuế, Lương & Chữ Ký Số Doanh Nghiệp 2026 | Nacencomm CA2",
@@ -18,6 +20,9 @@ export const metadata: Metadata = {
 };
 
 export default function UtilityHubPage() {
+  if (!SHOW_TOOLS) {
+    notFound();
+  }
   return (
     <div className="min-h-screen bg-background text-foreground py-12 px-4 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl space-y-12">
