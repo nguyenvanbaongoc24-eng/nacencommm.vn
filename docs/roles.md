@@ -45,3 +45,26 @@ sửa draft; Editor là tài khoản duy nhất có quyền publish. Không kh�
 Author mặc định không publish cho đến khi đã kiểm matrix quyền của instance đó.
 
 Nguồn khả năng nền tảng: [Strapi 5 RBAC](https://docs.strapi.io/cms/features/rbac).
+
+## Lead — ma trận riêng, không phải quyền Content Studio
+
+Lead chứa dữ liệu cá nhân nên không thừa hưởng Creator/Editor của Content Studio.
+Contract tham khảo ở [`cms/config/lead-rbac.example.json`](../cms/config/lead-rbac.example.json)
+và rule có test local tại `cms/src/api/lead/services/access-control.mjs`.
+
+| Vai trò | Phạm vi Lead được phép |
+| --- | --- |
+| Admin | Xem và quản trị tất cả lead theo quy trình dữ liệu cá nhân đã duyệt. |
+| Sales | Chỉ xem/cập nhật lead có `assignedSalesUserId` trùng ID admin của chính họ. |
+| Editor, Creator | Không có quyền xem, tạo, sửa, xuất hay xóa Lead. |
+| Public | Không có quyền Lead. |
+| API token của Next.js | Chỉ `create` Lead; không có read/update/delete. |
+
+Strapi Community cho phép role và condition tùy biến. CMS đăng ký condition
+`lead-assigned-sales-user` khi khởi động tại [`cms/src/index.ts`](../cms/src/index.ts):
+nó lọc `assignedSalesUserId === currentAdminUser.id`. Tuy nhiên schema JSON và
+registration **không tự cấp quyền trong database**. Trước staging, Super Admin
+phải gắn condition đó vào `read` và `update` của role Sales, rồi thử bằng ba tài
+khoản giả Admin/Sales/Editor. Hiện cấu hình route mẫu vẫn dùng `assigneeKey` giả;
+cần người quản lý duyệt bảng ánh xạ key này sang ID Sales thật trước khi bật
+quyền Sales trên bất kỳ môi trường nào có dữ liệu thật.

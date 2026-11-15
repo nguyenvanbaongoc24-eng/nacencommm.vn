@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint app components lib types",
     "test:redirects": "node scripts/test-redirects.mjs",
+    "test:leads": "node --test tests/integration/leads-route.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -15,9 +15,10 @@ const schemas = {
   document: readJson('src/api/document/content-types/document/schema.json'),
   audience: readJson('src/api/audience/content-types/audience/schema.json'),
   solution: readJson('src/api/solution/content-types/solution/schema.json'),
+  lead: readJson('src/api/lead/content-types/lead/schema.json'),
 };
 
-for (const [name, schema] of Object.entries(schemas).filter(([name]) => name !== 'homepageSection')) {
+for (const [name, schema] of Object.entries(schemas).filter(([name]) => !['homepageSection', 'lead'].includes(name))) {
   assert.equal(schema.kind, 'collectionType', `${name} must be a collection type`);
   assert.equal(schema.options.draftAndPublish, true, `${name} must use Draft & Publish`);
 }
@@ -49,9 +50,19 @@ assert.equal(schemas.audience.attributes.solutions.relation, 'manyToMany');
 assert.equal(schemas.solution.attributes.audiences.relation, 'manyToMany');
 for (const key of ['banner', 'promoBanner', 'quoteTemplate', 'document', 'audience', 'solution']) assert.equal(schemas[key].options.draftAndPublish, true);
 
+assert.equal(schemas.lead.kind, 'collectionType');
+assert.equal(schemas.lead.options.draftAndPublish, false, 'Lead must never be a public draft/published entry');
+assert.deepEqual(schemas.lead.attributes.status.enum, ['new', 'contacted', 'consulting', 'won', 'not_suitable', 'spam']);
+assert.equal(schemas.lead.attributes.consentVersion.required, true);
+assert.equal(schemas.lead.attributes.consentAt.required, true);
+assert.equal(schemas.lead.attributes.retentionUntil.required, true);
+assert.equal(schemas.lead.attributes.idempotencyKey.unique, true);
+assert.equal(schemas.lead.attributes.idempotencyKey.private, true);
+assert.equal(schemas.lead.attributes.accessLog.private, true);
+
 const roles = readJson('config/content-studio-roles.json');
 assert.deepEqual(roles.Admin, ['create', 'read', 'update', 'publish', 'delete', 'configure']);
 assert.deepEqual(roles.Editor, ['create', 'read', 'update', 'publish']);
 assert.deepEqual(roles.Creator, ['create', 'read', 'update-own-draft']);
 
-console.log('Schema contract PASS: Product, PricingPlan, Certificate and Post.');
+console.log('Schema contract PASS: Product, PricingPlan, Certificate, Post and private Lead.');

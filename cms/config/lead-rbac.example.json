@@ -1,0 +1,13 @@
+{
+  "notice": "[MẪU] Contract để cấu hình tại Strapi Development/Staging Admin; không tự áp vào database.",
+  "public": { "lead": [] },
+  "leadApiToken": ["create"],
+  "Admin": ["create", "read-all", "update-all", "export", "delete-after-approved-request"],
+  "Sales": ["read-assigned", "update-assigned-status-and-internal-notes"],
+  "Editor": [],
+  "Creator": [],
+  "condition": {
+    "name": "lead-assigned-sales-user",
+    "rule": "lead.assignedSalesUserId === currentAdminUser.id"
+  }
+}
