@@ -259,6 +259,11 @@
   to   { transform: scaleX(1); }
 }
 
+@keyframes stepProgress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
 /* Bell-ring attention animation for Floating Contact Hub (pure transform + opacity) */
 @keyframes bellRing {
   0%, 36%, 100% {
@@ -329,10 +334,6 @@
   }
 }
 
-html {
-  scroll-padding-top: var(--header-h);
-}
-
 @media (min-width: 768px) {
   html {
     scroll-snap-type: y proximity;
@@ -341,7 +342,7 @@ html {
 
 .snap-section {
   scroll-snap-align: start;
-  scroll-margin-top: var(--header-h);
+  scroll-margin-top: var(--header-h, 72px);
 }
 
 @media (prefers-reduced-motion: reduce) {

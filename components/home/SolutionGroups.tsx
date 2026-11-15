@@ -179,7 +179,7 @@ export function SolutionGroups({ data }: { data?: { title?: string; subtitle?: s
   const sectionSubtitle = data?.subtitle || "Mỗi vị trí trong doanh nghiệp có nhu cầu ký số và kiểm soát khác nhau. Hãy chọn vai trò của bạn để khám phá giải pháp tối ưu.";
 
   return (
-    <section id="solutions" className="snap-section section py-14 sm:py-18 lg:py-20 bg-surface flex flex-col justify-center scroll-mt-20">
+    <section id="solutions" className="snap-section section py-14 sm:py-18 lg:py-20 bg-surface flex flex-col justify-center">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="solutions-roles">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-12 sm:mb-14 space-y-3">

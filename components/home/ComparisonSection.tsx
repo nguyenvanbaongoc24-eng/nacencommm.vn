@@ -54,7 +54,7 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
   const subtitle = data?.subtitle || "Lựa chọn công nghệ ký số phù hợp nhất với quy mô hoạt động, thiết bị và yêu cầu pháp lý thực tế của bạn.";
 
   return (
-    <section id="compare-section" className="snap-section section py-14 sm:py-18 lg:py-20 bg-white border-y border-border scroll-mt-20 flex flex-col justify-center">
+    <section id="compare-section" className="snap-section section py-14 sm:py-18 lg:py-20 bg-white border-y border-border flex flex-col justify-center">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
