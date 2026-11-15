@@ -18,17 +18,7 @@ export function Hero({ data }: { data?: HeroData }) {
   const secondaryHref = "#pricing-section";
 
   return (
-    <section className="section relative overflow-hidden bg-gradient-to-b from-white via-surface to-white min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-14 lg:pb-16">
-      {/* Background Subtle Tech Grid */}
-      <div
-        className="absolute inset-0 opacity-[0.035] pointer-events-none"
-        style={{
-          backgroundImage: `radial-gradient(#0B5FFF 1px, transparent 1px)`,
-          backgroundSize: "24px 24px",
-        }}
-        aria-hidden="true"
-      />
-
+    <section className="section relative overflow-hidden bg-surface/50 min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-14 lg:pb-16 border-b border-border/60">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Value Proposition & CTAs */}

@@ -50,7 +50,7 @@ export function RegistrationSteps({ data }: { data?: RegistrationStepsData }) {
         {/* 3 Balanced Step Cards with Visual Micro-diagrams */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {/* Card 1: Chọn giải pháp & Gửi hồ sơ */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200">
+          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
             <div>
               {/* Header Step Counter */}
               <div className="flex items-center justify-between mb-5">
@@ -93,7 +93,7 @@ export function RegistrationSteps({ data }: { data?: RegistrationStepsData }) {
           </div>
 
           {/* Card 2: Thẩm định danh tính số */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200">
+          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
             <div>
               {/* Header Step Counter */}
               <div className="flex items-center justify-between mb-5">
@@ -136,7 +136,7 @@ export function RegistrationSteps({ data }: { data?: RegistrationStepsData }) {
           </div>
 
           {/* Card 3: Cấp chứng thư & Kích hoạt */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200">
+          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
             <div>
               {/* Header Step Counter */}
               <div className="flex items-center justify-between mb-5">

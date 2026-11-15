@@ -36,7 +36,7 @@ const PRICING_TIERS: PricingTier[] = [
   {
     id: "remote-signing",
     name: "Ký số từ xa (Remote)",
-    badge: "GÓI KHUYÊN DÙNG",
+    badge: "Khuyên dùng 2026",
     isPopular: true,
     price: "1.590.000",
     period: "VNĐ / năm",
@@ -99,14 +99,14 @@ export function PublicPricing() {
           {PRICING_TIERS.map((tier) => (
             <div
               key={tier.id}
-              className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all duration-200 relative ${
+              className={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between relative ${
                 tier.isPopular
                   ? "border-2 border-primary bg-white shadow-xl shadow-primary/10 ring-1 ring-primary"
-                  : "border border-border bg-white shadow-sm hover:border-slate-300"
+                  : "border border-border bg-white shadow-sm"
               }`}
             >
               {tier.badge && (
-                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold tracking-wider uppercase font-mono shadow-sm">
+                <div className="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-primary text-white text-[11px] font-bold tracking-wide shadow-sm">
                   {tier.badge}
                 </div>
               )}

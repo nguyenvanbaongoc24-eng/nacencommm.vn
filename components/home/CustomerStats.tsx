@@ -77,7 +77,7 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
           {verifiedStats.map((stat, index) => (
             <div
               key={index}
-              className="flex flex-col items-center text-center p-6 rounded-2xl bg-surface/70 border border-border/80 hover:border-primary/40 hover:bg-white hover:shadow-md transition-all duration-200"
+              className="flex flex-col items-center text-center p-6 rounded-2xl bg-surface/70 border border-border/80 shadow-xs"
             >
               <div className="h-11 w-11 rounded-xl bg-primary-50 flex items-center justify-center mb-4 border border-primary/10">
                 {getStatIcon(index)}
@@ -98,7 +98,7 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
         {/* Customer / Partner Logos Strip (Placeholder with Explicit Confirmation Note) */}
         <div className="pt-10 border-t border-border/80">
           <div className="text-center mb-6">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest font-mono">
+            <span className="text-xs font-semibold text-muted-foreground font-mono">
               Đồng hành cùng các tổ chức & doanh nghiệp hàng đầu
             </span>
           </div>
@@ -107,7 +107,7 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
             {PARTNER_PLACEHOLDERS.map((partner, idx) => (
               <div
                 key={idx}
-                className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-surface/40 text-center hover:bg-white hover:border-solid hover:border-primary/30 transition-all"
+                className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-surface/40 text-center"
               >
                 <div className="h-9 w-9 rounded-lg bg-white border border-border/70 flex items-center justify-center mb-2 shadow-xs">
                   {partner.icon}

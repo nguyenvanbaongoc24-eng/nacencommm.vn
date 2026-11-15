@@ -60,14 +60,8 @@ export function SigningMomentDemo() {
       className="relative w-full max-w-xl mx-auto lg:max-w-none select-none"
       data-visual="hero-signing-moment"
     >
-      {/* Background Subtle Security Glow */}
-      <div
-        className="absolute -inset-4 bg-gradient-to-tr from-primary/10 via-accent-cyan/10 to-transparent blur-2xl rounded-3xl pointer-events-none"
-        aria-hidden="true"
-      />
-
-      {/* Main Container Card */}
-      <div className="relative rounded-2xl border border-border bg-white shadow-xl shadow-navy/5 overflow-hidden">
+      {/* Main Container Card with Clean Tiered Shadow */}
+      <div className="relative rounded-2xl border border-border bg-white shadow-xl shadow-slate-900/10 overflow-hidden">
         {/* Top Header & Replay Control */}
         <div className="flex items-center justify-between border-b border-border bg-[#F8FAFC] px-4 py-3">
           <div className="flex items-center gap-2">

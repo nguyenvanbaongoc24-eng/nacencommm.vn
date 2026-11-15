@@ -56,13 +56,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
   };
 
   return (
-    <section id="consult-form" className="section relative overflow-hidden bg-navy text-white py-16 sm:py-20 lg:py-24">
-      {/* Background Subtle Gradient Glow */}
-      <div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[550px] h-[280px] bg-primary/20 blur-[100px] rounded-full pointer-events-none"
-        aria-hidden="true"
-      />
-
+    <section id="consult-form" className="section relative overflow-hidden bg-gradient-to-b from-navy to-[#061226] text-white py-16 sm:py-20 lg:py-24">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full relative z-10" data-visual="consult-form-grid">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           {/* Left Column: CTA Messaging & Hotline */}

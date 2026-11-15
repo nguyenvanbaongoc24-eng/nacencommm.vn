@@ -84,7 +84,7 @@ export function TrustBadges({ data }: { data?: { title?: string } } = {}) {
           {LEGAL_ITEMS.map((item) => (
             <div
               key={item.id}
-              className="rounded-xl border border-border bg-surface/50 p-5 hover:bg-white hover:border-primary/40 hover:shadow-sm transition-all duration-200 flex flex-col justify-between"
+              className="rounded-xl border border-border bg-surface/50 p-5 flex flex-col justify-between"
             >
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
