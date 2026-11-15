@@ -3,6 +3,10 @@ name: Build private CMS image
 on:
   workflow_dispatch:
   push:
+    paths:
+      - 'cms/**'
+      - '.github/workflows/cms-image.yml'
+  pull_request:
     branches:
       - integration/baseline
       - main
@@ -12,14 +16,109 @@ on:
 
 permissions:
   contents: read
-  packages: write
 
 env:
   # GHCR requires lowercase repository names. Keep this literal lowercase.
   IMAGE_NAME: ghcr.io/nguyenvanbaongoc24-eng/nacencomm-cms
 
 jobs:
+  cms-image-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: strapi_ci
+          POSTGRES_USER: strapi_ci
+          POSTGRES_PASSWORD: strapi_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U strapi_ci -d strapi_ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v6
+      - name: Build smoke image without publishing
+        run: docker build --tag nacencomm-cms:smoke --file ./cms/Dockerfile ./cms
+      - name: Generate CI-only application secrets
+        shell: bash
+        run: |
+          {
+            printf 'APP_KEYS=%s,%s\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 32)"
+            printf 'API_TOKEN_SALT=%s\n' "$(openssl rand -hex 32)"
+            printf 'ADMIN_JWT_SECRET=%s\n' "$(openssl rand -hex 32)"
+            printf 'TRANSFER_TOKEN_SALT=%s\n' "$(openssl rand -hex 32)"
+            printf 'JWT_SECRET=%s\n' "$(openssl rand -hex 32)"
+            printf 'ENCRYPTION_KEY=%s\n' "$(openssl rand -hex 32)"
+          } >> "$GITHUB_ENV"
+      - name: Start Strapi against CI PostgreSQL
+        shell: bash
+        run: |
+          docker run --detach --name nacencomm-cms-smoke --network host \
+            --env NODE_ENV=production \
+            --env HOST=127.0.0.1 \
+            --env PORT=1337 \
+            --env DATABASE_CLIENT=postgres \
+            --env DATABASE_URL='postgresql://strapi_ci:strapi_ci_password@127.0.0.1:5432/strapi_ci' \
+            --env DATABASE_SSL=false \
+            --env CLIENT_URL=http://localhost:3000 \
+            --env CORS_ORIGINS=http://localhost:3000 \
+            --env UPLOAD_PROVIDER=local \
+            --env SEED_DEMO=0 \
+            --env APP_KEYS \
+            --env API_TOKEN_SALT \
+            --env ADMIN_JWT_SECRET \
+            --env TRANSFER_TOKEN_SALT \
+            --env JWT_SECRET \
+            --env ENCRYPTION_KEY \
+            nacencomm-cms:smoke
+      - name: Require a healthy production process
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 60); do
+            if [ "$(docker inspect --format '{{.State.Running}}' nacencomm-cms-smoke)" != "true" ]; then
+              echo 'The CMS container exited before becoming healthy.' >&2
+              docker logs nacencomm-cms-smoke >&2 || true
+              exit 1
+            fi
+            if curl --fail --silent --show-error http://127.0.0.1:1337/_health | grep --quiet '"status":"ok"'; then
+              break
+            fi
+            if [ "$attempt" = 60 ]; then
+              echo 'Timed out waiting for GET /_health.' >&2
+              docker logs nacencomm-cms-smoke >&2 || true
+              exit 1
+            fi
+            sleep 2
+          done
+          docker logs nacencomm-cms-smoke 2>&1 | tee cms-smoke.log
+          runtime_identity="$(docker exec nacencomm-cms-smoke id)"
+          printf 'CMS runtime identity: %s\n' "$runtime_identity" | tee -a cms-smoke.log
+          if [ "${runtime_identity#uid=0}" != "$runtime_identity" ]; then
+            echo 'The CMS container must not run as root.' >&2
+            exit 1
+          fi
+          if grep --quiet --extended-regexp 'EACCES|Config file not loaded|Cannot destructure property .client.' cms-smoke.log; then
+            echo 'The CMS emitted a known startup failure.' >&2
+            exit 1
+          fi
+          printf 'Local smoke image ID: %s\n' "$(docker image inspect --format '{{.Id}}' nacencomm-cms:smoke)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Print CMS logs on failure
+        if: failure()
+        run: docker logs nacencomm-cms-smoke || true
+      - name: Remove smoke container
+        if: always()
+        run: docker rm --force nacencomm-cms-smoke || true
+
   build-and-push:
+    needs: cms-image-smoke
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/integration/baseline' || github.ref == 'refs/heads/main')
+    permissions:
+      contents: read
+      packages: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -43,6 +142,7 @@ jobs:
 
   notify-render:
     needs: build-and-push
+    if: needs.build-and-push.result == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Request Render deploy
