@@ -152,15 +152,15 @@ test("accepts a honeypot submission without persisting it", async () => {
 test("enforces rate limits by hashed IP and phone", async () => {
   const limiter = createSlidingWindowRateLimiter({ now: () => fixedNow().getTime(), maxPerIp: 10, maxPerPhone: 2 });
   const local = handler({ rateLimiter: limiter });
-  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234568" }, { idempotencyKey: "valid-idempotency-key-0001" }))).status, 201);
-  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234569" }, { idempotencyKey: "valid-idempotency-key-0002" }))).status, 201);
-  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234570" }, { idempotencyKey: "valid-idempotency-key-0003" }))).status, 429);
+  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234568" }, { idempotencyKey: "test-idempotency-key-0001" }))).status, 201);
+  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234569" }, { idempotencyKey: "test-idempotency-key-0002" }))).status, 201);
+  assert.equal((await local.post(request({ ...validPayload, taxId: "0101234570" }, { idempotencyKey: "test-idempotency-key-0003" }))).status, 429);
 });
 
 test("replays duplicate idempotency keys without creating two Strapi records", async () => {
   let calls = 0;
   const local = handler({ createLead: async () => { calls += 1; return { documentId: "[MẪU]-one" }; } });
-  const options = { idempotencyKey: "valid-idempotency-key-duplicate" };
+  const options = { idempotencyKey: "test-idempotency-key-duplicate" };
   assert.equal((await local.post(request(validPayload, options))).status, 201);
   const replay = await local.post(request(validPayload, options));
   assert.equal(replay.status, 200);
@@ -278,7 +278,7 @@ test("processes 20 distinct valid local requests without leaking rate-limit stat
   const local = handler({ createLead: async () => ({ documentId: `[MẪU]-${++calls}` }) });
   const responses = await Promise.all(Array.from({ length: 20 }, (_, index) => {
     const phone = `09${String(12000000 + index).padStart(8, "0")}`;
-    return local.post(request({ ...validPayload, phoneNumber: phone, taxId: `01012${String(30000 + index).padStart(5, "0")}` }, { idempotencyKey: `valid-idempotency-key-load-${String(index).padStart(3, "0")}` }));
+    return local.post(request({ ...validPayload, phoneNumber: phone, taxId: `01012${String(30000 + index).padStart(5, "0")}` }, { idempotencyKey: `test-idempotency-key-load-${String(index).padStart(3, "0")}` }));
   }));
   assert.deepEqual(responses.map((response) => response.status), Array(20).fill(201));
   assert.equal(calls, 20);
