@@ -317,7 +317,7 @@ export function HeroCarousel() {
               >
                 {/* Middle Layer: Accountant with Laptop & USB Token (full 86% height, max-w-none so portrait is same height as Slide 1/3/4) */}
                 <div
-                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto translate-x-2"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto translate-x-6"
                   data-hero-person="1"
                 >
                   <Image
@@ -332,10 +332,10 @@ export function HeroCarousel() {
                   <div className="absolute bottom-0 right-12 w-72 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* Front Product Graphic: Horizontal USB Token CA2 in Sleek Illuminated Showcase Card at Upper-Left */}
+                {/* Front Product Graphic: Horizontal USB Token CA2 in Sleek Illuminated Showcase Card at Upper-Left (zero overlap with hair/head) */}
                 <div
                   data-ui-frame="true"
-                  className="hidden sm:flex absolute top-[6%] left-0 z-15 w-[225px] xl:w-[250px] rounded-2xl bg-gradient-to-br from-white/16 via-white/8 to-slate-900/85 border border-white/25 p-3 shadow-2xl flex-col gap-2 pointer-events-none"
+                  className="hidden sm:flex absolute top-[5%] -left-4 xl:-left-8 z-15 w-[210px] xl:w-[225px] rounded-2xl bg-gradient-to-br from-white/16 via-white/8 to-slate-900/85 border border-white/25 p-2.5 shadow-2xl flex-col gap-1.5 pointer-events-none"
                 >
                   <div className="flex items-center justify-between text-[10px] font-semibold text-slate-200 px-0.5">
                     <span className="inline-flex items-center gap-1.5 text-accent-cyan font-bold">
