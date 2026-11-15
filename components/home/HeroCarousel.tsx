@@ -307,7 +307,7 @@ export function HeroCarousel() {
                 </div>
               </div>
             ) : active === 1 ? (
-              /* Slide 2: USB Token — Accountant + Horizontal USB CA2 + 2 Floating Cards below faceZone */
+              /* Slide 2: USB Token — Crisp High-Res Accountant + Horizontal USB CA2 + 2 Balanced Floating Cards */
               <div
                 className="relative w-full h-full flex items-end justify-end min-w-0"
                 key="slide-1"
@@ -315,37 +315,40 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* Middle Layer: Accountant with Laptop & UI (86% height) */}
+                {/* Middle Layer: Accountant with Laptop & USB Token (86% height, full retina resolution) */}
                 <div
-                  className="relative z-10 h-[86%] w-auto flex items-end justify-end"
+                  className="relative z-10 h-[86%] w-auto flex items-end justify-end ml-auto"
                   data-hero-person="1"
                 >
                   <Image
                     src="/images/people/person-accountant-laptop.webp"
                     alt="Kế toán viên sử dụng USB Token CA2 ký khai thuế trên laptop"
-                    width={520}
+                    width={640}
                     height={560}
-                    sizes="(max-width: 768px) 280px, 520px"
+                    quality={92}
+                    sizes="(max-width: 768px) 320px, 640px"
                     className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 right-12 w-72 h-4 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
                 </div>
 
-                {/* Front Product Graphic: Horizontal USB Token CA2 in Upper-Left open area */}
-                <div className="hidden sm:block absolute top-[8%] left-0 z-15 w-[185px] xl:w-[220px] aspect-[1015/240] drop-shadow-2xl pointer-events-none">
+                {/* Front Product Graphic: Horizontal USB Token CA2 in Upper-Left open area with subtle ambient glow */}
+                <div className="hidden sm:block absolute top-[12%] left-0 z-15 w-[190px] xl:w-[225px] aspect-[1015/240] drop-shadow-[0_16px_28px_rgba(0,0,0,0.55)] pointer-events-none">
+                  <div className="absolute -inset-3 rounded-2xl bg-accent-cyan/15 blur-xl -z-10" />
                   <Image
                     src="/images/solutions/usb-token-ca2-horizontal.webp"
                     alt="USB Token CA2 phần cứng nằm ngang chữ CA2 đọc xuôi"
                     fill
+                    quality={95}
                     className="object-contain"
-                    sizes="220px"
+                    sizes="225px"
                   />
                 </div>
 
-                {/* Floating Card 1: Lower-Left above Card 2, below faceZone (bottom-[30%] left-0) */}
+                {/* Floating Card 1: Lower-Left below faceZone (bottom-[14%] left-0) */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[30%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
+                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[205px]"
                 >
                   <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
                     <CheckCircle2 className="h-4 w-4" />
@@ -360,10 +363,10 @@ export function HeroCarousel() {
                   </div>
                 </div>
 
-                {/* Floating Card 2: Lower-Left below Card 1 (bottom-[14%] left-0) — completely clear of face, laptop, and dashboard UI */}
+                {/* Floating Card 2: Lower-Right below faceZone (bottom-[14%] right-0) — balanced symmetrically like Slide 1, 3, 4 */}
                 <div
                   data-floating-card="true"
-                  className="hidden md:flex absolute bottom-[14%] left-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
+                  className="hidden md:flex absolute bottom-[14%] right-0 z-20 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[195px]"
                 >
                   <KeyRound className="h-4 w-4 text-primary shrink-0" />
                   <div className="min-w-0">
