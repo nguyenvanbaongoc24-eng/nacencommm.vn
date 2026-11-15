@@ -109,7 +109,7 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
             <div>
               <div className="w-full aspect-[4/3] max-h-[220px] bg-slate-50/70 rounded-xl relative mb-4 flex items-center justify-center overflow-hidden p-3 border border-slate-100">
                 <Image
-                  src="/images/solutions/usb-clean-rotated.webp"
+                  src="/images/solutions/usb-token-ca2-horizontal.webp"
                   alt="Thiết bị USB Token CA2 an toàn bảo mật"
                   fill
                   className="object-contain p-2"

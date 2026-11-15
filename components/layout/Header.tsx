@@ -145,6 +145,12 @@ export function Header() {
             So sánh
           </Link>
           <Link
+            href="/tien-ich"
+            className="hover:text-primary transition-colors py-2"
+          >
+            Tiện ích
+          </Link>
+          <Link
             href="/#knowledge-news"
             className="hover:text-primary transition-colors py-2"
           >
@@ -258,6 +264,13 @@ export function Header() {
               className="px-2 py-1.5 rounded-md hover:bg-muted text-foreground"
             >
               Bảng so sánh CKS
+            </Link>
+            <Link
+              href="/tien-ich"
+              onClick={() => setMobileMenuOpen(false)}
+              className="px-2 py-1.5 rounded-md hover:bg-muted text-foreground"
+            >
+              Tiện ích thuế & lương
             </Link>
             <Link
               href="/#register-steps"

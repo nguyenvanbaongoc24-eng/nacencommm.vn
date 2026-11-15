@@ -3,7 +3,7 @@
 import { useState, useEffect, useCallback, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CheckCircle2, ChevronLeft, ChevronRight, Pause, Play, ShieldCheck, KeyRound } from "lucide-react";
+import { CheckCircle2, ChevronLeft, ChevronRight, Pause, Play, ShieldCheck, KeyRound, Server, FileText } from "lucide-react";
 
 /* ──────────────────────────────────────────────────────────
    Slide data — 4 slides with distinct roles and verified copy
@@ -70,6 +70,9 @@ const SLIDES: SlideData[] = [
       "Đáp ứng trọn vẹn Nghị định 123/2020/NĐ-CP & Thông tư 78/2021/TT-BTC. Đơn vị trung gian kết nối và truyền nhận dữ liệu hóa đơn trực tiếp với Cơ quan Thuế.",
     primaryCta: { text: "Khởi tạo hóa đơn", href: "#consult-form" },
     secondaryCta: { text: "Xem tính năng", href: "/product/hoa-don-dien-tu" },
+    personImage: "/images/people/person-consultant-headset.webp",
+    personAlt: "Chuyên viên tư vấn triển khai phần mềm hóa đơn điện tử CA2 eInvoice",
+    personMetaId: "person-consultant-headset",
   },
 ];
 
@@ -99,148 +102,75 @@ export function HeroCarousel() {
 
   // Tab visibility
   useEffect(() => {
-    const handler = () => setIsTabVisible(!document.hidden);
-    document.addEventListener("visibilitychange", handler);
-    return () => document.removeEventListener("visibilitychange", handler);
+    const handleVis = () => setIsTabVisible(!document.hidden);
+    document.addEventListener("visibilitychange", handleVis);
+    return () => document.removeEventListener("visibilitychange", handleVis);
   }, []);
 
-  // IntersectionObserver: Only autoplay when in viewport
+  // Viewport intersection
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     const observer = new IntersectionObserver(
-      (entries) => {
-        setIsInViewport(entries[0].isIntersecting);
-      },
+      ([entry]) => setIsInViewport(entry.isIntersecting),
       { threshold: 0.1 },
     );
     observer.observe(el);
     return () => observer.disconnect();
   }, []);
 
-  const shouldAutoplay =
-    !isPaused && !isHovered && !isFocused && isTabVisible && isInViewport && !prefersReducedMotion;
+  const shouldAutoplay = !isPaused && !isHovered && !isFocused && isTabVisible && isInViewport && !prefersReducedMotion;
 
-  const goTo = useCallback((idx: number) => {
-    setActive(((idx % SLIDES.length) + SLIDES.length) % SLIDES.length);
+  const goNext = useCallback(() => {
+    setActive((prev) => (prev + 1) % SLIDES.length);
   }, []);
 
-  const goNext = useCallback(() => goTo(active + 1), [active, goTo]);
-  const goPrev = useCallback(() => goTo(active - 1), [active, goTo]);
+  const goPrev = useCallback(() => {
+    setActive((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  }, []);
 
-  // Autoplay with simple setTimeout (no 60fps React state re-renders)
   useEffect(() => {
     if (!shouldAutoplay) {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) clearInterval(timerRef.current);
       return;
     }
-
-    timerRef.current = setTimeout(() => {
-      goNext();
-    }, INTERVAL_MS);
-
+    timerRef.current = setInterval(goNext, INTERVAL_MS);
     return () => {
-      if (timerRef.current) clearTimeout(timerRef.current);
+      if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [shouldAutoplay, active, goNext]);
-
-  // Preload next slide images when browser is idle
-  useEffect(() => {
-    const nextIdx = (active + 1) % SLIDES.length;
-    const nextImg = SLIDES[nextIdx].personImage;
-    if (!nextImg) return;
-
-    if ("requestIdleCallback" in window) {
-      (window as Window).requestIdleCallback(() => {
-        const link = document.createElement("link");
-        link.rel = "prefetch";
-        link.as = "image";
-        link.href = nextImg;
-        document.head.appendChild(link);
-      });
-    }
-  }, [active]);
-
-  // Keyboard navigation
-  useEffect(() => {
-    const handler = (e: KeyboardEvent) => {
-      if (!containerRef.current?.contains(document.activeElement)) return;
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        goPrev();
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        goNext();
-      }
-    };
-    window.addEventListener("keydown", handler);
-    return () => window.removeEventListener("keydown", handler);
-  }, [goNext, goPrev]);
-
-  // Touch swipe support
-  const touchStartX = useRef(0);
-  const handleTouchStart = (e: React.TouchEvent) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-  const handleTouchEnd = (e: React.TouchEvent) => {
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) {
-      if (diff > 0) {
-        goNext();
-      } else {
-        goPrev();
-      }
-    }
-  };
+  }, [shouldAutoplay, goNext]);
 
   const slide = SLIDES[active];
 
   return (
     <section
       ref={containerRef}
+      aria-label="Giới thiệu giải pháp chữ ký số Nacencomm CA2"
+      aria-roledescription="carousel"
+      className="hero-section relative min-h-[560px] max-h-[820px] h-[calc(100svh-var(--header-h,72px))] w-full overflow-hidden bg-navy text-white flex flex-col justify-center snap-section"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
       onFocus={() => setIsFocused(true)}
       onBlur={() => setIsFocused(false)}
-      onTouchStart={handleTouchStart}
-      onTouchEnd={handleTouchEnd}
-      aria-roledescription="carousel"
-      aria-label="Khám phá các giải pháp chữ ký số Nacencomm CA2"
-      aria-live={isHovered || isFocused ? "polite" : "off"}
-      tabIndex={0}
-      className="hero-section relative w-full overflow-hidden text-white select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-primary flex flex-col justify-center"
-      style={{
-        height: "calc(100svh - var(--header-h, 72px))",
-        minHeight: "560px",
-        maxHeight: "820px",
-      }}
     >
-      {/* ── 3-Layer Atmospheric Background (Zero heavy CSS runtime filters) ── */}
-      {/* Layer 1: Baked Blurred Office Photo (Pre-blurred at 1280px WebP, 12KB) */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src="/images/hero/hero-office-blur.webp"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          decoding="async"
-          className="object-cover opacity-20 pointer-events-none"
-        />
-        {/* Navy Depth Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0A1B3D]/95 via-[#0D2554]/90 to-[#0A1B3D]/95" />
-      </div>
-
-      {/* Layer 2: Directional Radial Ambient Light behind characters */}
+      {/* Background Gradient Mesh */}
       <div
-        className="absolute inset-0 z-0 pointer-events-none opacity-80"
+        className="absolute inset-0 z-0 pointer-events-none"
         style={{
           background:
-            "radial-gradient(ellipse 600px 500px at 70% 45%, rgba(59, 123, 255, 0.24), transparent 70%)",
+            "radial-gradient(ellipse 90% 70% at 75% 25%, rgba(0, 102, 204, 0.45) 0%, rgba(10, 27, 61, 0.95) 70%, #0A1B3D 100%)",
         }}
       />
 
-      {/* Layer 3: Noise Tile PNG (4.5KB tile, repeating without SVG feTurbulence runtime filter) */}
+      {/* Subtle Glow Accent */}
+      <div
+        className="absolute top-1/4 right-1/4 w-[420px] h-[420px] rounded-full bg-accent-cyan/15 blur-[120px] pointer-events-none z-0"
+        style={{
+          animation: prefersReducedMotion ? "none" : "glowPulse 6s ease-in-out infinite",
+        }}
+      />
+
+      {/* Noise Tile PNG */}
       <div
         className="absolute inset-0 z-0 pointer-events-none opacity-[0.035]"
         style={{
@@ -260,10 +190,10 @@ export function HeroCarousel() {
               animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
             }}
           >
-            {/* Category badge - white-space nowrap */}
+            {/* Category badge */}
             <div
               data-chip="true"
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-accent-cyan text-xs font-semibold whitespace-nowrap shadow-sm"
+              className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-accent-cyan text-xs font-semibold whitespace-nowrap shadow-xs"
             >
               <span className="h-2 w-2 rounded-full bg-accent-cyan animate-pulse shrink-0" />
               <span className="truncate">{slide.badge}</span>
@@ -289,23 +219,23 @@ export function HeroCarousel() {
             <div className="flex flex-wrap items-center gap-3 pt-1">
               <Link
                 href={slide.primaryCta.href}
-                className="inline-flex items-center justify-center rounded-xl bg-primary hover:bg-primary-hover px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-primary/25 transition-transform active:scale-95 whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-xl bg-primary hover:bg-primary-hover px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-bold text-white shadow-lg shadow-primary/25 transition-transform active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 {slide.primaryCta.text}
               </Link>
               <Link
                 href={slide.secondaryCta.href}
-                className="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white border border-white/20 transition-transform active:scale-95 whitespace-nowrap"
+                className="inline-flex items-center justify-center rounded-xl bg-white/10 hover:bg-white/20 px-5 sm:px-6 py-2.5 sm:py-3 text-xs sm:text-sm font-semibold text-white border border-white/20 transition-transform active:scale-95 whitespace-nowrap cursor-pointer"
               >
                 {slide.secondaryCta.text}
               </Link>
             </div>
           </div>
 
-          {/* Right Column: Visual Stage (5 cols) - Height ~74% of hero */}
-          <div className="lg:col-span-5 relative h-[250px] sm:h-[360px] lg:h-[480px] flex items-end justify-center min-w-0">
+          {/* Right Column: Visual Stage (5 cols) - Person Height ~85-88% of Stage */}
+          <div className="lg:col-span-5 relative h-[360px] sm:h-[450px] lg:h-[calc(100svh-var(--header-h,72px)-80px)] max-h-[660px] flex items-end justify-center min-w-0">
             {active === 0 ? (
-              /* Slide 1: Remote Signing - Leader with Phone (~74% height, NO demo in hero) */
+              /* Slide 1: Remote Signing - Leader + Large 3D Phone + Floating Cards */
               <div
                 className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-0"
@@ -313,55 +243,84 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* Person Image Container with baked alpha waist fade (No CSS mask-image runtime) */}
+                {/* 1. Back Layer: Subtle Document Preview Card */}
+                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
+                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
+                    <FileText className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-white truncate">Hợp đồng điện tử</div>
+                    <div className="text-[9px] text-accent-cyan truncate">#HD-2026/CA2</div>
+                  </div>
+                </div>
+
+                {/* 2. Middle Layer: Person (88% height of stage, head not cropped) */}
                 <div
-                  className="relative z-10 h-[92%] sm:h-[95%] w-full flex items-end justify-center"
+                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
                   data-hero-person="0"
                 >
                   <Image
                     src="/images/people/person-leader-phone.webp"
                     alt="Lãnh đạo doanh nghiệp phê duyệt ký số từ xa trên điện thoại"
-                    width={480}
-                    height={520}
+                    width={520}
+                    height={600}
                     priority
-                    sizes="(max-width: 768px) 300px, 480px"
-                    decoding="async"
-                    className="object-contain object-bottom max-h-[340px] sm:max-h-[440px] lg:max-h-[480px] w-auto drop-shadow-xl"
+                    sizes="(max-width: 768px) 300px, 520px"
+                    className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
 
                   {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-72 h-4 sm:h-5 bg-black/40 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                </div>
 
-                  {/* Safe Floating Card A: Torso level (bottom-10), left side, hidden on mobile */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-8 -left-2 lg:-left-6 z-20 bg-white/95 rounded-xl shadow-xl px-3 py-2 text-xs border border-slate-100 items-center gap-2 max-w-[200px]"
-                  >
-                    <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                      <ShieldCheck className="h-4 w-4" />
+                {/* 3. Front Layer: Large 3D Phone Graphic (~32% stage height) at Front-Left */}
+                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[140px] sm:w-[170px] aspect-[9/16] drop-shadow-2xl transform -rotate-6 transition-transform hover:scale-105 pointer-events-none">
+                  <Image
+                    src="/images/solutions/remote-signing.webp"
+                    alt="Điện thoại 3D ký số Remote Signing"
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 640px) 140px, 170px"
+                  />
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-28 h-3 bg-black/40 rounded-full blur-xs" />
+                </div>
+
+                {/* Front Floating Card A: Shoulder-Right Level (Outside face zone) */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                >
+                  <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      ĐÃ KÝ SỐ HỢP LỆ
                     </div>
-                    <div className="min-w-0">
-                      <div className="font-bold text-navy text-[11px] leading-tight truncate">
-                        Chứng thư hợp pháp
-                      </div>
-                      <div className="text-[10px] text-emerald-600 font-semibold truncate">
-                        Bộ TT&TT cấp phép
-                      </div>
+                    <div className="text-[10px] text-emerald-600 font-semibold whitespace-nowrap truncate">
+                      Bộ TT&TT cấp phép
                     </div>
                   </div>
+                </div>
 
-                  {/* Safe Floating Card B: Torso/waist level (bottom-26), right side, hidden on mobile */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-24 -right-2 lg:-right-6 z-20 bg-white/95 rounded-xl shadow-xl px-3 py-2 text-xs border border-slate-100 items-center gap-2 whitespace-nowrap"
-                  >
-                    <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse shrink-0" />
-                    <span className="font-bold text-navy text-[11px]">Xác thực Face ID / PIN</span>
+                {/* Front Floating Card B: Waist-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Xác thực Face ID
+                    </div>
+                    <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
+                      Chuẩn eIDAS SCAL2
+                    </div>
                   </div>
                 </div>
               </div>
             ) : active === 1 ? (
-              /* Slide 2: USB Token - Accountant with Laptop (software UI on laptop) */
+              /* Slide 2: USB Token - Accountant + Large Horizontal USB Token + Tax Card */
               <div
                 className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-1"
@@ -369,62 +328,83 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
+                {/* 1. Back Layer: Subtle Tax Form Sheet Card */}
+                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
+                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
+                    <FileText className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-white truncate">Tờ khai Thuế GTGT</div>
+                    <div className="text-[9px] text-accent-cyan truncate">Mẫu 01/GTGT</div>
+                  </div>
+                </div>
+
+                {/* 2. Middle Layer: Accountant with Laptop (88% height) */}
                 <div
-                  className="relative z-10 h-[92%] sm:h-[95%] w-full flex items-end justify-center"
+                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
                   data-hero-person="1"
                 >
                   <Image
                     src="/images/people/person-accountant-laptop.webp"
                     alt="Kế toán viên sử dụng USB Token CA2 ký khai thuế trên laptop"
-                    width={480}
-                    height={460}
-                    sizes="(max-width: 768px) 300px, 480px"
-                    decoding="async"
-                    className="object-contain object-bottom max-h-[330px] sm:max-h-[430px] lg:max-h-[470px] w-auto drop-shadow-xl"
+                    width={520}
+                    height={560}
+                    sizes="(max-width: 768px) 300px, 520px"
+                    className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
 
                   {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-72 h-4 sm:h-5 bg-black/40 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                </div>
 
-                  {/* Safe Floating Card A: Hardware PKI (bottom-6, right side, hidden on mobile) */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-6 -right-2 lg:-right-6 z-20 bg-white/95 rounded-xl shadow-xl px-3 py-2 border border-slate-100 items-center gap-2.5 max-w-[210px]"
-                  >
-                    <div className="w-10 h-7 relative shrink-0">
-                      <Image
-                        src="/images/solutions/usb-clean-rotated.webp"
-                        alt="USB Token CA2 phần cứng"
-                        fill
-                        className="object-contain"
-                        sizes="40px"
-                      />
+                {/* 3. Front Layer: Large Horizontal USB Token (~32% height, connector pointing right) */}
+                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[190px] sm:w-[240px] aspect-[4/1] drop-shadow-2xl transform -rotate-6 transition-transform hover:scale-105 pointer-events-none">
+                  <Image
+                    src="/images/solutions/usb-token-ca2-horizontal.webp"
+                    alt="USB Token CA2 phần cứng nằm ngang"
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 640px) 190px, 240px"
+                  />
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-36 h-3 bg-black/40 rounded-full blur-xs" />
+                </div>
+
+                {/* Front Floating Card A: Shoulder-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                >
+                  <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Tờ khai Thuế & BHXH
                     </div>
-                    <div className="text-left min-w-0">
-                      <div className="text-xs font-bold text-navy truncate">USB Token CA2</div>
-                      <div className="text-[10px] text-emerald-600 font-semibold flex items-center gap-1 truncate">
-                        <CheckCircle2 className="h-3 w-3 shrink-0" /> FIPS 140-2
-                      </div>
+                    <div className="text-[10px] text-emerald-600 font-semibold whitespace-nowrap truncate">
+                      Đã ký số thành công
                     </div>
                   </div>
+                </div>
 
-                  {/* Safe Floating Card B: PKI Status (bottom-24, left side, hidden on mobile) */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-24 -left-2 lg:-left-6 z-20 bg-white/95 rounded-xl shadow-lg px-3 py-2 text-xs border border-slate-100 max-w-[190px]"
-                  >
-                    <div className="flex items-center gap-1.5 text-emerald-600 font-bold text-[11px] truncate">
-                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0" />
-                      Đã xác thực PKI
+                {/* Front Floating Card B: Waist-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                >
+                  <KeyRound className="h-4 w-4 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Phần cứng PKI
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5 font-mono truncate">
-                      SHA-256 / RSA 2048
+                    <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
+                      FIPS 140-2 Level 3
                     </div>
                   </div>
                 </div>
               </div>
             ) : active === 2 ? (
-              /* Slide 3: HSM Server - IT Security Engineer */
+              /* Slide 3: HSM Server - Engineer + Large 3D HSM Server + Batch Card */
               <div
                 className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-2"
@@ -432,96 +412,165 @@ export function HeroCarousel() {
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
+                {/* 1. Back Layer: Subtle HSM Monitoring Card */}
+                <div className="hidden lg:flex absolute top-[44%] -right-2 z-5 bg-white/10 backdrop-blur-xs border border-white/15 rounded-xl p-2.5 max-w-[170px] shadow-sm pointer-events-none items-center gap-2">
+                  <div className="h-6 w-6 rounded-md bg-white/15 flex items-center justify-center text-accent-cyan shrink-0">
+                    <Server className="h-3.5 w-3.5" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-[10px] font-bold text-white truncate">Cụm máy chủ HSM</div>
+                    <div className="text-[9px] text-accent-cyan truncate">SLA 99.9% Uptime</div>
+                  </div>
+                </div>
+
+                {/* 2. Middle Layer: IT Security Engineer (88% height) */}
                 <div
-                  className="relative z-10 h-[92%] sm:h-[95%] w-full flex items-end justify-center"
+                  className="relative z-10 h-[88%] w-auto flex items-end justify-center"
                   data-hero-person="2"
                 >
                   <Image
                     src="/images/people/person-it-engineer.webp"
                     alt="Kỹ sư bảo mật quản trị hệ thống ký số tập trung HSM"
-                    width={460}
-                    height={460}
-                    sizes="(max-width: 768px) 300px, 460px"
-                    decoding="async"
-                    className="object-contain object-bottom max-h-[330px] sm:max-h-[430px] lg:max-h-[470px] w-auto drop-shadow-xl"
+                    width={500}
+                    height={560}
+                    sizes="(max-width: 768px) 300px, 500px"
+                    className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
                   />
 
                   {/* Contact Shadow at Baseline */}
-                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-72 h-4 sm:h-5 bg-black/40 rounded-full blur-md z-0 pointer-events-none" />
+                  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-64 sm:w-80 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                </div>
 
-                  {/* Safe Floating Card A: HSM Appliance (bottom-6, left side, hidden on mobile) */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-6 -left-2 lg:-left-6 z-20 bg-white/95 rounded-xl shadow-xl px-3 py-2 border border-slate-100 items-center gap-2.5 max-w-[210px]"
-                  >
-                    <div className="w-12 h-7 relative shrink-0">
-                      <Image
-                        src="/images/solutions/hsm-server.webp"
-                        alt="Máy chủ ký số HSM"
-                        fill
-                        className="object-contain"
-                        sizes="48px"
-                      />
+                {/* 3. Front Layer: Large 3D HSM Appliance Graphic (~32% height) */}
+                <div className="absolute bottom-4 -left-3 sm:-left-6 z-25 w-[160px] sm:w-[200px] aspect-[4/3] drop-shadow-2xl transform -rotate-4 transition-transform hover:scale-105 pointer-events-none">
+                  <Image
+                    src="/images/solutions/hsm-server.webp"
+                    alt="Máy chủ ký số HSM 3D"
+                    fill
+                    className="object-contain"
+                    sizes="(max-width: 640px) 160px, 200px"
+                  />
+                  <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 w-32 h-3 bg-black/40 rounded-full blur-xs" />
+                </div>
+
+                {/* Front Floating Card A: Shoulder-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-6 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                >
+                  <div className="h-7 w-7 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0">
+                    <CheckCircle2 className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Ký tự động hàng loạt
                     </div>
-                    <div className="text-left min-w-0">
-                      <div className="text-xs font-bold text-navy truncate">HSM Server</div>
-                      <div className="text-[10px] text-primary font-semibold flex items-center gap-1 truncate">
-                        <CheckCircle2 className="h-3 w-3 shrink-0" /> FIPS 140-2 L3
-                      </div>
+                    <div className="text-[10px] text-primary font-semibold whitespace-nowrap truncate">
+                      Tốc độ 10.000 TPS
                     </div>
                   </div>
+                </div>
 
-                  {/* Safe Floating Card B: API Integration MOVED AWAY FROM FACE to hand/waist level (bottom-22, right) */}
-                  <div
-                    data-floating-card="true"
-                    className="hidden md:flex absolute bottom-22 -right-2 lg:-right-6 z-20 bg-white/95 rounded-xl shadow-lg px-3 py-2 text-xs border border-slate-100 max-w-[190px]"
-                  >
-                    <div className="flex items-center gap-1.5 text-primary font-bold text-[11px] truncate">
-                      <KeyRound className="h-3.5 w-3.5 shrink-0" />
+                {/* Front Floating Card B: Waist-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-12 -right-1 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                >
+                  <KeyRound className="h-4 w-4 text-primary shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
                       REST / SOAP API
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-0.5 truncate">
-                      Ký vạn giao dịch/giây
+                    <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
+                      Tích hợp Core Banking
                     </div>
                   </div>
                 </div>
               </div>
             ) : (
-              /* Slide 4: CA2 eInvoice - Clean CSS Browser Window Mockup (No floating cards) */
+              /* Slide 4: CA2 eInvoice - CSS Browser Frame + Consultant Person + Status Card */
               <div
-                className="relative w-full h-full flex items-center justify-center p-2 min-w-0"
+                className="relative w-full h-full flex items-end justify-center min-w-0"
                 key="slide-3"
                 style={{
                   animation: prefersReducedMotion ? "none" : `slideFadeIn ${TRANSITION_MS}ms ease-out`,
                 }}
               >
-                {/* CSS Browser Window Frame */}
-                <div className="relative w-full max-w-[460px] bg-slate-900 rounded-2xl shadow-2xl border border-white/20 overflow-hidden flex flex-col min-w-0">
-                  {/* Browser Window Header */}
+                {/* 1. Back/Middle Layer: CSS Browser Window Frame */}
+                <div className="absolute top-[8%] left-0 sm:left-4 z-5 w-[85%] max-w-[400px] bg-slate-900 rounded-2xl shadow-2xl border border-white/20 overflow-hidden flex flex-col min-w-0 opacity-90">
                   <div className="px-3.5 py-2 bg-slate-800/95 border-b border-white/10 flex items-center justify-between min-w-0">
                     <div className="flex items-center gap-1.5 shrink-0">
-                      <span className="h-2.5 w-2.5 rounded-full bg-red-500/80" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-amber-500/80" />
-                      <span className="h-2.5 w-2.5 rounded-full bg-emerald-500/80" />
+                      <span className="h-2 w-2 rounded-full bg-red-500/80" />
+                      <span className="h-2 w-2 rounded-full bg-amber-500/80" />
+                      <span className="h-2 w-2 rounded-full bg-emerald-500/80" />
                     </div>
-                    <div className="text-[10px] sm:text-[11px] font-mono text-slate-300 truncate px-2">
-                      CA2 eInvoice — Hệ thống Hóa đơn điện tử
+                    <div className="text-[10px] font-mono text-slate-300 truncate px-2">
+                      CA2 eInvoice — Hóa đơn điện tử
                     </div>
-                    <span className="text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 whitespace-nowrap shrink-0">
+                    <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 whitespace-nowrap shrink-0">
                       Thông tư 78
                     </span>
                   </div>
-
-                  {/* Browser Screen: Real einvoice-ui screenshot */}
                   <div className="relative aspect-[16/10] w-full bg-slate-950 overflow-hidden">
                     <Image
                       src="/images/solutions/einvoice-ui.webp"
                       alt="Giao diện phần mềm Hóa đơn điện tử CA2 eInvoice"
                       fill
                       className="object-cover object-top"
-                      sizes="(max-width: 1024px) 100vw, 460px"
-                      decoding="async"
+                      sizes="(max-width: 1024px) 100vw, 400px"
                     />
+                  </div>
+                </div>
+
+                {/* 2. Middle Layer: Consultant Person (88% height, standing on right) */}
+                <div
+                  className="relative z-10 h-[88%] w-auto flex items-end justify-end ml-auto"
+                  data-hero-person="3"
+                >
+                  <Image
+                    src="/images/people/person-consultant-headset.webp"
+                    alt="Chuyên viên tư vấn triển khai Hóa đơn điện tử CA2 eInvoice"
+                    width={460}
+                    height={540}
+                    sizes="(max-width: 768px) 260px, 460px"
+                    className="object-contain object-bottom h-full w-auto drop-shadow-2xl"
+                  />
+
+                  {/* Contact Shadow at Baseline */}
+                  <div className="absolute bottom-0 right-4 w-56 h-5 bg-black/50 rounded-full blur-md z-0 pointer-events-none" />
+                </div>
+
+                {/* 3. Front Floating Card: Bottom-Left Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-6 left-0 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2.5 max-w-[215px]"
+                >
+                  <div className="h-7 w-7 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                    <ShieldCheck className="h-4 w-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Hóa đơn điện tử hợp lệ
+                    </div>
+                    <div className="text-[10px] text-emerald-600 font-semibold whitespace-nowrap truncate">
+                      Nghị định 123 / Thông tư 78
+                    </div>
+                  </div>
+                </div>
+
+                {/* Front Floating Card: Waist-Right Level */}
+                <div
+                  data-floating-card="true"
+                  className="hidden md:flex absolute bottom-[46%] -right-2 lg:-right-4 z-25 bg-white/95 rounded-xl shadow-xl px-3.5 py-2.5 border border-slate-100 items-center gap-2 max-w-[200px]"
+                >
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald-500 animate-pulse shrink-0" />
+                  <div className="min-w-0">
+                    <div className="font-bold text-navy text-[11px] leading-tight whitespace-nowrap truncate">
+                      Tổng cục Thuế
+                    </div>
+                    <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
+                      Truyền nhận trực tiếp
+                    </div>
                   </div>
                 </div>
               </div>
@@ -532,54 +581,46 @@ export function HeroCarousel() {
 
       {/* Navigation arrows — visible on hover (desktop), always visible (mobile) */}
       <button
+        type="button"
         onClick={goPrev}
         aria-label="Slide trước"
-        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
         style={{ opacity: isHovered ? 1 : undefined }}
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
       <button
+        type="button"
         onClick={goNext}
         aria-label="Slide tiếp theo"
-        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white"
+        className="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 h-10 w-10 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-opacity opacity-90 lg:opacity-0 lg:hover:opacity-100 focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
         style={{ opacity: isHovered ? 1 : undefined }}
       >
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Dots + CSS Animation Progress Bar (Zero 60fps re-renders) */}
-      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-3">
-        <div className="flex items-center gap-2">
-          {SLIDES.map((s, i) => {
-            const isDotActive = i === active;
-            return (
-              <button
-                key={s.id}
-                onClick={() => goTo(i)}
-                aria-label={`Đến slide ${i + 1}: ${s.badge}`}
-                className="relative h-2 rounded-full overflow-hidden bg-white/25 focus-visible:ring-2 focus-visible:ring-white transition-all duration-200"
-                style={{ width: isDotActive ? 32 : 8 }}
-              >
-                {isDotActive && (
-                  <span
-                    key={`dot-progress-${active}`}
-                    className="absolute inset-0 bg-white rounded-full origin-left"
-                    style={{
-                      animation: prefersReducedMotion ? "none" : `heroDotProgress ${INTERVAL_MS}ms linear forwards`,
-                      animationPlayState: shouldAutoplay ? "running" : "paused",
-                    }}
-                  />
-                )}
-              </button>
-            );
-          })}
-        </div>
+      {/* Slide indicators / Dots */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+        {SLIDES.map((s, idx) => (
+          <button
+            key={s.id}
+            type="button"
+            onClick={() => setActive(idx)}
+            aria-label={`Chuyển đến slide ${idx + 1}: ${s.headline}`}
+            className={`transition-all rounded-full cursor-pointer ${
+              idx === active
+                ? "w-8 h-2 bg-accent-cyan shadow-sm"
+                : "w-2 h-2 bg-white/30 hover:bg-white/60"
+            }`}
+          />
+        ))}
 
+        {/* Play/Pause Button */}
         <button
-          onClick={() => setIsPaused(!isPaused)}
-          aria-label={isPaused ? "Tiếp tục phát slide" : "Tạm dừng slide"}
-          className="h-6 w-6 rounded-full bg-white/10 hover:bg-white/25 border border-white/15 flex items-center justify-center text-white transition-colors"
+          type="button"
+          onClick={() => setIsPaused((prev) => !prev)}
+          aria-label={isPaused ? "Bật tự động chuyển slide" : "Tạm dừng tự động chuyển slide"}
+          className="ml-2 p-1 rounded-full text-white/50 hover:text-white transition-colors cursor-pointer"
         >
           {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
         </button>

@@ -51,7 +51,7 @@ const STEPS: StepInfo[] = [
   },
 ];
 
-const STEP_DURATION = 2400; // 2.4s per step
+const STEP_DURATION = 2600; // 2.6s per step
 
 export function SigningMomentSection() {
   const [currentStep, setCurrentStep] = useState(0);
@@ -109,67 +109,48 @@ export function SigningMomentSection() {
 
   return (
     <section
-      id="signing-demo"
       ref={sectionRef}
-      className="snap-section py-6 sm:py-8 lg:py-10 bg-paper border-b border-slate-200/80 scroll-mt-20 flex flex-col justify-center min-h-0"
-      style={{
-        maxHeight: "calc(100svh - var(--header-h, 72px))",
-      }}
-      aria-labelledby="signing-demo-heading"
+      id="signing-moment-demo"
+      className="snap-section py-10 sm:py-14 lg:py-16 bg-gradient-to-b from-surface/60 via-white to-surface/40 border-b border-border/80 scroll-mt-20 flex flex-col justify-center max-h-[calc(100svh-var(--header-h,72px))] min-h-[540px]"
+      aria-labelledby="demo-heading"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 w-full flex flex-col justify-center">
-        {/* Section Header: Compact & Centered */}
-        <div className="text-center max-w-2xl mx-auto mb-4 sm:mb-6 space-y-1">
-          <div
-            data-chip="true"
-            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-semibold whitespace-nowrap"
-          >
-            <ShieldCheck className="h-3.5 w-3.5 shrink-0" />
-            <span>Trải nghiệm ký số từ xa</span>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
+        {/* Section Heading dạng câu */}
+        <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-8 space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide">
+            <ShieldCheck className="h-3.5 w-3.5" />
+            <span>Quy trình ký số di động</span>
           </div>
           <h2
-            id="signing-demo-heading"
-            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-navy tracking-tight"
-            style={{ textWrap: "balance" }}
+            id="demo-heading"
+            className="text-xl sm:text-2xl lg:text-3xl font-extrabold text-foreground tracking-tight"
           >
-            Một chữ ký diễn ra như thế nào?
+            Một chữ ký số diễn ra như thế nào?
           </h2>
-          <p className="text-xs sm:text-sm text-slate-600 leading-snug">
-            Phê duyệt và xác thực danh tính điện tử an toàn 4 bước qua CA2 Remote Signing.
+          <p className="text-xs sm:text-sm text-muted-foreground">
+            Trải nghiệm 4 bước ký số từ xa an toàn tuyệt đối với xác thực sinh trắc học Face ID & mã PIN cá nhân
           </p>
         </div>
 
-        {/* 2-Column Responsive Layout with min-width: 0 & minmax(0, 1fr) */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center max-w-4xl mx-auto w-full min-w-0">
-          {/* Column 1: Smartphone Container with Real App Screen (Left - 5 Cols) */}
+        {/* 2-Column Responsive Layout: Left Phone Mockup, Right 4 Steps */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center max-w-5xl mx-auto min-w-0">
+          {/* Column 1: Real iPhone 17 Pro Max Mockup (Left - 5 Cols) */}
           <div className="lg:col-span-5 flex flex-col items-center justify-center min-w-0">
-            {/* Phone CSS Device Frame with fixed compact height */}
-            <div className="relative w-[260px] sm:w-[280px] h-[380px] sm:h-[410px] bg-slate-900 rounded-[38px] p-2.5 shadow-xl border-4 border-slate-700/80 ring-1 ring-slate-900/50 flex flex-col shrink-0 min-w-0">
-              {/* Dynamic Island Speaker */}
-              <div className="w-full flex justify-center py-0.5 shrink-0">
-                <div className="w-20 h-3.5 bg-black rounded-full flex items-center justify-center gap-1.5">
-                  <div className="h-1 w-1 rounded-full bg-slate-700" />
-                  <div className="h-1.5 w-1.5 rounded-full bg-slate-800" />
-                </div>
-              </div>
-
-              {/* Inner Phone Screen */}
-              <div className="relative flex-1 bg-white rounded-[26px] overflow-hidden flex flex-col min-w-0">
-                {/* App Mini Header */}
-                <div className="px-2.5 py-1.5 bg-slate-100 border-b border-slate-200/80 flex items-center justify-between shrink-0 text-[10px] text-slate-500 min-w-0">
-                  <div className="flex items-center gap-1 shrink-0">
-                    <span className="h-1.5 w-1.5 rounded-full bg-red-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {/* iPhone Frame Container (Exact ratio 389/800 = 0.48625, max-h 70vh) */}
+            <div className="relative aspect-[389/800] h-[400px] sm:h-[450px] lg:h-[480px] max-h-[70vh] w-auto flex items-center justify-center shrink-0 drop-shadow-2xl">
+              {/* Screen Content Layer (Inside screen bounds: top 1.75%, bottom 1.75%, left 4.37%, right 4.37%) */}
+              <div className="absolute top-[1.75%] bottom-[1.75%] left-[4.37%] right-[4.37%] rounded-[34px] sm:rounded-[38px] overflow-hidden bg-slate-900 flex flex-col z-10 pt-11 pb-2">
+                {/* Status Bar Space under Dynamic Island */}
+                <div className="px-4 py-1 flex items-center justify-between text-[10px] text-white/70 font-mono shrink-0">
+                  <span>9:41</span>
+                  <div className="flex items-center gap-1">
+                    <Lock className="h-2.5 w-2.5 text-emerald-400" />
+                    <span className="text-[9px] font-sans">CA2</span>
                   </div>
-                  <span className="font-semibold text-slate-600 truncate px-1">
-                    CA2 Remote Signing
-                  </span>
-                  <Lock className="h-3 w-3 text-emerald-600 shrink-0" />
                 </div>
 
-                {/* Step Views Layered with position: absolute + opacity (Fixed height, no layout jump) */}
-                <div className="relative flex-1 min-w-0 overflow-hidden bg-slate-50/50">
+                {/* 4 Step Screen Views (Position Absolute + Opacity for Zero Layout Jump) */}
+                <div className="relative flex-1 min-w-0 overflow-hidden bg-white text-slate-800">
                   {/* Step 0: Document Info */}
                   <div
                     className="absolute inset-0 p-3 flex flex-col justify-between transition-opacity duration-300 ease-out"
@@ -179,24 +160,24 @@ export function SigningMomentSection() {
                     }}
                   >
                     <div className="space-y-2 text-center my-auto min-w-0">
-                      <div className="h-11 w-11 rounded-xl bg-blue-50 text-primary mx-auto flex items-center justify-center border border-blue-100 shadow-sm">
-                        <FileText className="h-6 w-6" />
+                      <div className="h-10 w-10 rounded-xl bg-blue-50 text-primary mx-auto flex items-center justify-center border border-blue-100 shadow-xs">
+                        <FileText className="h-5 w-5" />
                       </div>
-                      <div className="font-bold text-slate-800 text-xs sm:text-sm truncate">
+                      <div className="font-bold text-slate-800 text-xs sm:text-sm truncate px-1">
                         Hợp đồng dịch vụ số #HD-2026
                       </div>
-                      <p className="text-[11px] text-slate-500 leading-snug">
-                        Ký số văn bản điện tử qua CA2 Remote Signing
+                      <p className="text-[11px] text-slate-500 leading-snug px-2">
+                        Văn bản điện tử sẵn sàng ký số qua CA2 Remote Signing
                       </p>
-                      <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-500 font-mono bg-white border border-slate-200/80 rounded px-2 py-1 max-w-[200px] mx-auto min-w-0">
-                        <span className="shrink-0 text-slate-400">SHA-256:</span>
+                      <div className="flex items-center justify-center gap-1 text-[10px] text-slate-500 font-mono bg-slate-50 border border-slate-200 rounded px-2 py-1 max-w-[190px] mx-auto min-w-0">
+                        <span className="shrink-0 text-slate-400">Mã băm:</span>
                         <span className="truncate">8f4a29c1...e05b</span>
                       </div>
                     </div>
-                    <div className="text-center">
+                    <div className="text-center pt-2">
                       <span
                         data-chip="true"
-                        className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-primary border border-blue-200/60 text-[10px] font-semibold whitespace-nowrap"
+                        className="inline-block px-2.5 py-0.5 rounded-full bg-blue-50 text-primary border border-blue-200 text-[10px] font-semibold whitespace-nowrap"
                       >
                         Chờ xác nhận
                       </span>
@@ -211,22 +192,22 @@ export function SigningMomentSection() {
                       pointerEvents: currentStep === 1 ? "auto" : "none",
                     }}
                   >
-                    <div className="space-y-2.5 text-center my-auto min-w-0">
-                      <div className="h-11 w-11 rounded-xl bg-amber-50 text-amber-500 mx-auto flex items-center justify-center border border-amber-200 shadow-sm">
-                        <Bell className="h-6 w-6" />
+                    <div className="space-y-2 text-center my-auto min-w-0">
+                      <div className="h-10 w-10 rounded-xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center border border-amber-200 shadow-xs">
+                        <Bell className="h-5 w-5" />
                       </div>
-                      <div className="font-bold text-slate-800 text-xs sm:text-sm">
+                      <div className="font-bold text-slate-800 text-xs sm:text-sm px-1">
                         Yêu cầu ký số mới
                       </div>
                       <p className="text-[11px] text-slate-600 leading-snug px-2">
                         Bạn có 01 tài liệu hợp đồng chờ phê duyệt từ Ban Điều hành.
                       </p>
-                      <div className="flex items-center justify-between gap-2 bg-amber-50/90 border border-amber-200/80 rounded-lg px-2.5 py-1.5 text-[10px] text-amber-800 font-medium min-w-0">
-                        <span className="shrink-0 font-bold">Thời hạn:</span>
-                        <span className="truncate">Còn 14 phút 50 giây</span>
+                      <div className="bg-amber-50/90 border border-amber-200/80 rounded-lg p-2 text-[10px] text-amber-900 font-medium space-y-0.5 text-left max-w-[190px] mx-auto min-w-0">
+                        <div className="font-semibold text-amber-800">Thời hạn xác nhận:</div>
+                        <div className="font-mono text-amber-700">Còn 14 phút 50 giây</div>
                       </div>
                     </div>
-                    <div className="text-center">
+                    <div className="text-center pt-2">
                       <span
                         data-chip="true"
                         className="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-semibold whitespace-nowrap"
@@ -238,7 +219,7 @@ export function SigningMomentSection() {
 
                   {/* Step 2: Real App UI Face ID Verification */}
                   <div
-                    className="absolute inset-0 transition-opacity duration-300 ease-out"
+                    className="absolute inset-0 transition-opacity duration-300 ease-out bg-slate-900"
                     style={{
                       opacity: currentStep === 2 ? 1 : 0,
                       pointerEvents: currentStep === 2 ? "auto" : "none",
@@ -250,24 +231,24 @@ export function SigningMomentSection() {
                         alt="Giao diện xác thực Face ID trên ứng dụng CA2 Remote Signing"
                         fill
                         className="object-cover object-top"
-                        sizes="280px"
+                        sizes="(max-width: 640px) 240px, 300px"
                       />
                       {/* Biometric Scan Overlay */}
-                      <div className="absolute inset-0 bg-navy/30 backdrop-blur-[1px] flex flex-col items-center justify-center p-3">
-                        <div className="px-3 py-2.5 rounded-xl bg-white/95 shadow-lg border border-white flex flex-col items-center gap-1.5 max-w-[190px] text-center">
-                          <ScanFace className="h-6 w-6 text-primary" />
+                      <div className="absolute inset-0 bg-navy/35 backdrop-blur-[1px] flex flex-col items-center justify-center p-3">
+                        <div className="px-3.5 py-2.5 rounded-xl bg-white/95 shadow-xl border border-white flex flex-col items-center gap-1.5 max-w-[190px] text-center">
+                          <ScanFace className="h-6 w-6 text-primary animate-pulse" />
                           <span className="text-[11px] font-bold text-navy whitespace-nowrap">
-                            Xác thực sinh trắc học
+                            Xác thực Face ID
                           </span>
                           <span className="text-[9px] text-slate-500 whitespace-nowrap">
-                            Đang quét Face ID...
+                            Đang quét sinh trắc học...
                           </span>
                         </div>
                       </div>
                     </div>
                   </div>
 
-                  {/* Step 3: Digital Stamp (ĐÃ KÝ SỐ – CHỨNG THƯ HỢP LỆ) Max 2 lines & <= 340px */}
+                  {/* Step 3: Digital Stamp (ĐÃ KÝ SỐ – CHỨNG THƯ HỢP LỆ) */}
                   <div
                     className="absolute inset-0 p-3 flex flex-col justify-between transition-opacity duration-300 ease-out"
                     style={{
@@ -277,11 +258,11 @@ export function SigningMomentSection() {
                   >
                     <div className="space-y-2 text-center my-auto min-w-0">
                       {/* Official Digital Stamp Box */}
-                      <div className="border-2 border-emerald-600 rounded-xl p-2.5 bg-emerald-50/70 shadow-sm text-center space-y-1 max-h-[170px] overflow-hidden">
+                      <div className="border-2 border-emerald-600 rounded-xl p-2.5 bg-emerald-50/80 shadow-xs text-center space-y-1 max-h-[160px] overflow-hidden">
                         <div className="flex items-center justify-center gap-1 text-emerald-700">
                           <CheckCircle2 className="h-4 w-4 shrink-0" />
                           <span className="font-extrabold text-[11px] leading-tight tracking-tight uppercase whitespace-nowrap">
-                            ĐÃ KÝ SỐ – HỢP LỆ
+                            ĐÃ KÝ SỐ HỢP LỆ
                           </span>
                         </div>
                         <div className="text-[9px] font-bold text-navy truncate">
@@ -294,8 +275,8 @@ export function SigningMomentSection() {
                         </div>
                       </div>
 
-                      {/* Key-Value Details with truncate */}
-                      <div className="bg-white border border-slate-200/90 rounded-lg p-2 text-[10px] text-slate-600 space-y-1 text-left min-w-0">
+                      {/* Key-Value Details */}
+                      <div className="bg-slate-50 border border-slate-200/90 rounded-lg p-2 text-[10px] text-slate-600 space-y-1 text-left min-w-0">
                         <div className="flex items-center justify-between gap-1 min-w-0">
                           <span className="text-slate-400 shrink-0">Trạng thái:</span>
                           <span className="font-bold text-emerald-600 truncate whitespace-nowrap">
@@ -311,10 +292,10 @@ export function SigningMomentSection() {
                       </div>
                     </div>
 
-                    <div className="text-center">
+                    <div className="text-center pt-2">
                       <span
                         data-chip="true"
-                        className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap shadow-sm"
+                        className="inline-block px-2.5 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-bold whitespace-nowrap shadow-xs"
                       >
                         Hoàn tất
                       </span>
@@ -322,11 +303,21 @@ export function SigningMomentSection() {
                   </div>
                 </div>
 
-                {/* Phone Bottom Home Bar */}
+                {/* Home Indicator Bar */}
                 <div className="py-1 flex justify-center shrink-0">
-                  <div className="w-20 h-1 bg-slate-300 rounded-full" />
+                  <div className="w-20 h-1 bg-white/40 rounded-full" />
                 </div>
               </div>
+
+              {/* Hardware Mockup Layer on Top (Transparent Screen in Mockup Reveals Screen Below) */}
+              <Image
+                src="/images/mockups/iphone-17-pro-max.webp"
+                alt="Khung điện thoại iPhone 17 Pro Max"
+                fill
+                className="pointer-events-none object-contain z-20"
+                priority
+                sizes="(max-width: 640px) 260px, 340px"
+              />
             </div>
 
             <p className="text-[10px] text-slate-500 mt-2 text-center italic">
@@ -356,7 +347,7 @@ export function SigningMomentSection() {
                   <div
                     className={`h-8 w-8 rounded-lg flex items-center justify-center shrink-0 font-bold text-xs ${
                       isActive
-                        ? "bg-primary text-white shadow-sm"
+                        ? "bg-primary text-white shadow-xs"
                         : isPast
                           ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
                           : "bg-slate-100 text-slate-500 border border-slate-200"
@@ -398,17 +389,18 @@ export function SigningMomentSection() {
               );
             })}
 
-            {/* Replay Button & Business Note */}
+            {/* Replay Button */}
             <div className="flex items-center justify-between pt-1 text-xs">
               <button
+                type="button"
                 onClick={handleReplay}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors shadow-sm whitespace-nowrap text-xs"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold transition-colors shadow-xs whitespace-nowrap text-xs cursor-pointer"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Xem lại quy trình</span>
               </button>
               <span className="text-[10px] text-slate-500 italic truncate max-w-[280px]">
-                Theo chuẩn Luật Giao dịch điện tử 2023
+                Ký số an toàn trên thiết bị di động
               </span>
             </div>
           </div>

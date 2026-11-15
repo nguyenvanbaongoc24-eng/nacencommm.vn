@@ -85,7 +85,7 @@ export const ALL_PRODUCTS: Product[] = [
       "Cài đặt một chạm, tự động nhận diện và hỗ trợ ký trên mọi trình duyệt",
     ],
     audience: "Kế toán trưởng, nhân viên kế toán thuế, doanh nghiệp SME, văn phòng công chứng.",
-    image: "/images/solutions/usb-clean-rotated.webp",
+    image: "/images/solutions/usb-token-ca2-horizontal.webp",
     imageAlt: "Thiết bị phần cứng chữ ký số USB Token CA2",
     cta: {
       text: "Nhận báo giá",
