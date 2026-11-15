@@ -94,13 +94,13 @@ jobs:
             fi
             sleep 2
           done
+          docker logs nacencomm-cms-smoke 2>&1 | tee cms-smoke.log
           runtime_identity="$(docker exec nacencomm-cms-smoke id)"
           printf 'CMS runtime identity: %s\n' "$runtime_identity" | tee -a cms-smoke.log
           if [ "${runtime_identity#uid=0}" != "$runtime_identity" ]; then
             echo 'The CMS container must not run as root.' >&2
             exit 1
           fi
-          docker logs nacencomm-cms-smoke 2>&1 | tee cms-smoke.log
           if grep --quiet --extended-regexp 'EACCES|Config file not loaded|Cannot destructure property .client.' cms-smoke.log; then
             echo 'The CMS emitted a known startup failure.' >&2
             exit 1
