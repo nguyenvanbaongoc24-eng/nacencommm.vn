@@ -1,180 +1,233 @@
-import { ClipboardList, ShieldCheck, Zap } from "lucide-react";
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { ClipboardList, ShieldCheck, Zap, CheckCircle2 } from "lucide-react";
 
 interface StepItem {
   step: string;
   title: string;
   desc: string;
+  image: string;
+  imageAlt: string;
+  isComplete?: boolean;
 }
 
 interface RegistrationStepsData {
   title?: string;
   subtitle?: string;
-  steps?: StepItem[];
+  steps?: {
+    step: string;
+    title: string;
+    desc: string;
+  }[];
 }
 
+const DEFAULT_STEPS: StepItem[] = [
+  {
+    step: "01",
+    title: "Chọn giải pháp & Gửi hồ sơ",
+    desc: "Điền thông tin doanh nghiệp, mã số thuế và lựa chọn loại chữ ký số phù hợp (Từ xa, USB Token hoặc HSM Server) qua form trực tuyến.",
+    image: "/images/process/step-1-submit.webp",
+    imageAlt: "Chọn giải pháp và gửi hồ sơ đăng ký chữ ký số trực tuyến",
+  },
+  {
+    step: "02",
+    title: "Thẩm định danh tính số",
+    desc: "Nacencomm tiến hành xác thực hồ sơ pháp lý và danh tính người đại diện theo đúng quy định cấp phép của cơ quan nhà nước.",
+    image: "/images/process/step-2-verify.webp",
+    imageAlt: "Thẩm định danh tính số và hồ sơ pháp lý doanh nghiệp",
+  },
+  {
+    step: "03",
+    title: "Cấp chứng thư & Kích hoạt",
+    desc: "Nhận chứng thư số CA2 hợp lệ, cài đặt ứng dụng hoặc nhận bàn giao USB Token và bắt đầu ký văn bản, hóa đơn điện tử ngay.",
+    image: "/images/process/step-3-activate.webp",
+    imageAlt: "Cấp chứng thư số CA2 và bàn giao thiết bị kích hoạt sử dụng",
+    isComplete: true,
+  },
+];
+
 export function RegistrationSteps({ data }: { data?: RegistrationStepsData }) {
-  const steps: StepItem[] = data?.steps || [
-    {
-      step: "01",
-      title: "Chọn giải pháp & Gửi hồ sơ",
-      desc: "Điền thông tin doanh nghiệp, mã số thuế và lựa chọn loại chữ ký số phù hợp (Từ xa, USB Token hoặc HSM Server) qua form trực tuyến.",
-    },
-    {
-      step: "02",
-      title: "Thẩm định danh tính số",
-      desc: "Nacencomm tiến hành xác thực hồ sơ pháp lý và danh tính người đại diện theo đúng quy định cấp phép của cơ quan nhà nước.",
-    },
-    {
-      step: "03",
-      title: "Cấp chứng thư & Kích hoạt",
-      desc: "Nhận chứng thư số CA2 hợp lệ, cài đặt ứng dụng hoặc nhận bàn giao USB Token và bắt đầu ký văn bản, hóa đơn điện tử ngay.",
-    },
-  ];
+  const sectionRef = useRef<HTMLElement>(null);
+  const [isInView, setIsInView] = useState(false);
+
+  useEffect(() => {
+    // If already in view or user prefers reduced motion, no need to observe
+    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const timer = setTimeout(() => setIsInView(true), 0);
+      return () => clearTimeout(timer);
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.25 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
+  const steps: StepItem[] = DEFAULT_STEPS.map((step, idx) => {
+    if (data?.steps && data.steps[idx]) {
+      return {
+        ...step,
+        title: data.steps[idx].title || step.title,
+        desc: data.steps[idx].desc || step.desc,
+      };
+    }
+    return step;
+  });
+
+  const sectionTitle = data?.title || "Đăng ký chữ ký số trong 3 bước";
+  const sectionSubtitle =
+    data?.subtitle ||
+    "Thủ tục thẩm định và kích hoạt chữ ký số tuân thủ nghiêm ngặt quy định của Bộ Thông tin & Truyền thông, nhanh chóng và chuẩn xác.";
 
   return (
-    <section id="register-steps" className="section py-16 sm:py-20 lg:py-24 bg-surface">
-      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="registration-steps-flow">
+    <section
+      ref={sectionRef}
+      id="register-steps"
+      className="section relative overflow-hidden bg-navy text-white py-16 sm:py-20 lg:py-24 border-y border-white/10"
+      data-visual="registration-steps-navy"
+    >
+      <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full relative z-10">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
+        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 space-y-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold border border-white/15">
             Quy trình chuẩn mực
           </div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
-            Đăng ký chữ ký số trong 3 bước
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
+            {sectionTitle}
           </h2>
-          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed max-w-2xl mx-auto">
-            Thủ tục thẩm định và kích hoạt chữ ký số tuân thủ nghiêm ngặt quy định của Bộ Thông tin & Truyền thông, nhanh chóng và chuẩn xác.
+          <p className="text-base sm:text-lg text-[#C7D2E8] leading-relaxed max-w-2xl mx-auto">
+            {sectionSubtitle}
           </p>
         </div>
 
-        {/* 3 Balanced Step Cards with Visual Micro-diagrams */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Card 1: Chọn giải pháp & Gửi hồ sơ */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
-            <div>
-              {/* Header Step Counter */}
-              <div className="flex items-center justify-between mb-5">
-                <div className="h-11 w-11 rounded-xl bg-primary-50 flex items-center justify-center border border-primary/15 text-primary">
-                  <ClipboardList className="h-5 w-5" />
-                </div>
-                <span className="font-mono text-3xl font-extrabold text-primary">
-                  01
-                </span>
-              </div>
-
-              {/* Micro Illustration: Online Application Submission */}
-              <div className="h-28 w-full rounded-xl bg-surface/70 border border-border/70 p-3 mb-5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 160 80" fill="none" className="h-full w-auto">
-                  {/* Document Page */}
-                  <rect x="25" y="10" width="110" height="60" rx="6" fill="#FFFFFF" stroke="#D8E0EC" strokeWidth="1.5" />
-                  {/* Form fields mockup */}
-                  <rect x="35" y="20" width="50" height="5" rx="2" fill="#0B5FFF" fillOpacity="0.8" />
-                  <rect x="35" y="30" width="75" height="4" rx="2" fill="#94A3B8" />
-                  <rect x="35" y="38" width="60" height="4" rx="2" fill="#CBD5E1" />
-                  <rect x="35" y="46" width="85" height="4" rx="2" fill="#E2E8F0" />
-                  {/* Submit Button */}
-                  <rect x="95" y="55" width="30" height="10" rx="3" fill="#0B5FFF" />
-                  <text x="110" y="62" fontFamily="system-ui" fontSize="5" fontWeight="bold" fill="#FFFFFF" textAnchor="middle">
-                    GỬI ĐI
-                  </text>
-                  {/* Upload Pill */}
-                  <circle cx="120" cy="22" r="7" fill="#EEF4FF" stroke="#0B5FFF" strokeWidth="1" />
-                  <path d="M120 19V25M118 21L120 19L122 21" stroke="#0B5FFF" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
-              <h3 className="text-lg font-bold text-foreground mb-2">
-                {steps[0].title}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                {steps[0].desc}
-              </p>
-            </div>
+        {/* 3 Step Cards Grid with Progress Connector */}
+        <div className="relative pl-5 sm:pl-6 md:pl-0">
+          {/* Desktop Progress Line: 1px cyan 30% passing through behind cards */}
+          <div
+            className="hidden lg:block absolute top-[42px] left-[16%] right-[16%] h-[1px] bg-white/15 z-0 pointer-events-none"
+            aria-hidden="true"
+          >
+            <div
+              className="h-full bg-accent-cyan/50 transition-all duration-1000 ease-out"
+              style={{ width: isInView ? "100%" : "0%" }}
+            />
           </div>
 
-          {/* Card 2: Thẩm định danh tính số */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
-            <div>
-              {/* Header Step Counter */}
-              <div className="flex items-center justify-between mb-5">
-                <div className="h-11 w-11 rounded-xl bg-primary-50 flex items-center justify-center border border-primary/15 text-primary">
-                  <ShieldCheck className="h-5 w-5" />
-                </div>
-                <span className="font-mono text-3xl font-extrabold text-primary">
-                  02
-                </span>
-              </div>
-
-              {/* Micro Illustration: Identity Verification & Security Check */}
-              <div className="h-28 w-full rounded-xl bg-surface/70 border border-border/70 p-3 mb-5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 160 80" fill="none" className="h-full w-auto">
-                  {/* Center Shield */}
-                  <path d="M80 12L55 22V42C55 57 65 67 80 70C95 67 105 57 105 42V22L80 12Z" fill="#EEF4FF" stroke="#0B5FFF" strokeWidth="1.5" />
-                  <path d="M72 40L78 46L90 32" stroke="#12A56B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                  {/* Left Identity Card */}
-                  <rect x="18" y="26" width="30" height="24" rx="4" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1" />
-                  <circle cx="28" cy="36" r="4" fill="#94A3B8" />
-                  <rect x="23" y="43" width="10" height="2" rx="1" fill="#CBD5E1" />
-                  {/* Right Verification Tag */}
-                  <rect x="112" y="28" width="34" height="18" rx="4" fill="#FFFFFF" stroke="#19C2D8" strokeWidth="1" />
-                  <text x="129" y="39" fontFamily="system-ui" fontSize="5.5" fontWeight="bold" fill="#0891B2" textAnchor="middle">
-                    HỢP LỆ
-                  </text>
-                  {/* Verified Checkmarks */}
-                  <circle cx="129" cy="54" r="5" fill="#12A56B" />
-                  <path d="M127 54L128.5 55.5L131.5 52.5" stroke="#FFFFFF" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </div>
-
-              <h3 className="text-lg font-bold text-foreground mb-2">
-                {steps[1].title}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                {steps[1].desc}
-              </p>
-            </div>
+          {/* Mobile Vertical Progress Line: 1px cyan 30% running down the left */}
+          <div
+            className="md:hidden absolute top-6 bottom-6 left-1.5 w-[1px] bg-white/15 z-10 pointer-events-none"
+            aria-hidden="true"
+          >
+            <div
+              className="w-full bg-accent-cyan/60 transition-all duration-1000 ease-out"
+              style={{ height: isInView ? "100%" : "0%" }}
+            />
           </div>
 
-          {/* Card 3: Cấp chứng thư & Kích hoạt */}
-          <div className="flex flex-col justify-between rounded-2xl bg-white p-6 sm:p-7 border border-border shadow-xs">
-            <div>
-              {/* Header Step Counter */}
-              <div className="flex items-center justify-between mb-5">
-                <div className="h-11 w-11 rounded-xl bg-primary-50 flex items-center justify-center border border-primary/15 text-primary">
-                  <Zap className="h-5 w-5" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch relative z-10">
+            {steps.map((item, idx) => {
+              const isThird = item.isComplete || idx === 2;
+
+              return (
+                <div
+                  key={item.step}
+                  className={`flex flex-col justify-between rounded-2xl p-6 sm:p-7 relative transition-all duration-300 ${
+                    isThird
+                      ? "bg-navy-900/80 border border-accent-cyan/40 ring-1 ring-accent-cyan/25 shadow-xl shadow-black/30"
+                      : "bg-white/[0.04] border border-white/10 shadow-lg shadow-black/20"
+                  }`}
+                >
+                  {/* Mobile connector tick to vertical progress line */}
+                  <div
+                    className="md:hidden absolute -left-3.5 top-[27px] w-3.5 h-[1px] bg-accent-cyan/40 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <div
+                    className={`md:hidden absolute -left-[17.5px] top-[24px] h-1.5 w-1.5 rounded-full border border-navy ${
+                      isThird ? "bg-accent-cyan" : "bg-white/60"
+                    }`}
+                    aria-hidden="true"
+                  />
+                  {/* Top: Icon + Step Counter */}
+                  <div>
+                    <div className="flex items-center justify-between mb-5">
+                      <div
+                        className={`h-11 w-11 rounded-xl flex items-center justify-center border shadow-xs ${
+                          isThird
+                            ? "bg-accent-cyan/15 border-accent-cyan/30 text-accent-cyan"
+                            : "bg-white/10 border-white/15 text-white"
+                        }`}
+                      >
+                        {idx === 0 && <ClipboardList className="h-5 w-5" />}
+                        {idx === 1 && <ShieldCheck className="h-5 w-5" />}
+                        {idx === 2 && <Zap className="h-5 w-5" />}
+                      </div>
+
+                      <div className="flex items-center gap-2">
+                        {isThird && (
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-accent-cyan/15 text-accent-cyan border border-accent-cyan/30 text-[11px] font-semibold tracking-wide">
+                            <CheckCircle2 className="h-3 w-3 text-accent-cyan" />
+                            <span>Hoàn tất</span>
+                          </span>
+                        )}
+                        <span
+                          className={`font-mono text-2xl sm:text-3xl font-extrabold ${
+                            isThird ? "text-accent-cyan" : "text-white/80"
+                          }`}
+                        >
+                          {item.step}
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Step Title */}
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2 leading-snug">
+                      {item.title}
+                    </h3>
+
+                    {/* Step Description with high contrast on Navy */}
+                    <p className="text-xs sm:text-sm text-[#C7D2E8] leading-relaxed">
+                      {item.desc}
+                    </p>
+                  </div>
+
+                  {/* Bottom: Dedicated 16:9 Illustration Frame (flush to bottom) */}
+                  <div className="mt-6 pt-2">
+                    <div
+                      className="w-full aspect-[16/9] rounded-xl overflow-hidden relative flex items-center justify-center bg-navy-950/50 border border-white/5 p-2 sm:p-3"
+                      style={{
+                        backgroundImage:
+                          "radial-gradient(circle at center, rgba(30, 58, 106, 0.45) 0%, transparent 70%)",
+                      }}
+                    >
+                      <Image
+                        src={item.image}
+                        alt={item.imageAlt}
+                        width={640}
+                        height={360}
+                        loading="lazy"
+                        className={`h-full w-full object-contain relative z-10 ${
+                          idx === 2 ? "saturate-[0.88]" : ""
+                        }`}
+                      />
+                    </div>
+                  </div>
                 </div>
-                <span className="font-mono text-3xl font-extrabold text-primary">
-                  03
-                </span>
-              </div>
-
-              {/* Micro Illustration: Certificate Issuance & Activation */}
-              <div className="h-28 w-full rounded-xl bg-surface/70 border border-border/70 p-3 mb-5 flex items-center justify-center overflow-hidden">
-                <svg viewBox="0 0 160 80" fill="none" className="h-full w-auto">
-                  {/* Certificate Document */}
-                  <rect x="35" y="10" width="90" height="60" rx="5" fill="#FFFFFF" stroke="#0B5FFF" strokeWidth="1.5" />
-                  <rect x="45" y="18" width="40" height="4" rx="2" fill="#0A1B3D" />
-                  <rect x="45" y="26" width="70" height="3" rx="1.5" fill="#94A3B8" />
-                  <rect x="45" y="32" width="60" height="3" rx="1.5" fill="#CBD5E1" />
-                  {/* Official Green Stamp */}
-                  <circle cx="102" cy="48" r="14" fill="#12A56B" fillOpacity="0.15" stroke="#12A56B" strokeWidth="1.5" strokeDasharray="3 2" />
-                  <path d="M96 48L100 52L108 44" stroke="#12A56B" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-                  <text x="102" y="58" fontFamily="system-ui" fontSize="4" fontWeight="bold" fill="#12A56B" textAnchor="middle">
-                    CA2 ĐÃ KÝ
-                  </text>
-                  {/* Key Emblem */}
-                  <circle cx="48" cy="48" r="5" fill="#EEF4FF" stroke="#0B5FFF" strokeWidth="1" />
-                  <path d="M48 45V51M48 49H51" stroke="#0B5FFF" strokeWidth="1" strokeLinecap="round" />
-                </svg>
-              </div>
-
-              <h3 className="text-lg font-bold text-foreground mb-2">
-                {steps[2].title}
-              </h3>
-              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
-                {steps[2].desc}
-              </p>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
