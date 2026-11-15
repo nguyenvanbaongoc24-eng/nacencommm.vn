@@ -404,31 +404,31 @@
     {
       "route": "Sản phẩm Remote Signing",
       "href": "/product/chu-ky-so-tu-xa",
-      "durationMs": 101,
+      "durationMs": 155,
       "passed": true
     },
     {
       "route": "Sản phẩm USB Token",
       "href": "/product/chu-ky-so-usb-token",
-      "durationMs": 43,
+      "durationMs": 247,
       "passed": true
     },
     {
       "route": "Báo giá",
       "href": "/quote",
-      "durationMs": 56,
-      "passed": true
+      "durationMs": 643,
+      "passed": false
     },
     {
       "route": "Tin tức",
       "href": "/news-list",
-      "durationMs": 57,
-      "passed": true
+      "durationMs": 515,
+      "passed": false
     },
     {
       "route": "Giới thiệu",
       "href": "/introduce",
-      "durationMs": 72,
+      "durationMs": 408,
       "passed": true
     }
   ],
