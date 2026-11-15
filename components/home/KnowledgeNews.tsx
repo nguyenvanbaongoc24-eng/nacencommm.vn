@@ -59,11 +59,11 @@ export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
             return (
               <article
                 key={article.id}
-                className="flex flex-col justify-between rounded-2xl bg-surface/50 p-6 border border-border shadow-xs"
+                className="flex flex-col justify-between rounded-2xl bg-surface/50 p-6 border border-border hover:border-primary/40 hover:bg-white hover:shadow-lg transition-all duration-200 group"
               >
                 <div className="space-y-4">
                   {/* Visual Header Icon */}
-                  <div className="h-12 w-12 rounded-xl bg-primary-50 flex items-center justify-center border border-primary/10">
+                  <div className="h-12 w-12 rounded-xl bg-primary-50 flex items-center justify-center border border-primary/10 group-hover:bg-primary group-hover:text-white transition-colors">
                     {getArticleIcon(index)}
                   </div>
 

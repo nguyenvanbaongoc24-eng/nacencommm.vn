@@ -18,7 +18,7 @@ export function Hero({ data }: { data?: HeroData }) {
   const secondaryHref = "#pricing-section";
 
   return (
-    <section className="section relative overflow-hidden bg-surface/50 min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-14 lg:pb-16 border-b border-border/60">
+    <section className="section relative overflow-hidden bg-surface min-h-[calc(100svh-4.5rem)] flex items-center pt-8 pb-12 lg:pt-14 lg:pb-16">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
           {/* Left Column: Value Proposition & CTAs */}

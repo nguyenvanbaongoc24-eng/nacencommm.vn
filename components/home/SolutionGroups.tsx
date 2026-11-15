@@ -208,7 +208,7 @@ export function SolutionGroups({ data }: { data?: { title?: string; subtitle?: s
                       {role.icon}
                     </div>
                     <div>
-                      <div className="text-xs font-semibold text-primary tracking-wide">
+                      <div className="text-xs font-semibold text-primary uppercase tracking-wide">
                         {role.badge}
                       </div>
                       <div className="text-base font-bold text-foreground">

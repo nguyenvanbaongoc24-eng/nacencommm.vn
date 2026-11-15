@@ -43,14 +43,14 @@ export function CustomerStories({ data }: { data: CustomerStoriesData }) {
           {data.stories.map((story) => (
             <div
               key={story.id}
-              className="flex flex-col justify-between rounded-2xl bg-card p-6 sm:p-8 border border-border shadow-xs relative"
+              className="flex flex-col justify-between rounded-2xl bg-card p-6 sm:p-8 border border-border hover:border-primary/40 hover:shadow-lg transition-all duration-200 relative group"
             >
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-semibold tracking-wide text-primary px-2.5 py-0.5 rounded-full bg-primary-50 border border-primary/10">
+                  <span className="text-xs font-mono font-semibold uppercase tracking-wider text-primary px-2.5 py-0.5 rounded-full bg-primary-50 border border-primary/10">
                     {story.badge}
                   </span>
-                  <Quote className="h-6 w-6 text-primary/40" />
+                  <Quote className="h-6 w-6 text-primary/30 group-hover:text-primary transition-colors" />
                 </div>
 
                 <div className="text-xs font-medium text-muted-foreground">

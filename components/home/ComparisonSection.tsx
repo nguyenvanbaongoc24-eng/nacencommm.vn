@@ -1,5 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import { Sparkles, CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -70,7 +70,7 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
           </p>
         </div>
 
-        {/* Unified 3-Product Illustration Cards (2:1 ratio, Paper #F6F8FC container, disciplined enterprise styling) */}
+        {/* Unified 3-Product Illustration Cards (Same angle, same palette, transparent background) */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mb-8">
           {/* Column 1: Remote Signing */}
           <div className="rounded-2xl border-2 border-primary bg-primary-50/20 p-5 sm:p-6 flex flex-col justify-between relative shadow-sm">
@@ -78,13 +78,13 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
               Khuyên dùng cho Lãnh đạo
             </div>
             <div>
-              <div className="w-full aspect-[2/1] rounded-xl bg-surface mb-5 flex items-center justify-center overflow-hidden p-2 relative">
+              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
                 <Image
                   src="/images/solutions/remote-signing.webp"
-                  alt="Ký số từ xa trên điện thoại thông minh"
-                  width={600}
-                  height={300}
-                  className="h-full w-full object-contain"
+                  alt="Chữ ký số từ xa trên điện thoại và máy tính bảng"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                   priority
                 />
               </div>
@@ -109,15 +109,15 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
           </div>
 
           {/* Column 2: USB Token */}
-          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs">
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
             <div>
-              <div className="w-full aspect-[2/1] rounded-xl bg-surface mb-5 flex items-center justify-center overflow-hidden p-2 relative">
+              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
                 <Image
                   src="/images/solutions/usb-token-ca2.webp"
-                  alt="Thiết bị phần cứng USB Token CA2"
-                  width={600}
-                  height={300}
-                  className="h-full w-full object-contain"
+                  alt="Thiết bị USB Token CA2 an toàn bảo mật"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <h3 className="text-lg font-bold text-foreground text-center">
@@ -142,15 +142,15 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
           </div>
 
           {/* Column 3: HSM Server */}
-          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs">
+          <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 flex flex-col justify-between relative shadow-xs hover:border-slate-300 transition-colors">
             <div>
-              <div className="w-full aspect-[2/1] rounded-xl bg-surface mb-5 flex items-center justify-center overflow-hidden p-2 relative">
+              <div className="w-full aspect-[2/1] relative mb-4 flex items-center justify-center">
                 <Image
                   src="/images/solutions/hsm-server.webp"
-                  alt="Máy chủ ký số HSM chuyên dụng"
-                  width={600}
-                  height={300}
-                  className="h-full w-full object-contain"
+                  alt="Máy chủ ký số tập trung HSM tốc độ cao"
+                  fill
+                  className="object-contain"
+                  sizes="(max-width: 768px) 100vw, 33vw"
                 />
               </div>
               <h3 className="text-lg font-bold text-foreground text-center">

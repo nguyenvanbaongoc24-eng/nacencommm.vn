@@ -60,8 +60,8 @@ export function SigningMomentDemo() {
       className="relative w-full max-w-xl mx-auto lg:max-w-none select-none"
       data-visual="hero-signing-moment"
     >
-      {/* Main Container Card with Clean Tiered Shadow */}
-      <div className="relative rounded-2xl border border-border bg-white shadow-xl shadow-slate-900/10 overflow-hidden">
+      {/* Main Container Card with Soft Depth */}
+      <div className="relative rounded-2xl border border-border bg-white shadow-lg shadow-slate-900/5 overflow-hidden">
         {/* Top Header & Replay Control */}
         <div className="flex items-center justify-between border-b border-border bg-[#F8FAFC] px-4 py-3">
           <div className="flex items-center gap-2">
