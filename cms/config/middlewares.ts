@@ -5,6 +5,7 @@ const defaultOrigins = ['https://nacencommmvn.vercel.app', 'http://localhost:300
 const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Middlewares => [
   'strapi::logger',
   'strapi::errors',
+  'global::health',
   'strapi::security',
   {
     name: 'strapi::cors',

@@ -24,9 +24,12 @@ ENV NODE_ENV=production \
 WORKDIR /opt/strapi
 RUN groupadd --system strapi && useradd --system --gid strapi --create-home strapi
 COPY --from=build --chown=strapi:strapi /opt/strapi/package.json /opt/strapi/package-lock.json ./
+# `strapi start` uses this TypeScript project descriptor to resolve `dist` as
+# the runtime directory.  Do not copy config/*.ts: Strapi must load the
+# compiled config/*.js under dist/config instead.
+COPY --from=build --chown=strapi:strapi /opt/strapi/tsconfig.json ./tsconfig.json
 COPY --from=build --chown=strapi:strapi /opt/strapi/node_modules ./node_modules
 COPY --from=build --chown=strapi:strapi /opt/strapi/dist ./dist
-COPY --from=build --chown=strapi:strapi /opt/strapi/config ./config
 COPY --from=build --chown=strapi:strapi /opt/strapi/public ./public
 RUN mkdir -p .tmp && chown strapi:strapi .tmp
 USER strapi
