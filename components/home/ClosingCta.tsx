@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { PhoneCall, ShieldCheck, Send, CheckCircle2, AlertCircle } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
@@ -64,9 +65,9 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
       />
 
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full relative z-10" data-visual="consult-form-grid">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
           {/* Left Column: CTA Messaging & Hotline */}
-          <div className="lg:col-span-6 space-y-6 text-left">
+          <div className="lg:col-span-5 space-y-6 text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 text-accent-cyan text-xs font-semibold backdrop-blur border border-white/15">
               <ShieldCheck className="h-4 w-4 text-accent-cyan" />
               <span>Tư vấn giải pháp an ninh mật mã</span>
@@ -102,8 +103,28 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
             </div>
           </div>
 
+          {/* Middle: Consultant Person */}
+          <div className="hidden lg:flex lg:col-span-3 flex-col items-center justify-end relative self-end">
+            <div className="relative w-full max-w-[240px] aspect-[4/5]">
+              <Image
+                src="/images/people/person-consultant-form.webp"
+                alt="Chuyên viên tư vấn giải pháp chữ ký số Nacencomm"
+                fill
+                className="object-contain object-bottom drop-shadow-2xl"
+                sizes="240px"
+              />
+              <div className="absolute top-6 -right-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 p-2.5 text-xs text-white shadow-lg max-w-[130px]">
+                <div className="flex items-center gap-1.5 text-accent-cyan font-bold text-[11px]">
+                  <ShieldCheck className="h-3.5 w-3.5" />
+                  Tư vấn 1:1
+                </div>
+                <div className="text-[10px] text-white/75 mt-0.5">Phản hồi 15 phút</div>
+              </div>
+            </div>
+          </div>
+
           {/* Right Column: Direct Consultation Request Form */}
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-4">
             <div className="rounded-2xl border border-white/20 bg-white/5 p-6 sm:p-8 backdrop-blur-md shadow-2xl">
               {isSuccess ? (
                 <div className="text-center py-8 space-y-4 animate-tab-pane">

@@ -10,7 +10,7 @@ export function Footer() {
           {/* Company Info */}
           <div className="lg:col-span-2 space-y-4">
             <div className="inline-block">
-              <BrandLogo variant="dark" className="h-9 w-auto" />
+              <BrandLogo variant="dark" height={34} showCa2Chip />
             </div>
             <p className="text-sm leading-relaxed text-navy-muted/90">
               Công ty Cổ phần Công nghệ Thẻ Nacencomm là một trong những đơn vị tiên phong được Bộ Thông tin và Truyền thông cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 tại Việt Nam.

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Calculator,
@@ -22,6 +23,9 @@ interface RoleSolution {
   title: string;
   description: string;
   icon: React.ReactNode;
+  personImage: string;
+  personAlt: string;
+  floatingBadge: string;
   recommendedProducts: {
     name: string;
     type: string;
@@ -42,6 +46,9 @@ const ROLES: RoleSolution[] = [
     description:
       "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn tuyệt đối.",
     icon: <Calculator className="h-5 w-5" />,
+    personImage: "/images/people/person-accountant-hero.webp",
+    personAlt: "Kế toán viên doanh nghiệp sử dụng CA2",
+    floatingBadge: "Kê khai Thuế & BHXH",
     recommendedProducts: [
       {
         name: "Chữ ký số USB Token CA2",
@@ -72,6 +79,9 @@ const ROLES: RoleSolution[] = [
     description:
       "Giải phóng ban giám đốc và cấp quản lý khỏi bàn làm việc với giải pháp ký số từ xa (Remote Signing). Ký số hợp đồng kinh tế và tờ trình nội bộ ngay trên điện thoại di động với bảo mật Face ID chuẩn châu Âu.",
     icon: <Briefcase className="h-5 w-5" />,
+    personImage: "/images/people/person-leader-hero.webp",
+    personAlt: "Lãnh đạo phê duyệt văn bản số",
+    floatingBadge: "Phê duyệt Face ID",
     recommendedProducts: [
       {
         name: "Chữ ký số từ xa (Remote Signing)",
@@ -102,6 +112,9 @@ const ROLES: RoleSolution[] = [
     description:
       "Hạ tầng chuyên dụng cho ngân hàng, fintech, sàn thương mại điện tử và tập đoàn bán lẻ. Xử lý ký số hàng loạt hóa đơn, sao kê và hợp đồng tín dụng qua API với độ trễ thấp và an toàn cấp độ cao nhất.",
     icon: <Server className="h-5 w-5" />,
+    personImage: "/images/people/person-enterprise-hero.webp",
+    personAlt: "Kỹ sư vận hành hệ thống ký số HSM",
+    floatingBadge: "Chuẩn FIPS 140-2 L3",
     recommendedProducts: [
       {
         name: "Máy chủ ký số HSM Server",
@@ -132,6 +145,9 @@ const ROLES: RoleSolution[] = [
     description:
       "Gói giải pháp toàn diện thiết kế riêng cho các công ty mới thành lập và doanh nghiệp SME: Tích hợp đầy đủ chữ ký số khai thuế ban đầu và hóa đơn điện tử khởi tạo, kích hoạt nhanh trong ngày.",
     icon: <Building2 className="h-5 w-5" />,
+    personImage: "/images/people/person-sme-role.webp",
+    personAlt: "Chủ doanh nghiệp vừa và nhỏ",
+    floatingBadge: "Kích hoạt 15 phút",
     recommendedProducts: [
       {
         name: "Gói tích hợp CKS + Hóa đơn điện tử",
@@ -226,77 +242,99 @@ export function SolutionGroups({ data }: { data?: { title?: string; subtitle?: s
           {/* Right Column: Tailored Solution Panel */}
           <div className="lg:col-span-7">
             <div className="rounded-2xl border border-border bg-white p-6 sm:p-8 shadow-sm animate-tab-pane">
-              {/* Badge & Title */}
-              <div className="space-y-2 mb-6">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
-                  <ShieldCheck className="h-3.5 w-3.5 text-primary" />
-                  <span>Dành riêng cho {activeRole.name}</span>
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
-                  {activeRole.title}
-                </h3>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
-                  {activeRole.description}
-                </p>
-              </div>
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                {/* Content */}
+                <div className="md:col-span-7 space-y-6">
+                  {/* Badge & Title */}
+                  <div className="space-y-2">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
+                      <ShieldCheck className="h-3.5 w-3.5 text-primary" />
+                      <span>Dành riêng cho {activeRole.name}</span>
+                    </span>
+                    <h3 className="text-xl sm:text-2xl font-bold text-foreground leading-snug">
+                      {activeRole.title}
+                    </h3>
+                    <p className="text-sm sm:text-base text-muted-foreground leading-relaxed pt-1">
+                      {activeRole.description}
+                    </p>
+                  </div>
 
-              {/* Recommended Products */}
-              <div className="mb-6 pt-4 border-t border-border/80">
-                <div className="text-xs font-bold text-muted-foreground mb-3">
-                  Sản phẩm khuyên dùng
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {activeRole.recommendedProducts.map((prod, idx) => (
-                    <Link
-                      key={idx}
-                      href={prod.href}
-                      className="group p-3 rounded-xl border border-border bg-surface/50 hover:bg-surface hover:border-primary/40 transition-all flex items-center justify-between gap-3"
+                  {/* Recommended Products */}
+                  <div className="pt-4 border-t border-border/80">
+                    <div className="text-xs font-bold text-muted-foreground mb-3">
+                      Sản phẩm khuyên dùng
+                    </div>
+                    <div className="grid grid-cols-1 gap-2.5">
+                      {activeRole.recommendedProducts.map((prod, idx) => (
+                        <Link
+                          key={idx}
+                          href={prod.href}
+                          className="group p-3 rounded-xl border border-border bg-surface/50 hover:bg-surface hover:border-primary/40 transition-all flex items-center justify-between gap-3"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <div className="h-8 w-8 rounded-lg bg-white border border-border/70 flex items-center justify-center shrink-0">
+                              {prod.icon}
+                            </div>
+                            <div>
+                              <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
+                                {prod.name}
+                              </div>
+                              <div className="text-[11px] text-muted-foreground">
+                                {prod.type}
+                              </div>
+                            </div>
+                          </div>
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Key Highlights / Benefits */}
+                  <div className="pt-4 border-t border-border/80">
+                    <div className="text-xs font-bold text-muted-foreground mb-3">
+                      Ưu thế nghiệp vụ nổi bật
+                    </div>
+                    <ul className="space-y-2">
+                      {activeRole.keyBenefits.map((benefit, idx) => (
+                        <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
+                          <CheckCircle2 className="h-4 w-4 text-accent-green shrink-0 mt-0.5" />
+                          <span>{benefit}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {/* Action Button */}
+                  <div className="pt-2">
+                    <a
+                      href={activeRole.ctaHref}
+                      className={buttonVariants({
+                        size: "lg",
+                        className:
+                          "bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-6 py-3 rounded-lg inline-flex items-center transition-all shadow-sm w-full sm:w-auto justify-center",
+                      })}
                     >
-                      <div className="flex items-center gap-2.5">
-                        <div className="h-8 w-8 rounded-lg bg-white border border-border/70 flex items-center justify-center shrink-0">
-                          {prod.icon}
-                        </div>
-                        <div>
-                          <div className="text-xs font-bold text-foreground group-hover:text-primary transition-colors">
-                            {prod.name}
-                          </div>
-                          <div className="text-[11px] text-muted-foreground">
-                            {prod.type}
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
+                      <span>{activeRole.ctaText}</span>
+                    </a>
+                  </div>
                 </div>
-              </div>
 
-              {/* Key Highlights / Benefits */}
-              <div className="mb-8 pt-4 border-t border-border/80">
-                <div className="text-xs font-bold text-muted-foreground mb-3">
-                  Ưu thế nghiệp vụ nổi bật
+                {/* Person Visual */}
+                <div className="md:col-span-5 flex flex-col items-center justify-center pt-4 md:pt-0">
+                  <div className="relative w-full max-w-[240px] aspect-[4/5] mx-auto">
+                    <Image
+                      src={activeRole.personImage}
+                      alt={activeRole.personAlt}
+                      fill
+                      className="object-contain object-bottom drop-shadow-lg"
+                      sizes="(max-width: 768px) 200px, 240px"
+                    />
+                    <div className="absolute top-2 -left-2 bg-white/95 backdrop-blur-sm rounded-lg shadow-md border border-slate-100 px-2.5 py-1.5 text-[11px] font-bold text-primary flex items-center gap-1.5">
+                      <ShieldCheck className="h-3.5 w-3.5 text-accent-cyan" />
+                      <span>{activeRole.floatingBadge}</span>
+                    </div>
+                  </div>
                 </div>
-                <ul className="space-y-2.5">
-                  {activeRole.keyBenefits.map((benefit, idx) => (
-                    <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-foreground">
-                      <CheckCircle2 className="h-4 w-4 text-accent-green shrink-0 mt-0.5" />
-                      <span>{benefit}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Action Button */}
-              <div className="pt-2">
-                <a
-                  href={activeRole.ctaHref}
-                  className={buttonVariants({
-                    size: "lg",
-                    className:
-                      "bg-primary hover:bg-primary-hover text-white text-sm font-semibold px-6 py-3 rounded-lg inline-flex items-center transition-all shadow-sm",
-                  })}
-                >
-                  <span>{activeRole.ctaText}</span>
-                </a>
               </div>
             </div>
           </div>

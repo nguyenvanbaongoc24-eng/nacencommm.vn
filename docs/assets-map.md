@@ -28,11 +28,31 @@ Tài liệu này ghi lại nguồn gốc, tên file gốc UUID từ thư mục `
 
 ---
 
-## 3. Ảnh tư liệu cũ / Stock Photography (Không sử dụng cho phần so sánh)
+## 3. Ảnh nhân sự chuyên gia & Khách hàng (People Images)
 
-Các file ảnh nhân sự và phòng máy ảnh stock trong `Design/` được lưu trữ nội bộ làm tư liệu tham khảo, **không đưa vào phần so sánh sản phẩm** để tránh cảm giác template giả lập:
-- `business-finance-employment-female-successful-entrepreneurs-concept-professional-businesswoman-r.jpg`
-- `office-girl-holding-white-blank-board.jpg`
-- `portrait-smiling-young-asian-businessman-showing-laptop-with-white-screen-display.jpg`
-- `young-beautiful-girl-holding-book-while-smiling-white-background-high-quality-photo.jpg`
-- `23f91f1e-9ab3-4304-9d4b-1da6c58dcd2d.jpg`, `f5ebf275-9393-4b48-8f9d-f1bce39ddb52.jpg`...
+> [!IMPORTANT]
+> Toàn bộ các ảnh bên dưới hiện tại là **ảnh tư liệu minh họa tạm thời (stock placeholder)** được tách nền trong suốt chuẩn hóa. Khi có ảnh chụp thực tế của cán bộ nhân viên Nacencomm, cần thay thế trực tiếp vào cùng đường dẫn file để đảm bảo tính xác thực thương hiệu cao nhất.
+
+| File triển khai | Nguồn gốc / Mô tả | Tách nền | Vị trí sử dụng | Ghi chú |
+| :--- | :--- | :--- | :--- | :--- |
+| `person-leader-hero.webp` | Nam doanh nhân cầm tablet | Đã tách nền trong suốt | Hero Carousel Slide 1, Role Lãnh đạo | Cần thay bằng ảnh Ban Giám đốc thật |
+| `person-accountant-hero.webp` | Nữ chuyên viên kế toán | Đã tách nền trong suốt | Hero Carousel Slide 2, Role Kế toán | Cần thay bằng ảnh Kế toán trưởng/nhân viên thật |
+| `person-enterprise-hero.webp` | Nam kỹ sư CNTT với laptop | Đã tách nền trong suốt | Hero Carousel Slide 3, Role Hệ thống lớn | Cần thay bằng ảnh Kỹ sư bảo mật/DevOps thật |
+| `person-sme-role.webp` | Nữ chủ doanh nghiệp SME | Đã tách nền trong suốt | Role Doanh nghiệp vừa & nhỏ (SME) | Cần thay bằng ảnh khách hàng thật |
+| `person-consultant-form.webp` | Nữ tư vấn viên cầm bảng | Đã tách nền trong suốt | Hero Carousel Slide 4, Form tư vấn cuối trang | Cần thay bằng ảnh chuyên viên CSKH/Tư vấn thật |
+
+---
+
+## 4. Logo thương hiệu chính thức (Official Brand Logo)
+
+- **File gốc chính thức**: `LOGO.jpg` tại thư mục gốc dự án (Biểu tượng chữ N màu xanh dương `#0B5FFF` + chữ Nacencomm nét chuẩn).
+- **Quy tắc**: Không tự dựng bằng code, không chồng huy hiệu "CA2" lên logo. Huy hiệu CA2 đặt thành chip độc lập cách logo ≥ 16px.
+
+| File xuất bản | Kích thước / Kiểu | Mục đích sử dụng |
+| :--- | :--- | :--- |
+| `public/brand/nacencomm-logo.png` / `.webp` / `.svg` | Logo màu (Biểu tượng N xanh + Chữ đen) | Nền sáng (Header sticky, văn bản) |
+| `public/brand/nacencomm-logo-white.png` / `.webp` / `.svg` | Logo âm bản (Biểu tượng N xanh + Chữ trắng) | Nền tối (Header transparent trên hero navy, Footer navy) |
+| `public/brand/symbol-icon.png` | 64 x 64 px | Biểu tượng icon web |
+| `app/icon.svg` & `app/icon.png` | Chuẩn Next.js Metadata Icon | Favicon & Mobile App Icon |
+| `public/brand/og-default.png` | 1200 x 630 px | OpenGraph Image khi chia sẻ mạng xã hội |
+

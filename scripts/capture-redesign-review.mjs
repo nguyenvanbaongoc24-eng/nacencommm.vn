@@ -57,13 +57,41 @@ async function main() {
     await page.screenshot({ path: fullPath, fullPage: true });
     console.log("Saved full page:", fullPath);
 
-    // Section 1: Hero
+    // Section 1: Header (Logo check)
+    const headerEl = page.locator("header");
+    if (await headerEl.count()) {
+      await headerEl.screenshot({ path: path.join(OUTPUT_DIR, `01a-header-${vp.name}.png`) });
+      console.log("Saved 01a-header");
+    }
+
+    // Section 1b: Hero slides
     const heroEl = page.locator("main > section").first();
     if (await heroEl.count()) {
       await heroEl.scrollIntoViewIfNeeded();
       await page.waitForTimeout(300);
-      await heroEl.screenshot({ path: path.join(OUTPUT_DIR, `01-hero-${vp.name}.png`) });
-      console.log("Saved 01-hero");
+      await heroEl.screenshot({ path: path.join(OUTPUT_DIR, `01b-hero-slide1-${vp.name}.png`) });
+      console.log("Saved 01b-hero-slide1");
+
+      // Click next button to capture slide 2
+      const nextBtn = page.locator('button[aria-label="Slide tiếp theo"]');
+      if (await nextBtn.count()) {
+        await nextBtn.click();
+        await page.waitForTimeout(600);
+        await heroEl.screenshot({ path: path.join(OUTPUT_DIR, `01c-hero-slide2-${vp.name}.png`) });
+        console.log("Saved 01c-hero-slide2");
+
+        // Slide 3
+        await nextBtn.click();
+        await page.waitForTimeout(600);
+        await heroEl.screenshot({ path: path.join(OUTPUT_DIR, `01d-hero-slide3-${vp.name}.png`) });
+        console.log("Saved 01d-hero-slide3");
+
+        // Slide 4
+        await nextBtn.click();
+        await page.waitForTimeout(600);
+        await heroEl.screenshot({ path: path.join(OUTPUT_DIR, `01e-hero-slide4-${vp.name}.png`) });
+        console.log("Saved 01e-hero-slide4");
+      }
     }
 
     // Section 2: Role solutions
@@ -73,6 +101,15 @@ async function main() {
       await page.waitForTimeout(300);
       await solEl.screenshot({ path: path.join(OUTPUT_DIR, `02-solutions-role-${vp.name}.png`) });
       console.log("Saved 02-solutions-role");
+    }
+
+    // Section 2b: Product carousel
+    const prodEl = page.locator('section[aria-labelledby="products-heading"]');
+    if (await prodEl.count()) {
+      await prodEl.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(300);
+      await prodEl.screenshot({ path: path.join(OUTPUT_DIR, `02b-products-${vp.name}.png`) });
+      console.log("Saved 02b-products");
     }
 
     // Section 3: Comparison
@@ -127,6 +164,15 @@ async function main() {
       await page.waitForTimeout(300);
       await formEl.screenshot({ path: path.join(OUTPUT_DIR, `08-consult-form-${vp.name}.png`) });
       console.log("Saved 08-consult-form");
+    }
+
+    // Section 9: News Carousel
+    const newsEl = page.locator('section[aria-labelledby="news-heading"]');
+    if (await newsEl.count()) {
+      await newsEl.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(300);
+      await newsEl.screenshot({ path: path.join(OUTPUT_DIR, `09-news-${vp.name}.png`) });
+      console.log("Saved 09-news");
     }
 
     await page.close();

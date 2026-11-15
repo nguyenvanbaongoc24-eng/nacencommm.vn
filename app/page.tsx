@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/home/Hero";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { SolutionGroups } from "@/components/home/SolutionGroups";
+import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
 import { RegistrationSteps } from "@/components/home/RegistrationSteps";
 import { TrustBadges } from "@/components/home/TrustBadges";
@@ -9,11 +11,12 @@ import { CustomerStats } from "@/components/home/CustomerStats";
 import { PublicPricing } from "@/components/home/PublicPricing";
 import { CustomerStories } from "@/components/home/CustomerStories";
 import { FaqSection } from "@/components/home/FaqSection";
-import { KnowledgeNews } from "@/components/home/KnowledgeNews";
+import { NewsCarousel } from "@/components/home/NewsCarousel";
 import { ClosingCta } from "@/components/home/ClosingCta";
 
-// Structured typed mock data from data/mock/homepage.json
+// Structured typed mock data
 import homepageData from "@/data/mock/homepage.json";
+import postsData from "@/data/mock/posts.json";
 
 export default function Home() {
   return (
@@ -22,11 +25,16 @@ export default function Home() {
       <Header />
 
       <main className="flex-1">
-        {/* 1. Hero: H1 tối đa 2 dòng, một câu mô tả, demo ký số tương tác ("Khoảnh khắc ký"), dual CTA */}
-        <Hero data={homepageData.hero} />
+        {/* 1. Hero Carousel: 4 slides, auto-rotate 5.5s, demo ký số tương tác ở slide 1 */}
+        <Suspense fallback={<div className="min-h-[560px] lg:min-h-[600px] bg-[#0A1B3D]" />}>
+          <HeroCarousel />
+        </Suspense>
 
         {/* 2. Giải pháp theo vai trò: Bộ chọn 4 vai trò (Kế toán, Lãnh đạo, Tập đoàn, SME) */}
         <SolutionGroups data={homepageData.solutionGroups} />
+
+        {/* 2b. Carousel sản phẩm: 4 sản phẩm, cuộn ngang */}
+        <ProductCarousel />
 
         {/* 3. Bảng so sánh 3 loại chữ ký số: Bảng đối chiếu 6 hàng thật + 3 minh họa vector cùng phong cách */}
         <ComparisonSection data={homepageData.comparison} />
@@ -49,8 +57,8 @@ export default function Home() {
         {/* 9. FAQ: Câu hỏi thường gặp với accordion mở theo thao tác */}
         <FaqSection />
 
-        {/* 10. Cẩm nang nghiệp vụ & Tin an ninh mật mã */}
-        <KnowledgeNews data={homepageData.knowledgeNews} />
+        {/* 10. Cẩm nang & Tin tức: Carousel bài viết */}
+        <NewsCarousel items={postsData} />
 
         {/* 11. Form tư vấn cuối trang: Nền Navy #0A1B3D, hotline, trạng thái lỗi/thành công rõ ràng */}
         <ClosingCta data={homepageData.closingCta} />

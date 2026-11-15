@@ -23,9 +23,9 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Brand Logo - Vector SVG with Transparent Background */}
-        <Link href="/" className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg">
-          <BrandLogo variant="light" className="h-9 sm:h-10 w-auto" />
+        {/* Brand Logo - Official Vector Asset with Transparent Background */}
+        <Link href="/" className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
+          <BrandLogo variant="light" height={34} showCa2Chip />
         </Link>
 
         {/* Desktop Navigation */}
