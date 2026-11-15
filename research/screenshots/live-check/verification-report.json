@@ -11,8 +11,8 @@
         },
         {
           "id": "signing-demo",
-          "height": 936,
-          "title": "Một thao tác ký số diễn ra như thế nào?"
+          "height": 622.25,
+          "title": "Một chữ ký diễn ra như thế nào?"
         },
         {
           "id": "Dải tin cậy & Chứng nhận",
@@ -87,8 +87,8 @@
         },
         {
           "id": "signing-demo",
-          "height": 936,
-          "title": "Một thao tác ký số diễn ra như thế nào?"
+          "height": 622.25,
+          "title": "Một chữ ký diễn ra như thế nào?"
         },
         {
           "id": "Dải tin cậy & Chứng nhận",
@@ -163,8 +163,8 @@
         },
         {
           "id": "signing-demo",
-          "height": 936,
-          "title": "Một thao tác ký số diễn ra như thế nào?"
+          "height": 622.25,
+          "title": "Một chữ ký diễn ra như thế nào?"
         },
         {
           "id": "Dải tin cậy & Chứng nhận",
@@ -239,8 +239,8 @@
         },
         {
           "id": "signing-demo",
-          "height": 936,
-          "title": "Một thao tác ký số diễn ra như thế nào?"
+          "height": 622.25,
+          "title": "Một chữ ký diễn ra như thế nào?"
         },
         {
           "id": "Dải tin cậy & Chứng nhận",
@@ -310,27 +310,27 @@
       "slide": 1,
       "foundPerson": true,
       "slideIdx": 0,
-      "personHeight": 419.984375,
-      "faceZoneBottom": 450.01015625,
-      "cardCount": 0,
+      "personHeight": 456,
+      "faceZoneBottom": 426.6,
+      "cardCount": 2,
       "violations": []
     },
     {
       "slide": 2,
       "foundPerson": true,
       "slideIdx": 1,
-      "personHeight": 274.890625,
-      "faceZoneBottom": 544.32109375,
-      "cardCount": 0,
+      "personHeight": 456,
+      "faceZoneBottom": 426.6,
+      "cardCount": 2,
       "violations": []
     },
     {
       "slide": 3,
       "foundPerson": true,
       "slideIdx": 2,
-      "personHeight": 409.984375,
-      "faceZoneBottom": 456.51015625,
-      "cardCount": 0,
+      "personHeight": 456,
+      "faceZoneBottom": 426.6,
+      "cardCount": 2,
       "violations": []
     }
   ]

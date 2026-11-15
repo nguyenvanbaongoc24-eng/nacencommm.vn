@@ -121,10 +121,10 @@
       "viewport": "desktop-1366x768",
       "foundPerson": true,
       "slide": 2,
-      "personHeight": 273,
+      "personHeight": 0,
       "faceZone": {
-        "top": 388,
-        "bottom": 483.55
+        "top": 661,
+        "bottom": 661
       },
       "cardCount": 2,
       "violations": [],
@@ -134,10 +134,10 @@
       "viewport": "desktop-1366x768",
       "foundPerson": true,
       "slide": 3,
-      "personHeight": 467.1875,
+      "personHeight": 0,
       "faceZone": {
-        "top": 193.8125,
-        "bottom": 357.328125
+        "top": 661,
+        "bottom": 661
       },
       "cardCount": 2,
       "violations": [],
@@ -251,10 +251,10 @@
       "viewport": "tablet-768x1024",
       "foundPerson": true,
       "slide": 3,
-      "personHeight": 304.6875,
+      "personHeight": 0,
       "faceZone": {
-        "top": 508.203125,
-        "bottom": 614.84375
+        "top": 812.890625,
+        "bottom": 812.890625
       },
       "cardCount": 2,
       "violations": [],
@@ -272,32 +272,32 @@
     {
       "route": "Sản phẩm Remote Signing",
       "href": "/product/chu-ky-so-tu-xa",
-      "durationMs": 77,
+      "durationMs": 458,
       "passed": true
     },
     {
       "route": "Sản phẩm USB Token",
       "href": "/product/chu-ky-so-usb-token",
-      "durationMs": 52,
+      "durationMs": 372,
       "passed": true
     },
     {
       "route": "Báo giá",
       "href": "/quote",
-      "durationMs": 40,
+      "durationMs": 422,
       "passed": true
     },
     {
       "route": "Tin tức",
       "href": "/news-list",
-      "durationMs": 62,
-      "passed": true
+      "durationMs": 528,
+      "passed": false
     },
     {
       "route": "Giới thiệu",
       "href": "/introduce",
-      "durationMs": 62,
-      "passed": true
+      "durationMs": 605,
+      "passed": false
     }
   ],
   "longTasksTests": []
