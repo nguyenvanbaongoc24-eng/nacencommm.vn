@@ -153,26 +153,46 @@ export function SigningMomentSection() {
             <div className="relative aspect-[389/800] h-[410px] sm:h-[460px] lg:h-[490px] max-h-[70vh] w-auto flex items-center justify-center shrink-0 drop-shadow-2xl">
               {/* Full Screen Content Layer (Covers 100% of the active display without chops or gaps) */}
               <div className="absolute top-[1.2%] bottom-[1.2%] left-[2.8%] right-[2.8%] rounded-[46px] overflow-hidden bg-slate-950 flex flex-col z-10 select-none">
-                {/* Unified iOS Status Bar (Integrated cleanly with dynamic island) */}
-                <div className="relative z-30 pt-3 pb-1.5 px-6 flex items-center justify-between text-[11px] font-semibold text-slate-800 bg-slate-50/95 border-b border-slate-200/60 shrink-0">
+                {/* Unified iOS Status Bar (Adapts smoothly to step theme) */}
+                <div
+                  className={`relative z-30 pt-3 pb-1.5 px-6 flex items-center justify-between text-[11px] font-semibold border-b shrink-0 transition-colors duration-300 ${
+                    currentStep === 2
+                      ? "bg-slate-900/95 text-white/90 border-white/10"
+                      : "bg-slate-50/95 text-slate-800 border-slate-200/60"
+                  }`}
+                >
                   <span className="font-mono tracking-tight font-bold">9:41</span>
-                  <div className="flex items-center gap-1.5 text-slate-700">
+                  <div className="flex items-center gap-1.5">
                     <Wifi className="h-3 w-3" />
                     <span className="text-[9px] font-bold font-mono">5G</span>
-                    <div className="w-5 h-2.5 rounded-sm border border-slate-700 p-0.5 flex items-center">
-                      <div className="h-full w-full bg-slate-700 rounded-2xs" />
+                    <div className={`w-5 h-2.5 rounded-sm border p-0.5 flex items-center ${
+                      currentStep === 2 ? "border-white/80" : "border-slate-700"
+                    }`}>
+                      <div className={`h-full w-full rounded-2xs ${
+                        currentStep === 2 ? "bg-white/80" : "bg-slate-700"
+                      }`} />
                     </div>
                   </div>
                 </div>
 
                 {/* Sub-header: App Title Bar */}
-                <div className="relative z-30 px-4 py-1.5 bg-slate-100/90 border-b border-slate-200/80 flex items-center justify-between text-xs shrink-0">
-                  <div className="flex items-center gap-1.5 text-navy font-bold text-[11px]">
-                    <span className="h-2 w-2 rounded-full bg-primary" />
+                <div
+                  className={`relative z-30 px-4 py-1.5 border-b flex items-center justify-between text-xs shrink-0 transition-colors duration-300 ${
+                    currentStep === 2
+                      ? "bg-slate-950/90 text-white border-white/10"
+                      : "bg-slate-100/90 text-navy border-slate-200/80"
+                  }`}
+                >
+                  <div className="flex items-center gap-1.5 font-bold text-[11px]">
+                    <span className="h-2 w-2 rounded-full bg-accent-cyan" />
                     <span>CA2 Remote Signing</span>
                   </div>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-mono text-emerald-700 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
-                    <Lock className="h-2.5 w-2.5 text-emerald-600" />
+                  <span className={`inline-flex items-center gap-1 text-[10px] font-mono font-semibold px-1.5 py-0.5 rounded border ${
+                    currentStep === 2
+                      ? "bg-white/10 text-accent-cyan border-accent-cyan/30"
+                      : "bg-emerald-50 text-emerald-700 border-emerald-200"
+                  }`}>
+                    <Lock className="h-2.5 w-2.5 text-accent-cyan" />
                     eIDAS SCAL2
                   </span>
                 </div>

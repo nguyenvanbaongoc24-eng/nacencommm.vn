@@ -112,21 +112,25 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
             </p>
 
             {/* Consultant Showcase & Key Commitments */}
-            <div className="pt-2 flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-6">
-              <div className="relative w-24 h-28 sm:w-28 sm:h-32 shrink-0 rounded-2xl overflow-hidden bg-gradient-to-b from-white/15 to-white/5 border border-white/20 shadow-lg">
+            <div className="pt-2 flex flex-col sm:flex-row items-center sm:items-end gap-5">
+              <div className="relative w-36 h-48 sm:w-44 sm:h-56 shrink-0 flex items-end justify-center">
                 <Image
                   src="/images/people/person-consultant-headset.webp"
                   alt="Chuyên viên tư vấn giải pháp chữ ký số Nacencomm CA2"
                   fill
-                  className="object-cover object-top"
-                  sizes="120px"
+                  className="object-contain object-bottom drop-shadow-2xl"
+                  sizes="180px"
                 />
-                <div className="absolute bottom-1 inset-x-1 py-0.5 rounded bg-navy/85 backdrop-blur text-center text-[9px] font-bold text-accent-cyan">
-                  Tư vấn 1:1
+                <div className="absolute top-4 -left-2 bg-white/10 backdrop-blur-md rounded-xl border border-white/20 px-3 py-1.5 text-xs text-white shadow-lg">
+                  <div className="flex items-center gap-1.5 text-accent-cyan font-bold text-[11px]">
+                    <ShieldCheck className="h-3.5 w-3.5" />
+                    Tư vấn 1:1
+                  </div>
+                  <div className="text-[10px] text-white/80 mt-0.5">Phản hồi 15 phút</div>
                 </div>
               </div>
 
-              <div className="space-y-2 text-xs sm:text-sm text-slate-300">
+              <div className="space-y-2.5 text-xs sm:text-sm text-slate-300 pb-2">
                 <div className="flex items-center gap-2 text-white font-medium">
                   <Check className="h-4 w-4 text-accent-cyan shrink-0" />
                   <span>Phản hồi trực tiếp trong 15 phút</span>
