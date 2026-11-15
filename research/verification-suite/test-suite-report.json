@@ -1,0 +1,304 @@
+{
+  "heroContainmentTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "found": true,
+      "heroRect": {
+        "top": 73,
+        "bottom": 769,
+        "height": 696
+      },
+      "headerBottom": 73,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "found": true,
+      "heroRect": {
+        "top": 73,
+        "bottom": 893,
+        "height": 820
+      },
+      "headerBottom": 73,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "found": true,
+      "heroRect": {
+        "top": 73,
+        "bottom": 893,
+        "height": 820
+      },
+      "headerBottom": 73,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "found": true,
+      "heroRect": {
+        "top": 73,
+        "bottom": 893,
+        "height": 820
+      },
+      "headerBottom": 73,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-375x812",
+      "found": true,
+      "heroRect": {
+        "top": 73,
+        "bottom": 821,
+        "height": 748
+      },
+      "headerBottom": 73,
+      "overflows": [],
+      "passed": true
+    }
+  ],
+  "chipSingleLineTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "totalChecked": 22,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "totalChecked": 22,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "totalChecked": 22,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "totalChecked": 22,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-375x812",
+      "totalChecked": 21,
+      "multiLineChips": [],
+      "passed": true
+    }
+  ],
+  "demoHeightTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "found": true,
+      "demoHeight": 622.25,
+      "scrollHeight": 621,
+      "maxAllowed": 695,
+      "passed": true
+    }
+  ],
+  "faceSafeZoneTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 479.984375,
+      "faceZone": {
+        "top": 181.015625,
+        "bottom": 349.01015625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 273,
+      "faceZone": {
+        "top": 388,
+        "bottom": 483.55
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 467.1875,
+      "faceZone": {
+        "top": 193.8125,
+        "bottom": 357.328125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 479.984375,
+      "faceZone": {
+        "top": 243.015625,
+        "bottom": 411.01015625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 273,
+      "faceZone": {
+        "top": 450,
+        "bottom": 545.55
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 467.1875,
+      "faceZone": {
+        "top": 255.8125,
+        "bottom": 419.328125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 479.984375,
+      "faceZone": {
+        "top": 243.015625,
+        "bottom": 411.01015625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 273,
+      "faceZone": {
+        "top": 450,
+        "bottom": 545.55
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 467.1875,
+      "faceZone": {
+        "top": 255.8125,
+        "bottom": 419.328125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 301.5625,
+      "faceZone": {
+        "top": 511.328125,
+        "bottom": 616.875
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 171.09375,
+      "faceZone": {
+        "top": 641.796875,
+        "bottom": 701.6796875
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 304.6875,
+      "faceZone": {
+        "top": 508.203125,
+        "bottom": 614.84375
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    }
+  ],
+  "mobileFloatingCardsTests": [
+    {
+      "viewport": "mobile-375x812",
+      "visibleFloatingCardCount": 0,
+      "passed": true
+    }
+  ],
+  "routeTransitionTests": [
+    {
+      "route": "Sản phẩm Remote Signing",
+      "href": "/product/chu-ky-so-tu-xa",
+      "durationMs": 77,
+      "passed": true
+    },
+    {
+      "route": "Sản phẩm USB Token",
+      "href": "/product/chu-ky-so-usb-token",
+      "durationMs": 52,
+      "passed": true
+    },
+    {
+      "route": "Báo giá",
+      "href": "/quote",
+      "durationMs": 40,
+      "passed": true
+    },
+    {
+      "route": "Tin tức",
+      "href": "/news-list",
+      "durationMs": 62,
+      "passed": true
+    },
+    {
+      "route": "Giới thiệu",
+      "href": "/introduce",
+      "durationMs": 62,
+      "passed": true
+    }
+  ],
+  "longTasksTests": []
+}

@@ -1,24 +1,98 @@
 import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
-import { SigningMomentSection } from "@/components/home/SigningMomentSection";
 import { TrustBanner } from "@/components/home/TrustBanner";
-import { SolutionGroups } from "@/components/home/SolutionGroups";
-import { ProductCarousel } from "@/components/home/ProductCarousel";
-import { ComparisonSection } from "@/components/home/ComparisonSection";
-import { RegistrationSteps } from "@/components/home/RegistrationSteps";
-import { TrustBadges } from "@/components/home/TrustBadges";
-import { CustomerStats } from "@/components/home/CustomerStats";
-import { PublicPricing } from "@/components/home/PublicPricing";
-import { CustomerStories } from "@/components/home/CustomerStories";
-import { FaqSection } from "@/components/home/FaqSection";
-import { NewsCarousel } from "@/components/home/NewsCarousel";
-import { ClosingCta } from "@/components/home/ClosingCta";
 
 // Structured typed mock data
 import homepageData from "@/data/mock/homepage.json";
 import postsData from "@/data/mock/posts.json";
+
+// Below-the-fold components loaded dynamically for minimal first-load JS
+const SigningMomentSection = dynamic(
+  () => import("@/components/home/SigningMomentSection").then((m) => m.SigningMomentSection),
+  {
+    loading: () => <div className="min-h-[420px] bg-paper" />,
+  }
+);
+
+const SolutionGroups = dynamic(
+  () => import("@/components/home/SolutionGroups").then((m) => m.SolutionGroups),
+  {
+    loading: () => <div className="min-h-[500px] bg-white" />,
+  }
+);
+
+const ProductCarousel = dynamic(
+  () => import("@/components/home/ProductCarousel").then((m) => m.ProductCarousel),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const ComparisonSection = dynamic(
+  () => import("@/components/home/ComparisonSection").then((m) => m.ComparisonSection),
+  {
+    loading: () => <div className="min-h-[500px] bg-white" />,
+  }
+);
+
+const RegistrationSteps = dynamic(
+  () => import("@/components/home/RegistrationSteps").then((m) => m.RegistrationSteps),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const TrustBadges = dynamic(
+  () => import("@/components/home/TrustBadges").then((m) => m.TrustBadges),
+  {
+    loading: () => <div className="min-h-[300px] bg-white" />,
+  }
+);
+
+const CustomerStats = dynamic(
+  () => import("@/components/home/CustomerStats").then((m) => m.CustomerStats),
+  {
+    loading: () => <div className="min-h-[350px] bg-paper" />,
+  }
+);
+
+const PublicPricing = dynamic(
+  () => import("@/components/home/PublicPricing").then((m) => m.PublicPricing),
+  {
+    loading: () => <div className="min-h-[450px] bg-white" />,
+  }
+);
+
+const CustomerStories = dynamic(
+  () => import("@/components/home/CustomerStories").then((m) => m.CustomerStories),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const FaqSection = dynamic(
+  () => import("@/components/home/FaqSection").then((m) => m.FaqSection),
+  {
+    loading: () => <div className="min-h-[400px] bg-white" />,
+  }
+);
+
+const NewsCarousel = dynamic(
+  () => import("@/components/home/NewsCarousel").then((m) => m.NewsCarousel),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const ClosingCta = dynamic(
+  () => import("@/components/home/ClosingCta").then((m) => m.ClosingCta),
+  {
+    loading: () => <div className="min-h-[400px] bg-navy" />,
+  }
+);
 
 export default function Home() {
   return (
@@ -27,48 +101,48 @@ export default function Home() {
       <Header />
 
       <main className="flex-1">
-        {/* 1. Hero Carousel: 4 slides, auto-rotate 5.5s */}
+        {/* 1. Hero Carousel: 4 slides, pure CSS progress, zero 60fps React re-renders */}
         <Suspense fallback={<div className="min-h-[560px] lg:min-h-[600px] bg-[#0A1B3D]" />}>
           <HeroCarousel />
         </Suspense>
 
-        {/* 1b. Demo "Khoảnh khắc ký": Section độc lập 2 cột trực quan */}
+        {/* 1b. Demo "Khoảnh khắc ký": Standalone section, max height <= 100svh - header */}
         <SigningMomentSection />
 
         {/* 1c. Dải tin cậy: 280.000+ khách hàng, Hanel, 4 chứng nhận quốc tế */}
         <TrustBanner />
 
-        {/* 2. Giải pháp theo vai trò: Bộ chọn 4 vai trò (Kế toán, Lãnh đạo, Tập đoàn, SME) */}
+        {/* 2. Giải pháp theo vai trò */}
         <SolutionGroups data={homepageData.solutionGroups} />
 
-        {/* 2b. Carousel sản phẩm: 4 sản phẩm, cuộn ngang */}
+        {/* 2b. Carousel sản phẩm */}
         <ProductCarousel />
 
-        {/* 3. Bảng so sánh 3 loại chữ ký số: Bảng đối chiếu 6 hàng thật + 3 minh họa vector cùng phong cách */}
+        {/* 3. Bảng so sánh 3 loại chữ ký số */}
         <ComparisonSection data={homepageData.comparison} />
 
-        {/* 4. Quy trình đăng ký 3 bước: Giữ đánh số 01-03, bổ sung minh họa cân bằng */}
+        {/* 4. Quy trình đăng ký 3 bước */}
         <RegistrationSteps data={homepageData.registrationSteps} />
 
-        {/* 5. Khối pháp lý duy nhất: 6 văn bản & tiêu chuẩn, icon riêng biệt, số hiệu font mono */}
+        {/* 5. Khối pháp lý */}
         <TrustBadges data={homepageData.trustBadges} />
 
-        {/* 6. Quy mô năng lực & Dải logo đối tác khách hàng (placeholder chú thích rõ) */}
+        {/* 6. Quy mô năng lực & Dải logo */}
         <CustomerStats data={homepageData.customerStats} />
 
-        {/* 7. Bảng giá công khai: 3 gói minh bạch (placeholder chú thích) */}
+        {/* 7. Bảng giá công khai */}
         <PublicPricing />
 
         {/* 8. Câu chuyện khách hàng tiêu biểu B2B */}
         <CustomerStories data={homepageData.customerStories} />
 
-        {/* 9. FAQ: Câu hỏi thường gặp với accordion mở theo thao tác */}
+        {/* 9. FAQ: Câu hỏi thường gặp */}
         <FaqSection />
 
-        {/* 10. Cẩm nang & Tin tức: Carousel bài viết */}
+        {/* 10. Cẩm nang & Tin tức */}
         <NewsCarousel items={postsData} />
 
-        {/* 11. Form tư vấn cuối trang: Nền Navy #0A1B3D, hotline, trạng thái lỗi/thành công rõ ràng */}
+        {/* 11. Form tư vấn cuối trang */}
         <ClosingCta data={homepageData.closingCta} />
       </main>
 
