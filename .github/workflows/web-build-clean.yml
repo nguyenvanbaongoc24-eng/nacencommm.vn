@@ -1,0 +1,99 @@
+name: Web build clean
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - integration/baseline
+      - main
+    paths:
+      - '.github/workflows/web-build-clean.yml'
+      - 'app/**'
+      - 'components/**'
+      - 'data/**'
+      - 'lib/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'types/**'
+  push:
+    branches:
+      - integration/baseline
+      - main
+    paths:
+      - '.github/workflows/web-build-clean.yml'
+      - 'app/**'
+      - 'components/**'
+      - 'data/**'
+      - 'lib/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'next.config.ts'
+      - 'tsconfig.json'
+      - 'types/**'
+
+permissions:
+  contents: read
+
+jobs:
+  web-build-clean:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install web dependencies only
+        run: |
+          test ! -d cms/node_modules
+          npm ci
+      - name: Build with mock content
+        env:
+          CONTENT_SOURCE: mock
+        run: npm run build
+      - name: Start local read-only Strapi build stub
+        shell: bash
+        run: |
+          cat > .ci-strapi-build-stub.mjs <<'EOF'
+          import http from 'node:http';
+
+          const data = [{
+            documentId: 'ci-build-post',
+            title: 'CI build post',
+            slug: 'ci-build-post',
+            category: 'Thông báo CA2',
+            summary: 'Fictional response used only to validate the web build.',
+            publishedDate: '2026-01-01',
+            readTime: '1 minute',
+            author: 'CI',
+            tags: [],
+          }];
+
+          http.createServer((_request, response) => {
+            response.writeHead(200, { 'content-type': 'application/json' });
+            response.end(JSON.stringify({ data }));
+          }).listen(4010, '127.0.0.1');
+          EOF
+          node .ci-strapi-build-stub.mjs > strapi-build-stub.log 2>&1 &
+          echo $! > strapi-build-stub.pid
+          for attempt in $(seq 1 10); do
+            if curl --fail --silent http://127.0.0.1:4010/api/posts >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat strapi-build-stub.log >&2 || true
+          exit 1
+      - name: Build with Strapi configuration and no CMS dependencies
+        env:
+          CONTENT_SOURCE: strapi
+          STRAPI_URL: http://127.0.0.1:4010
+          STRAPI_API_TOKEN: ci-read-only-placeholder
+        run: npm run build
+      - name: Stop local Strapi build stub
+        if: always()
+        shell: bash
+        run: |
+          if [ -f strapi-build-stub.pid ]; then kill "$(cat strapi-build-stub.pid)" || true; fi
