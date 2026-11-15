@@ -125,3 +125,58 @@ node scripts/check-cms-staging.mjs https://nacencomm-cmsatsha256.onrender.com
 Checker yêu cầu `GET /_health` trả contract an toàn và `GET /api/products`
 không token trả `403`. Nếu service vừa ngủ, chờ Render đánh thức rồi chạy lại;
 không thay đổi cấu hình chỉ để làm checker qua.
+
+## Vercel Preview dùng Strapi staging; Production giữ mock
+
+Chỉ đặt các biến sau ở **Preview** của Vercel. Không dùng tiền tố
+`NEXT_PUBLIC_` cho token hoặc secret.
+
+| Biến | Giá trị Preview | Production |
+| --- | --- | --- |
+| `CONTENT_SOURCE` | `strapi` | `mock` |
+| `STRAPI_URL` | `https://nacencomm-cmsatsha256.onrender.com` | Không đặt |
+| `STRAPI_API_TOKEN` | API token chỉ đọc của staging | Không đặt |
+| `REVALIDATE_SECRET` | Secret server-only, khớp `NEXT_REVALIDATE_SECRET` của CMS staging | Không đặt |
+
+Với Production, `CONTENT_SOURCE=mock` là chủ đích: website không phụ thuộc CMS
+staging. Không cấu hình token staging ở Production và không tự chuyển sang mock
+khi Preview đã chọn `strapi` nhưng CMS lỗi.
+
+### Tạo token đọc cho Preview
+
+Trong Strapi staging: **Settings → API Tokens → Create new API Token**. Chọn
+loại **Custom**, đặt tên mô tả môi trường Preview, và chỉ cấp `find` cùng
+`findOne` cho Product, PricingPlan, Post và Certificate. Không cấp create,
+update, delete, publish hoặc upload; giữ Public role không có quyền đọc bốn
+content type này. Sao chép token một lần vào biến Preview `STRAPI_API_TOKEN`
+trong Vercel; không dán token vào Git, chat hay biến Production.
+
+## Dữ liệu hư cấu tối thiểu cho Preview
+
+Seeder chỉ được chạy explicit trong development:
+
+```powershell
+$env:SEED_DEMO = '1'
+$env:NODE_ENV = 'development'
+npm --prefix cms run seed:demo
+```
+
+Guard cố ý từ chối seed khi `NODE_ENV=production`; vì Render staging chạy
+production, không được đổi `NODE_ENV` hoặc chạy seed trong container Render.
+Để có nội dung Preview, dùng Strapi Admin staging tạo thủ công dữ liệu hư cấu
+có nhãn `[MẪU]`, rồi Publish các bản ghi tối thiểu sau:
+
+1. **Product**: `name`, `shortName`, `slug`, `tagline`, `description`,
+   `category`; thêm FAQ/SEO/ảnh hư cấu nếu cần kiểm thử giao diện.
+2. **PricingPlan** liên kết Product: `name`, `durationMonths`, `priceDisplay`
+   (dùng `Liên hệ`, không nhập giá thật), `approvalStatus=Approved`,
+   `effectiveFrom` không ở tương lai, `publicVisible=true`, `vatIncluded` và
+   `features`; Publish plan lẫn Product. Thiếu điều kiện nào plan sẽ không hiện.
+3. **Post** (nếu cần kiểm thử `/news`): `title`, `slug`, `category`, `summary`,
+   nội dung Blocks hư cấu; Publish.
+4. **Certificate** chỉ cần khi muốn kiểm thử liên kết/chứng nhận; dùng tên,
+   issuer, ngày và mã hư cấu, rồi Publish.
+
+Không dùng dữ liệu khách hàng, bảng giá thật, logo/ảnh khách hàng hoặc nội dung
+pháp lý trong staging. Sau khi tạo nội dung, dùng checker ở trên và mở Vercel
+Preview có `CONTENT_SOURCE=strapi` để xác nhận luồng hiển thị.
