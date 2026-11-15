@@ -1,4 +1,5 @@
 import type { Core } from '@strapi/strapi';
+import { requestRevalidation } from './lib/revalidate';
 
 const leadAssignedSalesCondition = {
   displayName: 'Lead is assigned to the current Sales user',
@@ -27,5 +28,15 @@ export default {
    * This gives you an opportunity to set up your data model,
    * run jobs, or perform some special logic.
    */
-  async bootstrap() {},
+  async bootstrap({ strapi }: { strapi: Core.Strapi }) {
+    strapi.db.lifecycles.subscribe({
+      models: ['plugin::upload.file'],
+      async afterUpdate() {
+        await requestRevalidation({ contentType: 'media' });
+      },
+      async afterDelete() {
+        await requestRevalidation({ contentType: 'media' });
+      },
+    });
+  },
 };

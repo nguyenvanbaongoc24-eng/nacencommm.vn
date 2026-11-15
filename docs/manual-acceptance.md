@@ -13,6 +13,8 @@ ghi token vào repository:
 $project = 'D:\NACENCOMM WEB 2026'
 $cms = Join-Path $project 'cms'
 Set-Location -LiteralPath $cms
+$env:WEB_REVALIDATE_URL = 'http://127.0.0.1:3000/api/revalidate'
+$env:REVALIDATE_SECRET = Read-Host 'Nhập revalidate secret local (dùng lại đúng giá trị ở Next.js)'
 npm run develop
 ```
 
@@ -53,24 +55,26 @@ hoặc Git.
 
 ## 3. Revalidate và kiểm chứng public site
 
-Sau mỗi publish, sửa tiêu đề hoặc unpublish, chạy lệnh này ở PowerShell thứ ba.
-Nó buộc cache tag/path được cập nhật ngay ở request tiếp theo, thay vì chờ chu
-kỳ cache tối đa 300 giây.
+Khi lifecycle CMS có `WEB_REVALIDATE_URL` và `REVALIDATE_SECRET`, không chạy
+lệnh revalidate tay: thao tác Publish/Unpublish/Delete tự gửi event server-side
+đến route bảo vệ. Trong vòng **60 giây**, tải lại URL Product và xác nhận tên,
+mô tả, FAQ, metadata SEO và PricingPlan `[MẪU]` xuất hiện. Giá thiếu phải hiện
+`Liên hệ`; website không tự tính hoặc làm tròn giá.
 
-```powershell
-$revalidateSecret = Read-Host 'Nhập REVALIDATE_SECRET local'
-Invoke-WebRequest -Method Post `
-  -Headers @{ Authorization = "Bearer $revalidateSecret" } `
-  -Uri 'http://localhost:3000/api/revalidate?scope=products'
-```
+1. Sửa title Product trong Admin và **Publish**. Xác nhận title mới xuất hiện
+   trong 60 giây.
+2. **Unpublish** Product. Xác nhận URL trả **404** trong 60 giây.
+3. Publish lại rồi **Delete** Product. Xác nhận URL vẫn biến mất/404 trong 60
+   giây.
+4. Tạo hoặc sửa PricingPlan thành Draft, `approvalStatus=Draft`,
+   `publicVisible=false` hoặc hết hạn. Publish Product, rồi xác nhận plan đó
+   không hiện dù webhook đã làm mới cache.
+5. Save một Product Draft mới, không Publish; xác nhận trang public không đổi.
+   Chỉ Draft Mode đã cấu hình mới được phép xem draft.
 
-Trong vòng 60 giây sau lệnh trên, tải lại trang Product và xác nhận: tên, mô tả,
-FAQ, metadata SEO và PricingPlan `[MẪU]` xuất hiện. Giá thiếu phải hiện `Liên
-hệ`; website không tự tính hoặc làm tròn giá.
-
-Sửa title Product trong Admin, Publish lại, chạy revalidate và xác nhận title
-mới hiển thị. Sau đó **Unpublish** Product, chạy revalidate và xác nhận URL trả
-**404**.
+Khi quá 60 giây, kiểm tra log Strapi cho status route và xác nhận URL là
+`WEB_REVALIDATE_URL` của Preview/local. Không dùng secret qua query string,
+không dán secret vào ticket. ISR 300 giây chỉ là dự phòng khi webhook lỗi.
 
 ## 4. Kiểm chứng lỗi CMS không fallback mock
 

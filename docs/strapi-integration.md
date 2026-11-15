@@ -55,16 +55,33 @@ hoặc làm tròn giá.
 
 ## Revalidate có bảo vệ
 
-Gọi từ webhook server-side đã tin cậy:
+Strapi lifecycle chạy bằng code cho `publish`, `unpublish`, `delete` và mọi cập
+nhật của bản đã Publish trên Product, PricingPlan, Solution, Document, Audience,
+Certificate, Banner, Promo Banner, Homepage Section và Post. Media cập nhật/xóa
+cũng làm mới các trang công khai liên quan. Lead không có lifecycle này và không
+bao giờ gọi revalidate.
+
+Strapi chỉ gửi event tối thiểu `{ contentType, slug? }` từ server-side tin cậy
+qua `Authorization: Bearer <REVALIDATE_SECRET>`; không gửi secret qua query
+string hay gửi dữ liệu nội dung/khách hàng. Route chỉ chấp nhận danh sách content
+type, tag và path đã allowlist trong code, gồm trang danh sách/chi tiết phù hợp,
+trang chủ khi liên quan và sitemap. PricingPlan vẫn bị mapper lọc theo trạng thái
+Approved, publicVisible và thời hạn hiệu lực; webhook không bỏ qua các điều kiện
+này.
+
+Ví dụ local chỉ để chẩn đoán route (CMS tự gọi khi lifecycle chạy):
 
 ```powershell
 Invoke-WebRequest -Method POST `
   -Headers @{ Authorization = 'Bearer <REVALIDATE_SECRET>' } `
-  'http://localhost:3000/api/revalidate?scope=products'
+  -ContentType 'application/json' `
+  -Body '{"contentType":"product","slug":"mau-nghiem-thu"}' `
+  'http://localhost:3000/api/revalidate'
 ```
 
-Scope hợp lệ là `products`, `posts`, `certificates`. Thiếu/sai secret trả 401;
-chưa cấu hình secret trả 503.
+Thiếu/sai secret trả `401`; content type/slug không hợp lệ trả `400`; vượt giới
+hạn webhook trả `429`; cấu hình hay invalidation lỗi trả `503`. Các phản hồi này
+không nêu chi tiết nội bộ.
 
 ## Seeder thử nghiệm
 

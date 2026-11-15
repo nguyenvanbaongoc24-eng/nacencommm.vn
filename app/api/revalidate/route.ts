@@ -1,46 +1,24 @@
-import { timingSafeEqual } from "node:crypto";
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { createRevalidateHandler, createFixedWindowRateLimiter } from "@/lib/api/revalidate/handler.mjs";
 
-const allowedScopes = new Set(["products", "posts", "certificates", "homepage"]);
+const dynamicPagePaths = new Set(["/product/[slug]", "/solution/[slug]", "/news/[slug]"]);
 
-function hasValidSecret(provided: string | null, expected: string): boolean {
-  if (!provided) return false;
-  const providedBuffer = Buffer.from(provided);
-  const expectedBuffer = Buffer.from(expected);
-  return providedBuffer.length === expectedBuffer.length && timingSafeEqual(providedBuffer, expectedBuffer);
+async function invalidate(target: { tags: string[]; paths: string[] }) {
+  for (const tag of target.tags) revalidateTag(tag, { expire: 0 });
+  for (const path of target.paths) {
+    if (dynamicPagePaths.has(path)) revalidatePath(path, "page");
+    else revalidatePath(path);
+  }
 }
 
+const handler = createRevalidateHandler({
+  rateLimiter: createFixedWindowRateLimiter(),
+  invalidate,
+});
+
 export async function POST(request: NextRequest) {
-  const expectedSecret = process.env.REVALIDATE_SECRET;
-  if (!expectedSecret) {
-    return NextResponse.json({ error: "Revalidation is not configured." }, { status: 503 });
-  }
-
-  const token = request.headers.get("authorization")?.replace(/^Bearer\s+/i, "") ?? request.nextUrl.searchParams.get("secret");
-  if (!hasValidSecret(token, expectedSecret)) {
-    return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
-  }
-
-  const scope = request.nextUrl.searchParams.get("scope");
-  if (!scope || !allowedScopes.has(scope)) {
-    return NextResponse.json({ error: "Invalid revalidation scope." }, { status: 400 });
-  }
-
-  if (scope === "products") {
-    revalidateTag("strapi:products", "max");
-    revalidatePath("/product/[slug]", "page");
-  } else if (scope === "posts") {
-    revalidateTag("strapi:posts", "max");
-    revalidatePath("/news/[slug]", "page");
-    revalidatePath("/news-list");
-  } else if (scope === "certificates") {
-    revalidateTag("strapi:certificates", "max");
-    revalidatePath("/introduce");
-  } else {
-    revalidatePath("/");
-  }
-  revalidatePath("/sitemap.xml");
-
-  return NextResponse.json({ revalidated: true, scope });
+  const body = await request.json().catch(() => null);
+  const result = await handler({ authorization: request.headers.get("authorization"), body });
+  return NextResponse.json(result.body, { status: result.status });
 }

@@ -1,6 +1,3 @@
-import { requestRevalidation } from '../../../../lib/revalidate';
+import { createPublicContentLifecycle } from '../../../../lib/public-content-lifecycle';
 
-export default {
-  async afterUpdate() { await requestRevalidation('products'); },
-  async afterDelete() { await requestRevalidation('products'); },
-};
+export default createPublicContentLifecycle('product');

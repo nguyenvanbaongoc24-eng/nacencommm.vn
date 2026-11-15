@@ -62,8 +62,8 @@ npm run start
 
 Thêm biến bắt buộc: `HOST=0.0.0.0`, `PORT` do Render cấp, `APP_KEYS`,
 `API_TOKEN_SALT`, `ADMIN_JWT_SECRET`, `TRANSFER_TOKEN_SALT`, `JWT_SECRET`,
-`ENCRYPTION_KEY`, `CLIENT_URL`, `PREVIEW_SECRET`, `NEXT_REVALIDATE_URL`,
-`NEXT_REVALIDATE_SECRET`. Tạo giá trị ngẫu nhiên trực tiếp trong Render.
+`ENCRYPTION_KEY`, `CLIENT_URL`, `PREVIEW_SECRET`, `WEB_REVALIDATE_URL`,
+`REVALIDATE_SECRET`. Tạo giá trị ngẫu nhiên trực tiếp trong Render.
 
 ## 5. CORS và xác nhận
 
@@ -136,11 +136,36 @@ Chỉ đặt các biến sau ở **Preview** của Vercel. Không dùng tiền t
 | `CONTENT_SOURCE` | `strapi` | `mock` |
 | `STRAPI_URL` | `https://nacencomm-cmsatsha256.onrender.com` | Không đặt |
 | `STRAPI_API_TOKEN` | API token chỉ đọc của staging | Không đặt |
-| `REVALIDATE_SECRET` | Secret server-only, khớp `NEXT_REVALIDATE_SECRET` của CMS staging | Không đặt |
+| `REVALIDATE_SECRET` | Secret server-only, khớp với CMS staging để xác thực webhook | Không đặt |
 
 Với Production, `CONTENT_SOURCE=mock` là chủ đích: website không phụ thuộc CMS
 staging. Không cấu hình token staging ở Production và không tự chuyển sang mock
 khi Preview đã chọn `strapi` nhưng CMS lỗi.
+
+## Revalidate từ CMS staging sang Vercel Preview
+
+CMS lifecycle gọi `POST /api/revalidate` khi nội dung công khai được Publish,
+Unpublish, Delete hoặc khi bản đã Publish được cập nhật. Không có webhook cho
+Lead. CMS chỉ gửi `contentType` và `slug` (nếu có); website tự ánh xạ allowlist
+tag/path, gồm trang chủ, list/detail phù hợp và sitemap. Nếu webhook thất bại,
+Strapi log status và một đoạn phản hồi đã giới hạn để chẩn đoán; secret không
+được log. ISR 300 giây vẫn là phương án dự phòng.
+
+Đặt các biến này **chỉ ở Render staging**:
+
+| Biến | Giá trị |
+| --- | --- |
+| `WEB_REVALIDATE_URL` | URL Preview ổn định của nhánh, cộng `/api/revalidate`; không dùng URL theo từng deployment. |
+| `REVALIDATE_SECRET` | Cùng một secret server-only với Vercel Preview. |
+| `VERCEL_AUTOMATION_BYPASS_SECRET` | Chỉ cần khi Preview bật Deployment Protection; giá trị Protection Bypass for Automation. |
+
+Ở Vercel, đặt `REVALIDATE_SECRET` ở scope **Preview**. Nếu Preview được bảo vệ,
+vào **Project Settings → Deployment Protection → Protection Bypass for
+Automation**, tạo bypass secret và chỉ đặt bản sao tại Render staging dưới
+`VERCEL_AUTOMATION_BYPASS_SECRET`. Vercel nhận header
+`x-vercel-protection-bypass` từ CMS; không ghi giá trị này vào Git, chat, URL
+query hay môi trường Production. Không đặt bypass secret ở Vercel vì nó là
+credential của caller, không phải credential xử lý route.
 
 ### Tạo token đọc cho Preview
 

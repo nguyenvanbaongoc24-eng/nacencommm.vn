@@ -1,3 +1,5 @@
+import { createPublicContentLifecycle } from '../../../../lib/public-content-lifecycle';
+
 const uid = 'api::document.document';
 const fields = ['checksumSha256', 'approver', 'effectiveDate', 'file'] as const;
 
@@ -16,4 +18,5 @@ export default {
   async beforeCreate(event: { params: { data: Record<string, unknown> } }) {
     if (event.params.data.publishedAt) assertPublishable(event.params.data);
   },
+  ...createPublicContentLifecycle('document'),
 };
