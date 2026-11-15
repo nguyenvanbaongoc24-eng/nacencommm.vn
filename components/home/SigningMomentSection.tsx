@@ -124,7 +124,7 @@ export function SigningMomentSection() {
     <section
       ref={sectionRef}
       id="signing-moment-demo"
-      className="snap-section py-10 sm:py-14 lg:py-16 bg-gradient-to-b from-surface/60 via-white to-surface/40 border-b border-border/80 flex flex-col justify-center max-h-[calc(100svh-var(--header-h,72px))] min-h-[540px]"
+      className="snap-section py-8 sm:py-12 lg:py-16 bg-gradient-to-b from-surface/60 via-white to-surface/40 border-b border-border/80 flex flex-col justify-center h-auto max-h-none lg:max-h-[calc(100svh-var(--header-h,72px))] min-h-0 lg:min-h-[540px]"
       aria-labelledby="demo-heading"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full">

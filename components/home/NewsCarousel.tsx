@@ -43,7 +43,7 @@ export function NewsCarousel({ items }: NewsCarouselProps) {
 
   return (
     <section id="knowledge-news" className="snap-section py-14 sm:py-18 lg:py-20 bg-white border-t border-slate-100 flex flex-col justify-center" aria-labelledby="news-heading">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full min-w-0">
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
           <div>
