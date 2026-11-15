@@ -843,7 +843,7 @@ export function StudioApp() {
                     </p>
 
                     <div className="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
-                      <span>Tác giả: {post.author}</span>
+                      <span>Tác giả: {typeof post.author === "string" ? post.author : post.author?.name}</span>
                       <Link
                         href={`/news/${post.slug}`}
                         target="_blank"

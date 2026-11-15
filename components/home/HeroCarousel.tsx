@@ -62,17 +62,17 @@ const SLIDES: SlideData[] = [
     bgClass: "from-[#0A1B3D] via-[#091832] to-[#0D2554]",
   },
   {
-    id: "combo-promo",
-    badge: "Ưu đãi doanh nghiệp",
-    headline: "Combo chữ ký số",
-    headlineAccent: "& hóa đơn điện tử",
+    id: "bitdefender-promo",
+    badge: "Ưu đãi bảo mật hợp tác Bitdefender",
+    headline: "Bảo vệ tài sản số",
+    headlineAccent: "tặng đến 12 tháng bản quyền",
     description:
-      "[CẦN NỘI DUNG THẬT] Liên hệ để nhận báo giá ưu đãi combo chữ ký số và hóa đơn điện tử Smart Invoice cho doanh nghiệp.",
-    primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
-    secondaryCta: { text: "Xem bảng giá", href: "#pricing-section" },
-    personImage: "/images/people/team-three-people.webp",
-    personAlt: "Đội ngũ chuyên gia Nacencomm CA2 đồng hành cùng doanh nghiệp",
-    bgClass: "from-[#0A1B3D] via-[#10275A] to-[#0A1B3D]",
+      "Chương trình ưu đãi bản quyền Bitdefender: Đăng ký 1-3 năm tặng thêm 6-12 tháng sử dụng. Đặc biệt tặng 01 tháng miễn phí cho khách hàng gia hạn Chữ ký số CA2.",
+    primaryCta: { text: "Đăng ký nhận ưu đãi", href: "#consult-form" },
+    secondaryCta: { text: "Xem chi tiết chương trình", href: "/news/bitdefender-bao-mat-uu-dai-nacencomm" },
+    personImage: "/images/people/person-consultant-headset.webp",
+    personAlt: "Chuyên viên tư vấn Nacencomm hỗ trợ chương trình ưu đãi bảo mật Bitdefender",
+    bgClass: "from-[#0A1B3D] via-[#0E2858] to-[#0A1B3D]",
   },
 ];
 
@@ -381,7 +381,7 @@ export function HeroCarousel() {
                   </div>
                 </div>
               ) : (
-                /* Slide 4: Promo - Team of Three People */
+                /* Slide 4: Bitdefender Promo - Consultant with Headset + Floating Security Benefit Card */
                 <div
                   className="relative flex items-center justify-center"
                   key="slide-3"
@@ -390,16 +390,28 @@ export function HeroCarousel() {
                   }}
                 >
                   <Image
-                    src="/images/people/team-three-people.webp"
-                    alt="Đội ngũ chuyên gia Nacencomm CA2 đồng hành cùng doanh nghiệp"
+                    src="/images/people/person-consultant-headset.webp"
+                    alt="Chuyên viên tư vấn Nacencomm hỗ trợ chương trình ưu đãi bảo mật Bitdefender"
                     width={500}
                     height={460}
                     className="relative z-10 object-contain max-h-[380px] w-auto drop-shadow-2xl"
                   />
-                  {/* Placeholder Card */}
-                  <div className="absolute bottom-6 left-0 sm:left-4 z-20 bg-white rounded-xl shadow-xl px-3.5 py-2.5 text-xs border border-slate-100">
-                    <div className="font-bold text-foreground">[CẦN NỘI DUNG THẬT]</div>
-                    <div className="text-[10px] text-muted-foreground mt-0.5">Ưu đãi Combo Chữ ký số & Hóa đơn</div>
+                  {/* Floating Promo Benefit Card */}
+                  <div className="absolute bottom-6 left-0 sm:left-4 z-20 bg-white/95 backdrop-blur-md rounded-xl shadow-2xl p-4 text-xs border border-slate-100 max-w-[260px]">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse" />
+                      <span className="font-bold text-navy text-[13px]">Ưu đãi Bitdefender</span>
+                    </div>
+                    <div className="text-[11px] text-slate-700 font-medium leading-relaxed">
+                      • Tặng <span className="text-primary font-bold">06 – 12 tháng</span> bản quyền thiết bị
+                    </div>
+                    <div className="text-[11px] text-slate-700 font-medium leading-relaxed mt-0.5">
+                      • Tặng <span className="text-emerald-600 font-bold">01 tháng</span> khi gia hạn CKS CA2
+                    </div>
+                    <div className="text-[9px] text-slate-400 mt-2 pt-1.5 border-t border-slate-100 flex items-center justify-between">
+                      <span>Hiệu lực từ 10/11/2026</span>
+                      <span className="text-primary font-semibold">Chính hãng</span>
+                    </div>
                   </div>
                 </div>
               )}

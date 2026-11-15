@@ -86,21 +86,49 @@ export interface Solution {
 }
 
 // ==========================================
-// 5. Post (News / Knowledge Article) Model
+// 5. Post (News / Knowledge Article) Model - Strapi 5 Compatible
 // ==========================================
+export interface PostAuthor {
+  name: string;
+  avatar?: string;
+  role?: string;
+}
+
+export interface PostSeo {
+  metaTitle?: string;
+  metaDescription?: string;
+  ogImage?: string;
+}
+
+export interface PostBodyImage {
+  url: string;
+  caption?: string;
+  alt: string;
+}
+
 export interface Post {
   id: string;
-  slug: string; // Đường dẫn bài viết
-  title: string; // Tiêu đề bài viết
-  category: "Bảo mật số" | "Chữ ký số từ xa" | "Quy định Thuế" | "Thông báo CA2" | "Hướng dẫn kỹ thuật";
-  summary: string; // Tóm tắt ngắn gọn
-  content?: string; // Nội dung chi tiết (Markdown / Rich-text)
-  thumbnailUrl?: string; // Ảnh đại diện
-  publishedDate: string; // Ngày đăng bài (DD/MM/YYYY)
-  readTime: string; // Thời gian đọc ước tính (VD: "5 phút đọc")
-  author: string; // Tác giả / Nguồn biên tập
-  tags: string[];
+  slug: string; // URL slug
+  title: string; // Tiêu đề bài viết thật
+  excerpt?: string; // Tóm tắt ngắn gọn
+  category: string; // Danh mục bài viết
+  publishedAt?: string; // Ngày đăng bài (VD: "12/11/2026")
+  readTime: string; // Thời gian đọc ước tính
+  thumbnail?: string; // Ảnh đại diện thẻ (tỉ lệ 16:9, 1200x675)
+  banner?: string; // Ảnh đầu bài chi tiết (tỉ lệ 21:9, 1920x820)
+  body?: string; // Thân bài rich-text
+  bodyImages?: PostBodyImage[]; // Ảnh nội dung có caption & alt
+  author: PostAuthor | string; // Tác giả biên tập (kèm avatar hoặc chuỗi tên)
+  seo?: PostSeo; // Cấu hình SEO
+  tags?: string[];
+  statusLabel?: string; // Nhãn quy trình biên tập
   relatedProductSlug?: string;
+
+  // Thuộc tính tương thích ngược
+  summary?: string;
+  publishedDate?: string;
+  thumbnailUrl?: string;
+  content?: string;
 }
 
 // ==========================================

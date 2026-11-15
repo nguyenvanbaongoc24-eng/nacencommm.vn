@@ -25,7 +25,7 @@ export function Header() {
       <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         {/* Brand Logo - Official Vector Asset with Transparent Background */}
         <Link href="/" className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-lg py-1">
-          <BrandLogo variant="light" height={34} showCa2Chip />
+          <BrandLogo variant="light" height={34} />
         </Link>
 
         {/* Desktop Navigation */}

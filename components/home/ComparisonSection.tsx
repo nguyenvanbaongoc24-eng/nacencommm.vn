@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Sparkles, CheckCircle2 } from "lucide-react";
+import { CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 
 interface ComparisonRow {
@@ -57,11 +57,10 @@ export function ComparisonSection({ data }: { data?: { title?: string; subtitle?
     <section id="compare-section" className="section py-16 sm:py-20 lg:py-24 bg-white border-y border-border">
       <div className="wrap mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full" data-visual="comparison-matrix">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 space-y-3">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span>Đối chiếu công nghệ chữ ký số</span>
-          </div>
+        <div className="text-center max-w-3xl mx-auto mb-12 space-y-2">
+          <p className="text-sm font-semibold text-primary">
+            Đối chiếu công nghệ chữ ký số
+          </p>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight">
             {title}
           </h2>

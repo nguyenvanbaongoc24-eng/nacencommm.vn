@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { TrustBanner } from "@/components/home/TrustBanner";
 import { SolutionGroups } from "@/components/home/SolutionGroups";
 import { ProductCarousel } from "@/components/home/ProductCarousel";
 import { ComparisonSection } from "@/components/home/ComparisonSection";
@@ -29,6 +30,9 @@ export default function Home() {
         <Suspense fallback={<div className="min-h-[560px] lg:min-h-[600px] bg-[#0A1B3D]" />}>
           <HeroCarousel />
         </Suspense>
+
+        {/* 1b. Dải tin cậy: 280.000+ khách hàng, Hanel, 4 chứng nhận quốc tế */}
+        <TrustBanner />
 
         {/* 2. Giải pháp theo vai trò: Bộ chọn 4 vai trò (Kế toán, Lãnh đạo, Tập đoàn, SME) */}
         <SolutionGroups data={homepageData.solutionGroups} />
