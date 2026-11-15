@@ -259,6 +259,57 @@
   to   { transform: scaleX(1); }
 }
 
+/* Bell-ring attention animation for Floating Contact Hub (pure transform + opacity) */
+@keyframes bellRing {
+  0%, 36%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  4% {
+    transform: rotate(15deg) scale(1.06);
+  }
+  8% {
+    transform: rotate(-13deg) scale(1.06);
+  }
+  12% {
+    transform: rotate(12deg) scale(1.04);
+  }
+  16% {
+    transform: rotate(-10deg) scale(1.04);
+  }
+  20% {
+    transform: rotate(7deg) scale(1.02);
+  }
+  24% {
+    transform: rotate(-5deg) scale(1.01);
+  }
+  28% {
+    transform: rotate(3deg) scale(1);
+  }
+  32% {
+    transform: rotate(-1.5deg) scale(1);
+  }
+}
+
+@keyframes contactPingWave {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  55%, 100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+
+.animate-bell-ring {
+  transform-origin: 50% 15%;
+  animation: bellRing 3.2s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite;
+}
+
+.animate-contact-wave {
+  animation: contactPingWave 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
 /* Accessibility: Strictly disable all transitions/animations when reduced motion is preferred */
 @media (prefers-reduced-motion: reduce) {
   *,

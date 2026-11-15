@@ -75,7 +75,7 @@ export function FloatingContactHub() {
               </div>
             </div>
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-              <Phone className="h-5 w-5" />
+              <Phone className="h-5 w-5 animate-bell-ring" />
             </div>
           </a>
 
@@ -100,7 +100,7 @@ export function FloatingContactHub() {
                 alt="Zalo"
                 width={24}
                 height={24}
-                className="h-6 w-6 object-contain"
+                className="h-6 w-6 object-contain group-hover:animate-bell-ring"
               />
             </div>
           </a>
@@ -126,7 +126,7 @@ export function FloatingContactHub() {
                 alt="Facebook Messenger"
                 width={24}
                 height={24}
-                className="h-6 w-6 object-contain"
+                className="h-6 w-6 object-contain group-hover:animate-bell-ring"
               />
             </div>
           </a>
@@ -146,33 +146,45 @@ export function FloatingContactHub() {
               </div>
             </div>
             <div className="h-10 w-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center shrink-0 group-hover:bg-primary group-hover:text-white transition-colors">
-              <MessageSquare className="h-5 w-5" />
+              <MessageSquare className="h-5 w-5 group-hover:animate-bell-ring" />
             </div>
           </Link>
         </div>
       )}
 
-      {/* Main Floating Trigger Button (>=48px touch target) */}
-      <button
-        ref={triggerRef}
-        type="button"
-        onClick={() => setIsOpen(!isOpen)}
-        aria-expanded={isOpen}
-        aria-haspopup="menu"
-        aria-controls="contact-hub-menu"
-        aria-label={
-          isOpen
-            ? "Đóng menu hỗ trợ"
-            : "Mở menu liên hệ hỗ trợ: Tổng đài 24/7, Zalo, Messenger, Yêu cầu tư vấn"
-        }
-        className={`h-12 w-12 sm:h-13 sm:w-13 rounded-2xl shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
-          isOpen
-            ? "bg-navy text-white hover:bg-slate-800"
-            : "bg-primary text-white hover:bg-primary-hover shadow-primary/25"
-        }`}
-      >
-        {isOpen ? <X className="h-5 w-5" /> : <Headphones className="h-5 w-5" />}
-      </button>
+      {/* Main Floating Trigger Button (>=48px touch target) with Bell-Ring & Pulse Wave */}
+      <div className="relative flex items-center justify-center">
+        {!isOpen && (
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-2xl bg-primary animate-contact-wave"
+          />
+        )}
+        <button
+          ref={triggerRef}
+          type="button"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-haspopup="menu"
+          aria-controls="contact-hub-menu"
+          aria-label={
+            isOpen
+              ? "Đóng menu hỗ trợ"
+              : "Mở menu liên hệ hỗ trợ: Tổng đài 24/7, Zalo, Messenger, Yêu cầu tư vấn"
+          }
+          className={`relative h-12 w-12 sm:h-13 sm:w-13 rounded-2xl shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
+            isOpen
+              ? "bg-navy text-white hover:bg-slate-800"
+              : "bg-primary text-white hover:bg-primary-hover shadow-primary/25"
+          }`}
+        >
+          {isOpen ? (
+            <X className="h-5 w-5" />
+          ) : (
+            <Headphones className="h-5 w-5 animate-bell-ring" />
+          )}
+        </button>
+      </div>
     </div>
   );
 }
