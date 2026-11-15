@@ -33,7 +33,7 @@ export default function SupportPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <HelpCircle className="h-3.5 w-3.5" />
-              <span>DỊCH VỤ KHÁCH HÀNG & KỸ THUẬT</span>
+              <span>Dịch vụ khách hàng & kỹ thuật</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
               Trung tâm Hỗ trợ & Tra cứu

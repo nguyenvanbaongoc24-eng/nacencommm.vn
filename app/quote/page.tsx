@@ -50,7 +50,7 @@ export default function QuotePage() {
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <ShieldCheck className="h-4 w-4" />
-              <span>DỊCH VỤ CHỨNG THỰC CHỮ KÝ SỐ CÔNG CỘNG CA2</span>
+              <span>Dịch vụ chứng thực chữ ký số công cộng CA2</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">

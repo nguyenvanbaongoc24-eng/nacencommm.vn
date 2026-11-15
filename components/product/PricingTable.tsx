@@ -16,7 +16,7 @@ export function PricingTable({ plans, productName, productSlug }: PricingTablePr
         <div className="text-center max-w-3xl mx-auto mb-12 space-y-3">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>BẢNG GÓI CƯỚC & DỊCH VỤ</span>
+            <span>Bảng gói cước & dịch vụ</span>
           </div>
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
             Bảng giá {productName}

@@ -102,7 +102,7 @@ export default function PolicyPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <Scale className="h-3.5 w-3.5" />
-              <span>HÀNH LANG PHÁP LÝ & BẢO MẬT</span>
+              <span>Hành lang pháp lý & bảo mật</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
               Chính sách, Pháp lý & Quy chế Hoạt động

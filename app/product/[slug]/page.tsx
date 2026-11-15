@@ -196,7 +196,7 @@ export default async function ProductDetailPage({
               <div className="text-center space-y-2">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
                   <HelpCircle className="h-3.5 w-3.5" />
-                  <span>HỖ TRỢ THẮC MẮC</span>
+                  <span>Hỗ trợ thắc mắc</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
                   Câu hỏi thường gặp về {product.shortName}

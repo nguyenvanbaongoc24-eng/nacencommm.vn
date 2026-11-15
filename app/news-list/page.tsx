@@ -34,7 +34,7 @@ export default function NewsListPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <Newspaper className="h-3.5 w-3.5" />
-              <span>TRUNG TÂM THÔNG TIN & KIẾN THỨC SỐ</span>
+              <span>Trung tâm thông tin & kiến thức số</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
               Tin tức & Kiến thức Nghiệp vụ

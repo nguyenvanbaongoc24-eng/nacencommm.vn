@@ -33,7 +33,7 @@ export default function PartnerPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <Handshake className="h-3.5 w-3.5" />
-              <span>CHƯƠNG TRÌNH HỢP TÁC KINH DOANH 2026</span>
+              <span>Chương trình hợp tác kinh doanh 2026</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
               Hợp tác Đại lý & Đối tác Phân phối CA2
