@@ -9,6 +9,19 @@
 3. Chủ dự án, pháp chế và owner vận hành ký duyệt bằng ticket trước khi có cửa sổ
    cắt chuyển.
 
+### Quy tắc redirect UAT → cutover
+
+- Code giữ mapping legacy với mặc định **301**. Trong UAT phải đặt
+  `REDIRECT_STATUS=302` **khi build image** (Next đọc config redirect lúc build),
+  rồi rebuild image UAT để tránh cache vĩnh viễn khi URL/đích chưa được owner
+  xác nhận; test cùng manifest và kiểm không có chain.
+- Với UAT, chạy `EXPECTED_REDIRECT_STATUS=302 BASE_URL=https://new.nacencomm.vn
+  npm run test:redirects`; cutover dùng status mặc định 301 với URL đã duyệt.
+- Chỉ sau khi owner xác nhận inventory, đích, canonical và analytics trên UAT
+  mới bỏ biến đó hoặc đặt `REDIRECT_STATUS=301` trong release cutover đã duyệt.
+- Không bật mapping 301 trên tên miền đang hoạt động chỉ để “thử”; mọi thay đổi
+  redirect tại production nằm trong cửa sổ cutover có rollback owner.
+
 ## Cửa sổ cắt chuyển
 
 - Ấn định người ra quyết định, người DNS, người rollback và kênh liên lạc.

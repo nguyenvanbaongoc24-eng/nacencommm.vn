@@ -5,6 +5,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.production
+      args:
+        REDIRECT_STATUS: ${REDIRECT_STATUS:-301}
     env_file: .env.production
     environment:
       NODE_ENV: production

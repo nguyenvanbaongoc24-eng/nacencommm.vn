@@ -10,6 +10,15 @@
 | 301 sai/chain | `npm run test:redirects` trên UAT | Sửa manifest, review, deploy UAT lại; không hot-edit DNS. |
 | Upload lỗi | Upload provider/volume permission/dung lượng | Không xóa volume; kiểm checksum, quota và backup trước. |
 
+## Bảo vệ Strapi Admin
+
+`ops/Caddyfile` yêu cầu Basic Auth riêng cho `/admin` và `/admin/*`; hash bcrypt
+chỉ đặt trong `CMS_ADMIN_BASIC_AUTH_HASH` của host, không commit. Đây không thay
+thế VPN hoặc IP allowlist: trước production, owner hạ tầng phải chọn và cấu hình
+một lớp mạng bổ sung (VPN, firewall hoặc IP allowlist) cho CMS admin. Public API
+chỉ được mở đúng quyền/token cần thiết; `/api/health` và `/_health` chỉ trả trạng
+thái tối thiểu, không trả version, môi trường hoặc cấu hình.
+
 ## Rollback release
 
 1. Xác nhận commit/image trước đó và phạm vi lỗi.

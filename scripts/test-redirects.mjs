@@ -2,6 +2,7 @@
 // Automated verification script for legacy 301/308 redirects in Next.js
 
 const baseUrl = process.env.BASE_URL || 'http://localhost:3000';
+const expectedRedirectStatus = Number.parseInt(process.env.EXPECTED_REDIRECT_STATUS || '301', 10);
 
 const testCases = [
   { source: '/news', expected: '/news-list' },
@@ -31,7 +32,7 @@ const testCases = [
 
 async function runTests() {
   console.log(`\n==============================================`);
-console.log(`Kiểm tra Chuyển hướng 301 trên ${baseUrl}`);
+console.log(`Kiểm tra Chuyển hướng ${expectedRedirectStatus} trên ${baseUrl}`);
   console.log(`==============================================\n`);
 
   let passCount = 0;
@@ -46,7 +47,7 @@ console.log(`Kiểm tra Chuyển hướng 301 trên ${baseUrl}`);
       });
 
       const location = res.headers.get('location');
-      const isRedirect = res.status === 301;
+      const isRedirect = res.status === expectedRedirectStatus;
       const matchesDestination = location === tc.expected || location === `${baseUrl}${tc.expected}`;
 
       if (isRedirect && matchesDestination) {

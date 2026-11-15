@@ -1,0 +1,129 @@
+name: Production readiness check
+
+on:
+  push:
+    branches: [feat/codex-production-readiness]
+  pull_request:
+    branches: [feat/codex-production-readiness]
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: rhysd/actionlint@v1
+
+  compose-and-shellcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fill production template with non-secret CI placeholders
+        shell: bash
+        run: |
+          cp .env.production.example .env.production
+          node <<'NODE'
+          const fs = require('node:fs');
+          const values = {
+            POSTGRES_DB: 'cms_ci', POSTGRES_USER: 'cms_ci', POSTGRES_PASSWORD: 'test-value',
+            APP_KEYS: 'test-value,test-value', API_TOKEN_SALT: 'test-value', ADMIN_JWT_SECRET: 'test-value',
+            TRANSFER_TOKEN_SALT: 'test-value', JWT_SECRET: 'test-value', ENCRYPTION_KEY: 'test-value',
+            STRAPI_API_TOKEN: 'test-value', STRAPI_LEAD_API_TOKEN: 'test-value', REVALIDATE_SECRET: 'test-value',
+            PREVIEW_SECRET: 'test-value', LEAD_STORE: 'memory', UPSTASH_REDIS_REST_URL: 'https://example.test',
+            UPSTASH_REDIS_REST_TOKEN: 'test-value', TURNSTILE_SECRET: 'test-value',
+            NEXT_PUBLIC_TURNSTILE_SITE_KEY: 'test-value', NEXT_PUBLIC_LEAD_CONSENT_VERSION: 'test-value',
+            NEXT_PUBLIC_SITE_URL: 'https://web.example.test', STRAPI_URL: 'https://cms.example.test',
+            CORS_ORIGINS: 'https://web.example.test', CLIENT_URL: 'https://web.example.test',
+            CADDY_EMAIL: 'ops@example.test', WEB_DOMAIN: 'web.example.test', CMS_DOMAIN: 'cms.example.test',
+            CMS_ADMIN_BASIC_AUTH_USER: 'admin', CMS_ADMIN_BASIC_AUTH_HASH: '$2a$14$abcdefghijklmnopqrstuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu',
+            REDIRECT_STATUS: '302', UPLOAD_PROVIDER: 'local', CLOUDINARY_CLOUD_NAME: 'test-value',
+            CLOUDINARY_API_KEY: 'test-value', CLOUDINARY_API_SECRET: 'test-value',
+          };
+          let text = fs.readFileSync('.env.production', 'utf8');
+          for (const [key, value] of Object.entries(values)) text = text.replace(new RegExp(`^${key}=.*$`, 'm'), `${key}=${value}`);
+          fs.writeFileSync('.env.production', text);
+          NODE
+      - name: Validate Compose interpolation only
+        run: docker compose -f docker-compose.prod.yml --env-file .env.production config --quiet
+      - name: Install ShellCheck
+        run: sudo apt-get update && sudo apt-get install -y shellcheck
+      - name: Lint backup and restore scripts
+        run: shellcheck scripts/backup-cms.sh scripts/restore-cms.sh
+
+  restore-round-trip:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: test-value
+          POSTGRES_DB: postgres
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install PostgreSQL client and age
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client age
+      - name: Create isolated source and restore databases
+        env:
+          PGPASSWORD: test-value
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: ci_user
+        run: |
+          psql -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE cms_source_ci;'
+          psql -d postgres -v ON_ERROR_STOP=1 -c 'CREATE DATABASE cms_restore_ci;'
+          psql -d cms_source_ci -v ON_ERROR_STOP=1 -c 'CREATE TABLE sample_leads (id integer PRIMARY KEY, label text NOT NULL);'
+          psql -d cms_source_ci -v ON_ERROR_STOP=1 -c "INSERT INTO sample_leads VALUES (1, '[MẪU] one'), (2, '[MẪU] two'), (3, '[MẪU] three');"
+      - name: Backup encrypted fake database
+        env:
+          PGPASSWORD: test-value
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: ci_user
+          PGDATABASE: cms_source_ci
+          BACKUP_DIR: ${{ runner.temp }}/cms-backups
+        run: |
+          age-keygen -o "${RUNNER_TEMP}/age-test.key"
+          export BACKUP_ENCRYPTION_RECIPIENT="$(awk '/public key:/ { print $4 }' "${RUNNER_TEMP}/age-test.key")"
+          bash scripts/backup-cms.sh
+      - name: Restore to isolated database and compare record count
+        env:
+          PGPASSWORD: test-value
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: ci_user
+          PGDATABASE: cms_restore_ci
+          BACKUP_IDENTITY_FILE: ${{ runner.temp }}/age-test.key
+          RESTORE_ENVIRONMENT: ci
+          CONFIRM_RESTORE: RESTORE_TO_NONPRODUCTION
+        run: |
+          export BACKUP_FILE="$(find "${RUNNER_TEMP}/cms-backups" -name '*.dump.age' -print -quit)"
+          test -n "$BACKUP_FILE"
+          bash scripts/restore-cms.sh
+          source_count="$(psql -d cms_source_ci -tAc 'SELECT count(*) FROM sample_leads;')"
+          restored_count="$(psql -d cms_restore_ci -tAc 'SELECT count(*) FROM sample_leads;')"
+          test "$source_count" = "$restored_count"
+      - name: Verify restore refuses production target
+        env:
+          PGPASSWORD: test-value
+          PGHOST: localhost
+          PGPORT: "5432"
+          PGUSER: ci_user
+          PGDATABASE: cms_restore_ci
+          BACKUP_IDENTITY_FILE: ${{ runner.temp }}/age-test.key
+          RESTORE_ENVIRONMENT: production
+          CONFIRM_RESTORE: RESTORE_TO_NONPRODUCTION
+        run: |
+          export BACKUP_FILE="$(find "${RUNNER_TEMP}/cms-backups" -name '*.dump.age' -print -quit)"
+          if bash scripts/restore-cms.sh; then
+            echo 'Restore was not blocked for production.' >&2
+            exit 1
+          fi
