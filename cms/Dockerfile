@@ -31,7 +31,13 @@ COPY --from=build --chown=strapi:strapi /opt/strapi/tsconfig.json ./tsconfig.jso
 COPY --from=build --chown=strapi:strapi /opt/strapi/node_modules ./node_modules
 COPY --from=build --chown=strapi:strapi /opt/strapi/dist ./dist
 COPY --from=build --chown=strapi:strapi /opt/strapi/public ./public
-RUN mkdir -p .tmp && chown strapi:strapi .tmp
+# These paths are created by Strapi while initialising database migrations,
+# transient state, and the local upload provider.  Keep ownership narrowly
+# scoped to runtime state rather than running the service as root.
+RUN install -d -o strapi -g strapi \
+    /opt/strapi/database/migrations \
+    /opt/strapi/.tmp \
+    /opt/strapi/public/uploads
 USER strapi
 EXPOSE 1337
 CMD ["npm", "run", "start"]
