@@ -1,7 +1,7 @@
-# Chuẩn bị Strapi Staging — image riêng tư, Render, Neon, Cloudinary
+# Strapi Staging — image riêng tư, Render, Neon, Cloudinary
 
-Tài liệu này chỉ chuẩn bị cấu hình. Không triển khai, không tạo tài khoản và
-không đặt secret thay chủ dự án.
+Tài liệu này mô tả staging độc lập. Không dùng production, không đặt secret vào
+Git và không thay đổi DNS.
 
 ## 1. Neon PostgreSQL
 
@@ -30,9 +30,10 @@ tầng runtime chỉ chứa dependency production, output `dist`, config và pub
 chạy non-root. `.dockerignore` loại `.env`, SQLite `.tmp`, uploads và mọi output
 phát triển khỏi build context.
 
-Workflow `.github/workflows/cms-image.yml` chỉ chạy thủ công hoặc khi
-`integration/baseline` thay đổi `cms/**`. Nó build đúng `linux/amd64`, đẩy
-`ghcr.io/<owner>/nacencomm-cms:sha-<commit>` và tag `baseline`, sau đó chỉ gọi
+Workflow `.github/workflows/cms-image.yml` chạy thủ công, trên pull request liên
+quan, và khi có push thay đổi `cms/**`; nhánh phụ chỉ build/smoke, không publish.
+Riêng push trên `integration/baseline` hoặc `main` sau smoke thành công mới đẩy
+`ghcr.io/<owner>/nacencomm-cms:sha-<commit>` cùng tag `baseline`/`main`, rồi gọi
 Render khi repository secret `RENDER_DEPLOY_HOOK_URL` đã được chủ dự án tạo.
 Hook URL không có trong workflow, log hay Git. Sau lần push đầu, chủ dự án phải
 đặt package GHCR ở **Private** trong GitHub Packages; workflow không tự thay đổi
@@ -83,7 +84,8 @@ Ngày 2026-11-13, `NODE_OPTIONS=--max-old-space-size=460 npm run build` trong
 `cms/` **không qua**: Node hết heap khi build admin panel. Biên dịch TypeScript
 và build context đã qua trước khi OOM. Không tự tăng giới hạn trên Render hoặc
 triển khai; chủ dự án cần chấp thuận mức memory thực tế của Render trước khi tạo
-service staging.
+service staging. `notify-render` được giữ nguyên cho **staging**: hook phải là
+hook của service staging, không phải production.
 
 Docker Desktop/CLI không có trong máy kiểm tra, nên không thể chạy phép thử
 `docker run -m 512m`. Thay thế bắt buộc là khởi động `npm run start` với SQLite
@@ -104,3 +106,22 @@ backup hằng ngày và Cloudinary/persistent upload volume.
 
 Nguồn vận hành: [Render — prebuilt private images](https://render.com/docs/deploying-an-image)
 và [Render — web services](https://render.com/docs/web-services).
+
+## Staging đang chạy và kiểm tra chỉ đọc
+
+- URL: `https://nacencomm-cmsatsha256.onrender.com`
+- Image đang chạy: `ghcr.io/nguyenvanbaongoc24-eng/nacencomm-cms:baseline`
+- Manifest digest: `sha256:9a460dedf9b1dce273e1e253b6a75dbd70d5cc3ec1fc48441836aebfea4c4e74`
+- Render Free: service có thể ngủ sau 15 phút không hoạt động; không dùng disk
+  bền vững; media phải qua Cloudinary thay vì `public/uploads` cục bộ.
+
+Sau mỗi deploy staging, chạy lệnh chỉ-đọc sau (không có token, không đăng nhập,
+không tạo dữ liệu):
+
+```powershell
+node scripts/check-cms-staging.mjs https://nacencomm-cmsatsha256.onrender.com
+```
+
+Checker yêu cầu `GET /_health` trả contract an toàn và `GET /api/products`
+không token trả `403`. Nếu service vừa ngủ, chờ Render đánh thức rồi chạy lại;
+không thay đổi cấu hình chỉ để làm checker qua.
