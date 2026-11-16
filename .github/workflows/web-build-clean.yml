@@ -45,7 +45,7 @@ jobs:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version-file: .nvmrc
           cache: npm
       - name: Install web dependencies only
         run: |
@@ -91,7 +91,7 @@ jobs:
           CONTENT_SOURCE: strapi
           STRAPI_URL: http://127.0.0.1:4010
           STRAPI_API_TOKEN: ci-read-only-placeholder
-        run: npm run build
+        run: npm run build:next
       - name: Stop local Strapi build stub
         if: always()
         shell: bash

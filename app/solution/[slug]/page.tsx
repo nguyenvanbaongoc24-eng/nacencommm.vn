@@ -8,6 +8,7 @@ import { ShieldCheck, ChevronRight, CheckCircle2, ArrowRight } from "lucide-reac
 import solutionsData from "@/data/mock/solutions.json";
 import productsData from "@/data/mock/products.json";
 import { Solution } from "@/types/content";
+import { getPublicSiteUrl } from "@/lib/env";
 
 const solutions: Solution[] = solutionsData as Solution[];
 
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const sol = solutions.find((s) => s.slug === slug);
   if (!sol) return { title: "Không tìm thấy giải pháp" };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = getPublicSiteUrl();
   const canonicalUrl = `${siteUrl}/solution/${sol.slug}`;
 
   return {

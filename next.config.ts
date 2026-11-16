@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
+import { getStrapiPublicOrigin } from "./lib/env";
 
-const strapiUrl = new URL(process.env.STRAPI_URL || "http://127.0.0.1:1337");
+const strapiUrl = getStrapiPublicOrigin();
 
 const nextConfig: NextConfig = {
   /* config options here */

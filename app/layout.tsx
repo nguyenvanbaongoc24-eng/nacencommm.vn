@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
+import { getPublicSiteUrl } from "@/lib/env";
 import "./globals.css";
 
 const headingFont = Plus_Jakarta_Sans({
@@ -42,7 +43,7 @@ export const metadata: Metadata = {
     "Nacencomm",
   ],
   authors: [{ name: "Nacencomm" }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn"),
+  metadataBase: new URL(getPublicSiteUrl()),
   alternates: {
     canonical: "/",
   },

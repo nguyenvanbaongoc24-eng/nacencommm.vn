@@ -1,0 +1,9 @@
+# CMS and operational material are not part of the web deployment bundle.
+cms/
+backend/
+docs/
+research/
+Design/
+DESIGN.md
+tests/
+.github/

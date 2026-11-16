@@ -7,6 +7,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, ChevronRight, ArrowLeft, Tag, AlertTriangle } from "lucide-react";
 import { getPostBySlug, getPostList, isStrapiContentSource } from "@/lib/content";
+import { getPublicSiteUrl } from "@/lib/env";
 
 export const instant = false;
 
@@ -27,7 +28,7 @@ export async function generateMetadata({
   const post = await getPostBySlug(slug, { status: preview.isEnabled ? "draft" : "published" });
   if (!post) return { title: "Không tìm thấy bài viết" };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = getPublicSiteUrl();
   const canonicalUrl = `${siteUrl}/news/${post.slug}`;
 
   return {

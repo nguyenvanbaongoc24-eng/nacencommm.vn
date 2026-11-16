@@ -4,15 +4,18 @@ import certificatesData from "@/data/mock/certificates.json";
 import partnersData from "@/data/mock/partners.json";
 import awardsData from "@/data/mock/awards.json";
 import siteSettingsData from "@/data/config/site-settings.json";
+import { getContentSource, getStrapiServerConfig } from "@/lib/env";
 import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentProduct, ContentSiteSettings, ContentSource } from "./types";
 import { ContentConfigurationError, ContentUnavailableError } from "./types";
 import { awardQuery, certificateQuery, fetchStrapiCollection, fetchStrapiSingle, partnerQuery, postQuery, productQuery, siteSettingsQuery } from "./strapi/client";
 import { mapAward, mapCertificate, mapPartner, mapPost, mapProduct, mapSiteSettings } from "./strapi/mappers";
 
 function source(): ContentSource {
-  const configured = process.env.CONTENT_SOURCE ?? "mock";
-  if (configured === "mock" || configured === "strapi") return configured;
-  throw new ContentConfigurationError("CONTENT_SOURCE must be either mock or strapi.");
+  try {
+    return getContentSource();
+  } catch (error) {
+    throw new ContentConfigurationError(error instanceof Error ? error.message : "Invalid content environment.");
+  }
 }
 
 export function isStrapiContentSource(): boolean {
@@ -28,9 +31,11 @@ export function getProductStaticParams(): Array<{ slug: string }> {
 }
 
 function strapiUrl(): string {
-  const url = process.env.STRAPI_URL;
-  if (!url) throw new ContentConfigurationError("STRAPI_URL is required when CONTENT_SOURCE=strapi.");
-  return url;
+  try {
+    return getStrapiServerConfig().url;
+  } catch (error) {
+    throw new ContentConfigurationError(error instanceof Error ? error.message : "Invalid Strapi environment.");
+  }
 }
 
 type ContentQueryOptions = { status?: "published" | "draft" };

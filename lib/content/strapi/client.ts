@@ -1,4 +1,5 @@
 import { ContentConfigurationError, ContentUnavailableError } from "../types";
+import { getStrapiServerConfig } from "@/lib/env";
 
 const REQUEST_TIMEOUT_MS = 60_000;
 const MAX_ATTEMPTS = 3;
@@ -8,14 +9,13 @@ type StrapiCollection<T> = { data: T[] };
 type StrapiSingle<T> = { data: T | null };
 
 function config() {
-  const url = process.env.STRAPI_URL?.replace(/\/$/, "");
-  const token = process.env.STRAPI_API_TOKEN;
-  if (!url || !token) {
+  try {
+    return getStrapiServerConfig();
+  } catch (error) {
     throw new ContentConfigurationError(
-      "CONTENT_SOURCE=strapi requires server-only STRAPI_URL and STRAPI_API_TOKEN.",
+      error instanceof Error ? error.message : "Invalid Strapi environment.",
     );
   }
-  return { url, token };
 }
 
 const wait = (milliseconds: number) => new Promise((resolve) => setTimeout(resolve, milliseconds));

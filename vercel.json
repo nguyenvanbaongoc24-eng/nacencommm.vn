@@ -1,0 +1,12 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "main": true,
+      "feat/ag-*": true,
+      "feat/codex-*": true,
+      "*": false
+    }
+  },
+  "ignoreCommand": "bash scripts/vercel-ignore.sh"
+}

@@ -1,0 +1,26 @@
+name: Verify web
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Install web dependencies only
+        run: npm ci
+      - name: Verify lint, types, and offline deploy build
+        run: npm run verify
+      - name: Verify environment fallback rules
+        run: npm run test:env

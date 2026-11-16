@@ -9,6 +9,7 @@ import { PricingTable } from "@/components/product/PricingTable";
 import { buttonVariants } from "@/components/ui/button";
 import { ShieldCheck, CheckCircle2, ChevronRight, ArrowRight, HelpCircle } from "lucide-react";
 import { getProductBySlug, getProductStaticParams, isStrapiContentSource } from "@/lib/content";
+import { getPublicSiteUrl } from "@/lib/env";
 
 // Strapi pricing validity is checked at request time; Next 16 Cache Components
 // requires explicit blocking for this server-only dynamic boundary.
@@ -37,7 +38,7 @@ export async function generateMetadata({
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = getPublicSiteUrl();
   const canonicalUrl = `${siteUrl}/product/${product.slug}`;
 
   return {
