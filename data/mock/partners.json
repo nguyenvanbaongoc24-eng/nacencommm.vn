@@ -1,0 +1,12 @@
+[
+  {
+    "id": "partner-todo-01",
+    "name": "[TODO xác nhận quyền dùng logo: Partner #01]",
+    "logoUrl": "/partners/partner-01.png",
+    "websiteUrl": null,
+    "order": 0,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  }
+]

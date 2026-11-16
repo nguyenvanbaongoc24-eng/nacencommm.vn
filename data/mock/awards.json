@@ -1,0 +1,13 @@
+[
+  {
+    "id": "award-todo-01",
+    "title": "[TODO xác nhận chứng cứ giải thưởng: Award #01]",
+    "issuer": null,
+    "year": null,
+    "imageUrl": "/awards/award-01.png",
+    "order": 0,
+    "sourceNote": "[TODO xác nhận] Không hiển thị như một khẳng định thực tế.",
+    "verifiedStatus": "pending",
+    "needsReview": true
+  }
+]

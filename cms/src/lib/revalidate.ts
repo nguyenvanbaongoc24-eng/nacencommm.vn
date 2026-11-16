@@ -9,6 +9,8 @@ export type PublicContentType =
   | 'promo-banner'
   | 'homepage-section'
   | 'post'
+  | 'partner'
+  | 'award'
   | 'media';
 
 type RevalidationEvent = { contentType: PublicContentType; slug?: string };

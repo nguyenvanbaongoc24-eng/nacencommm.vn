@@ -20,5 +20,24 @@
    nghĩa với Publish. Admin cần bật `PREVIEW_ENABLED=true`, đặt `CLIENT_URL` và
    cùng `PREVIEW_SECRET` ở CMS/Next trước khi nút Open preview hoạt động.
 
+## Khách hàng & Đối tác; Giải thưởng & Chứng nhận
+
+1. Creator chỉ được tạo hoặc cập nhật Draft. Không tự thêm logo, tên khách,
+   giải thưởng hoặc chứng nhận từ nguồn chưa được phê duyệt.
+2. Với **Partner — Khách hàng & Đối tác**, Admin hoặc Editor phải xác nhận quyền
+   sử dụng logo/tên, đặt `consentStatus = confirmed`, điền người và thời điểm
+   duyệt, bỏ cờ `needsReview`, rồi mới có thể Publish và bật `publicVisible`.
+   Đủ cả ba điều kiện Published + `publicVisible` + `confirmed` thì website mới
+   nhận dữ liệu.
+3. Với **Award — Giải thưởng & Chứng nhận**, Admin hoặc Editor phải kiểm chứng
+   chứng cứ gốc, đặt `verifiedStatus = confirmed`, điền người/thời điểm duyệt
+   và bỏ `needsReview` trước Publish. Không suy ra năm, đơn vị trao hoặc phạm
+   vi chứng nhận từ tên ảnh.
+4. Ảnh kế thừa độ phân giải thấp, không có alt text, hoặc chưa rõ bản quyền phải
+   giữ Draft. Không phóng to, chỉnh sửa hoặc đưa vào thư mục `public/` cho tới
+   khi có tài sản gốc/quyền sử dụng đã xác nhận.
+5. Import legacy chỉ được chạy bằng dry-run: `node cms/scripts/migrate/import-partners-awards.mjs --source <thư-mục-curated-ngoài-Git>`. Công cụ không gửi
+   request tới Strapi; report tạo ngoài Git để Admin/Editor duyệt.
+
 Nếu CSV import báo lỗi, không sửa tay dữ liệu trong CMS. Sửa tệp CSV đã được
 phê duyệt, chạy dry-run lại, rồi nhờ Editor/Admin dùng chế độ `--apply`.

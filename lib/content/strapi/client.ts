@@ -104,3 +104,21 @@ export const certificateQuery = () => {
   query.append("populate[document][fields][0]", "url");
   return query;
 };
+
+export const partnerQuery = () => {
+  const query = new URLSearchParams({ status: "published", "sort[0]": "order:asc" });
+  ["name", "websiteUrl", "order", "publicVisible", "consentStatus", "needsReview", "publishedAt"].forEach((field, index) =>
+    query.append(`fields[${index}]`, field),
+  );
+  query.append("populate[logo][fields][0]", "url");
+  return query;
+};
+
+export const awardQuery = () => {
+  const query = new URLSearchParams({ status: "published", "sort[0]": "order:asc" });
+  ["title", "issuer", "year", "order", "verifiedStatus", "needsReview", "publishedAt"].forEach((field, index) =>
+    query.append(`fields[${index}]`, field),
+  );
+  query.append("populate[image][fields][0]", "url");
+  return query;
+};

@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "partners",
+  "info": {
+    "singularName": "partner",
+    "pluralName": "partners",
+    "displayName": "Partner — Khách hàng & Đối tác",
+    "description": "Organisation logo with documented permission for public display"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true },
+    "logo": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
+    "websiteUrl": { "type": "string" },
+    "order": { "type": "integer", "default": 0, "required": true },
+    "publicVisible": { "type": "boolean", "default": false, "required": true },
+    "consentStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed"],
+      "default": "pending",
+      "required": true
+    },
+    "approvedBy": { "type": "string", "private": true },
+    "approvedAt": { "type": "datetime", "private": true },
+    "sourceId": { "type": "string", "unique": true, "private": true },
+    "needsReview": { "type": "boolean", "default": true, "required": true }
+  }
+}
