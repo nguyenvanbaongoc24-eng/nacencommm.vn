@@ -15,6 +15,7 @@ import {
 
 const repositoryRoot = process.cwd();
 const fakeToken = 'sample-old-strapi-read-only-token';
+const migrationConfig = JSON.parse(await readFile(join(repositoryRoot, 'scripts', 'migration', 'old-strapi-content-types.json'), 'utf8'));
 
 async function startMockServer(handler) {
   const server = createServer(handler);
@@ -155,6 +156,56 @@ test('exports a Strapi v4 single type and withholds a type whose fields suggest 
     const raw = JSON.parse(await readFile(join(outputDirectory, 'raw', 'about-us.json'), 'utf8'));
     assert.equal(raw.records[0].id, 1);
     await assert.rejects(() => readFile(join(outputDirectory, 'raw', 'customer-and-partners.json'), 'utf8'), /ENOENT/);
+  } finally {
+    await mock.close();
+    await rm(outputDirectory, { recursive: true, force: true });
+  }
+});
+
+test('uses verified API IDs, single endpoints without pagination, and only approved business contact exceptions', async () => {
+  const requests = [];
+  const mock = await startMockServer((request, response) => {
+    assert.equal(request.method, 'GET');
+    assert.equal(request.headers.authorization, `Bearer ${fakeToken}`);
+    const url = new URL(request.url, 'http://127.0.0.1');
+    requests.push(url);
+    response.writeHead(200, { 'content-type': 'application/json' });
+
+    if (url.pathname === '/api/home-footer') {
+      assert.equal(url.searchParams.has('pagination[page]'), false);
+      response.end(JSON.stringify({ data: { id: 1, attributes: { supportEmail: 'support@example.test', phone: '19000000', address: '[MẪU] Address' } }, meta: {} }));
+      return;
+    }
+    if (url.pathname === '/api/solution') {
+      assert.equal(url.searchParams.has('pagination[page]'), false);
+      response.end(JSON.stringify({ data: { id: 2, attributes: { title: '[MẪU] Solution' } }, meta: {} }));
+      return;
+    }
+    assert.equal(url.searchParams.get('pagination[page]'), '1');
+    assert.equal(url.searchParams.get('pagination[pageSize]'), '100');
+    if (url.pathname === '/api/stores') {
+      response.end(JSON.stringify({ data: [{ id: 3, attributes: { title: '[MẪU] Store', address: '[MẪU] Address', phone: '19000000', rank: 1 } }], meta: { pagination: { page: 1, pageCount: 1 } } }));
+      return;
+    }
+    assert.equal(url.pathname, '/api/news-list');
+    response.end(JSON.stringify({ data: [{ id: 4, attributes: { title: '[MẪU] News' } }], meta: { pagination: { page: 1, pageCount: 1 } } }));
+  });
+  const outputDirectory = await mkdtemp(join(tmpdir(), 'nacencomm-old-strapi-export-'));
+
+  try {
+    const manifest = await runExport({
+      outputDirectory,
+      config: migrationConfig,
+      credentials: { baseUrl: mock.baseUrl, token: fakeToken },
+      gitRoot: repositoryRoot,
+      pageSize: 100,
+      onlyDisplayNames: ['News', 'Home Footer', 'Solution', 'Support Store'],
+      options: { delayMs: 0, retryLimit: 0 },
+    });
+    for (const apiId of ['news-list', 'home-footer', 'solution', 'stores']) assert.equal(manifest.types[apiId].status, 'complete');
+    assert.deepEqual(requests.map((url) => url.pathname).sort(), ['/api/home-footer', '/api/news-list', '/api/solution', '/api/stores']);
+    assert.equal(JSON.stringify(manifest).includes(fakeToken), false);
+    assert.throws(() => validateContentTypes({ contentTypes: [{ displayName: 'News', apiId: 'news-list', kind: 'collection', piiFieldExceptions: ['attributes.phone'] }] }), /Unapproved PII exception/);
   } finally {
     await mock.close();
     await rm(outputDirectory, { recursive: true, force: true });

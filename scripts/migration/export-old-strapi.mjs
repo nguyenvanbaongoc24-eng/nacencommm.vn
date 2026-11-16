@@ -23,6 +23,20 @@ const RETRYABLE_STATUS = new Set([429, 500, 502, 503, 504]);
 const DEFAULT_PAGE_SIZE = 100;
 const DEFAULT_DELAY_MS = 350;
 const DEFAULT_RETRY_LIMIT = 4;
+const APPROVED_BUSINESS_CONTACT_EXCEPTIONS = Object.freeze({
+  'Home Footer': new Set([
+    'attributes.email', 'attributes.supportEmail', 'attributes.phone',
+    'attributes.hotline', 'attributes.hotlinePhone', 'attributes.telephone', 'attributes.tel',
+  ]),
+  'Support Store': new Set(['attributes.phone', 'attributes.telephone', 'attributes.tel']),
+});
+const APPROVED_BUSINESS_CONTACT_FIELDS = Object.freeze({
+  'Home Footer': new Set([
+    'email', 'supportEmail', 'phone', 'hotline', 'hotlinePhone', 'telephone', 'tel',
+    'address', 'socialLinks', 'zaloUrl', 'messengerUrl', 'facebookUrl', 'certificateFile',
+  ]),
+  'Support Store': new Set(['title', 'address', 'phone', 'rank']),
+});
 
 class ExportHttpError extends Error {
   constructor(status) {
@@ -101,7 +115,29 @@ export function validateContentTypes(config) {
     seen.add(displayName);
     const apiId = typeof entry.apiId === 'string' && entry.apiId.trim() ? entry.apiId.trim() : guessApiId(displayName, kind);
     if (!API_ID_PATTERN.test(apiId)) throw new Error(`Invalid API ID for ${displayName}.`);
-    return { displayName, apiId, kind };
+    const configuredExceptions = Array.isArray(entry.piiFieldExceptions) ? entry.piiFieldExceptions : [];
+    const approvedExceptions = APPROVED_BUSINESS_CONTACT_EXCEPTIONS[displayName] ?? new Set();
+    const configuredBusinessFields = Array.isArray(entry.approvedBusinessContactFields) ? entry.approvedBusinessContactFields : [];
+    const approvedBusinessFields = APPROVED_BUSINESS_CONTACT_FIELDS[displayName] ?? new Set();
+    const approvedBusinessContactFields = configuredBusinessFields.map((field) => {
+      if (typeof field !== 'string' || !approvedBusinessFields.has(field)) {
+        throw new Error(`Unapproved business contact field for ${displayName}.`);
+      }
+      return field;
+    });
+    if (new Set(approvedBusinessContactFields).size !== approvedBusinessContactFields.length) {
+      throw new Error(`Duplicate business contact field for ${displayName}.`);
+    }
+    const piiFieldExceptions = configuredExceptions.map((path) => {
+      if (typeof path !== 'string' || !approvedExceptions.has(path)) {
+        throw new Error(`Unapproved PII exception for ${displayName}.`);
+      }
+      return path;
+    });
+    if (new Set(piiFieldExceptions).size !== piiFieldExceptions.length) {
+      throw new Error(`Duplicate PII exception for ${displayName}.`);
+    }
+    return { displayName, apiId, kind, approvedBusinessContactFields, piiFieldExceptions };
   });
 }
 
@@ -156,13 +192,15 @@ export async function fetchReadOnly(fetchImpl, url, token, options = {}) {
   throw new Error('Old Strapi request failed.');
 }
 
-async function fetchJsonPage({ fetchImpl, baseUrl, token, apiId, page, pageSize, localeAll, options }) {
+async function fetchJsonPage({ fetchImpl, baseUrl, token, apiId, kind, page, pageSize, localeAll, options }) {
   const query = new URLSearchParams({
-    'pagination[page]': String(page),
-    'pagination[pageSize]': String(pageSize),
     populate: '*',
     publicationState: 'preview',
   });
+  if (kind === 'collection') {
+    query.set('pagination[page]', String(page));
+    query.set('pagination[pageSize]', String(pageSize));
+  }
   if (localeAll) query.set('locale', 'all');
   const requestUrl = new URL(`/api/${apiId}`, baseUrl);
   requestUrl.search = query.toString();
@@ -181,6 +219,11 @@ function suspiciousFieldNames(value, path = '', output = new Set()) {
     }
   }
   return [...output].sort();
+}
+
+function disallowedPiiFieldNames(records, entry) {
+  const exceptions = new Set(entry.piiFieldExceptions);
+  return suspiciousFieldNames(records).filter((path) => !exceptions.has(path.replace(/^\[\d+\]\./, '')));
 }
 
 function findMedia(value, output = new Map()) {
@@ -245,7 +288,7 @@ async function exportContentType({ entry, outputDirectory, state, manifest, cred
     for (;;) {
       let payload;
       try {
-        payload = await fetchJsonPage({ fetchImpl, baseUrl: credentials.baseUrl, token: credentials.token, apiId: entry.apiId, page, pageSize, localeAll, options });
+        payload = await fetchJsonPage({ fetchImpl, baseUrl: credentials.baseUrl, token: credentials.token, apiId: entry.apiId, kind: entry.kind, page, pageSize, localeAll, options });
       } catch (error) {
         if (error instanceof ExportHttpError && error.status === 400 && localeAll) {
           localeAll = false;
@@ -264,7 +307,7 @@ async function exportContentType({ entry, outputDirectory, state, manifest, cred
         : payload?.data && entry.kind === 'single'
           ? [payload.data]
           : [];
-      const piiFields = suspiciousFieldNames(pageRecords);
+      const piiFields = disallowedPiiFieldNames(pageRecords, entry);
       if (piiFields.length) {
         typeState.status = 'excluded-pii';
         manifest.types[entry.apiId] = { displayName: entry.displayName, status: 'excluded-pii', suspectedFields: piiFields, recordsRead: pageRecords.length };
@@ -318,10 +361,16 @@ async function exportContentType({ entry, outputDirectory, state, manifest, cred
   }
 }
 
-export async function runExport({ outputDirectory, config, credentials, fetchImpl = fetch, gitRoot, pageSize = DEFAULT_PAGE_SIZE, options = {} }) {
+export async function runExport({ outputDirectory, config, credentials, fetchImpl = fetch, gitRoot, pageSize = DEFAULT_PAGE_SIZE, onlyDisplayNames, options = {} }) {
   if (!Number.isInteger(pageSize) || pageSize < 1 || pageSize > 100) throw new Error('pageSize must be an integer from 1 to 100.');
   const target = assertOutsideGitTree(outputDirectory, gitRoot);
-  const contentTypes = validateContentTypes(config);
+  const validatedContentTypes = validateContentTypes(config);
+  const only = onlyDisplayNames === undefined ? null : new Set(onlyDisplayNames);
+  if (only && (!only.size || [...only].some((displayName) => !ALLOWED.has(displayName)))) {
+    throw new Error('The --only list must contain one or more allowlisted display names.');
+  }
+  const contentTypes = only ? validatedContentTypes.filter((entry) => only.has(entry.displayName)) : validatedContentTypes;
+  if (only && contentTypes.length !== only.size) throw new Error('The --only list contains a type missing from this configuration.');
   await mkdir(target, { recursive: true });
   const statePath = resolve(target, 'progress.json');
   const manifestPath = resolve(target, 'manifest.json');
@@ -342,7 +391,7 @@ function parseArguments(argumentsList) {
   const values = new Map();
   for (let index = 0; index < argumentsList.length; index += 1) {
     const argument = argumentsList[index];
-    if (argument === '--output' || argument === '--config' || argument === '--page-size') values.set(argument, argumentsList[++index]);
+    if (argument === '--output' || argument === '--config' || argument === '--page-size' || argument === '--only') values.set(argument, argumentsList[++index]);
     else if (argument === '--help') values.set('--help', 'true');
     else throw new Error('Unsupported argument. Use --help.');
   }
@@ -350,7 +399,7 @@ function parseArguments(argumentsList) {
 }
 
 function usage() {
-  return 'Usage: node scripts/migration/export-old-strapi.mjs --output <outside-git-directory> [--config <path>] [--page-size 1..100]';
+  return 'Usage: node scripts/migration/export-old-strapi.mjs --output <outside-git-directory> [--config <path>] [--page-size 1..100] [--only "News,Home Footer"]';
 }
 
 async function main() {
@@ -371,6 +420,7 @@ async function main() {
     credentials,
     gitRoot: findGitRoot(scriptDirectory),
     pageSize: Number(args.get('--page-size') ?? DEFAULT_PAGE_SIZE),
+    onlyDisplayNames: args.get('--only')?.split(',').map((value) => value.trim()).filter(Boolean),
   });
   const completed = Object.values(manifest.types).filter((entry) => entry.status === 'complete').length;
   const blocked = Object.values(manifest.types).filter((entry) => entry.status !== 'complete').length;

@@ -16,6 +16,13 @@ truy cập trang cũ và không ghi lên hệ thống cũ.
 - Nếu thấy tên field nghi dữ liệu cá nhân (email, phone, mobile, contact,
   first/last/full name), type đó bị dừng: chỉ manifest ghi **tên field**, không
   lưu JSON thô hoặc tải media của type đó.
+- Ngoại lệ duy nhất đã được chủ dự án phê duyệt nằm ngay trong config:
+  `approvedBusinessContactFields` ghi đầy đủ field doanh nghiệp được duyệt
+  (Home Footer: liên hệ, địa chỉ, social, file chứng thư; Support Store: title,
+  address, phone, rank), còn `piiFieldExceptions` là phần path nghi PII được
+  phép đi qua bộ chặn. Đây không phải ngoại lệ cho tên người, form liên hệ,
+  Customer Contact Form, User hay type khác. Mọi path nghi PII ngoài danh sách
+  chính xác đó vẫn chặn toàn bộ type.
 - Token không được ghi vào manifest, raw JSON, log hoặc Git. Không truyền token
   trên command line.
 - Khi media nằm trên domain CDN khác, request tải media không gửi header token
@@ -58,6 +65,30 @@ Remove-Item Env:OLD_STRAPI_URL -ErrorAction SilentlyContinue
 media lỗi. `raw/` chứa record Strapi chưa ánh xạ; `media/` chứa file theo SHA-256.
 Chạy lại cùng thư mục sẽ resume từ `progress.json`, không tải lại page hoàn tất
 hoặc media có checksum đúng.
+
+### Chạy lại riêng News, Home Footer, Solution và Support Store
+
+Sau khi cập nhật API ID đã xác minh, giữ nguyên `progress.json` và dùng `--only`
+để script chỉ request bốn display name allowlist này. Collection dùng phân
+trang; Home Footer và Solution là single type nên endpoint không nhận tham số
+`pagination`.
+
+```powershell
+node scripts/migration/export-old-strapi.mjs `
+  --output 'D:\old-strapi-export' `
+  --config 'scripts/migration/old-strapi-content-types.json' `
+  --page-size 100 `
+  --only 'News,Home Footer,Solution,Support Store'
+
+Get-Content 'D:\old-strapi-export\manifest.json' -Raw | ConvertFrom-Json |
+  Select-Object -ExpandProperty types |
+  Select-Object 'news-list','home-footer','solution','stores' |
+  Format-List
+```
+
+Thành công khi mỗi mục có `status: complete`; kiểm tra `records`, `rawPath`,
+`media` và `mediaErrors`. Nếu `excluded-pii`, chỉ xem `suspectedFields` trong
+manifest và dừng; không mở rộng exception khi chưa có phê duyệt mới.
 
 ## Bước sau export
 
