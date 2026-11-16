@@ -37,8 +37,12 @@ export type ContentPartner = {
 export type ContentAward = {
   id: string;
   title: string;
+  subtitle?: string;
   issuer?: string;
   year?: number;
+  validFrom?: string;
+  validUntil?: string;
+  certificateNumber?: string;
   imageUrl?: string;
   order: number;
 };
@@ -49,15 +53,15 @@ export type ContentSocialLink = {
 };
 
 export type ContentSiteSettings = {
-  phone: string;
+  phone?: string;
   phoneHref?: string;
-  hotlineLabel: string;
+  hotlineLabel?: string;
   zaloUrl?: string;
   messengerUrl?: string;
-  supportEmail: string;
-  address: string;
+  supportEmail?: string;
+  address?: string;
   socialLinks: ContentSocialLink[];
-  workingHours: string;
+  workingHours?: string;
 };
 
 export class ContentConfigurationError extends Error {

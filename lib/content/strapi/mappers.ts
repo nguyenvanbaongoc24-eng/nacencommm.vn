@@ -1,5 +1,5 @@
 import type { Certificate, Post, Product } from "@/types/content";
-import { phoneToTelHref, validateSiteSettingsLinks } from "../site-settings-validation.mjs";
+import { isUnconfirmedValue, phoneToTelHref, validateSiteSettingsLinks } from "../site-settings-validation.mjs";
 import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct, ContentSiteSettings } from "../types";
 
 type StrapiRecord = Record<string, unknown> & {
@@ -200,17 +200,37 @@ export function mapPartner(rawInput: unknown, strapiUrl: string): ContentPartner
   };
 }
 
-export function mapAward(rawInput: unknown, strapiUrl: string): ContentAward | null {
+const isCurrentAward = (validFrom: string, validUntil: string, now: Date): boolean => {
+  const current = now.valueOf();
+  if (validFrom) {
+    const from = new Date(`${validFrom}T00:00:00.000Z`).valueOf();
+    if (Number.isNaN(from) || from > current) return false;
+  }
+  if (validUntil) {
+    const until = new Date(`${validUntil}T23:59:59.999Z`).valueOf();
+    if (Number.isNaN(until) || until < current) return false;
+  }
+  return true;
+};
+
+export function mapAward(rawInput: unknown, strapiUrl: string, now = new Date()): ContentAward | null {
   const raw = unwrap(rawInput);
   const publishedAt = asString(raw.publishedAt);
   if (!publishedAt || raw.verifiedStatus !== "confirmed" || asBoolean(raw.needsReview, true)) return null;
   const title = asString(raw.title).trim();
   if (!title) return null;
+  const validFrom = asString(raw.validFrom).trim();
+  const validUntil = asString(raw.validUntil).trim();
+  if (!isCurrentAward(validFrom, validUntil, now)) return null;
   return {
     id: asString(raw.documentId ?? raw.id),
     title,
+    subtitle: asString(raw.subtitle).trim() || undefined,
     issuer: asString(raw.issuer).trim() || undefined,
     year: asNumber(raw.year) ?? undefined,
+    validFrom: validFrom || undefined,
+    validUntil: validUntil || undefined,
+    certificateNumber: asString(raw.certificateNumber).trim() || undefined,
     imageUrl: mediaUrl(raw.image, strapiUrl),
     order: asNumber(raw.order) ?? 0,
   };
@@ -218,25 +238,28 @@ export function mapAward(rawInput: unknown, strapiUrl: string): ContentAward | n
 
 export function mapSiteSettings(rawInput: unknown): ContentSiteSettings {
   const raw = unwrap(rawInput);
-  const socialLinks = unwrapList(raw.socialLinks).map((item) => ({
-    label: asString(item.label),
-    url: asString(item.url),
-  }));
+  const confirmedText = (value: unknown): string | undefined => {
+    const candidate = asString(value).trim();
+    return candidate && !isUnconfirmedValue(candidate) ? candidate : undefined;
+  };
+  const socialLinks = unwrapList(raw.socialLinks)
+    .map((item) => ({ label: asString(item.label), url: asString(item.url) }))
+    .filter((link) => link.label && link.url && !isUnconfirmedValue(link.label) && !isUnconfirmedValue(link.url));
   const links = validateSiteSettingsLinks({
-    zaloUrl: asString(raw.zaloUrl),
-    messengerUrl: asString(raw.messengerUrl),
+    zaloUrl: confirmedText(raw.zaloUrl),
+    messengerUrl: confirmedText(raw.messengerUrl),
     socialLinks,
   });
-  const phone = asString(raw.phone);
+  const phone = confirmedText(raw.phone);
   return {
     phone,
     phoneHref: phoneToTelHref(phone),
-    hotlineLabel: asString(raw.hotlineLabel),
+    hotlineLabel: confirmedText(raw.hotlineLabel),
     zaloUrl: links.zaloUrl,
     messengerUrl: links.messengerUrl,
-    supportEmail: asString(raw.supportEmail),
-    address: asString(raw.address),
+    supportEmail: confirmedText(raw.supportEmail),
+    address: confirmedText(raw.address),
     socialLinks: links.socialLinks,
-    workingHours: asString(raw.workingHours),
+    workingHours: confirmedText(raw.workingHours),
   };
 }

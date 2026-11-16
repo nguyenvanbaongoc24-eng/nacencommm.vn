@@ -63,6 +63,10 @@ assert.equal(schemas.partner.attributes.consentStatus.default, 'pending');
 assert.equal(schemas.partner.attributes.needsReview.default, true);
 assert.equal(schemas.partner.attributes.sourceId.private, true);
 assert.equal(schemas.award.attributes.verifiedStatus.default, 'pending');
+assert.equal(schemas.award.attributes.subtitle.type, 'string');
+assert.equal(schemas.award.attributes.validFrom.type, 'date');
+assert.equal(schemas.award.attributes.validUntil.type, 'date');
+assert.equal(schemas.award.attributes.certificateNumber.type, 'string');
 assert.equal(schemas.award.attributes.needsReview.default, true);
 assert.equal(schemas.award.attributes.sourceId.private, true);
 

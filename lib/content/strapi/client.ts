@@ -157,7 +157,7 @@ export const partnerQuery = () => {
 
 export const awardQuery = () => {
   const query = new URLSearchParams({ status: "published", "sort[0]": "order:asc" });
-  ["title", "issuer", "year", "order", "verifiedStatus", "needsReview", "publishedAt"].forEach((field, index) =>
+  ["title", "subtitle", "issuer", "year", "validFrom", "validUntil", "certificateNumber", "order", "verifiedStatus", "needsReview", "publishedAt"].forEach((field, index) =>
     query.append(`fields[${index}]`, field),
   );
   query.append("populate[image][fields][0]", "url");

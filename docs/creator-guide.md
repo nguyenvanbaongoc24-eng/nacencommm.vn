@@ -33,6 +33,10 @@
    chứng cứ gốc, đặt `verifiedStatus = confirmed`, điền người/thời điểm duyệt
    và bỏ `needsReview` trước Publish. Không suy ra năm, đơn vị trao hoặc phạm
    vi chứng nhận từ tên ảnh.
+   Bản song ngữ là **một** entry sau khi được duyệt: `title` là tiêu đề chính,
+   `subtitle` là bản dịch/phụ đề. Chỉ nhập `validFrom`, `validUntil` và
+   `certificateNumber` từ chứng cứ gốc; entry hết hạn, chưa tới hạn hoặc chưa
+   xác nhận không được adapter công khai trả về như chứng nhận đang hiệu lực.
 4. Ảnh kế thừa độ phân giải thấp, không có alt text, hoặc chưa rõ bản quyền phải
    giữ Draft. Không phóng to, chỉnh sửa hoặc đưa vào thư mục `public/` cho tới
    khi có tài sản gốc/quyền sử dụng đã xác nhận.
