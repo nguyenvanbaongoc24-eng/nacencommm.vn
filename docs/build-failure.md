@@ -39,6 +39,7 @@ explicit, complete runtime configuration selects it.
 | --- | --- | --- | --- |
 | `CONTENT_SOURCE` | No | `mock` | Build enforces the snapshot even if this is accidentally `strapi`. |
 | `NEXT_PUBLIC_SITE_URL` | No | Stable Preview branch URL, if canonical/OG links must use it | It has a safe source fallback; it is public when built. |
+| `STUDIO_DEMO` | No | Leave empty/`0`; set `1` only for an approved Studio demo | It gates `/studio` at request time and does not affect static generation. |
 | `STRAPI_URL` | No | Set only for runtime Strapi/ISR verification | Must be an absolute `http(s)` URL. |
 | `STRAPI_API_TOKEN` | No | Set only with `STRAPI_URL` for runtime Strapi/ISR verification | Server-only; never prefix it with `NEXT_PUBLIC_`. |
 | `PREVIEW_SECRET` | No | Required only to exercise Draft Mode | Server-only. |
