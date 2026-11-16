@@ -37,7 +37,7 @@ function PartnerLogoCard({ partner }: { partner: ContentPartner }) {
           alt={partner.name}
           width={160}
           height={60}
-          className="max-h-12 w-auto max-w-[85%] object-contain filter grayscale opacity-75 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-300 select-none"
+          className="max-h-12 w-auto max-w-[85%] object-contain transition-transform duration-300 group-hover:scale-105 select-none"
           loading="lazy"
         />
       </div>
