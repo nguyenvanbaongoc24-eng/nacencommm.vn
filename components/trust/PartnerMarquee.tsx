@@ -62,6 +62,16 @@ function PartnerLogoCard({ partner }: { partner: ContentPartner }) {
   return <div className="focus:outline-hidden">{cardContent}</div>;
 }
 
+// Helper to duplicate items until reaching a minimum count to ensure a seamless loop
+function buildMarqueeSet(items: ContentPartner[], minItems = 10): ContentPartner[] {
+  if (items.length === 0) return [];
+  const result: ContentPartner[] = [];
+  while (result.length < minItems) {
+    result.push(...items);
+  }
+  return result;
+}
+
 export function PartnerMarquee({
   partners,
   emptyMessage = "Danh sách đơn vị đang được cập nhật và kiểm duyệt thỏa thuận sử dụng thương hiệu.",
@@ -85,8 +95,8 @@ export function PartnerMarquee({
     );
   }
 
-  // Requirement: If count < 6 or user prefers reduced motion -> static grid
-  if (partners.length < 6 || isReducedMotion) {
+  // Fallback to static grid ONLY if user requested prefers-reduced-motion (A11y compliance)
+  if (isReducedMotion) {
     return (
       <div className={`w-full py-4 ${className}`}>
         <div
@@ -104,15 +114,28 @@ export function PartnerMarquee({
     );
   }
 
-  // Requirement: >= 6 items -> 2 rows scrolling in opposite directions on desktop, 1 row on mobile
-  const half = Math.ceil(partners.length / 2);
-  const row1 = partners.slice(0, half);
-  const row2 = partners.slice(half);
+  // Desktop 2 rows: divide partners or stagger them if small list
+  let row1Base: ContentPartner[];
+  let row2Base: ContentPartner[];
 
-  // Quadruple items to ensure seamless infinite looping on ultra-wide screens
-  const row1Quadrupled = [...row1, ...row1, ...row1, ...row1];
-  const row2Quadrupled = [...row2, ...row2, ...row2, ...row2];
-  const mobileRowQuadrupled = [...partners, ...partners, ...partners, ...partners];
+  if (partners.length <= 4) {
+    row1Base = [...partners];
+    // Reverse or shift row 2 so desktop rows show varied logos
+    row2Base = [...partners].reverse();
+  } else {
+    const half = Math.ceil(partners.length / 2);
+    row1Base = partners.slice(0, half);
+    row2Base = partners.slice(half);
+  }
+
+  // Build 2 identical halves for each marquee track so translateX(0) -> translateX(-50%) loops infinitely and seamlessly
+  const row1Half = buildMarqueeSet(row1Base, 10);
+  const row2Half = buildMarqueeSet(row2Base, 10);
+  const row1Track = [...row1Half, ...row1Half];
+  const row2Track = [...row2Half, ...row2Half];
+
+  const mobileHalf = buildMarqueeSet(partners, 8);
+  const mobileTrack = [...mobileHalf, ...mobileHalf];
 
   return (
     <div className={`relative w-full overflow-hidden mask-marquee py-2 ${className}`}>
@@ -123,7 +146,7 @@ export function PartnerMarquee({
           className="flex gap-4 sm:gap-6 animate-marquee-left marquee-pause"
           aria-hidden="true"
         >
-          {row1Quadrupled.map((partner, index) => (
+          {row1Track.map((partner, index) => (
             <div key={`row1-${partner.id}-${index}`} className="shrink-0">
               <PartnerLogoCard partner={partner} />
             </div>
@@ -135,7 +158,7 @@ export function PartnerMarquee({
           className="flex gap-4 sm:gap-6 animate-marquee-right marquee-pause"
           aria-hidden="true"
         >
-          {row2Quadrupled.map((partner, index) => (
+          {row2Track.map((partner, index) => (
             <div key={`row2-${partner.id}-${index}`} className="shrink-0">
               <PartnerLogoCard partner={partner} />
             </div>
@@ -149,7 +172,7 @@ export function PartnerMarquee({
           className="flex gap-3.5 animate-marquee-left-slow marquee-pause"
           aria-hidden="true"
         >
-          {mobileRowQuadrupled.map((partner, index) => (
+          {mobileTrack.map((partner, index) => (
             <div key={`mobile-${partner.id}-${index}`} className="shrink-0">
               <PartnerLogoCard partner={partner} />
             </div>
