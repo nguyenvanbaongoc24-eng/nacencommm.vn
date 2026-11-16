@@ -22,7 +22,9 @@ truy cập trang cũ và không ghi lên hệ thống cũ.
   address, phone, rank), còn `piiFieldExceptions` là phần path nghi PII được
   phép đi qua bộ chặn. Đây không phải ngoại lệ cho tên người, form liên hệ,
   Customer Contact Form, User hay type khác. Mọi path nghi PII ngoài danh sách
-  chính xác đó vẫn chặn toàn bộ type.
+  chính xác đó vẫn chặn toàn bộ type. Với i18n Strapi v4, cùng leaf field được
+  duyệt có thể nằm dưới `attributes.localizations.data[*].attributes`; wrapper
+  này không mở rộng quyền sang bất kỳ leaf field nào khác.
 - Token không được ghi vào manifest, raw JSON, log hoặc Git. Không truyền token
   trên command line.
 - Khi media nằm trên domain CDN khác, request tải media không gửi header token

@@ -9,18 +9,19 @@
 
 | Hạng mục | Kết quả |
 | --- | --- |
-| Content type hoàn tất | 17 |
-| Bản ghi đã xuất | 309 |
-| Cần xử lý API ID/lỗi nguồn | 7 |
-| Tham chiếu media | 358 |
-| Tệp media duy nhất đã tải | 228 |
-| Dung lượng tệp duy nhất | 555,593,676 bytes (khoảng 530 MiB) |
+| Content type hoàn tất | 18 |
+| Bản ghi đã xuất | 560 |
+| Mục manifest chưa hoàn tất | 8 |
+| Tham chiếu media | 1,411 |
+| Tệp media duy nhất đã tải | 1,041 |
+| Dung lượng tệp duy nhất | 726,699,083 bytes (khoảng 693 MiB) |
 | Media thiếu / sai SHA-256 / lỗi tải | 0 / 0 / 0 |
-| Nhóm checksum trùng | 0 |
-| PII bị exporter chặn | 0 trong 17 loại đã xuất |
+| Nhóm checksum được tham chiếu lại | 336 (dùng lại cùng binary, không phải lỗi) |
+| PII bị exporter chặn | 61 Support Store records bị giữ lại; 0 field nghi PII trong 18 loại đã xuất |
 
-358 tham chiếu trỏ tới 228 tệp duy nhất; đây là dùng lại cùng media, không phải
-lỗi hoặc trùng binary. Mọi tệp đã kiểm lại SHA-256 với manifest cục bộ.
+1,411 tham chiếu trỏ tới 1,041 tệp duy nhất. Có 336 checksum được nhiều record
+tham chiếu (tối đa sáu lần); đây là dùng lại cùng binary, không phải lỗi tải.
+Mọi tệp đã kiểm lại SHA-256 với manifest cục bộ.
 
 ## Kết quả theo loại
 
@@ -33,6 +34,7 @@ media Strapi v4 được lược khỏi bảng để giữ tài liệu ở mức
 | `customer-and-partners` | 12 | không khai báo | `name`, `rank`, `avatar` | 24 | Đợt 2; tên/logo cần quyền sử dụng |
 | `development-histories` | 25 | vi: 15, en: 10 | `title`, `summary`, `time`, `rank` | 0 | Đợt 2: timeline |
 | `home-banners` | 14 | không khai báo | `link`, `rank`, `file` | 78 | Candidate `Banner`, chỉ draft/review |
+| `news-list` | 251 | vi: 126, en: 125 | `title`, `slug`, `summary`, `content`, `author`, `backDate`, `rank`, `banner`, `avatar`, `seo`, `preventIndexing` | 1,053 | Candidate `Post`; nguồn không có trường/quan hệ category |
 | `news-categories` | 5 | không khai báo | `title`, `rank` | 0 | Chỉ mapping taxonomy; không có bài News |
 | `price-by-bills` | 7 | không khai báo | `maxBill`, `title`, `price`, `rank` | 0 | Candidate PricingPlan; cấm tự publish |
 | `price-by-durations` | 3 | không khai báo | `duration`, `title`, `price`, `rank` | 0 | Candidate PricingPlan; cấm tự publish |
@@ -47,29 +49,32 @@ media Strapi v4 được lược khỏi bảng để giữ tài liệu ở mức
 | `support-templates` | 61 | vi: 36, en: 25 | `category`, `subCategory`, `title`, `rank`, `file` | 40 | Candidate Document; thiếu metadata bắt buộc |
 | `support-user-guides` | 15 | vi: 10, en: 5 | `category`, `title`, `rank`, `file` | 20 | Candidate Document; thiếu metadata bắt buộc |
 
-`Product.slug` là trường slug duy nhất trong gói hiện có: 20/20 có giá trị,
-20 giá trị duy nhất, không có collision nội bộ. Chưa thể tạo redirect 301 cụ
+`Product.slug` có 20/20 giá trị duy nhất; `news-list.slug` có 251/251 giá trị
+duy nhất. Không có collision nội bộ ở hai loại có slug. Chưa thể tạo redirect 301 cụ
 thể: export không mang route cũ hoặc sitemap cũ, nên không được đoán tiền tố
 URL cũ. Khi có inventory sitemap đã duyệt, giữ slug cũ và map sang
 `/product/<slug>` sau khi xác nhận từng đường dẫn.
 
-## Bảy loại chưa có dữ liệu
+## Tám mục manifest chưa hoàn tất
 
 | Tên hiển thị | API ID đã thử | Trạng thái | Hành động cần chủ dự án |
 | --- | --- | --- | --- |
 | About Us-Highlight | `about-us-highlights` | 404 | Xác nhận API ID trong Content-Type Builder, sau đó export lại riêng loại này |
-| News | `news` | 404 | Xác nhận API ID; chưa có dữ liệu để tạo Post |
+| News (API ID cũ) | `news` | 404 | Đã có API ID thay thế `news-list` hoàn tất 251 bản ghi; không dùng endpoint cũ này nữa |
 | Support Laws Document | `support-laws-documents` | 404 | Xác nhận API ID |
-| Support Store | `support-stores` | 404 | Xác nhận API ID; chưa xét ngoại lệ phone/address |
+| Support Store (API ID cũ) | `support-stores` | 404 | Đã xác minh API ID thay thế `stores`; xem mục PII bên dưới |
 | About Us | `about-us` | HTTP 500 | Chủ hệ thống cũ cần xử lý lỗi đọc hoặc cho export lại |
 | Home Footer | `home-footer` | HTTP 500 | Chủ hệ thống cũ cần xử lý lỗi đọc hoặc cho export lại |
 | Solution | `solution` | HTTP 500 | Chủ hệ thống cũ cần xử lý lỗi đọc hoặc cho export lại |
+| Support Store (API ID thay thế) | `stores` | `excluded-pii`, đã đọc 61 record | Các `phone` nằm trong wrapper i18n `localizations`; gói export hiện tại không lưu raw/media của type này |
 
 ## Quyền riêng tư, claim và bản quyền
 
 Exporter đã loại trừ cứng `User`, `Customer Contact Form` và mọi loại ngoài
 allowlist. Heuristic theo tên trường không gặp `email`, `phone`, `mobile`,
-`contact`, `address`, `tax` trong 17 loại được xuất. Đây không thay thế review:
+`contact`, `address`, `tax` trong 18 loại được xuất. `stores` bị chặn trước khi
+ghi raw vì có `phone`; ngoại lệ dữ liệu doanh nghiệp chưa được áp dụng vào gói
+đã xuất. Đây không thay thế review:
 
 - `customer-and-partners` có tên và logo, vì vậy từng record cần xác nhận
   quyền dùng tên/logo và đồng ý của khách hàng trước khi publish.
@@ -81,12 +86,18 @@ allowlist. Heuristic theo tên trường không gặp `email`, `phone`, `mobile`
   đối chiếu với `research/claims-register.md` trước publish. Đặc biệt cần
   review mọi con số, thời hạn, khách hàng, chứng nhận, phạm vi dịch vụ và cam
   kết vận hành, kể cả khi bản quét heuristic không bắt được chuỗi đó.
+- `products` có 20/20 và `news-list` có 250/251 record chứa ký tự số trong các
+  trường văn bản được quét. Đây chỉ là tín hiệu review; không khẳng định số nào
+  là sai, nhưng mọi số liệu/cam kết cần đối chiếu claims register trước Draft.
 
-## Ngoại lệ liên hệ doanh nghiệp: chưa áp dụng
+## Ngoại lệ liên hệ doanh nghiệp: đã duyệt nhưng chưa có raw
 
-`Support Store` và `Home Footer` không xuất được, nên hiện **không có ngoại lệ
-nào được cấp**. Khi API ID/lỗi nguồn được xử lý, ngoại lệ chỉ có thể theo quy
-trình sau:
+`Home Footer` không xuất được; `Support Store` bị chặn trước khi raw được lưu.
+Chủ dự án đã duyệt ngoại lệ có kiểm soát cho đúng trường doanh nghiệp của hai
+loại, nhưng dữ liệu chưa được đưa vào CMS. Exporter hiện nhận diện cùng leaf
+field được duyệt khi nó nằm trong wrapper i18n Strapi v4; cần một token tạm mới
+để rerun riêng `Support Store`. Token cũ đã thu hồi, nên không có request nào
+tiếp theo trong bước inventory này. Ngoại lệ chỉ có thể theo quy trình sau:
 
 1. Chủ dự án duyệt theo từng trường và từng source ID, ngoài Git; chỉ nhận số
    tổng đài doanh nghiệp, địa chỉ doanh nghiệp, email hỗ trợ công khai hoặc URL

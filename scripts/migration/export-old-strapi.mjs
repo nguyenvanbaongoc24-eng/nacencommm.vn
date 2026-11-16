@@ -230,7 +230,19 @@ function suspiciousFieldNames(value, path = '', output = new Set()) {
 
 function disallowedPiiFieldNames(records, entry) {
   const exceptions = new Set(entry.piiFieldExceptions);
-  return suspiciousFieldNames(records).filter((path) => !exceptions.has(path.replace(/^\[\d+\]\./, '')));
+  return suspiciousFieldNames(records).filter((path) => {
+    const recordPath = path.replace(/^\[\d+\]\./, '');
+    if (exceptions.has(recordPath)) return false;
+
+    // Strapi v4 puts translated attributes below this exact relation wrapper.
+    // It may inherit an approved business contact exception, but only for the
+    // same approved leaf attribute; arbitrary nested PII remains blocked.
+    const localizedPath = recordPath.replace(
+      /^attributes\.localizations\.data\[\d+\]\.attributes\./,
+      'attributes.',
+    );
+    return !exceptions.has(localizedPath);
+  });
 }
 
 function findMedia(value, output = new Map()) {

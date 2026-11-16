@@ -194,7 +194,24 @@ test('uses verified API IDs, single endpoints without pagination, and only appro
     assert.equal(url.searchParams.get('pagination[page]'), '1');
     assert.equal(url.searchParams.get('pagination[pageSize]'), '100');
     if (url.pathname === '/api/stores') {
-      response.end(JSON.stringify({ data: [{ id: 3, attributes: { title: '[MẪU] Store', address: '[MẪU] Address', phone: '19000000', rank: 1 } }], meta: { pagination: { page: 1, pageCount: 1 } } }));
+      response.end(JSON.stringify({
+        data: [{
+          id: 3,
+          attributes: {
+            title: '[MẪU] Store',
+            address: '[MẪU] Address',
+            phone: '19000000',
+            rank: 1,
+            localizations: {
+              data: [{
+                id: 30,
+                attributes: { title: '[MẪU] Store EN', address: '[MẪU] Address', phone: '19000000', rank: 1 },
+              }],
+            },
+          },
+        }],
+        meta: { pagination: { page: 1, pageCount: 1 } },
+      }));
       return;
     }
     assert.equal(url.pathname, '/api/news-list');
