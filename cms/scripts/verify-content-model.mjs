@@ -15,6 +15,8 @@ const schemas = {
   document: readJson('src/api/document/content-types/document/schema.json'),
   audience: readJson('src/api/audience/content-types/audience/schema.json'),
   solution: readJson('src/api/solution/content-types/solution/schema.json'),
+  partner: readJson('src/api/partner/content-types/partner/schema.json'),
+  award: readJson('src/api/award/content-types/award/schema.json'),
   lead: readJson('src/api/lead/content-types/lead/schema.json'),
 };
 
@@ -48,7 +50,14 @@ assert.equal(schemas.document.attributes.approver.required, true);
 assert.equal(schemas.audience.attributes.products.relation, 'manyToMany');
 assert.equal(schemas.audience.attributes.solutions.relation, 'manyToMany');
 assert.equal(schemas.solution.attributes.audiences.relation, 'manyToMany');
-for (const key of ['banner', 'promoBanner', 'quoteTemplate', 'document', 'audience', 'solution']) assert.equal(schemas[key].options.draftAndPublish, true);
+for (const key of ['banner', 'promoBanner', 'quoteTemplate', 'document', 'audience', 'solution', 'partner', 'award']) assert.equal(schemas[key].options.draftAndPublish, true);
+assert.equal(schemas.partner.attributes.publicVisible.default, false);
+assert.equal(schemas.partner.attributes.consentStatus.default, 'pending');
+assert.equal(schemas.partner.attributes.needsReview.default, true);
+assert.equal(schemas.partner.attributes.sourceId.private, true);
+assert.equal(schemas.award.attributes.verifiedStatus.default, 'pending');
+assert.equal(schemas.award.attributes.needsReview.default, true);
+assert.equal(schemas.award.attributes.sourceId.private, true);
 
 assert.equal(schemas.lead.kind, 'collectionType');
 assert.equal(schemas.lead.options.draftAndPublish, false, 'Lead must never be a public draft/published entry');
@@ -65,4 +74,4 @@ assert.deepEqual(roles.Admin, ['create', 'read', 'update', 'publish', 'delete', 
 assert.deepEqual(roles.Editor, ['create', 'read', 'update', 'publish']);
 assert.deepEqual(roles.Creator, ['create', 'read', 'update-own-draft']);
 
-console.log('Schema contract PASS: Product, PricingPlan, Certificate, Post and private Lead.');
+console.log('Schema contract PASS: Product, PricingPlan, Certificate, Post, Partner, Award and private Lead.');

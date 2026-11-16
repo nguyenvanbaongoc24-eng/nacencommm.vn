@@ -1,10 +1,12 @@
 import productsData from "@/data/mock/products.json";
 import postsData from "@/data/mock/posts.json";
 import certificatesData from "@/data/mock/certificates.json";
-import type { ContentCertificate, ContentPost, ContentProduct, ContentSource } from "./types";
+import partnersData from "@/data/mock/partners.json";
+import awardsData from "@/data/mock/awards.json";
+import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentProduct, ContentSource } from "./types";
 import { ContentConfigurationError } from "./types";
-import { certificateQuery, fetchStrapiCollection, postQuery, productQuery } from "./strapi/client";
-import { mapCertificate, mapPost, mapProduct } from "./strapi/mappers";
+import { awardQuery, certificateQuery, fetchStrapiCollection, partnerQuery, postQuery, productQuery } from "./strapi/client";
+import { mapAward, mapCertificate, mapPartner, mapPost, mapProduct } from "./strapi/mappers";
 
 function source(): ContentSource {
   const configured = process.env.CONTENT_SOURCE ?? "mock";
@@ -68,5 +70,42 @@ export async function getCertificates(): Promise<ContentCertificate[]> {
   return response.data.map((entry) => mapCertificate(entry, strapiUrl()));
 }
 
-export type { ContentCertificate, ContentPost, ContentPricingPlan, ContentProduct } from "./types";
+export async function getPartners(): Promise<ContentPartner[]> {
+  if (source() === "mock") {
+    return partnersData
+      .filter((partner) => partner.publicVisible && partner.consentStatus === "confirmed" && partner.needsReview === false)
+      .map((partner) => ({
+        id: partner.id,
+        name: partner.name,
+        logoUrl: partner.logoUrl || undefined,
+        websiteUrl: partner.websiteUrl || undefined,
+        order: partner.order,
+      }));
+  }
+  const response = await fetchStrapiCollection<unknown>("partners", partnerQuery(), ["strapi:partners"]);
+  return response.data
+    .map((entry) => mapPartner(entry, strapiUrl()))
+    .filter((entry): entry is ContentPartner => entry !== null);
+}
+
+export async function getAwards(): Promise<ContentAward[]> {
+  if (source() === "mock") {
+    return awardsData
+      .filter((award) => award.verifiedStatus === "confirmed" && award.needsReview === false)
+      .map((award) => ({
+        id: award.id,
+        title: award.title,
+        issuer: award.issuer || undefined,
+        year: award.year ?? undefined,
+        imageUrl: award.imageUrl || undefined,
+        order: award.order,
+      }));
+  }
+  const response = await fetchStrapiCollection<unknown>("awards", awardQuery(), ["strapi:awards"]);
+  return response.data
+    .map((entry) => mapAward(entry, strapiUrl()))
+    .filter((entry): entry is ContentAward => entry !== null);
+}
+
+export type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct } from "./types";
 export { ContentConfigurationError, ContentUnavailableError } from "./types";

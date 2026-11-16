@@ -51,6 +51,8 @@ test('accepts only mapped targets and derives paths without caller supplied path
   assert.ok(target.paths.includes('/news/thong-bao-mau'));
   assert.ok(target.paths.includes('/sitemap.xml'));
   assert.equal(createTarget('product', 'demo-product').paths.includes('/product/demo-product'), true);
+  assert.deepEqual(createTarget('partner').tags, ['strapi:partners']);
+  assert.deepEqual(createTarget('award').tags, ['strapi:awards']);
 });
 
 test('rate limits authenticated webhook calls', async () => {

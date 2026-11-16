@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "awards",
+  "info": {
+    "singularName": "award",
+    "pluralName": "awards",
+    "displayName": "Award — Giải thưởng & Chứng nhận",
+    "description": "Award or certificate awaiting evidence and editorial verification"
+  },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true },
+    "issuer": { "type": "string" },
+    "year": { "type": "integer", "min": 1900, "max": 2100 },
+    "image": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
+    "order": { "type": "integer", "default": 0, "required": true },
+    "verifiedStatus": {
+      "type": "enumeration",
+      "enum": ["pending", "confirmed", "rejected"],
+      "default": "pending",
+      "required": true
+    },
+    "approvedBy": { "type": "string", "private": true },
+    "approvedAt": { "type": "datetime", "private": true },
+    "sourceNote": { "type": "text", "private": true },
+    "sourceId": { "type": "string", "unique": true, "private": true },
+    "needsReview": { "type": "boolean", "default": true, "required": true }
+  }
+}

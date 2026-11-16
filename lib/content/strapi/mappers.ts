@@ -1,5 +1,5 @@
 import type { Certificate, Post, Product } from "@/types/content";
-import type { ContentCertificate, ContentPost, ContentPricingPlan, ContentProduct } from "../types";
+import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct } from "../types";
 
 type StrapiRecord = Record<string, unknown> & {
   id?: number | string;
@@ -23,6 +23,17 @@ const asBoolean = (value: unknown, fallback = false): boolean =>
 
 const asNumber = (value: unknown): number | null =>
   typeof value === "number" && Number.isFinite(value) ? value : null;
+
+const asHttpsUrl = (value: unknown): string | undefined => {
+  const candidate = asString(value).trim();
+  if (!candidate) return undefined;
+  try {
+    const parsed = new URL(candidate);
+    return parsed.protocol === "https:" ? parsed.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+};
 
 const unwrap = (value: unknown): StrapiRecord => {
   const record = asRecord(value) as StrapiRecord;
@@ -168,5 +179,38 @@ export function mapCertificate(rawInput: unknown, strapiUrl: string): ContentCer
     documentUrl: mediaUrl(raw.document, strapiUrl),
     badgeIcon: asString(raw.badgeIcon) || undefined,
     status: (asString(raw.verificationStatus, "pending_verification") as Certificate["status"]),
+  };
+}
+
+export function mapPartner(rawInput: unknown, strapiUrl: string): ContentPartner | null {
+  const raw = unwrap(rawInput);
+  const publishedAt = asString(raw.publishedAt);
+  if (!publishedAt || !asBoolean(raw.publicVisible) || raw.consentStatus !== "confirmed" || asBoolean(raw.needsReview, true)) {
+    return null;
+  }
+  const name = asString(raw.name).trim();
+  if (!name) return null;
+  return {
+    id: asString(raw.documentId ?? raw.id),
+    name,
+    logoUrl: mediaUrl(raw.logo, strapiUrl),
+    websiteUrl: asHttpsUrl(raw.websiteUrl),
+    order: asNumber(raw.order) ?? 0,
+  };
+}
+
+export function mapAward(rawInput: unknown, strapiUrl: string): ContentAward | null {
+  const raw = unwrap(rawInput);
+  const publishedAt = asString(raw.publishedAt);
+  if (!publishedAt || raw.verifiedStatus !== "confirmed" || asBoolean(raw.needsReview, true)) return null;
+  const title = asString(raw.title).trim();
+  if (!title) return null;
+  return {
+    id: asString(raw.documentId ?? raw.id),
+    title,
+    issuer: asString(raw.issuer).trim() || undefined,
+    year: asNumber(raw.year) ?? undefined,
+    imageUrl: mediaUrl(raw.image, strapiUrl),
+    order: asNumber(raw.order) ?? 0,
   };
 }

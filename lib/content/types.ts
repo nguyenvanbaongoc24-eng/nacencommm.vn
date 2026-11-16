@@ -26,6 +26,23 @@ export type ContentCertificate = Certificate & {
   documentUrl?: string;
 };
 
+export type ContentPartner = {
+  id: string;
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+  order: number;
+};
+
+export type ContentAward = {
+  id: string;
+  title: string;
+  issuer?: string;
+  year?: number;
+  imageUrl?: string;
+  order: number;
+};
+
 export class ContentConfigurationError extends Error {
   constructor(message: string) {
     super(message);
