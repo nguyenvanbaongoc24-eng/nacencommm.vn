@@ -1,0 +1,28 @@
+{
+  "contentTypes": [
+    { "displayName": "About Us-Highlight", "apiId": "about-us-highlights", "kind": "collection" },
+    { "displayName": "Application", "apiId": "applications", "kind": "collection" },
+    { "displayName": "Customer and Partner", "apiId": "customer-and-partners", "kind": "collection" },
+    { "displayName": "Development History", "apiId": "development-histories", "kind": "collection" },
+    { "displayName": "Home Banner", "apiId": "home-banners", "kind": "collection" },
+    { "displayName": "News", "apiId": "news", "kind": "collection" },
+    { "displayName": "News-category", "apiId": "news-categories", "kind": "collection" },
+    { "displayName": "PriceByBill", "apiId": "price-by-bills", "kind": "collection" },
+    { "displayName": "PriceByDuration", "apiId": "price-by-durations", "kind": "collection" },
+    { "displayName": "PriceByTimeWithMaintain", "apiId": "price-by-time-with-maintains", "kind": "collection" },
+    { "displayName": "PriceByTimeWithPackage", "apiId": "price-by-time-with-packages", "kind": "collection" },
+    { "displayName": "Prize", "apiId": "prizes", "kind": "collection" },
+    { "displayName": "Product", "apiId": "products", "kind": "collection" },
+    { "displayName": "Product-FAQ", "apiId": "product-faqs", "kind": "collection" },
+    { "displayName": "Product-HLPL", "apiId": "product-hlpls", "kind": "collection" },
+    { "displayName": "Solution-Highlight", "apiId": "solution-highlights", "kind": "collection" },
+    { "displayName": "Support Download", "apiId": "support-downloads", "kind": "collection" },
+    { "displayName": "Support Laws Document", "apiId": "support-laws-documents", "kind": "collection" },
+    { "displayName": "Support Store", "apiId": "support-stores", "kind": "collection" },
+    { "displayName": "Support Template", "apiId": "support-templates", "kind": "collection" },
+    { "displayName": "Support User Guide", "apiId": "support-user-guides", "kind": "collection" },
+    { "displayName": "About Us", "apiId": "about-us", "kind": "single" },
+    { "displayName": "Home Footer", "apiId": "home-footer", "kind": "single" },
+    { "displayName": "Solution", "apiId": "solution", "kind": "single" }
+  ]
+}
