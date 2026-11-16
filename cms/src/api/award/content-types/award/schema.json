@@ -11,8 +11,12 @@
   "pluginOptions": {},
   "attributes": {
     "title": { "type": "string", "required": true },
+    "subtitle": { "type": "string" },
     "issuer": { "type": "string" },
     "year": { "type": "integer", "min": 1900, "max": 2100 },
+    "validFrom": { "type": "date" },
+    "validUntil": { "type": "date" },
+    "certificateNumber": { "type": "string" },
     "image": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
     "order": { "type": "integer", "default": 0, "required": true },
     "verifiedStatus": {

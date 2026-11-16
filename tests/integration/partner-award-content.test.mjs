@@ -30,6 +30,8 @@ test('only confirmed, published and reviewed Awards are exposed', () => {
   assert.equal(publicAward?.imageUrl, 'http://127.0.0.1:1337/uploads/award.png');
   assert.equal(mapAward({ ...publicAward, verifiedStatus: 'pending', needsReview: false, publishedAt: '2026-01-01T00:00:00.000Z' }, strapiUrl), null);
   assert.equal(mapAward({ ...publicAward, verifiedStatus: 'confirmed', needsReview: true, publishedAt: '2026-01-01T00:00:00.000Z' }, strapiUrl), null);
+  assert.equal(mapAward({ ...publicAward, verifiedStatus: 'confirmed', needsReview: false, validUntil: '2025-12-31' }, strapiUrl, new Date('2026-01-01T00:00:00.000Z')), null);
+  assert.equal(mapAward({ ...publicAward, verifiedStatus: 'confirmed', needsReview: false, validFrom: '2027-01-01' }, strapiUrl, new Date('2026-01-01T00:00:00.000Z')), null);
 });
 
 test('dry-run creates only draft plans and withholds shared Award media', () => {

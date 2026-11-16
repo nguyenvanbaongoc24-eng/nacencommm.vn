@@ -256,3 +256,29 @@ Chứng chỉ, giấy phép vận hành dịch vụ được xác minh từ cơ 
 | `email` | String | Có (Yes) | Email làm việc |
 | `department` | Enum | Có (Yes) | Phòng ban tiếp nhận tư vấn |
 | `isActive` | Boolean | Có (Yes) | Trạng thái đang hoạt động |
+
+---
+
+### 2.8 `Site Settings` (Thông tin liên hệ dùng chung)
+
+Single type cho ContactDock, footer và CTA. `draftAndPublish` tắt để một thay
+đổi đã được Sales/Admin xác nhận có hiệu lực ngay; Creator/Editor không được cấp
+quyền sửa type này. Không nhập dữ liệu chưa xác nhận thành số điện thoại, email
+hay URL thật.
+
+| Tên trường | Kiểu dữ liệu | Bắt buộc | Quy tắc |
+|---|---|---|---|
+| `phone` | String | Có | Giá trị hiển thị. Adapter chỉ tạo `phoneHref` khi số tạo được `tel:` hợp lệ. |
+| `hotlineLabel` | String | Có | Nhãn kênh hỗ trợ, được Sales/Admin xác nhận. |
+| `zaloUrl` | String | Không | Chỉ URL `https://zalo.me/...`. |
+| `messengerUrl` | String | Không | Chỉ URL `https://m.me/...` hoặc `https://facebook.com/...`. |
+| `supportEmail` | String | Có | Email hỗ trợ đã xác nhận; placeholder development dùng `[TODO xác nhận]`. |
+| `address` | Text | Có | Địa chỉ đã xác nhận. |
+| `socialLinks` | Component lặp | Không | Mỗi phần tử gồm `label`, `url`; URL là HTTPS domain hợp lệ hoặc `tel:` 6–15 chữ số. |
+| `workingHours` | Text | Có | Giờ làm việc đã xác nhận. |
+
+Website dùng `getSiteSettings()`; `CONTENT_SOURCE=mock` đọc
+`data/config/site-settings.json`. Chế độ Strapi không được fallback âm thầm nếu
+single type bị thiếu hoặc CMS lỗi. Khi Settings được tạo/sửa, lifecycle Strapi
+gọi revalidation tag `strapi:site-settings` để cache các trang dùng liên hệ được
+làm mới.

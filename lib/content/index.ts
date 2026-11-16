@@ -3,10 +3,11 @@ import postsData from "@/data/mock/posts.json";
 import certificatesData from "@/data/mock/certificates.json";
 import partnersData from "@/data/mock/partners.json";
 import awardsData from "@/data/mock/awards.json";
-import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentProduct, ContentSource } from "./types";
-import { ContentConfigurationError } from "./types";
-import { awardQuery, certificateQuery, fetchStrapiCollection, partnerQuery, postQuery, productQuery } from "./strapi/client";
-import { mapAward, mapCertificate, mapPartner, mapPost, mapProduct } from "./strapi/mappers";
+import siteSettingsData from "@/data/config/site-settings.json";
+import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentProduct, ContentSiteSettings, ContentSource } from "./types";
+import { ContentConfigurationError, ContentUnavailableError } from "./types";
+import { awardQuery, certificateQuery, fetchStrapiCollection, fetchStrapiSingle, partnerQuery, postQuery, productQuery, siteSettingsQuery } from "./strapi/client";
+import { mapAward, mapCertificate, mapPartner, mapPost, mapProduct, mapSiteSettings } from "./strapi/mappers";
 
 function source(): ContentSource {
   const configured = process.env.CONTENT_SOURCE ?? "mock";
@@ -107,5 +108,12 @@ export async function getAwards(): Promise<ContentAward[]> {
     .filter((entry): entry is ContentAward => entry !== null);
 }
 
-export type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct } from "./types";
+export async function getSiteSettings(): Promise<ContentSiteSettings> {
+  if (source() === "mock") return mapSiteSettings(siteSettingsData);
+  const response = await fetchStrapiSingle<unknown>("site-setting", siteSettingsQuery(), ["strapi:site-settings"]);
+  if (!response.data) throw new ContentUnavailableError("Strapi Site Settings has not been configured.");
+  return mapSiteSettings(response.data);
+}
+
+export type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct, ContentSiteSettings, ContentSocialLink } from "./types";
 export { ContentConfigurationError, ContentUnavailableError } from "./types";

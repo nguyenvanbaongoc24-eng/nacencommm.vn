@@ -11,6 +11,7 @@
     "test:leads": "node --test tests/integration/leads-route.test.mjs",
     "test:revalidate": "node --test tests/integration/revalidate-route.test.mjs",
     "test:old-strapi-export": "node --test tests/integration/old-strapi-export.test.mjs",
+    "test:site-settings": "node --test tests/integration/site-settings.test.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

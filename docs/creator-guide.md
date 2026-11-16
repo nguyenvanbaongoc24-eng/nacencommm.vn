@@ -33,11 +33,33 @@
    chứng cứ gốc, đặt `verifiedStatus = confirmed`, điền người/thời điểm duyệt
    và bỏ `needsReview` trước Publish. Không suy ra năm, đơn vị trao hoặc phạm
    vi chứng nhận từ tên ảnh.
+   Bản song ngữ là **một** entry sau khi được duyệt: `title` là tiêu đề chính,
+   `subtitle` là bản dịch/phụ đề. Chỉ nhập `validFrom`, `validUntil` và
+   `certificateNumber` từ chứng cứ gốc; entry hết hạn, chưa tới hạn hoặc chưa
+   xác nhận không được adapter công khai trả về như chứng nhận đang hiệu lực.
 4. Ảnh kế thừa độ phân giải thấp, không có alt text, hoặc chưa rõ bản quyền phải
    giữ Draft. Không phóng to, chỉnh sửa hoặc đưa vào thư mục `public/` cho tới
    khi có tài sản gốc/quyền sử dụng đã xác nhận.
 5. Import legacy chỉ được chạy bằng dry-run: `node cms/scripts/migrate/import-partners-awards.mjs --source <thư-mục-curated-ngoài-Git>`. Công cụ không gửi
    request tới Strapi; report tạo ngoài Git để Admin/Editor duyệt.
+
+## Thiết lập website
+
+**Thiết lập website** là single type dùng chung cho ContactDock, footer và CTA.
+Nó không có Draft & Publish: Save có hiệu lực ngay và website được yêu cầu làm
+mới cache tự động. Chỉ **Admin** hoặc người dùng **Sales** được Admin cấp riêng
+quyền cập nhật single type này mới được sửa; Creator và Editor không được tự
+sửa thông tin liên hệ dùng chung.
+
+- Nhập số điện thoại, nhãn hotline, email hỗ trợ, địa chỉ và giờ làm việc sau
+  khi đã được xác nhận. Giá trị `[TODO xác nhận]` chỉ là placeholder development,
+  không phải thông tin để công bố.
+- Zalo chỉ chấp nhận URL `https://zalo.me/...`; Messenger chỉ chấp nhận
+  `https://m.me/...` hoặc `https://facebook.com/...`; social link khác phải là
+  HTTPS có domain hợp lệ. Liên kết `tel:` chỉ chứa 6–15 chữ số (có thể có `+`).
+- Không nhập URL HTTP, URL có tài khoản/mật khẩu, URL rút gọn chưa xác minh hay
+  đường dẫn nhận tin nhắn chứa dữ liệu khách hàng. Sau Save, kiểm tra Preview
+  trong tối đa 60 giây và báo vận hành nếu giá trị chưa đổi.
 
 Nếu CSV import báo lỗi, không sửa tay dữ liệu trong CMS. Sửa tệp CSV đã được
 phê duyệt, chạy dry-run lại, rồi nhờ Editor/Admin dùng chế độ `--apply`.

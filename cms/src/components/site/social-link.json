@@ -1,0 +1,12 @@
+{
+  "collectionName": "components_site_social_links",
+  "info": {
+    "displayName": "Liên kết mạng xã hội",
+    "description": "A validated external HTTPS or tel: link"
+  },
+  "options": {},
+  "attributes": {
+    "label": { "type": "string", "required": true },
+    "url": { "type": "string", "required": true }
+  }
+}
