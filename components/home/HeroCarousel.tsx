@@ -592,12 +592,16 @@ export function HeroCarousel() {
             type="button"
             onClick={() => setActive(idx)}
             aria-label={`Chuyển đến slide ${idx + 1}: ${s.headline}`}
-            className={`transition-all rounded-full cursor-pointer ${
-              idx === active
-                ? "w-8 h-2 bg-accent-cyan shadow-sm"
-                : "w-2 h-2 bg-white/30 hover:bg-white/60"
-            }`}
-          />
+            className="p-2 cursor-pointer flex items-center justify-center -m-1"
+          >
+            <span
+              className={`block transition-all rounded-full ${
+                idx === active
+                  ? "w-8 h-2 bg-accent-cyan shadow-sm"
+                  : "w-2 h-2 bg-white/40 hover:bg-white/70"
+              }`}
+            />
+          </button>
         ))}
 
         {/* Play/Pause Button */}
@@ -605,7 +609,7 @@ export function HeroCarousel() {
           type="button"
           onClick={() => setIsPaused((prev) => !prev)}
           aria-label={isPaused ? "Bật tự động chuyển slide" : "Tạm dừng tự động chuyển slide"}
-          className="ml-2 p-1 rounded-full text-white/50 hover:text-white transition-colors cursor-pointer"
+          className="ml-2 p-2 rounded-full text-white/60 hover:text-white transition-colors cursor-pointer flex items-center justify-center"
         >
           {isPaused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
         </button>

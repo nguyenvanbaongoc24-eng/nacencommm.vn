@@ -67,7 +67,7 @@ export function CustomerStories({ data }: { data: CustomerStoriesData }) {
               </div>
 
               <div className="pt-6 mt-6 border-t border-border/80 space-y-3">
-                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-success bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60">
+                <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200/60">
                   <TrendingUp className="h-3.5 w-3.5" />
                   <span>{story.metric}</span>
                 </div>

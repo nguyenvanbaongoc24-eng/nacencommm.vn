@@ -4,6 +4,8 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { TrustBanner } from "@/components/home/TrustBanner";
+import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
+import { getPartners, getAwards } from "@/lib/content";
 
 // Structured typed mock data
 import homepageData from "@/data/mock/homepage.json";
@@ -94,7 +96,15 @@ const ClosingCta = dynamic(
   }
 );
 
-export default function Home() {
+export default async function Home() {
+  const [allPartners, awards] = await Promise.all([
+    getPartners(),
+    getAwards(),
+  ]);
+
+  const customers = allPartners.filter((p) => p.id.startsWith("customer"));
+  const partners = allPartners.filter((p) => p.id.startsWith("partner"));
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       {/* Global Navigation Header with Transparent SVG Logo */}
@@ -127,8 +137,15 @@ export default function Home() {
         {/* 5. Khối pháp lý */}
         <TrustBadges data={homepageData.trustBadges} />
 
-        {/* 6. Quy mô năng lực & Dải logo */}
+        {/* 6. Quy mô năng lực */}
         <CustomerStats data={homepageData.customerStats} />
+
+        {/* 6b. Hệ sinh thái Khách hàng, Đối tác & Giải thưởng */}
+        <TrustEcosystemSection
+          customers={customers}
+          partners={partners}
+          awards={awards}
+        />
 
         {/* 7. Bảng giá công khai */}
         <PublicPricing />

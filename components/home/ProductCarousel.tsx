@@ -173,7 +173,7 @@ export function ProductCarousel() {
         {/* Section header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
           <div>
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-semibold tracking-wide mb-2">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold tracking-wide mb-2">
               <span>Hệ sinh thái số toàn diện</span>
             </div>
             <h2
@@ -375,12 +375,16 @@ export function ProductCarousel() {
                 type="button"
                 onClick={() => scrollToPage(i)}
                 aria-label={`Trang sản phẩm ${i + 1} trên ${totalPages}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
-                  i === currentPage
-                    ? "w-8 bg-primary"
-                    : "w-2 bg-slate-300 hover:bg-slate-400"
-                }`}
-              />
+                className="p-2 flex items-center justify-center -m-1 cursor-pointer"
+              >
+                <span
+                  className={`h-2 rounded-full transition-all block ${
+                    i === currentPage
+                      ? "w-8 bg-primary"
+                      : "w-2 bg-slate-300 hover:bg-slate-400"
+                  }`}
+                />
+              </button>
             ))}
           </div>
         )}

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Building, ShieldCheck } from "lucide-react";
-import certificatesData from "@/data/mock/certificates.json";
+import { Building } from "lucide-react";
+import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
+import { getPartners, getAwards } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
@@ -22,7 +23,15 @@ export const metadata: Metadata = {
   },
 };
 
-export default function IntroducePage() {
+export default async function IntroducePage() {
+  const [allPartners, awards] = await Promise.all([
+    getPartners(),
+    getAwards(),
+  ]);
+
+  const customers = allPartners.filter((p) => p.id.startsWith("customer"));
+  const partners = allPartners.filter((p) => p.id.startsWith("partner"));
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
@@ -45,7 +54,7 @@ export default function IntroducePage() {
         </section>
 
         {/* Company Overview & Milestones (H2 hierarchy) */}
-        <section className="py-16 bg-white">
+        <section className="py-16 bg-white border-b border-border">
           <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="space-y-4 text-sm sm:text-base text-muted-foreground leading-relaxed">
               <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
@@ -58,37 +67,17 @@ export default function IntroducePage() {
                 Hiện nay, hệ thống chứng thực CA2 đáp ứng đầy đủ hành lang pháp lý của Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và các chuẩn mực bảo mật tiên tiến quốc tế như eIDAS SCAL2, ETSI và ISO/IEC 27001:2013.
               </p>
             </div>
-
-            {/* Legal Certificates Section (H2 hierarchy) */}
-            <div className="space-y-6 pt-6 border-t border-border">
-              <h2 className="text-2xl sm:text-3xl font-bold text-foreground">
-                Giấy phép & Chứng nhận Tiêu chuẩn
-              </h2>
-
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                {certificatesData.map((cert) => (
-                  <div
-                    key={cert.id}
-                    className="rounded-xl border border-border bg-surface/50 p-6 space-y-3"
-                  >
-                    <div className="h-10 w-10 rounded-lg bg-primary-50 flex items-center justify-center text-primary">
-                      <ShieldCheck className="h-5 w-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-foreground">
-                      {cert.name}
-                    </h3>
-                    <p className="text-xs text-muted-foreground leading-relaxed">
-                      {cert.description}
-                    </p>
-                    <div className="text-xs font-mono text-primary font-semibold">
-                      {cert.standardCode}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
+
+        {/* Khách hàng, Đối tác & Giải thưởng Chứng nhận */}
+        <TrustEcosystemSection
+          customers={customers}
+          partners={partners}
+          awards={awards}
+          title="Đối tác chiến lược & Giải thưởng chứng nhận"
+          subtitle="Hệ sinh thái khách hàng, đối tác công nghệ và các chứng nhận tiêu chuẩn kiểm định độc lập của Nacencomm CA2."
+        />
       </main>
 
       <Footer />

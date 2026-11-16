@@ -1,0 +1,79 @@
+[
+  {
+    "id": "award-iso-27001",
+    "title": "Hệ thống Quản lý An toàn Thông tin ISO/IEC 27001:2013",
+    "issuer": "Tổ chức Chứng nhận Tiêu chuẩn Quốc tế ISO",
+    "year": 2020,
+    "imageUrl": "/brand/trust/ic_iso.png",
+    "order": 1,
+    "sourceNote": "Chứng nhận an toàn thông tin trung tâm dữ liệu và hạ tầng chứng thực CA2",
+    "verifiedStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "award-cmmi-dev-3",
+    "title": "Quy trình Phát triển Phần mềm Chuẩn Quốc tế CMMI-DEV Level 3",
+    "issuer": "Viện CMMI (CMMI Institute)",
+    "year": 2021,
+    "imageUrl": "/brand/trust/cmmi.png",
+    "order": 2,
+    "sourceNote": "Quy trình sản xuất phần mềm an ninh mật mã và chữ ký số đạt chuẩn quốc tế",
+    "verifiedStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "award-eidas-scal2",
+    "title": "Chứng nhận Tiêu chuẩn Châu Âu eIDAS SCAL2",
+    "issuer": "Tổ chức Đánh giá Tiêu chuẩn Châu Âu ETSI",
+    "year": null,
+    "imageUrl": "/brand/trust/EU_trust_mark_logo.png",
+    "order": 3,
+    "sourceNote": "Đạt mức Sole Control Assurance Level 2 (SCAL2) cho dịch vụ ký số từ xa",
+    "verifiedStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "award-etsi-en-319",
+    "title": "Quy chuẩn Kỹ thuật Chữ ký số Quốc tế ETSI EN 319 Series",
+    "issuer": "Viện Tiêu chuẩn Viễn thông Châu Âu",
+    "year": null,
+    "imageUrl": "/brand/trust/logo_etsi.png",
+    "order": 4,
+    "sourceNote": "Quy chuẩn định dạng chữ ký số nâng cao và dịch vụ cấp dấu thời gian",
+    "verifiedStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "award-license-414",
+    "title": "Giấy phép Cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2",
+    "issuer": "Bộ Thông tin và Truyền thông",
+    "year": 2020,
+    "imageUrl": null,
+    "order": 5,
+    "sourceNote": "Giấy phép số 414/GP-BTTTT có hiệu lực đến 31/08/2030",
+    "verifiedStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "award-todo-sao-khue",
+    "title": "[TODO xác nhận chứng cứ giải thưởng: Danh hiệu Sao Khuê]",
+    "issuer": "Hiệp hội Phần mềm và Dịch vụ CNTT Việt Nam (VINASA)",
+    "year": null,
+    "imageUrl": null,
+    "order": 10,
+    "sourceNote": "[TODO xác nhận] Cần bổ sung tài liệu scan cúp/chứng nhận trước khi công bố",
+    "verifiedStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "award-todo-bttt",
+    "title": "[TODO xác nhận chứng cứ giải thưởng: Bằng khen Bộ TT&TT]",
+    "issuer": "Bộ Thông tin và Truyền thông",
+    "year": null,
+    "imageUrl": null,
+    "order": 11,
+    "sourceNote": "[TODO xác nhận] Cần kiểm tra năm trao và văn bản lưu trữ",
+    "verifiedStatus": "pending",
+    "needsReview": true
+  }
+]

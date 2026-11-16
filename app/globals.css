@@ -60,7 +60,7 @@
 
   /* Master Colors */
   --navy: #0a1b3d;
-  --navy-muted: #64748b;
+  --navy-muted: #cbd5e1;
   --primary: #0b5fff;
   --primary-foreground: #ffffff;
   --primary-hover: #004fe6;
@@ -313,6 +313,56 @@
 
 .animate-contact-wave {
   animation: contactPingWave 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* ── Seamless Infinite Partner Marquee ── */
+@keyframes marqueeLeft {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 34s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee-left-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-pause:hover,
+.marquee-pause:focus-within {
+  animation-play-state: paused !important;
+}
+
+.mask-marquee {
+  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
 }
 
 /* Accessibility: Strictly disable all transitions/animations when reduced motion is preferred */

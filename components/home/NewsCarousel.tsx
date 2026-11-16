@@ -165,7 +165,7 @@ export function NewsCarousel({ items }: NewsCarouselProps) {
                       </span>
                     </div>
 
-                    <div className="flex items-center gap-2.5 shrink-0 text-[11px] text-slate-500 font-mono">
+                    <div className="flex items-center gap-2.5 shrink-0 text-[11px] text-slate-600 font-mono">
                       <span>{publishedDate}</span>
                       <span>•</span>
                       <span className="flex items-center gap-1">

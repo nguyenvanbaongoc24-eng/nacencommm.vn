@@ -218,11 +218,11 @@ export function SigningMomentSection() {
                         Văn bản điện tử sẵn sàng ký số trực tiếp qua ứng dụng di động
                       </p>
                       <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-600 font-mono shadow-xs max-w-[210px] mx-auto min-w-0 space-y-1 text-left">
-                        <div className="flex justify-between text-slate-500 text-[10px]">
+                        <div className="flex justify-between text-slate-600 text-[10px]">
                           <span>Định dạng:</span>
                           <span className="font-bold text-slate-700">PDF/A-1b</span>
                         </div>
-                        <div className="flex justify-between text-slate-500 text-[10px]">
+                        <div className="flex justify-between text-slate-600 text-[10px]">
                           <span>Mã băm SHA-256:</span>
                           <span className="text-primary font-bold">8f4a29...e05b</span>
                         </div>
@@ -340,13 +340,13 @@ export function SigningMomentSection() {
                       {/* Key-Value Details */}
                       <div className="bg-white border border-slate-200 rounded-xl p-2.5 text-[11px] text-slate-700 space-y-1 text-left min-w-0 shadow-xs">
                         <div className="flex items-center justify-between gap-1 min-w-0">
-                          <span className="text-slate-400 shrink-0 text-[10px]">Trạng thái:</span>
+                          <span className="text-slate-600 shrink-0 text-[10px]">Trạng thái:</span>
                           <span className="font-bold text-emerald-600 truncate text-[11px] whitespace-nowrap">
                             Chứng thư hợp pháp
                           </span>
                         </div>
                         <div className="flex items-center justify-between gap-1 min-w-0">
-                          <span className="text-slate-400 shrink-0 text-[10px]">Dấu thời gian:</span>
+                          <span className="text-slate-600 shrink-0 text-[10px]">Dấu thời gian:</span>
                           <span className="font-mono text-slate-700 truncate text-[10px]">
                             2026-11-16 00:45:00
                           </span>
@@ -424,7 +424,7 @@ export function SigningMomentSection() {
                         ? "bg-primary text-white shadow-sm"
                         : isPast
                           ? "bg-emerald-50 text-emerald-600 border border-emerald-200"
-                          : "bg-slate-100 text-slate-500 border border-slate-200"
+                          : "bg-slate-100 text-slate-700 border border-slate-200"
                     }`}
                   >
                     {isPast ? <CheckCircle2 className="h-4 w-4" /> : step.icon}
@@ -434,7 +434,7 @@ export function SigningMomentSection() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between gap-2 min-w-0">
                       <div className="flex items-center gap-1.5 min-w-0">
-                        <span className="text-[11px] font-mono text-slate-400 shrink-0 font-semibold">
+                        <span className="text-[11px] font-mono text-slate-600 shrink-0 font-semibold">
                           Bước {step.number}
                         </span>
                         <span className="text-slate-300 shrink-0">•</span>
@@ -448,7 +448,7 @@ export function SigningMomentSection() {
                             ? "bg-primary text-white font-bold"
                             : isPast
                               ? "bg-emerald-50 text-emerald-600"
-                              : "bg-slate-100 text-slate-500"
+                              : "bg-slate-100 text-slate-700"
                         }`}
                       >
                         {isActive ? "Đang xử lý (6s)" : isPast ? "Đã xong" : "Chờ"}

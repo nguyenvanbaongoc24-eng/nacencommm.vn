@@ -227,3 +227,26 @@ Hướng 1 tập trung tối đa vào **sự tin cậy (Trust & Proof)** bằng 
    - Tuân thủ quy định bảo mật trong `AGENTS.md`. Chỉ sử dụng `.env.example` với các giá trị mẫu rỗng.
 8. 🚫 **KHÔNG sao chép nguyên bản nội dung, hình ảnh của MISA hay bên thứ ba**:
    - Chỉ tham khảo mô hình tổ chức thông tin (2 CTA, dải bảo chứng, bảng giá phân tầng). Toàn bộ nội dung, hình ảnh, văn phong thuộc bản quyền Nacencomm.
+
+---
+
+## 8. Khối Khách hàng, Đối tác & Giải thưởng (Trust Ecosystem & Awards)
+
+- **Phong cách thị giác**: Enterprise SaaS + Cyber Security, nền sáng (`bg-gradient-to-b from-white via-surface/40 to-white`), thẻ logo viền mảnh (`border border-slate-200/90`), shadow siêu nhẹ (`shadow-2xs`), tối giản cao cấp, không dùng hiệu ứng glassmorphism nặng gây giảm hiệu năng.
+- **Quy tắc số liệu & minh bạch thương hiệu**:
+  - Không tự thêm số liệu không xác thực như "hơn X khách hàng", "hàng đầu Việt Nam".
+  - Chỉ render đối tác có `publicVisible: true`, `consentStatus: "confirmed"`, `needsReview: false`.
+  - Mọi đối tác/giải thưởng kế thừa chưa có văn bản xác nhận chính thức bắt buộc gắn nhãn `[TODO xác nhận]` và đặt `needsReview: true` trong mock data.
+- **Quy cách PartnerMarquee**:
+  - Khi danh sách đối tác `< 6` hoặc khi người dùng bật `prefers-reduced-motion`: Tự động chuyển thành lưới tĩnh (static grid) căn giữa, không cuộn lặp thiếu chuyên nghiệp.
+  - Khi danh sách `≥ 6`: Cuộn vô hạn 2 hàng ngược chiều trên Desktop (34s/chu kỳ), 1 hàng trên Mobile (42s/chu kỳ).
+  - Tạm dừng chuyển động ngay khi hover hoặc focus bàn phím (`marquee-pause`).
+  - Viền mờ hai đầu bằng CSS mask gradient (`mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent)`).
+  - Thẻ logo kích thước đồng nhất, `object-contain`, logo xám nhẹ (`grayscale opacity-75`) chuyển thành màu nguyên bản khi hover.
+- **Quy cách AwardsShowcase & Lightbox**:
+  - Thẻ có ảnh: hiển thị khung visual + nút phóng to xem ảnh lớn.
+  - Thẻ chữ: dành cho giấy phép/tiêu chuẩn chưa có ảnh quét độ phân giải cao; hiển thị icon an ninh `ShieldCheck`, tên chứng nhận, cơ quan ban hành và năm công nhận.
+  - Lightbox: mở modal `role="dialog" aria-modal="true"`, bẫy tiêu điểm bàn phím (focus trap), hỗ trợ phím `Escape` để đóng và hoàn trả tiêu điểm về nút kích hoạt.
+- **Hệ thống Tab chuẩn ARIA**:
+  - Nhóm tab: `[Khách hàng]`, `[Đối tác]`, `[Giải thưởng & Chứng nhận]`.
+  - Tuân thủ WAI-ARIA Tabs Pattern: điều hướng bàn phím bằng các phím `ArrowLeft`, `ArrowRight`, `Home`, `End`.

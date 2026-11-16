@@ -153,7 +153,7 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
                 <PhoneCall className="h-6 w-6" />
               </div>
               <div>
-                <div className="text-xs text-slate-400 font-medium">Tổng đài tư vấn & Hỗ trợ kỹ thuật 24/7</div>
+                <div className="text-xs text-slate-300 font-medium">Tổng đài tư vấn & Hỗ trợ kỹ thuật 24/7</div>
                 <a
                   href={COMPANY_INFO.hotline.href}
                   className="text-xl sm:text-2xl font-black text-accent-cyan hover:underline tracking-wide font-mono"
@@ -316,12 +316,12 @@ export function ClosingCta({ data }: { data?: ClosingCtaData }) {
                   </div>
 
                   {/* Trust & Privacy Guarantee Note */}
-                  <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-400 pt-1">
-                    <span className="flex items-center gap-1.5 text-center sm:text-left">
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] sm:text-xs text-slate-300 pt-1">
+                    <span className="flex items-center gap-1.5 text-center sm:text-left text-slate-300">
                       <ShieldCheck className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
                       <span>Cam kết bảo mật 100% theo Nghị định 13/2023/NĐ-CP</span>
                     </span>
-                    <span className="text-slate-400">• Tư vấn miễn phí không ràng buộc</span>
+                    <span className="text-slate-300">• Tư vấn miễn phí không ràng buộc</span>
                   </div>
                 </form>
               )}

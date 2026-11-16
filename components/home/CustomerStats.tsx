@@ -1,4 +1,4 @@
-import { MapPin, Calendar, Layers, Headphones, Building, Landmark, ShoppingBag, Truck, Laptop } from "lucide-react";
+import { MapPin, Calendar, Layers, Headphones } from "lucide-react";
 
 interface StatItem {
   value: string;
@@ -10,14 +10,6 @@ interface CustomerStatsData {
   title?: string;
   stats?: StatItem[];
 }
-
-const PARTNER_PLACEHOLDERS = [
-  { name: "Tập đoàn Ngân hàng & Tài chính", type: "Khối Tài chính", icon: <Landmark className="h-5 w-5 text-primary" /> },
-  { name: "Tập đoàn Sản xuất & Công nghiệp", type: "Khối Sản xuất", icon: <Building className="h-5 w-5 text-primary" /> },
-  { name: "Chuỗi Bán lẻ & Siêu thị Toàn quốc", type: "Khối Bán lẻ", icon: <ShoppingBag className="h-5 w-5 text-primary" /> },
-  { name: "Tổng công ty Vận tải & Logistics", type: "Khối Logistics", icon: <Truck className="h-5 w-5 text-primary" /> },
-  { name: "Doanh nghiệp Viễn thông & CNTT", type: "Khối Công nghệ", icon: <Laptop className="h-5 w-5 text-primary" /> },
-];
 
 export function CustomerStats({ data }: { data?: CustomerStatsData }) {
   const verifiedStats: StatItem[] = (data?.stats && data.stats.length > 0) ? data.stats : [
@@ -73,7 +65,7 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
         </div>
 
         {/* 4 Stats Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {verifiedStats.map((stat, index) => (
             <div
               key={index}
@@ -93,41 +85,6 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
               </div>
             </div>
           ))}
-        </div>
-
-        {/* Customer / Partner Logos Strip (Placeholder with Explicit Confirmation Note) */}
-        <div className="pt-10 border-t border-border/80">
-          <div className="text-center mb-6">
-            <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest font-mono">
-              Đồng hành cùng các tổ chức & doanh nghiệp hàng đầu
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-            {PARTNER_PLACEHOLDERS.map((partner, idx) => (
-              <div
-                key={idx}
-                className="flex flex-col items-center justify-center p-4 rounded-xl border border-dashed border-border bg-surface/40 text-center hover:bg-white hover:border-solid hover:border-primary/30 transition-all"
-              >
-                <div className="h-9 w-9 rounded-lg bg-white border border-border/70 flex items-center justify-center mb-2 shadow-xs">
-                  {partner.icon}
-                </div>
-                <div className="text-xs font-bold text-foreground leading-tight">
-                  {partner.name}
-                </div>
-                <div className="text-[10px] text-muted-foreground font-mono mt-1">
-                  {partner.type}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Business Confirmation Tag */}
-          <div className="text-center mt-5">
-            <span className="inline-block px-3 py-1 rounded bg-slate-100 text-slate-600 text-[11px] font-mono border border-slate-200">
-              [Ghi chú: Dải logo đối tác mẫu — Cần doanh nghiệp xác nhận và cung cấp logo thương mại theo hợp đồng chính thức]
-            </span>
-          </div>
         </div>
       </div>
     </section>

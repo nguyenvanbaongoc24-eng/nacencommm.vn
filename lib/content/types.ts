@@ -1,0 +1,58 @@
+import type { Certificate, Post, PricingPlan, Product } from "@/types/content";
+
+export type ContentSource = "mock" | "strapi";
+
+export type ContentPricingPlan = PricingPlan & {
+  approvalStatus?: "Draft" | "Approved";
+  effectiveFrom?: string;
+  effectiveTo?: string | null;
+  publicVisible?: boolean;
+  vatIncluded?: boolean;
+};
+
+export type ContentProduct = Omit<Product, "pricingPlans"> & {
+  pricingPlans: ContentPricingPlan[];
+  coverImageUrl?: string;
+  seoCanonicalPath?: string;
+  seoShareImageUrl?: string;
+};
+
+export type ContentPost = Post & {
+  seoCanonicalPath?: string;
+  seoShareImageUrl?: string;
+};
+
+export type ContentCertificate = Certificate & {
+  documentUrl?: string;
+};
+
+export type ContentPartner = {
+  id: string;
+  name: string;
+  logoUrl?: string;
+  websiteUrl?: string;
+  order: number;
+};
+
+export type ContentAward = {
+  id: string;
+  title: string;
+  issuer?: string;
+  year?: number;
+  imageUrl?: string;
+  order: number;
+};
+
+export class ContentConfigurationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ContentConfigurationError";
+  }
+}
+
+export class ContentUnavailableError extends Error {
+  constructor(message: string, public readonly status?: number) {
+    super(message);
+    this.name = "ContentUnavailableError";
+  }
+}
