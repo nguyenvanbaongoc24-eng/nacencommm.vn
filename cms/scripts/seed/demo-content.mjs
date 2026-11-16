@@ -5,6 +5,7 @@ const PLAN_UID = 'api::pricing-plan.pricing-plan';
 const CERTIFICATE_UID = 'api::certificate.certificate';
 const POST_UID = 'api::post.post';
 const HOMEPAGE_UID = 'api::homepage-section.homepage-section';
+const SITE_SETTINGS_UID = 'api::site-setting.site-setting';
 const DEMO_PRODUCT_SLUG = 'demo-ky-so-noi-bo';
 
 async function ensureDemoReadToken(strapi, env) {
@@ -16,7 +17,7 @@ async function ensureDemoReadToken(strapi, env) {
   const existing = await tokenService.getByName(name);
   if (existing) return;
 
-  const allowedModels = [PRODUCT_UID, PLAN_UID, POST_UID, CERTIFICATE_UID];
+  const allowedModels = [PRODUCT_UID, PLAN_UID, POST_UID, CERTIFICATE_UID, SITE_SETTINGS_UID];
   const validActions = strapi.contentAPI.permissions.providers.action.keys();
   const permissions = allowedModels
     .flatMap((model) => [`${model}.find`, `${model}.findOne`])
@@ -24,7 +25,7 @@ async function ensureDemoReadToken(strapi, env) {
   const token = await tokenService.create({
     kind: 'content-api',
     name,
-    description: '[MẪU] Local integration test token; read-only four content types.',
+    description: '[MẪU] Local integration test token; read-only public content plus Site Settings.',
     type: 'custom',
     lifespan: null,
     permissions,
@@ -159,9 +160,29 @@ async function seedContentStudio(strapi) {
   }
 }
 
+async function seedSiteSettings(strapi) {
+  const existing = await strapi.documents(SITE_SETTINGS_UID).findFirst();
+  if (existing) {
+    strapi.log.info('[demo-seed] Skipped existing Site Settings.');
+    return;
+  }
+
+  await strapi.documents(SITE_SETTINGS_UID).create({
+    data: {
+      phone: '[TODO xác nhận]',
+      hotlineLabel: '[TODO xác nhận]',
+      supportEmail: '[TODO xác nhận]',
+      address: '[TODO xác nhận]',
+      workingHours: '[TODO xác nhận]',
+      socialLinks: [],
+    },
+  });
+}
+
 export async function seedDemoContent(strapi, env) {
   await ensureDemoReadToken(strapi, env);
   await seedProductCatalogue(strapi);
   await seedContentStudio(strapi);
+  await seedSiteSettings(strapi);
   strapi.log.info('[demo-seed] Created fictional [MẪU] development content.');
 }

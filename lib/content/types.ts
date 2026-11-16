@@ -26,6 +26,23 @@ export type ContentCertificate = Certificate & {
   documentUrl?: string;
 };
 
+export type ContentSocialLink = {
+  label: string;
+  url: string;
+};
+
+export type ContentSiteSettings = {
+  phone: string;
+  phoneHref?: string;
+  hotlineLabel: string;
+  zaloUrl?: string;
+  messengerUrl?: string;
+  supportEmail: string;
+  address: string;
+  socialLinks: ContentSocialLink[];
+  workingHours: string;
+};
+
 export class ContentConfigurationError extends Error {
   constructor(message: string) {
     super(message);

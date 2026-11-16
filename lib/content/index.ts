@@ -1,10 +1,11 @@
 import productsData from "@/data/mock/products.json";
 import postsData from "@/data/mock/posts.json";
 import certificatesData from "@/data/mock/certificates.json";
-import type { ContentCertificate, ContentPost, ContentProduct, ContentSource } from "./types";
-import { ContentConfigurationError } from "./types";
-import { certificateQuery, fetchStrapiCollection, postQuery, productQuery } from "./strapi/client";
-import { mapCertificate, mapPost, mapProduct } from "./strapi/mappers";
+import siteSettingsData from "@/data/config/site-settings.json";
+import type { ContentCertificate, ContentPost, ContentProduct, ContentSiteSettings, ContentSource } from "./types";
+import { ContentConfigurationError, ContentUnavailableError } from "./types";
+import { certificateQuery, fetchStrapiCollection, fetchStrapiSingle, postQuery, productQuery, siteSettingsQuery } from "./strapi/client";
+import { mapCertificate, mapPost, mapProduct, mapSiteSettings } from "./strapi/mappers";
 
 function source(): ContentSource {
   const configured = process.env.CONTENT_SOURCE ?? "mock";
@@ -68,5 +69,12 @@ export async function getCertificates(): Promise<ContentCertificate[]> {
   return response.data.map((entry) => mapCertificate(entry, strapiUrl()));
 }
 
-export type { ContentCertificate, ContentPost, ContentPricingPlan, ContentProduct } from "./types";
+export async function getSiteSettings(): Promise<ContentSiteSettings> {
+  if (source() === "mock") return mapSiteSettings(siteSettingsData);
+  const response = await fetchStrapiSingle<unknown>("site-setting", siteSettingsQuery(), ["strapi:site-settings"]);
+  if (!response.data) throw new ContentUnavailableError("Strapi Site Settings has not been configured.");
+  return mapSiteSettings(response.data);
+}
+
+export type { ContentCertificate, ContentPost, ContentPricingPlan, ContentProduct, ContentSiteSettings, ContentSocialLink } from "./types";
 export { ContentConfigurationError, ContentUnavailableError } from "./types";

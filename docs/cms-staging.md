@@ -171,8 +171,8 @@ credential của caller, không phải credential xử lý route.
 
 Trong Strapi staging: **Settings → API Tokens → Create new API Token**. Chọn
 loại **Custom**, đặt tên mô tả môi trường Preview, và chỉ cấp `find` cùng
-`findOne` cho Product, PricingPlan, Post và Certificate. Không cấp create,
-update, delete, publish hoặc upload; giữ Public role không có quyền đọc bốn
+`findOne` cho Product, PricingPlan, Post, Certificate và Site Settings. Không cấp create,
+update, delete, publish hoặc upload; giữ Public role không có quyền đọc năm
 content type này. Sao chép token một lần vào biến Preview `STRAPI_API_TOKEN`
 trong Vercel; không dán token vào Git, chat hay biến Production.
 
@@ -201,6 +201,9 @@ có nhãn `[MẪU]`, rồi Publish các bản ghi tối thiểu sau:
    nội dung Blocks hư cấu; Publish.
 4. **Certificate** chỉ cần khi muốn kiểm thử liên kết/chứng nhận; dùng tên,
    issuer, ngày và mã hư cấu, rồi Publish.
+5. **Thiết lập website**: tạo single type bằng placeholder `[TODO xác nhận]`;
+   để trống URL Zalo/Messenger/social cho đến khi Sales/Admin có thông tin thật.
+   Type này không Draft & Publish, nên chỉ người được phân quyền mới được Save.
 
 Không dùng dữ liệu khách hàng, bảng giá thật, logo/ảnh khách hàng hoặc nội dung
 pháp lý trong staging. Sau khi tạo nội dung, dùng checker ở trên và mở Vercel

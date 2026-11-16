@@ -5,6 +5,7 @@ const MAX_ATTEMPTS = 3;
 const RETRY_DELAYS_MS = [1_000, 2_000] as const;
 
 type StrapiCollection<T> = { data: T[] };
+type StrapiSingle<T> = { data: T | null };
 
 function config() {
   const url = process.env.STRAPI_URL?.replace(/\/$/, "");
@@ -39,6 +40,46 @@ export async function fetchStrapiCollection<T>(
         next: { revalidate: 300, tags },
       });
       if (response.ok) return (await response.json()) as StrapiCollection<T>;
+
+      const error = new ContentUnavailableError(`Strapi request failed with HTTP ${response.status}.`, response.status);
+      if (response.status >= 400 && response.status < 500) throw error;
+      lastError = error;
+    } catch (error) {
+      if (error instanceof ContentConfigurationError || (error instanceof ContentUnavailableError && error.status && error.status < 500)) {
+        throw error;
+      }
+      lastError = error;
+    } finally {
+      clearTimeout(timeout);
+    }
+
+    if (attempt < MAX_ATTEMPTS - 1) await wait(RETRY_DELAYS_MS[attempt] ?? RETRY_DELAYS_MS.at(-1)!);
+  }
+
+  const detail = lastError instanceof Error ? lastError.message : "unknown error";
+  throw new ContentUnavailableError(`Strapi is unavailable after ${MAX_ATTEMPTS} attempts: ${detail}`);
+}
+
+export async function fetchStrapiSingle<T>(
+  path: string,
+  query: URLSearchParams,
+  tags: string[],
+): Promise<StrapiSingle<T>> {
+  const { url, token } = config();
+  const requestUrl = `${url}/api/${path}?${query.toString()}`;
+  let lastError: unknown;
+
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const response = await fetch(requestUrl, {
+        headers: { Authorization: `Bearer ${token}` },
+        signal: controller.signal,
+        cache: "force-cache",
+        next: { revalidate: 300, tags },
+      });
+      if (response.ok) return (await response.json()) as StrapiSingle<T>;
 
       const error = new ContentUnavailableError(`Strapi request failed with HTTP ${response.status}.`, response.status);
       if (response.status >= 400 && response.status < 500) throw error;
@@ -102,5 +143,15 @@ export const certificateQuery = () => {
     query.append(`fields[${index}]`, field),
   );
   query.append("populate[document][fields][0]", "url");
+  return query;
+};
+
+export const siteSettingsQuery = () => {
+  const query = new URLSearchParams();
+  ["phone", "hotlineLabel", "zaloUrl", "messengerUrl", "supportEmail", "address", "workingHours"].forEach((field, index) =>
+    query.append(`fields[${index}]`, field),
+  );
+  query.append("populate[socialLinks][fields][0]", "label");
+  query.append("populate[socialLinks][fields][1]", "url");
   return query;
 };
