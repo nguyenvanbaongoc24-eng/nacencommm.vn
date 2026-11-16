@@ -162,6 +162,12 @@ function redactedError(error) {
   return 'request failed';
 }
 
+export function safeDiagnostic(error, token = '') {
+  const message = error instanceof Error ? error.message : 'unknown error';
+  const withoutToken = token ? message.replaceAll(token, '[redacted]') : message;
+  return withoutToken.replace(/Bearer\s+[^\s]+/gi, 'Bearer [redacted]');
+}
+
 export async function fetchReadOnly(fetchImpl, url, token, options = {}) {
   assertGet(options);
   const retryLimit = options.retryLimit ?? DEFAULT_RETRY_LIMIT;
@@ -428,8 +434,8 @@ async function main() {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  main().catch(() => {
-    console.error('Export did not start or did not finish. Check the manifest and configuration; no credentials were printed.');
+  main().catch((error) => {
+    console.error(`Export did not start or did not finish: ${safeDiagnostic(error, process.env.OLD_STRAPI_TOKEN)}. No credentials were printed.`);
     process.exitCode = 1;
   });
 }

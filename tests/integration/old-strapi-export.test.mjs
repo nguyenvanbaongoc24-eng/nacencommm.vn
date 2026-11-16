@@ -10,6 +10,7 @@ import {
   assertOutsideGitTree,
   fetchReadOnly,
   runExport,
+  safeDiagnostic,
   validateContentTypes,
 } from '../../scripts/migration/export-old-strapi.mjs';
 
@@ -37,6 +38,12 @@ test('hard-blocks non-GET requests before fetch is called', async () => {
   );
   assert.equal(called, false);
   assert.throws(() => assertGet({ method: 'DELETE' }), /only permits GET/);
+});
+
+test('redacts a token from a command diagnostic', () => {
+  const diagnostic = safeDiagnostic(new Error(`request failed: Bearer ${fakeToken} (${fakeToken})`), fakeToken);
+  assert.equal(diagnostic.includes(fakeToken), false);
+  assert.match(diagnostic, /\[redacted\]/);
 });
 
 test('rejects types outside the fixed allowlist and output directories under Git', () => {
