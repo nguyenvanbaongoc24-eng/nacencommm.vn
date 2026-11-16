@@ -56,6 +56,9 @@ test('rejects types outside the fixed allowlist and output directories under Git
     /not allowlisted/,
   );
   assert.throws(() => assertOutsideGitTree(join(repositoryRoot, 'tmp', 'old-export'), repositoryRoot), /outside the Git/);
+  if (process.platform === 'win32') {
+    assert.equal(assertOutsideGitTree('D:\\old-strapi-export', repositoryRoot), 'D:\\old-strapi-export');
+  }
 });
 
 test('retries a 429 read request without exposing its token', async () => {

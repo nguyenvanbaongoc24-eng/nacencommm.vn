@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, stat, writeFile } from 'node:fs/promises';
-import { dirname, extname, relative, resolve, sep } from 'node:path';
+import { dirname, extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -92,7 +92,8 @@ export function assertOutsideGitTree(outputDirectory, gitRoot) {
   const target = resolve(outputDirectory);
   const root = resolve(gitRoot);
   const pathFromRoot = relative(root, target);
-  if (pathFromRoot === '' || (!pathFromRoot.startsWith(`..${sep}`) && pathFromRoot !== '..' && !pathFromRoot.includes(`..${sep}`))) {
+  const outsideRoot = pathFromRoot === '..' || pathFromRoot.startsWith(`..${sep}`) || isAbsolute(pathFromRoot);
+  if (!outsideRoot) {
     throw new Error('The export directory must be outside the Git working tree.');
   }
   return target;
