@@ -24,9 +24,9 @@ hệ thống **không** lặng lẽ dùng mock data.
 ## Phân quyền API token
 
 Trong Strapi Development Admin, tạo API Token loại **Custom**, chỉ cấp quyền
-`find` và `findOne` cho đúng bốn content types: Product, PricingPlan, Post và
-Certificate. Không cấp create, update, delete, publish hoặc upload. Giữ Public
-role không có quyền `find`/`findOne` đối với bốn loại này. Token không được lưu
+`find` và `findOne` cho đúng năm content types: Product, PricingPlan, Post,
+Certificate và Site Settings. Không cấp create, update, delete, publish hoặc
+upload. Giữ Public role không có quyền `find`/`findOne` đối với năm loại này. Token không được lưu
 trong repository.
 
 Kiểm tra Public API không token trả 403:
@@ -53,13 +53,28 @@ PricingPlan chỉ đi qua mapper nếu Published, `approvalStatus=Approved`,
 `priceVnd` hoặc `priceDisplay` thiếu, mapper trả `Liên hệ`; không tính, suy ra
 hoặc làm tròn giá.
 
+## Site Settings dùng chung
+
+`getSiteSettings()` trong `lib/content` là adapter cho ContactDock, footer và
+CTA. Khi `CONTENT_SOURCE=mock`, nó đọc `data/config/site-settings.json`; khi
+`CONTENT_SOURCE=strapi`, nó chỉ đọc single type `Thiết lập website` qua token
+read-only với tag cache `strapi:site-settings`. Thiếu single type hoặc CMS lỗi
+phải hiện lỗi rõ ràng, không lặng lẽ trả số/link mẫu.
+
+Adapter chỉ trả `phoneHref` khi `phone` có thể biến thành liên kết `tel:` hợp lệ.
+AG không được tự ghép link từ số điện thoại hoặc hard-code URL: dùng nguyên các
+trường `phoneHref`, `zaloUrl`, `messengerUrl` và `socialLinks`. Giá trị
+`[TODO xác nhận]` không tạo link. Token Preview cần thêm `find` cho Site Settings
+và Public role vẫn không có quyền đọc.
+
 ## Revalidate có bảo vệ
 
 Strapi lifecycle chạy bằng code cho `publish`, `unpublish`, `delete` và mọi cập
 nhật của bản đã Publish trên Product, PricingPlan, Solution, Document, Audience,
-Certificate, Banner, Promo Banner, Homepage Section và Post. Media cập nhật/xóa
-cũng làm mới các trang công khai liên quan. Lead không có lifecycle này và không
-bao giờ gọi revalidate.
+Certificate, Banner, Promo Banner, Homepage Section và Post. Site Settings gọi
+revalidation sau mỗi Save vì single type này không Draft & Publish. Media cập
+nhật/xóa cũng làm mới các trang công khai liên quan. Lead không có lifecycle này
+và không bao giờ gọi revalidate.
 
 Strapi chỉ gửi event tối thiểu `{ contentType, slug? }` từ server-side tin cậy
 qua `Authorization: Bearer <REVALIDATE_SECRET>`; không gửi secret qua query

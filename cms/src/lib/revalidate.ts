@@ -11,6 +11,7 @@ export type PublicContentType =
   | 'post'
   | 'partner'
   | 'award'
+  | 'site-settings'
   | 'media';
 
 type RevalidationEvent = { contentType: PublicContentType; slug?: string };

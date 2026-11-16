@@ -1,0 +1,22 @@
+{
+  "kind": "singleType",
+  "collectionName": "site_settings",
+  "info": {
+    "singularName": "site-setting",
+    "pluralName": "site-settings",
+    "displayName": "Thiết lập website",
+    "description": "Thông tin liên hệ dùng chung cho website"
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {},
+  "attributes": {
+    "phone": { "type": "string", "required": true },
+    "hotlineLabel": { "type": "string", "required": true },
+    "zaloUrl": { "type": "string" },
+    "messengerUrl": { "type": "string" },
+    "supportEmail": { "type": "string", "required": true },
+    "address": { "type": "text", "required": true },
+    "socialLinks": { "type": "component", "repeatable": true, "component": "site.social-link" },
+    "workingHours": { "type": "text", "required": true }
+  }
+}

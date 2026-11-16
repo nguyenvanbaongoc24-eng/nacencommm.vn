@@ -1,5 +1,6 @@
 import type { Certificate, Post, Product } from "@/types/content";
-import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct } from "../types";
+import { phoneToTelHref, validateSiteSettingsLinks } from "../site-settings-validation.mjs";
+import type { ContentAward, ContentCertificate, ContentPartner, ContentPost, ContentPricingPlan, ContentProduct, ContentSiteSettings } from "../types";
 
 type StrapiRecord = Record<string, unknown> & {
   id?: number | string;
@@ -212,5 +213,30 @@ export function mapAward(rawInput: unknown, strapiUrl: string): ContentAward | n
     year: asNumber(raw.year) ?? undefined,
     imageUrl: mediaUrl(raw.image, strapiUrl),
     order: asNumber(raw.order) ?? 0,
+  };
+}
+
+export function mapSiteSettings(rawInput: unknown): ContentSiteSettings {
+  const raw = unwrap(rawInput);
+  const socialLinks = unwrapList(raw.socialLinks).map((item) => ({
+    label: asString(item.label),
+    url: asString(item.url),
+  }));
+  const links = validateSiteSettingsLinks({
+    zaloUrl: asString(raw.zaloUrl),
+    messengerUrl: asString(raw.messengerUrl),
+    socialLinks,
+  });
+  const phone = asString(raw.phone);
+  return {
+    phone,
+    phoneHref: phoneToTelHref(phone),
+    hotlineLabel: asString(raw.hotlineLabel),
+    zaloUrl: links.zaloUrl,
+    messengerUrl: links.messengerUrl,
+    supportEmail: asString(raw.supportEmail),
+    address: asString(raw.address),
+    socialLinks: links.socialLinks,
+    workingHours: asString(raw.workingHours),
   };
 }
