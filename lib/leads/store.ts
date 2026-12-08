@@ -4,8 +4,18 @@ import path from "node:path";
 import { Pool } from "pg";
 import type { LeadRecord } from "./schema";
 
+export class LeadStorageUnavailableError extends Error {
+  readonly code = "LEAD_DB_UNCONFIGURED";
+  constructor() {
+    super("Lead database is not configured for production environment.");
+    this.name = "LeadStorageUnavailableError";
+  }
+}
+
 export interface LeadStore {
   save(record: LeadRecord): Promise<{ id: string }>;
+  countRecentByIpHash(ipHash: string, sinceIso: string): Promise<number>;
+  countRecentByPhone(phone: string, sinceIso: string): Promise<number>;
 }
 
 /**
@@ -17,14 +27,17 @@ export function hashIp(rawIp: string): string {
 }
 
 let pgPool: Pool | null = null;
-let tableEnsured = false;
 
+/**
+ * Dùng chuỗi kết nối pooled (Neon pooler / PgBouncer) với max: 1 để không giữ pool lớn trên serverless.
+ * Schema bảng `leads` được tạo trước bằng `npm run db:migrate`, KHÔNG tự CREATE TABLE trong request.
+ */
 function getPgPool(): Pool {
   if (!pgPool) {
     pgPool = new Pool({
       connectionString: process.env.DATABASE_URL,
-      max: 5,
-      idleTimeoutMillis: 15_000,
+      max: 1,
+      idleTimeoutMillis: 10_000,
       connectionTimeoutMillis: 5_000,
       ssl: process.env.DATABASE_URL?.includes("localhost") ? undefined : { rejectUnauthorized: false },
     });
@@ -33,33 +46,25 @@ function getPgPool(): Pool {
 }
 
 class PostgresLeadStore implements LeadStore {
-  async ensureTable(): Promise<void> {
-    if (tableEnsured) return;
+  async countRecentByIpHash(ipHash: string, sinceIso: string): Promise<number> {
     const pool = getPgPool();
-    await pool.query(`
-      CREATE TABLE IF NOT EXISTS leads (
-        id TEXT PRIMARY KEY,
-        created_at TIMESTAMPTZ NOT NULL,
-        name TEXT NOT NULL,
-        phone TEXT NOT NULL,
-        email TEXT NOT NULL DEFAULT '',
-        company TEXT NOT NULL DEFAULT '',
-        product TEXT NOT NULL DEFAULT '',
-        message TEXT NOT NULL DEFAULT '',
-        source_url TEXT NOT NULL DEFAULT '',
-        utm JSONB NOT NULL DEFAULT '{}'::jsonb,
-        ip_hash TEXT NOT NULL,
-        user_agent TEXT NOT NULL DEFAULT '',
-        consent_at TIMESTAMPTZ NOT NULL,
-        consent_version TEXT NOT NULL,
-        status TEXT NOT NULL DEFAULT 'new'
-      );
-    `);
-    tableEnsured = true;
+    const res = await pool.query<{ cnt: number }>(
+      `SELECT COUNT(*)::int AS cnt FROM leads WHERE ip_hash = $1 AND created_at >= $2`,
+      [ipHash, sinceIso]
+    );
+    return res.rows[0]?.cnt ?? 0;
+  }
+
+  async countRecentByPhone(phone: string, sinceIso: string): Promise<number> {
+    const pool = getPgPool();
+    const res = await pool.query<{ cnt: number }>(
+      `SELECT COUNT(*)::int AS cnt FROM leads WHERE phone = $1 AND created_at >= $2`,
+      [phone, sinceIso]
+    );
+    return res.rows[0]?.cnt ?? 0;
   }
 
   async save(record: LeadRecord): Promise<{ id: string }> {
-    await this.ensureTable();
     const pool = getPgPool();
     await pool.query(
       `INSERT INTO leads (
@@ -95,8 +100,38 @@ class FileLeadStore implements LeadStore {
   private readonly filePath: string;
 
   constructor() {
-    const dir = process.env.VERCEL ? "/tmp/nacencomm-leads" : path.resolve(process.cwd(), ".data");
-    this.filePath = path.join(dir, "leads.ndjson");
+    this.filePath = path.resolve(process.cwd(), ".data", "leads.ndjson");
+  }
+
+  private async readAll(): Promise<LeadRecord[]> {
+    try {
+      const raw = await fs.readFile(this.filePath, "utf8");
+      return raw
+        .split("\n")
+        .filter(Boolean)
+        .map((line) => {
+          try {
+            return JSON.parse(line) as LeadRecord;
+          } catch {
+            return null;
+          }
+        })
+        .filter((x): x is LeadRecord => x !== null);
+    } catch {
+      return [];
+    }
+  }
+
+  async countRecentByIpHash(ipHash: string, sinceIso: string): Promise<number> {
+    const sinceMs = Date.parse(sinceIso);
+    const records = await this.readAll();
+    return records.filter((r) => r.ipHash === ipHash && Date.parse(r.createdAt) >= sinceMs).length;
+  }
+
+  async countRecentByPhone(phone: string, sinceIso: string): Promise<number> {
+    const sinceMs = Date.parse(sinceIso);
+    const records = await this.readAll();
+    return records.filter((r) => r.phone === phone && Date.parse(r.createdAt) >= sinceMs).length;
   }
 
   async save(record: LeadRecord): Promise<{ id: string }> {
@@ -106,9 +141,26 @@ class FileLeadStore implements LeadStore {
   }
 }
 
+export function isProductionLikeEnv(): boolean {
+  return process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL_ENV);
+}
+
+/**
+ * Quy tắc không mất dữ liệu:
+ * - Có DATABASE_URL -> dùng PostgresLeadStore.
+ * - Môi trường production / Vercel (NODE_ENV=production hoặc có VERCEL_ENV) mà thiếu DATABASE_URL
+ *   -> ném LeadStorageUnavailableError (HTTP 503), KHÔNG fallback FileStore.
+ * - FileLeadStore CHỈ chạy khi NODE_ENV=development (và không có VERCEL_ENV).
+ */
 export function getLeadStore(): LeadStore {
   if (process.env.DATABASE_URL) {
     return new PostgresLeadStore();
   }
-  return new FileLeadStore();
+  if (isProductionLikeEnv()) {
+    throw new LeadStorageUnavailableError();
+  }
+  if (process.env.NODE_ENV === "development") {
+    return new FileLeadStore();
+  }
+  throw new LeadStorageUnavailableError();
 }

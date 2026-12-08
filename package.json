@@ -12,6 +12,7 @@
     "lint": "eslint app components lib types",
     "typecheck": "tsc --noEmit",
     "verify": "npm run lint && npm run typecheck && npm run build",
+    "db:migrate": "node scripts/db-migrate.mjs",
     "qa": "node tests/qa/run-qa.mjs",
     "prepare": "husky",
     "test:redirects": "node scripts/test-redirects.mjs",

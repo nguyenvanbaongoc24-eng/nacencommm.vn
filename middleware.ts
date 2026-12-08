@@ -7,15 +7,21 @@ export function middleware(request: NextRequest) {
   // Protect /studio routes unless STUDIO_DEMO=1
   if (pathname.startsWith("/studio")) {
     if (process.env.STUDIO_DEMO !== "1") {
-      // Block access by redirecting to homepage with notice
       const redirectUrl = new URL("/", request.url);
       return NextResponse.redirect(redirectUrl);
     }
   }
 
-  return NextResponse.next();
+  const response = NextResponse.next();
+
+  // Gắn X-Robots-Tag: noindex cho mọi bản không phải Production (Preview & Development)
+  if (process.env.VERCEL_ENV !== "production") {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
+  return response;
 }
 
 export const config = {
-  matcher: ["/studio", "/studio/:path*"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|images/|brand/|partners/).*)"],
 };
