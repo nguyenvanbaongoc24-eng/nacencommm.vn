@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useId } from "react";
+import { useState, useId } from "react";
 import { useSearchParams } from "next/navigation";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { ALL_PRODUCTS } from "@/data/products";
@@ -36,25 +36,21 @@ export function LeadForm({
   const searchParams = useSearchParams();
   const { isSubmitting, isSuccess, errorMessage, leadId, submitLead, resetState } = useLeadSubmit();
 
-  const initialProduct = VALID_PRODUCT_SLUGS.has(defaultProduct) ? defaultProduct : "chu-ky-so-tu-xa";
+  const fromQuery = searchParams?.get("product")?.trim() || "";
+  const queryProduct = VALID_PRODUCT_SLUGS.has(fromQuery) ? fromQuery : "";
+  const initialProduct = queryProduct || (VALID_PRODUCT_SLUGS.has(defaultProduct) ? defaultProduct : "chu-ky-so-tu-xa");
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
-  const [product, setProduct] = useState(initialProduct);
+  const [userProduct, setUserProduct] = useState<string | null>(null);
+  const product = userProduct ?? initialProduct;
+  const setProduct = (val: string) => setUserProduct(val);
   const [message, setMessage] = useState("");
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [website, setWebsite] = useState(""); // Honeypot
   const [localError, setLocalError] = useState("");
-
-  // Đọc ?product=slug từ URL; bỏ qua nếu slug không hợp lệ
-  useEffect(() => {
-    const fromQuery = searchParams?.get("product")?.trim();
-    if (fromQuery && VALID_PRODUCT_SLUGS.has(fromQuery)) {
-      setProduct(fromQuery);
-    }
-  }, [searchParams]);
 
   const isDark = theme === "dark";
   const labelCls = isDark

@@ -5,7 +5,7 @@ import { getLeadStore, hashIp } from "@/lib/leads/store";
 import { checkLeadRateLimit } from "@/lib/leads/rate-limit";
 import { forwardLeadWebhook, sendLeadEmail } from "@/lib/leads/notifications";
 
-export const runtime = "nodejs";
+// Next.js 16 (cacheComponents: true) chạy Route Handler mặc định trên Node.js runtime.
 
 function extractClientIp(req: NextRequest): string {
   const forwarded = req.headers.get("x-forwarded-for");
