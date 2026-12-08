@@ -69,13 +69,13 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
   },
   {
     id: "doc-general-terms",
-    title: "Điều kiện chung cung ứng dịch vụ chứng thực chữ ký số (v4.1)",
+    title: "Điều kiện chung cung ứng dịch vụ chứng thực chữ ký số (v5)",
     category: "terms",
     categoryLabel: "Thỏa thuận Sử dụng Dịch vụ",
     description: "Quy định quyền lợi, nghĩa vụ của thuê bao và nhà cung cấp dịch vụ Nacencomm khi đăng ký và sử dụng chứng thư CA2.",
-    code: "ĐKC-CA2 v4.1",
+    code: "ĐKC-CA2 v5",
     effectiveDate: "Áp dụng hiện hành",
-    fileUrl: "https://strapi.nacencomm.vn/uploads/DIEU_KIEN_CHUNG_V4_1_d863f28e71.pdf",
+    fileUrl: "https://strapi.nacencomm.vn/uploads/DIEU_KIEN_CHUNG_V5_677b69030a.pdf",
     fileSize: "PDF chính thức",
   },
   {
