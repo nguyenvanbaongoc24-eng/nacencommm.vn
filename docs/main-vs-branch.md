@@ -1,0 +1,59 @@
+# So sánh 15 Commit chỉ có trên `main` vs `fix/batch-1-p0`
+
+- **Nhánh `main` hiện tại:** `8069382` (`Merge branch 'feat/ag-visual-v2'`, ngày 14/11/2026) — đã sao lưu an toàn tại tag `archive/main-2026-12-08` và bundle `D:\NACENCOMM WEB 2026\_archive\main-2026-12-08.bundle` (`187.84 MB`, `git bundle verify` OK).
+- **Nhánh làm việc hiện tại:** `fix/batch-1-p0` (phân nhánh từ `feat/ag-partners-awards` đang chạy trên Production, bổ sung toàn bộ Batch 1 P0).
+
+---
+
+## 1. Bảng đối chiếu chi tiết 15 commit chỉ có trên `main`
+
+| # | Hash | Tiêu đề | Tệp chính đổi | Tóm tắt chức năng | Nhánh hiện tại đã có tương đương? | Bằng chứng |
+|---:|---|---|---|---|---|---|
+| 1 | `d616237` | `merge: feat/ag-visual-richness into main` | Merge commit | Hợp nhất nhánh `feat/ag-visual-richness` cũ vào `main`. | **Có** | `fix/batch-1-p0` xây dựng trên bản `feat/ag-partners-awards` (kế thừa và nâng cấp `feat/ag-visual-richness` lên 12 SP + Hero 4 slide). |
+| 2 | `6c2d27d` | `feat(content): implement Strapi 5 Blocks renderer, CmsImage, UI fallbacks, and layout resilience` | `app/error.tsx`, `app/loading.tsx`, `components/content/BlocksRenderer.ts`, `CmsImage.tsx`, `TableOfContents.tsx` | Renderer cho Strapi 5 Blocks, component ảnh CMS, `error.tsx`, `loading.tsx`, fallback giao diện. | **Một phần** | `fix/batch-1-p0` đã có `app/error.tsx`, `app/global-error.tsx`, `app/loading.tsx`, `SectionErrorBoundary.tsx`; **chưa có** `BlocksRenderer.ts` / `CmsImage.tsx` / `TableOfContents.tsx` (do đang dùng dữ liệu JSON/TS và chưa render Rich Text Blocks từ Strapi). |
+| 3 | `f971941` | `fix(content): sanitize security test vectors, measure real CLS, guard test routes, and unify hotline source` | `components/content/BlocksRenderer.ts`, `lib/site-config.ts`, `tests/unit/security-blocks.test.ts` | Chặn XSS `javascript:` trong BlocksRenderer, gom hotline vào `site-config.ts`, unit test bảo mật. | **Một phần** | `fix/batch-1-p0` đã gom toàn bộ thông tin công ty/hotline vào SSOT `lib/company.ts`; chưa có `BlocksRenderer.ts` và unit test kèm theo. |
+| 4 | `b046895` | `feat(ag-10): upgrade experience with primary cta pair, contact dock, document library, and solution taxonomy` | `app/support/documents/page.tsx`, `components/support/DocumentLibrary.tsx`, `components/layout/ContactDock.tsx`, `components/cta/PrimaryCtaPair.tsx` | Thư viện tài liệu `/support/documents`, thanh liên hệ nổi `ContactDock`, cặp CTA chuẩn. | **Một phần** | `fix/batch-1-p0` đã có `FloatingContactHub.tsx` (nút liên hệ nổi 4 mục) và trang `/support`; **chưa có** trang riêng `/support/documents` (`DocumentLibrary.tsx`). |
+| 5 | `afb9701` | `feat(visual-v2): complete part A image and layered visual upgrade with Legible UI and official asset slots` | `components/home/HeroProductShowcase.tsx`, `components/ui/OfficialAssetSlot.tsx` | Nâng cấp hero showcase dạng thẻ UI & slot giữ chỗ ảnh chính thức. | **Có** | `fix/batch-1-p0` đã thay bằng `HeroCarousel.tsx` (4 slide thật) và `SigningMomentSection.tsx` (demo iPhone tách riêng). Xem `compare_home_1440x900.png`. |
+| 6 | `50f97a0` | `fix(visual-v2): integrate sanitized official assets, neutralize browser mockup label, and align claims` | `public/images/official/*`, `app/product/[slug]/page.tsx`, `HeroProductShowcase.tsx` | Gắn ảnh thiết bị thật (đã che serial) vào trang sản phẩm USB Token và chuẩn hóa nhãn mockup. | **Một phần** | `fix/batch-1-p0` có ảnh `usb-token-ca2-horizontal.webp` sạch & 12 trang `/product/[slug]`; chưa đưa bộ ảnh hộp/token chụp thật `public/images/official/*` sang. |
+| 7 | `1f549a4` | `feat(home-v2): refactor homepage into 8-section storytelling flow with alternating contrast and verified trust base` | `app/page.tsx`, `AudienceQuickSelect.tsx`, `ComparisonSection.tsx`, `RegistrationSteps.tsx`, `TrustBadges.tsx` | Tái cấu trúc trang chủ 8 section, chọn đối tượng `AudienceQuickSelect`. | **Có** | `fix/batch-1-p0` có bố cục 11 section đầy đủ hơn (Hero 4 slide, Demo ký số, TrustBanner, SolutionGroups, ProductCarousel 12 SP, Comparison, RegistrationSteps, TrustEcosystem, PublicPricing, FAQ, NewsCarousel, ClosingCta). |
+| 8 | `7374acc` | `fix(home-v2): B-FIX compliance, privacy consent, claims scanner, hero visual, dock redesign` | `scripts/check-claims.mjs`, `ClosingCta.tsx`, `QuoteWizard.tsx`, `ContactDock.tsx` | Thêm script quét từ cấm `scripts/check-claims.mjs`, thêm checkbox đồng ý dữ liệu vào form. | **Một phần** | `fix/batch-1-p0` đã có `LeadConsentField.tsx` thật lưu DB + `consent_at`/`consent_version`; **chưa có** script `scripts/check-claims.mjs`. |
+| 9 | `d71df01` | `feat(product-v2): Phan C product detail page with sticky subnav, mobile CTA, plan comparison, target audience, guide steps, docs, related products` | `app/product/[slug]/page.tsx`, `components/product/ProductNavSticky.tsx`, `PlanComparisonTable.tsx`, `ProductGuideSteps.tsx`, `ProductDocumentList.tsx`, `RelatedProducts.tsx`, `MobileStickyCta.tsx` | Nâng cấp trang chi tiết sản phẩm với subnav dính, bảng so sánh gói, hướng dẫn, tài liệu, CTA cố định mobile. | **Một phần** | `fix/batch-1-p0` có đủ 12 trang `/product/[slug]` kèm `PricingTable`, tính năng, FAQ; **chưa có** `ProductNavSticky`, `MobileStickyCta`, `PlanComparisonTable` riêng. Xem `compare_product_1440x900.png`. |
+| 10 | `1647eca` | `feat(nav-v2): Phần D desktop mega menu, mobile grouped drawer, top announcement banner with auto-expiry, full verified footer` | `Header.tsx`, `Footer.tsx`, `AnnouncementBanner.tsx`, `data/mock/announcements.json` | Mega menu, mobile drawer, thanh thông báo khuyến mãi trên cùng tự ẩn khi hết hạn, footer chuẩn. | **Có** (trừ AnnouncementBanner) | `fix/batch-1-p0` đã có Mega menu 12 SP, Mobile drawer, Footer 2 địa chỉ từ SSOT `lib/company.ts`; chỉ không có thanh `AnnouncementBanner` (cũng bị tắt mặc định ở production trên `main`). |
+| 11 | `2d4b5d9` | `feat(solution-advisor): Phan E solution advisor wizard /chon-giai-phap with 4-question if-then rule engine` | `app/chon-giai-phap/page.tsx`, `components/solution/SolutionAdvisorWizard.tsx`, `data/mock/recommendation-rules.json` | Công cụ tư vấn chọn giải pháp 4 câu hỏi tại `/chon-giai-phap`. | **Có** | `fix/batch-1-p0` đã có công cụ tương đương tại `/tien-ich/goi-y-giai-phap` (`components/tools/SolutionAdvisor.tsx`, thuộc bộ 6 tiện ích). |
+| 12 | `e0d7ab2` | `feat(polish): Phan F final polish with axe 100% clean, mobile Lighthouse 100 A11y, design motion audit, taste gate analysis` | `motion-audits/*`, `research/axe-audit-results.json`, tinh chỉnh a11y nhỏ | Tinh chỉnh axe-core & báo cáo motion audit cho bản `visual-v2`. | **Một phần** | `fix/batch-1-p0` đã sửa lỗi axe Critical trên `/partner`, còn 2 lỗi axe Serious (`PartnerMarquee` & `color-contrast` trang SP — dự kiến xử lý ở Batch 2). |
+| 13 | `883f7ea` | `feat(visual-g): Phần G - Hình ảnh tối ưu WebP, HeroPhotoStage, AudienceQuickSelect visual cards, nền trừu tượng ba5e7bf5 và landing chiến dịch /uu-dai/mau` | `app/uu-dai/[slug]/page.tsx`, `components/campaign/CampaignConsultForm.tsx`, `components/home/HeroPhotoStage.tsx`, `data/mock/campaigns.json` | Hero tĩnh ảnh người `HeroPhotoStage`, landing trang chiến dịch khuyến mãi `/uu-dai/[slug]`. | **Không** (landing `/uu-dai/[slug]`) | `fix/batch-1-p0` dùng `HeroCarousel` 4 slide (mới hơn `HeroPhotoStage`), nhưng **chưa có** mẫu landing chiến dịch `/uu-dai/[slug]`. |
+| 14 | `b18844d` | `fix(visual-g): hoàn thiện Phần G-FIX theo phản hồi kiểm duyệt` | `scripts/check-vietnamese-mono.mjs`, chỉnh sửa `HeroPhotoStage`, `/uu-dai/[slug]`, `Footer` | Sửa lỗi Phần G, thêm script tự động kiểm tra `font-mono` trên chữ tiếng Việt. | **Không** (script `check-vietnamese-mono.mjs`) | `fix/batch-1-p0` chưa có `scripts/check-vietnamese-mono.mjs`. |
+| 15 | `8069382` | `Merge branch 'feat/ag-visual-v2'` | Merge commit | Hợp nhất toàn bộ chuỗi commit #2–#14 (`feat/ag-visual-v2`) vào `main`. | **N/A** (Merge commit) | Là commit gộp của các mục trên. |
+
+---
+
+## 2. Ảnh so sánh cạnh nhau (`main` bên trái vs `fix/batch-1-p0` bên phải)
+
+Toàn bộ ảnh gốc và 8 ảnh ghép cạnh nhau lưu tại `research/screenshots/main-vs-branch/`:
+
+| Trang | Desktop `1440x900` | Mobile `375x812` | Nhận xét nhanh |
+|---|---|---|---|
+| **Trang chủ `/`** | [compare_home_1440x900.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_home_1440x900.png) | [compare_home_375x812.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_home_375x812.png) | `fix/batch-1-p0` vượt trội về chiều sâu thương hiệu (Hero Carousel 4 slide nền navy, Demo ký số, 12 sản phẩm, đối tác & giải thưởng). |
+| **Báo giá `/quote`** | [compare_quote_1440x900.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_quote_1440x900.png) | [compare_quote_375x812.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_quote_375x812.png) | `fix/batch-1-p0` có đủ 12 sản phẩm (thay vì 4), form gửi thật `/api/leads`, checkbox đồng ý dữ liệu và CLS ≤ 0.02. |
+| **Đối tác `/partner`** | [compare_partner_1440x900.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_partner_1440x900.png) | [compare_partner_375x812.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_partner_375x812.png) | Giao diện đồng bộ; `fix/batch-1-p0` đã nối `/api/leads`, thêm label a11y cho 2 `<select>` và checkbox đồng ý. |
+| **Sản phẩm `/product/chu-ky-so-tu-xa`** | [compare_product_1440x900.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_product_1440x900.png) | [compare_product_375x812.png](file:///d:/NACENCOMM%20WEB%202026/research/screenshots/main-vs-branch/compare_product_375x812.png) | `main` có `ProductNavSticky` + `MobileStickyCta`; `fix/batch-1-p0` có hệ thống 12 sản phẩm thống nhất và màu sắc đồng bộ hơn. |
+
+---
+
+## 3. Đề xuất kế hoạch Cherry-pick cho các mục "Một phần / Không"
+
+**Khuyến nghị chung:** Thực hiện `git merge -s ours main` trên `fix/batch-1-p0` để giữ nguyên 100% cây mã `fix/batch-1-p0` (bản đang chạy Production + toàn bộ Batch 1 P0), **KHÔNG cherry-pick nguyên commit** các commit giao diện cũ (`HeroPhotoStage`, `AudienceQuickSelect`, `ContactDock`). Thay vào đó, chỉ cân nhắc lấy có chọn lọc tối đa 3 nhóm tiện ích độc lập sau nếu chủ dự án duyệt:
+
+| Đề xuất | Nguồn (Commit trên `main`) | Tệp cần lấy / chuyển sang | Ước lượng xung đột | Khuyến nghị |
+|---|---|---|---|---|
+| **A. 2 Script kiểm tra chất lượng tự động** | `7374acc` & `b18844d` | `scripts/check-claims.mjs`, `scripts/check-vietnamese-mono.mjs` | **Thấp (gần như 0)** — 2 file độc lập | **Nên lấy** (tích hợp rất tốt vào QA/CI). |
+| **B. Mẫu landing chiến dịch `/uu-dai/[slug]`** | `883f7ea` + `b18844d` | `app/uu-dai/[slug]/page.tsx`, `data/mock/campaigns.json` (nối thẳng `LeadForm` mới thay cho `CampaignConsultForm` cũ) | **Trung bình** — cần nối `LeadForm` mới và chỉnh lại ảnh | **Tùy chọn** (lấy nếu sắp chạy chiến dịch khuyến mãi). |
+| **C. Thư viện tài liệu `/support/documents`** | `b046895` | `app/support/documents/page.tsx`, `components/support/DocumentLibrary.tsx`, `data/mock/documents.json` | **Thấp–Trung bình** — chỉ cần kiểm tra import `Header`/`Footer` | **Tùy chọn** (có thể để Batch 2). |
+| **D. `BlocksRenderer.ts` + `CmsImage.tsx`** | `6c2d27d` + `f971941` | `components/content/*`, `tests/unit/security-blocks.test.ts` | **Thấp** — file độc lập | **Để Batch sau** (chỉ cần khi nối Strapi Rich Text thật). |
+| **E. `ProductNavSticky` / `MobileStickyCta` / `PlanComparisonTable`** | `d71df01` | `components/product/*` | **Cao** — cấu trúc `app/product/[slug]/page.tsx` đã đổi mạnh sang 12 SP | **Không cherry-pick** — thiết kế lại gọn hơn ở Batch 2 nếu cần. |
+
+---
+
+> **ĐIỂM DỪNG — CHỜ CHỦ DỰ ÁN DUYỆT:**
+> 1. Xác nhận cho phép chạy `git merge -s ours main` trên `fix/batch-1-p0` (Mục 3).
+> 2. Chọn các mục muốn cherry-pick ở bảng Đề xuất (A / B / C / D / Không cherry-pick mục nào) để tôi thực hiện tiếp Mục 3 → Mục 6.
