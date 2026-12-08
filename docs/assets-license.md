@@ -12,8 +12,8 @@ Tài liệu này ghi nhận tình trạng bản quyền, nguồn gốc và hiệ
 | `person-accountant-laptop.webp` | `b9160d57-a056-4bb1-ae94-043e4a44e29d.png` | Nữ chuyên viên kế toán làm việc bên laptop | Tư liệu nội bộ Nacencomm cung cấp | **Được phép sử dụng trong dự án** | Bản PNG đã cắt nền sẵn, xuất WebP Q85 |
 | `team-three-people.webp` | `07abaa96-52ec-4c15-ad96-92db964f2010.png` | Nhóm 3 nhân sự chuyên nghiệp đại diện doanh nghiệp | Tư liệu nội bộ Nacencomm cung cấp | **Được phép sử dụng trong dự án** | Bản PNG đã cắt nền sẵn, xuất WebP Q85 |
 | `person-consultant-headset.webp` | `33136a35-8a9d-41b3-a73e-0a76ba9966b6.png` | Nữ chuyên viên tư vấn đeo tai nghe headset | Tư liệu nội bộ Nacencomm cung cấp | **Được phép sử dụng trong dự án** | Bản PNG đã cắt nền sẵn, xuất WebP Q85 |
-| `person-it-engineer.webp` | `smiley-man-with-tablet.jpg` | Nam kỹ sư bảo mật / quản trị hệ thống cầm tablet | Ảnh Stock thư viện thương mại | **CẦN XÁC NHẬN GIẤY PHÉP** | Đã tách nền sạch bằng rembg |
-| `person-accountant-role.webp` | `smiling-portrait-young-businesswoman-standing-desk-against-white-wall.jpg` | Nữ chuyên viên kế toán đứng bên bàn làm việc | Ảnh Stock thư viện thương mại | **CẦN XÁC NHẬN GIẤY PHÉP** | Đã tách nền sạch bằng rembg |
+| `person-it-engineer.webp` | `smiley-man-with-tablet.jpg` | Nam kỹ sư bảo mật / quản trị hệ thống cầm tablet | Ảnh Stock thư viện thương mại | **ĐÃ GỠ KHỎI GIAO DIỆN (chờ giấy phép)** | Thay bằng `team-three-people.webp` (đã cấp phép) |
+| `person-accountant-role.webp` | `smiling-portrait-young-businesswoman-standing-desk-against-white-wall.jpg` | Nữ chuyên viên kế toán đứng bên bàn làm việc | Ảnh Stock thư viện thương mại | **ĐÃ GỠ KHỎI GIAO DIỆN (chờ giấy phép)** | Thay bằng `person-accountant-laptop.webp` (đã cấp phép) |
 | `person-woman-dashboard.webp` | `d1421cf6-f943-4fc8-ab49-8e5c42443b8a.png` | Nữ nhân sự bên giao diện dashboard | Tư liệu tham khảo bố cục | **Chỉ dùng tham chiếu bố cục** | Không đưa trực tiếp vào production |
 
 ---

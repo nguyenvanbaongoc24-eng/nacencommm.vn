@@ -57,9 +57,9 @@ const SLIDES: SlideData[] = [
       "Máy chủ ký số HSM tốc độ cao, tích hợp API cho ngân hàng, bảo hiểm, sàn TMĐT và tập đoàn lớn.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
     secondaryCta: { text: "Xem giải pháp", href: "/product/chu-ky-so-hsm-1" },
-    personImage: "/images/people/person-it-engineer.webp",
-    personAlt: "Chuyên viên IT quản trị hệ thống ký số tập trung HSM",
-    personMetaId: "person-it-engineer",
+    personImage: "/images/people/team-three-people.webp",
+    personAlt: "Đội ngũ kỹ sư và chuyên viên vận hành hệ thống ký số tập trung HSM",
+    personMetaId: "team-three-people",
   },
   {
     id: "einvoice-software",
@@ -413,8 +413,8 @@ export function HeroCarousel() {
                   data-hero-person="2"
                 >
                   <Image
-                    src="/images/people/person-it-engineer.webp"
-                    alt="Kỹ sư bảo mật quản trị hệ thống ký số tập trung HSM"
+                    src="/images/people/team-three-people.webp"
+                    alt="Đội ngũ chuyên gia vận hành hệ thống ký số tập trung HSM"
                     width={480}
                     height={550}
                     sizes="(max-width: 768px) 260px, 480px"

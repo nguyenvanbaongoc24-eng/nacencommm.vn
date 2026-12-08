@@ -46,7 +46,7 @@ const ROLES: RoleSolution[] = [
     description:
       "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn tuyệt đối.",
     icon: <Calculator className="h-5 w-5" />,
-    personImage: "/images/people/person-accountant-role.webp",
+    personImage: "/images/people/person-accountant-laptop.webp",
     personAlt: "Kế toán viên doanh nghiệp sử dụng CA2",
     floatingBadge: "Kê khai Thuế & BHXH",
     recommendedProducts: [
