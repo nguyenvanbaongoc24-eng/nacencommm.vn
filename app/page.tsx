@@ -5,6 +5,7 @@ import { Footer } from "@/components/layout/Footer";
 import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { TrustBanner } from "@/components/home/TrustBanner";
 import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
+import { SectionErrorBoundary } from "@/components/ui/SectionErrorBoundary";
 import { getPartners, getAwards } from "@/lib/content";
 
 // Structured typed mock data
@@ -141,11 +142,13 @@ export default async function Home() {
         <CustomerStats data={homepageData.customerStats} />
 
         {/* 6b. Hệ sinh thái Khách hàng, Đối tác & Giải thưởng */}
-        <TrustEcosystemSection
-          customers={customers}
-          partners={partners}
-          awards={awards}
-        />
+        <SectionErrorBoundary name="TrustEcosystemSection">
+          <TrustEcosystemSection
+            customers={customers}
+            partners={partners}
+            awards={awards}
+          />
+        </SectionErrorBoundary>
 
         {/* 7. Bảng giá công khai */}
         <PublicPricing />
@@ -157,7 +160,9 @@ export default async function Home() {
         <FaqSection />
 
         {/* 10. Cẩm nang & Tin tức */}
-        <NewsCarousel items={postsData} />
+        <SectionErrorBoundary name="NewsCarousel">
+          <NewsCarousel items={postsData} />
+        </SectionErrorBoundary>
 
         {/* 11. Form tư vấn cuối trang */}
         <ClosingCta data={homepageData.closingCta} />

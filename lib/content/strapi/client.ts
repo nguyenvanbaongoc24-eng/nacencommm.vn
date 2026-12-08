@@ -1,8 +1,8 @@
 import { ContentConfigurationError, ContentUnavailableError } from "../types";
 
-const REQUEST_TIMEOUT_MS = 60_000;
-const MAX_ATTEMPTS = 3;
-const RETRY_DELAYS_MS = [1_000, 2_000] as const;
+const REQUEST_TIMEOUT_MS = 5_000;
+const MAX_ATTEMPTS = 2; // 1 lần gọi chính + thử lại 1 lần
+const RETRY_DELAYS_MS = [500] as const;
 
 type StrapiCollection<T> = { data: T[] };
 
@@ -33,12 +33,22 @@ export async function fetchStrapiCollection<T>(
     const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
     try {
       const response = await fetch(requestUrl, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/json" },
         signal: controller.signal,
         cache: "force-cache",
         next: { revalidate: 300, tags },
       });
-      if (response.ok) return (await response.json()) as StrapiCollection<T>;
+      if (response.ok) {
+        const contentType = response.headers.get("content-type") || "";
+        if (!contentType.includes("application/json")) {
+          throw new ContentUnavailableError(
+            `Strapi returned non-JSON content-type (${contentType || "unknown"}).`,
+            response.status,
+          );
+        }
+        const json = (await response.json()) as Partial<StrapiCollection<T>> | null;
+        return { data: Array.isArray(json?.data) ? json.data : [] };
+      }
 
       const error = new ContentUnavailableError(`Strapi request failed with HTTP ${response.status}.`, response.status);
       if (response.status >= 400 && response.status < 500) throw error;
@@ -52,7 +62,7 @@ export async function fetchStrapiCollection<T>(
       clearTimeout(timeout);
     }
 
-    if (attempt < MAX_ATTEMPTS - 1) await wait(RETRY_DELAYS_MS[attempt] ?? RETRY_DELAYS_MS.at(-1)!);
+    if (attempt < MAX_ATTEMPTS - 1) await wait(RETRY_DELAYS_MS[attempt] ?? 500);
   }
 
   const detail = lastError instanceof Error ? lastError.message : "unknown error";
