@@ -2,11 +2,18 @@
   "name": "nacencomm-web",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22 <25"
+  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "eslint app components lib types",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run lint && npm run typecheck && npm run build",
+    "qa": "node tests/qa/run-qa.mjs",
+    "prepare": "husky",
     "test:redirects": "node scripts/test-redirects.mjs",
     "test:e2e": "playwright test"
   },
