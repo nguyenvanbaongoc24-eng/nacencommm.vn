@@ -105,17 +105,17 @@ export function FloatingContactHub() {
             </div>
           </a>
 
-          {/* Item 3: Facebook Messenger */}
+          {/* Item 3: Facebook Fanpage */}
           <a
-            href={COMPANY_INFO.socials.messenger.url}
+            href={COMPANY_INFO.socials.facebook.url}
             target="_blank"
             rel="noopener noreferrer"
             role="menuitem"
-            aria-label={COMPANY_INFO.socials.messenger.ariaLabel}
+            aria-label={COMPANY_INFO.socials.facebook.ariaLabel}
             className="group flex items-center justify-between gap-3 w-[288px] min-w-[280px] h-[56px] bg-white text-navy px-3.5 rounded-xl border border-border shadow-lg hover:border-primary hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all"
           >
             <div className="text-right flex-1 min-w-0">
-              <div className="text-xs font-bold text-foreground truncate">Chat Messenger</div>
+              <div className="text-xs font-bold text-foreground truncate">Facebook</div>
               <div className="text-[11px] text-muted-foreground truncate">
                 Fanpage Nacencomm CA2
               </div>
@@ -123,7 +123,7 @@ export function FloatingContactHub() {
             <div className="h-10 w-10 rounded-lg bg-primary/10 flex items-center justify-center shrink-0 group-hover:bg-primary/20 transition-colors">
               <Image
                 src={COMPANY_INFO.socials.facebook.icon}
-                alt="Facebook Messenger"
+                alt="Facebook"
                 width={24}
                 height={24}
                 className="h-6 w-6 object-contain group-hover:animate-bell-ring"
@@ -170,7 +170,7 @@ export function FloatingContactHub() {
           aria-label={
             isOpen
               ? "Đóng menu hỗ trợ"
-              : "Mở menu liên hệ hỗ trợ: Tổng đài 24/7, Zalo, Messenger, Yêu cầu tư vấn"
+              : "Mở menu liên hệ hỗ trợ: Tổng đài 24/7, Zalo, Facebook, Yêu cầu tư vấn"
           }
           className={`relative h-12 w-12 sm:h-13 sm:w-13 rounded-2xl shadow-xl flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 ${
             isOpen

@@ -288,7 +288,7 @@ async function runAudit() {
     const hasOrgJsonLd = ldScripts.some(
       (t) =>
         t.includes('"@type":"Organization"') &&
-        t.includes("https://www.facebook.com/nacencommca2") &&
+        t.includes("https://www.facebook.com/ca2.nacencomm.jsc") &&
         t.includes("https://zalo.me/1730859950817279444")
     );
 

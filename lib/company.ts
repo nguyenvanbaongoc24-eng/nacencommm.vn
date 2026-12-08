@@ -64,7 +64,7 @@ export const COMPANY_INFO = {
     facebook: {
       id: "facebook",
       name: "Facebook",
-      url: "https://www.facebook.com/nacencommca2",
+      url: "https://www.facebook.com/ca2.nacencomm.jsc",
       icon: "/images/social/facebook.webp",
       ariaLabel: "Theo dõi Nacencomm CA2 trên Facebook (mở trong tab mới)",
       active: true,
@@ -83,7 +83,7 @@ export const COMPANY_INFO = {
       url: "https://m.me/415255525946954",
       icon: "/images/social/facebook.webp",
       ariaLabel: "Nhắn tin tư vấn qua Facebook Messenger (mở trong tab mới)",
-      active: true,
+      active: false,
     } satisfies SocialChannel,
     youtube: {
       id: "youtube",
