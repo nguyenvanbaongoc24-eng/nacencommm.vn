@@ -5,6 +5,7 @@ import { getLeadStore, hashIp, LeadStorageUnavailableError } from "@/lib/leads/s
 import { forwardLeadWebhook, sendLeadEmail } from "@/lib/leads/notifications";
 
 // Next.js 16 (cacheComponents: true) chạy Route Handler mặc định trên Node.js runtime.
+// PR #1 (Batch 1 P0): fail-closed 503 khi thiếu DATABASE_URL ở production/preview.
 
 const RATE_WINDOW_MS = 60 * 60 * 1000; // 1 giờ
 
