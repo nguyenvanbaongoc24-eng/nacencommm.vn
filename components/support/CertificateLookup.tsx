@@ -56,7 +56,7 @@ export function CertificateLookup() {
             Bản Demo Giao diện — Không trả kết quả thật
           </div>
           <p className="leading-relaxed">
-            Khung tra cứu dưới đây là nguyên mẫu giao diện người dùng (UI Prototype). Hệ thống chỉ hiển thị dữ liệu giả định và <strong>chặt chẽ không kết nối cơ sở dữ liệu chứng thư thật</strong>. Để tra cứu thông tin chứng thư số có giá trị pháp lý, Quý khách vui lòng chuyển sang cổng chính thức.
+            Khung tra cứu dưới đây là nguyên mẫu giao diện người dùng (UI Prototype). Hệ thống chỉ hiển thị dữ liệu giả định và <strong>tuyệt đối không kết nối cơ sở dữ liệu chứng thư thật</strong>. Để tra cứu thông tin chứng thư số có giá trị pháp lý, Quý khách vui lòng chuyển sang cổng chính thức.
           </p>
           <div className="pt-1">
             <a

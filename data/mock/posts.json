@@ -1,38 +1,89 @@
 [
   {
     "id": "post-1",
-    "slug": "chu-dong-bao-ve-thiet-bi-an-ninh-so",
-    "title": "[MẪU] Chủ động bảo vệ thiết bị, hạn chế rủi ro an ninh trong giao dịch tài chính số",
-    "category": "Bảo mật số",
-    "summary": "NỘI DUNG MẪU: Những lưu ý an toàn trọng yếu giúp kế toán và chủ doanh nghiệp phòng tránh tấn công mã độc đánh cắp khóa ký số.",
-    "publishedDate": "10/11/2026",
-    "readTime": "5 phút đọc",
-    "author": "Ban Biên tập Giao diện (Nội dung mẫu)",
-    "tags": ["Nội dung mẫu", "Bảo mật", "Chữ ký số"],
-    "relatedProductSlug": "chu-ky-so-usb-token"
+    "slug": "hoa-don-dien-tu-nacencomm-giai-phap-ca2-einvoice",
+    "title": "Hóa đơn điện tử Nacencomm – Giải pháp CA2 eInvoice",
+    "excerpt": "Giải pháp hóa đơn điện tử nằm trong TOP 10 được Cục Thuế thẩm định và khuyến khích sử dụng, đáp ứng trọn vẹn Nghị định 123/2020/NĐ-CP và Thông tư 78/2021/TT-BTC.",
+    "category": "Hóa đơn điện tử",
+    "publishedAt": "12/11/2026",
+    "publishedDate": "12/11/2026",
+    "readTime": "4 phút đọc",
+    "thumbnail": "/images/solutions/einvoice-ui.webp",
+    "banner": "/images/solutions/einvoice-ui.webp",
+    "author": {
+      "name": "Ban Biên tập Nacencomm",
+      "role": "Chuyên viên Giải pháp Thuế & HĐĐT",
+      "avatar": "/images/people/person-consultant-headset.webp"
+    },
+    "body": "Nền tảng CA2-eINVOICE được vinh danh nằm trong TOP 10 Hóa đơn điện tử đầu tiên đạt chuẩn của Tổng cục Thuế, đã được Cục Thuế TP. Hà Nội, TP. Hồ Chí Minh và Cục Thuế tỉnh Bắc Ninh thẩm định, khuyến khích người nộp thuế sử dụng.\n\nĐặc biệt, hệ thống hoạt động như một đơn vị trung gian kết nối, nhận, truyền và lưu trữ dữ liệu hóa đơn điện tử trực tiếp giữa doanh nghiệp và Cơ quan Thuế theo quy chuẩn QĐ 1450-TCT.",
+    "bodyImages": [
+      {
+        "url": "/images/solutions/einvoice-ui.webp",
+        "caption": "Giao diện quản lý và lập hóa đơn điện tử trên phần mềm CA2 eInvoice",
+        "alt": "Giao diện phần mềm hóa đơn điện tử CA2 eInvoice"
+      }
+    ],
+    "seo": {
+      "metaTitle": "Hóa đơn điện tử Nacencomm – Giải pháp CA2 eInvoice",
+      "metaDescription": "Giải pháp hóa đơn điện tử CA2 eInvoice chuẩn Tổng cục Thuế, kết nối trực tiếp cơ quan thuế.",
+      "ogImage": "/images/solutions/einvoice-ui.webp"
+    },
+    "tags": ["Hóa đơn điện tử", "CA2 eInvoice", "Tổng cục Thuế", "Thông tư 78"],
+    "statusLabel": "Dữ liệu mẫu, creator hoàn thiện",
+    "relatedProductSlug": "hoa-don-dien-tu"
   },
   {
     "id": "post-2",
-    "slug": "huong-dan-tich-hop-remote-signing-noi-bo",
-    "title": "[MẪU] Hướng dẫn tích hợp Remote Signing vào quy trình phê duyệt điện tử nội bộ",
-    "category": "Chữ ký số từ xa",
-    "summary": "NỘI DUNG MẪU: Cách thức doanh nghiệp tự động hóa ký duyệt hợp đồng không giấy tờ mà vẫn đảm bảo đầy đủ giá trị pháp lý theo chuẩn mực.",
-    "publishedDate": "05/11/2026",
-    "readTime": "6 phút đọc",
-    "author": "Ban Biên tập Giao diện (Nội dung mẫu)",
-    "tags": ["Nội dung mẫu", "Remote Signing", "Chuyển đổi số"],
-    "relatedProductSlug": "chu-ky-so-tu-xa"
+    "slug": "bitdefender-bao-mat-uu-dai-nacencomm",
+    "title": "Bitdefender chủ động bảo vệ thiết bị, hạn chế rủi ro mất tiền trên không gian mạng",
+    "excerpt": "Chương trình hợp tác tăng cường an ninh mạng cùng Bitdefender giúp doanh nghiệp và cá nhân chủ động phòng vệ trước nguy cơ ransomware, mã độc đánh cắp khóa chữ ký số.",
+    "category": "Bảo mật số",
+    "publishedAt": "10/11/2026",
+    "publishedDate": "10/11/2026",
+    "readTime": "5 phút đọc",
+    "thumbnail": "",
+    "banner": "",
+    "author": {
+      "name": "Khối An ninh mạng Nacencomm",
+      "role": "Kỹ sư Bảo mật PKI",
+      "avatar": "/images/people/person-leader-phone.webp"
+    },
+    "body": "Trong thời đại giao dịch và làm việc trực tuyến, virus, mã độc, website giả mạo và các cuộc tấn công ransomware có thể gây ra nhiều thiệt hại nghiêm trọng: mất tiền, rò rỉ cơ sở dữ liệu khách hàng và gián đoạn vận hành doanh nghiệp.\n\nNhằm hỗ trợ khách hàng bảo vệ toàn diện điểm cuối giao dịch, Nacencomm hợp tác chiến lược cùng hãng bảo mật toàn cầu Bitdefender mang đến giải pháp bảo vệ máy tính và thiết bị ký số doanh nghiệp.",
+    "bodyImages": [],
+    "seo": {
+      "metaTitle": "Bitdefender chủ động bảo vệ thiết bị | Nacencomm CA2",
+      "metaDescription": "Giải pháp bảo mật điểm cuối Bitdefender kết hợp bảo vệ chữ ký số CA2 cho doanh nghiệp.",
+      "ogImage": "/brand/og-default.png"
+    },
+    "tags": ["Bảo mật số", "Bitdefender", "An toàn thông tin", "Chữ ký số"],
+    "statusLabel": "Dữ liệu mẫu, creator hoàn thiện",
+    "relatedProductSlug": "chu-ky-so-usb-token"
   },
   {
     "id": "post-3",
-    "slug": "diem-moi-quy-dinh-truyen-nhan-hoa-don-2026",
-    "title": "[MẪU] Điểm mới trong quy định truyền nhận dữ liệu hóa đơn điện tử năm 2026",
-    "category": "Quy định Thuế",
-    "summary": "NỘI DUNG MẪU: Tổng hợp các điều chỉnh về kiểm soát hóa đơn hợp lệ theo hướng dẫn mới nhất của cơ quan thuế dành cho doanh nghiệp.",
-    "publishedDate": "28/10/2026",
+    "slug": "tppos-giai-phap-quan-ly-ban-hang-cho-nha-hang",
+    "title": "TPPOS giải pháp quản lý bán hàng cho nhà hàng, quán ăn, trà sữa và bán lẻ",
+    "excerpt": "Nền tảng quản lý bán hàng POS toàn diện kết hợp phát hành hóa đơn điện tử khởi tạo từ máy tính tiền một chạm, tối ưu chi phí vận hành cho chuỗi cửa hàng.",
+    "category": "Giải pháp bán lẻ",
+    "publishedAt": "24/10/2026",
+    "publishedDate": "24/10/2026",
     "readTime": "4 phút đọc",
-    "author": "Ban Biên tập Giao diện (Nội dung mẫu)",
-    "tags": ["Nội dung mẫu", "Hóa đơn điện tử", "Quy định thuế"],
+    "thumbnail": "",
+    "banner": "",
+    "author": {
+      "name": "Khối Giải pháp Doanh nghiệp",
+      "role": "Tư vấn Chuyển đổi số",
+      "avatar": "/images/people/team-three-people.webp"
+    },
+    "body": "TPPOS là giải pháp phần mềm quản lý bán hàng chuyên biệt dành cho ngành dịch vụ ẩm thực (F&B) và bán lẻ, cho phép quản lý bàn, order trên thiết bị di động, kiểm soát tồn kho và tự động xuất hóa đơn điện tử có mã của cơ quan thuế theo từng lần thanh toán.\n\nViệc tích hợp liền mạch giữa TPPOS và giải pháp ký số CA2 giúp chủ nhà hàng yên tâm tuân thủ 100% quy định thuế mới nhất.",
+    "bodyImages": [],
+    "seo": {
+      "metaTitle": "TPPOS Giải pháp quản lý bán hàng F&B & Bán lẻ | Nacencomm",
+      "metaDescription": "Giải pháp bán hàng POS kết hợp hóa đơn điện tử từ máy tính tiền thông minh.",
+      "ogImage": "/brand/og-default.png"
+    },
+    "tags": ["TPPOS", "Máy tính tiền", "Hóa đơn điện tử", "Bán lẻ F&B"],
+    "statusLabel": "Dữ liệu mẫu, creator hoàn thiện",
     "relatedProductSlug": "hoa-don-dien-tu"
   }
 ]

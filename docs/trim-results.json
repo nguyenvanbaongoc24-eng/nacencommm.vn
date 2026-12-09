@@ -1,0 +1,56 @@
+[
+  {
+    "name": "remote-signing",
+    "orig": "1200×600",
+    "trimmed": "365×323",
+    "final": "401×355"
+  },
+  {
+    "name": "hsm-server",
+    "orig": "1200×600",
+    "trimmed": "434×318",
+    "final": "478×350"
+  },
+  {
+    "name": "usb-token-ca2",
+    "orig": "1200×600",
+    "trimmed": "236×328",
+    "final": "260×360"
+  },
+  {
+    "name": "usb-clean",
+    "orig": "1200×600",
+    "trimmed": "73×308",
+    "final": "89×338"
+  },
+  {
+    "name": "einvoice-ui",
+    "orig": "1540×720",
+    "trimmed": "1538×720",
+    "final": "1692×792"
+  },
+  {
+    "name": "step-01-kyc-verify",
+    "orig": "1200×675",
+    "trimmed": "787×523",
+    "final": "865×575"
+  },
+  {
+    "name": "step-02-contract-issue",
+    "orig": "1200×675",
+    "trimmed": "816×524",
+    "final": "898×576"
+  },
+  {
+    "name": "step-03-token-package",
+    "orig": "1200×675",
+    "trimmed": "887×617",
+    "final": "975×679"
+  },
+  {
+    "name": "usb-clean-rotated",
+    "orig": "Rotated -25° from usb-clean",
+    "trimmed": "187×301",
+    "final": "205×331"
+  }
+]

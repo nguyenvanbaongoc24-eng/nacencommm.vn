@@ -25,16 +25,20 @@ export const metadata: Metadata = {
 
 function QuoteWizardSkeleton() {
   return (
-    <div className="w-full max-w-4xl mx-auto min-h-[560px] rounded-2xl border border-border bg-card p-6 sm:p-8 animate-pulse space-y-6">
-      <div className="flex justify-between items-center border-b border-border pb-4">
-        <div className="h-6 w-48 bg-muted rounded"></div>
-        <div className="h-6 w-24 bg-muted rounded"></div>
+    <div className="mx-auto max-w-3xl min-h-[700px] rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-xl shadow-primary/5 animate-pulse space-y-6">
+      <div className="grid grid-cols-3 gap-2 pb-4">
+        <div className="h-12 bg-muted rounded-lg" />
+        <div className="h-12 bg-muted rounded-lg" />
+        <div className="h-12 bg-muted rounded-lg" />
       </div>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <div className="h-32 bg-muted rounded-xl"></div>
-        <div className="h-32 bg-muted rounded-xl"></div>
-        <div className="h-32 bg-muted rounded-xl"></div>
-        <div className="h-32 bg-muted rounded-xl"></div>
+      <div className="h-7 w-64 bg-muted rounded" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div className="h-24 bg-muted rounded-xl" />
+        <div className="h-24 bg-muted rounded-xl" />
+        <div className="h-24 bg-muted rounded-xl" />
+        <div className="h-24 bg-muted rounded-xl" />
+        <div className="h-24 bg-muted rounded-xl" />
+        <div className="h-24 bg-muted rounded-xl" />
       </div>
     </div>
   );
@@ -50,7 +54,7 @@ export default function QuotePage() {
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <ShieldCheck className="h-4 w-4" />
-              <span>DỊCH VỤ CHỨNG THỰC CHỮ KÝ SỐ CÔNG CỘNG CA2</span>
+              <span>Dịch vụ chứng thực chữ ký số công cộng CA2</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl font-extrabold text-foreground tracking-tight">
@@ -62,9 +66,11 @@ export default function QuotePage() {
             </p>
           </div>
 
-          <Suspense fallback={<QuoteWizardSkeleton />}>
-            <QuoteWizard />
-          </Suspense>
+          <div className="min-h-[700px]">
+            <Suspense fallback={<QuoteWizardSkeleton />}>
+              <QuoteWizard />
+            </Suspense>
+          </div>
 
           <div className="mt-8 text-center text-xs text-muted-foreground">
             Cần hỗ trợ trực tiếp ngay lập tức? Gọi Hotline 24/7:{" "}

@@ -1,186 +1,238 @@
+"use client";
+
 import Link from "next/link";
 import Image from "next/image";
-import { ShieldCheck, Phone, MapPin, FileText, ChevronRight } from "lucide-react";
-import { SITE_CONFIG } from "@/lib/site-config";
+import { usePathname } from "next/navigation";
+import { Shield, Phone, Mail, MapPin } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
+import { COMPANY_INFO, ACTIVE_SOCIAL_LINKS } from "@/lib/company";
 
 export function Footer() {
+  const pathname = usePathname();
+
+  const handleLogoClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (pathname === "/") {
+      e.preventDefault();
+      const prefersReduced =
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReduced ? "auto" : "smooth",
+      });
+      if (window.location.hash || window.location.search) {
+        window.history.replaceState(null, "", "/");
+      }
+    }
+  };
+
   return (
-    <footer className="bg-navy text-navy-muted border-t border-navy/40 pb-16 sm:pb-0" aria-label="Chân trang">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
-          {/* Cột 1: Thông tin doanh nghiệp & Giấy phép pháp lý đã xác thực */}
+    <footer className="closing bg-navy text-navy-muted border-t border-navy/40">
+      <div className="wrap mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
+          {/* Company Info (SSOT from lib/company.ts) */}
           <div className="lg:col-span-2 space-y-4">
-            <div className="bg-white inline-block px-3 py-1.5 rounded-lg">
-              <Image
-                src="/brand/nacencomm-logo.webp"
-                alt="Nacencomm CA2 Logo"
-                width={150}
-                height={32}
-                unoptimized
-                className="h-8 w-[150px] object-contain"
-              />
+            <Link
+              href="/"
+              onClick={handleLogoClick}
+              aria-label="Nacencomm – về trang chủ"
+              className="inline-flex items-center rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+            >
+              <BrandLogo variant="dark" height={34} />
+            </Link>
+
+            <div className="text-xs font-bold text-white uppercase tracking-wider">
+              {COMPANY_INFO.legalName}
             </div>
-            <p className="text-xs sm:text-sm leading-relaxed text-navy-muted/90">
-              Công ty Cổ phần Công nghệ Thẻ Nacencomm là một trong những nhà cung cấp dịch vụ chứng thực chữ ký số công cộng CA2 tiên phong tại Việt Nam, hoạt động theo Giấy phép số 414/GP‑BTTTT do Bộ Thông tin và Truyền thông cấp ngày 31/08/2020 (hiệu lực đến 31/08/2030).
-            </p>
-            <div className="space-y-2.5 text-xs text-navy-muted/80">
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-primary-300 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  <strong>Trụ sở Hà Nội:</strong> Tầng 5, Tòa nhà Báo Sinh Viên, Đường Phạm Văn Bạch, P. Yên Hòa, Q. Cầu Giấy, Hà Nội
-                </span>
+
+            <div className="space-y-2.5 text-xs text-navy-muted/90 leading-relaxed">
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-primary-300 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-white">{COMPANY_INFO.addresses.registered.label}:</strong>{" "}
+                  <span>{COMPANY_INFO.addresses.registered.address}</span>
+                </div>
               </div>
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-primary-300 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>
-                  <strong>Văn phòng TP.HCM:</strong> Tầng 2, Tòa nhà C&T, 22B Phan Đăng Lưu, P. 6, Q. Bình Thạnh, TP. Hồ Chí Minh
-                </span>
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-primary-300 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-white">{COMPANY_INFO.addresses.headquarters.label}:</strong>{" "}
+                  <span>{COMPANY_INFO.addresses.headquarters.address}</span>
+                </div>
               </div>
-              <div className="flex items-center gap-2">
-                <Phone className="h-4 w-4 text-primary-300 shrink-0" aria-hidden="true" />
+              <div className="flex items-start gap-2.5">
+                <MapPin className="h-4 w-4 text-primary-300 shrink-0 mt-0.5" />
+                <div>
+                  <strong className="text-white">{COMPANY_INFO.addresses.hcmBranch.label}:</strong>{" "}
+                  <span>{COMPANY_INFO.addresses.hcmBranch.address}</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <Phone className="h-4 w-4 text-primary-300 shrink-0" />
                 <span>
-                  <strong>Tổng đài kỹ thuật:</strong>{" "}
-                  <a href={SITE_CONFIG.hotlineTel} className="text-white hover:underline">
-                    {SITE_CONFIG.hotline}
+                  <strong className="text-white">Tổng đài 24/7:</strong>{" "}
+                  <a
+                    href={COMPANY_INFO.hotline.href}
+                    className="hover:text-white underline-offset-2 hover:underline font-mono font-semibold"
+                  >
+                    {COMPANY_INFO.hotline.display}
                   </a>
                 </span>
               </div>
-              <div className="flex items-center gap-2">
-                <FileText className="h-4 w-4 text-primary-300 shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 text-primary-300 shrink-0" />
                 <span>
-                  <strong>Hỗ trợ trực tuyến:</strong>{" "}
-                  <Link href="/quote?mode=tu-van" className="text-white hover:underline">
-                    Gửi yêu cầu hỗ trợ &amp; tư vấn
-                  </Link>
+                  <strong className="text-white">Email:</strong>{" "}
+                  <a
+                    href={COMPANY_INFO.email.href}
+                    className="hover:text-white underline-offset-2 hover:underline"
+                  >
+                    {COMPANY_INFO.email.support}
+                  </a>
                 </span>
+              </div>
+            </div>
+
+            {/* Social Media Channels (>=44px touch targets) */}
+            <div className="pt-2 space-y-2">
+              <div className="text-xs font-semibold text-white/80">Kết nối với Nacencomm CA2</div>
+              <div className="flex items-center gap-2.5">
+                {ACTIVE_SOCIAL_LINKS.map((social) => (
+                  <a
+                    key={social.id}
+                    href={social.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={social.ariaLabel}
+                    title={social.name}
+                    className="h-11 w-11 min-h-[44px] min-w-[44px] rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 flex items-center justify-center transition-all hover:scale-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent-cyan"
+                  >
+                    <Image
+                      src={social.icon}
+                      alt={social.name}
+                      width={24}
+                      height={24}
+                      className="h-6 w-6 object-contain"
+                    />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Cột 2: Giải pháp theo đối tượng */}
+          {/* Solution Links */}
           <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">
               Giải pháp số
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
-              <li>
-                <Link href="/solution/ke-toan-tai-chinh" className="hover:text-white transition-colors">
-                  Kế toán & Tài chính
-                </Link>
-              </li>
-              <li>
-                <Link href="/solution/lanh-dao-dieu-hanh" className="hover:text-white transition-colors">
-                  Lãnh đạo & Điều hành
-                </Link>
-              </li>
-              <li>
-                <Link href="/solution/doanh-nghiep-sme" className="hover:text-white transition-colors">
-                  Doanh nghiệp vừa & nhỏ (SME)
-                </Link>
-              </li>
-              <li>
-                <Link href="/solution/tich-hop-he-thong" className="hover:text-white transition-colors">
-                  Tích hợp hệ thống & Ngân hàng
-                </Link>
-              </li>
-              <li>
-                <Link href="/solution" className="inline-flex items-center gap-1 text-primary-300 hover:text-white transition-colors pt-1">
-                  <span>Tất cả giải pháp</span>
-                  <ChevronRight className="h-3 w-3" />
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Cột 3: Sản phẩm dịch vụ */}
-          <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
-              Sản phẩm CA2
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
+            </div>
+            <ul className="space-y-2 text-sm">
               <li>
                 <Link href="/product/chu-ky-so-tu-xa" className="hover:text-white transition-colors">
-                  Ký số từ xa (Remote Signing)
+                  Chữ ký số từ xa
                 </Link>
               </li>
               <li>
-                <Link href="/product/chu-ky-so-usb-token" className="hover:text-white transition-colors">
-                  Chữ ký số USB Token
+                <Link
+                  href="/product/chu-ky-so-usb-token"
+                  className="hover:text-white transition-colors"
+                >
+                  CKS USB Token CA2
                 </Link>
               </li>
               <li>
-                <Link href="/product/chu-ky-so-hsm-1" className="hover:text-white transition-colors">
+                <Link
+                  href="/product/chu-ky-so-hsm-1"
+                  className="hover:text-white transition-colors"
+                >
                   Chữ ký số Server HSM
                 </Link>
               </li>
               <li>
-                <Link href="/product/hoa-don-dien-tu" className="hover:text-white transition-colors">
-                  Hóa đơn điện tử Smart Invoice
+                <Link
+                  href="/product/hoa-don-dien-tu"
+                  className="hover:text-white transition-colors"
+                >
+                  Hóa đơn điện tử CA2
                 </Link>
               </li>
               <li>
-                <Link href="/quote" className="inline-flex items-center gap-1 text-primary-300 hover:text-white transition-colors pt-1">
-                  <span>Bảng giá & Báo giá</span>
-                  <ChevronRight className="h-3 w-3" />
+                <Link
+                  href="/product/dich-vu-dau-thoi-gian"
+                  className="hover:text-white transition-colors"
+                >
+                  Dấu thời gian TSA
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Cột 4: Hỗ trợ, Tài liệu & Pháp lý */}
+          {/* Quick Support Links */}
           <div className="space-y-3">
-            <h3 className="text-xs sm:text-sm font-bold text-white uppercase tracking-wider">
-              Hỗ trợ & Pháp lý
-            </h3>
-            <ul className="space-y-2 text-xs sm:text-sm">
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">
+              Hỗ trợ & Tra cứu
+            </div>
+            <ul className="space-y-2 text-sm">
               <li>
-                <Link href="/support#lookup" className="hover:text-white transition-colors">
+                <Link href="/support" className="hover:text-white transition-colors">
                   Tra cứu chứng thư số
                 </Link>
               </li>
               <li>
-                <Link href="/support#driver" className="hover:text-white transition-colors">
+                <Link href="/support" className="hover:text-white transition-colors">
                   Tải driver CA2 Token
                 </Link>
               </li>
               <li>
-                <Link href="/support/documents" className="hover:text-white transition-colors">
-                  Thư viện tài liệu & Biểu mẫu
+                <Link href="/support" className="hover:text-white transition-colors">
+                  Phần mềm Ký số từ xa
                 </Link>
               </li>
               <li>
-                <Link href="/news-list" className="hover:text-white transition-colors">
-                  Tin tức & Quy định pháp luật
+                <Link
+                  href="/support?tab=agents-list"
+                  className="hover:text-white transition-colors"
+                >
+                  Danh sách đại lý ủy quyền
                 </Link>
               </li>
               <li>
-                <Link href="/policy" className="hover:text-white transition-colors flex items-center gap-1">
-                  <FileText className="h-3.5 w-3.5 text-primary-300" />
-                  <span>Chính sách bảo vệ DLCN</span>
+                <Link href="/introduce" className="hover:text-white transition-colors">
+                  Hồ sơ năng lực CA2
                 </Link>
               </li>
             </ul>
           </div>
+
+          {/* Compliance & Legal */}
+          <div className="space-y-3">
+            <div className="text-sm font-semibold text-white uppercase tracking-wider">
+              Pháp lý & An ninh
+            </div>
+            <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
+              <p>{COMPANY_INFO.license.fullText}</p>
+              <p>
+                Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.
+              </p>
+            </div>
+            <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">
+              <Shield className="h-4 w-4" />
+              <span>Bảo mật chứng thư 2048-bit RSA</span>
+            </div>
+          </div>
         </div>
 
-        {/* Căn cứ pháp lý & Bản quyền chân trang */}
-        <div className="mt-12 pt-6 border-t border-navy-muted/15 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-navy-muted/70">
-          <div className="flex items-center gap-2">
-            <ShieldCheck className="h-4 w-4 text-primary-300" aria-hidden="true" />
-            <span>
-              Giấy phép số 414/GP‑BTTTT • Tuân thủ Nghị định 130/2018/NĐ‑CP & Thông tư 16/2019/TT‑BTTTT
-            </span>
-          </div>
-          <div className="flex items-center gap-4 flex-wrap justify-center">
+        <div className="mt-12 pt-6 border-t border-navy-muted/15 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-navy-muted/80">
+          <p>{COMPANY_INFO.copyright}</p>
+          <div className="flex gap-6">
+            <Link href="/introduce" className="hover:text-white transition-colors">
+              Về chúng tôi
+            </Link>
             <Link href="/policy" className="hover:text-white transition-colors">
-              Chính sách bảo vệ dữ liệu cá nhân
+              Chính sách & Pháp lý
             </Link>
-            <span>•</span>
-            <Link href="/support" className="hover:text-white transition-colors">
-              Trung tâm hỗ trợ
+            <Link href="/news-list" className="hover:text-white transition-colors">
+              Tin tức thị trường
             </Link>
-            <span>•</span>
-            <p>© 2026 Nacencomm. Bảo lưu mọi quyền.</p>
           </div>
         </div>
       </div>

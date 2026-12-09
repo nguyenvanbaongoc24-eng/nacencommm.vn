@@ -1,46 +1,170 @@
+import { Suspense } from "react";
+import dynamic from "next/dynamic";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
-import { Hero } from "@/components/home/Hero";
-import { AudienceQuickSelect } from "@/components/home/AudienceQuickSelect";
-import { ComparisonSection } from "@/components/home/ComparisonSection";
-import { RegistrationSteps } from "@/components/home/RegistrationSteps";
-import { TrustBadges } from "@/components/home/TrustBadges";
-import { ApplicationScenarios } from "@/components/home/ApplicationScenarios";
-import { KnowledgeNews } from "@/components/home/KnowledgeNews";
-import { ClosingCta } from "@/components/home/ClosingCta";
+import { HeroCarousel } from "@/components/home/HeroCarousel";
+import { TrustBanner } from "@/components/home/TrustBanner";
+import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
+import { SectionErrorBoundary } from "@/components/ui/SectionErrorBoundary";
+import { getPartners, getAwards } from "@/lib/content";
 
-// Structured typed mock data from data/mock/homepage.json
+// Structured typed mock data
 import homepageData from "@/data/mock/homepage.json";
+import postsData from "@/data/mock/posts.json";
 
-export default function Home() {
+// Below-the-fold components loaded dynamically for minimal first-load JS
+const SigningMomentSection = dynamic(
+  () => import("@/components/home/SigningMomentSection").then((m) => m.SigningMomentSection),
+  {
+    loading: () => <div className="min-h-[420px] bg-paper" />,
+  }
+);
+
+const SolutionGroups = dynamic(
+  () => import("@/components/home/SolutionGroups").then((m) => m.SolutionGroups),
+  {
+    loading: () => <div className="min-h-[500px] bg-white" />,
+  }
+);
+
+const ProductCarousel = dynamic(
+  () => import("@/components/home/ProductCarousel").then((m) => m.ProductCarousel),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const ComparisonSection = dynamic(
+  () => import("@/components/home/ComparisonSection").then((m) => m.ComparisonSection),
+  {
+    loading: () => <div className="min-h-[500px] bg-white" />,
+  }
+);
+
+const RegistrationSteps = dynamic(
+  () => import("@/components/home/RegistrationSteps").then((m) => m.RegistrationSteps),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const TrustBadges = dynamic(
+  () => import("@/components/home/TrustBadges").then((m) => m.TrustBadges),
+  {
+    loading: () => <div className="min-h-[300px] bg-white" />,
+  }
+);
+
+const CustomerStats = dynamic(
+  () => import("@/components/home/CustomerStats").then((m) => m.CustomerStats),
+  {
+    loading: () => <div className="min-h-[350px] bg-paper" />,
+  }
+);
+
+const PublicPricing = dynamic(
+  () => import("@/components/home/PublicPricing").then((m) => m.PublicPricing),
+  {
+    loading: () => <div className="min-h-[450px] bg-white" />,
+  }
+);
+
+const CustomerStories = dynamic(
+  () => import("@/components/home/CustomerStories").then((m) => m.CustomerStories),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const FaqSection = dynamic(
+  () => import("@/components/home/FaqSection").then((m) => m.FaqSection),
+  {
+    loading: () => <div className="min-h-[400px] bg-white" />,
+  }
+);
+
+const NewsCarousel = dynamic(
+  () => import("@/components/home/NewsCarousel").then((m) => m.NewsCarousel),
+  {
+    loading: () => <div className="min-h-[400px] bg-paper" />,
+  }
+);
+
+const ClosingCta = dynamic(
+  () => import("@/components/home/ClosingCta").then((m) => m.ClosingCta),
+  {
+    loading: () => <div className="min-h-[400px] bg-navy" />,
+  }
+);
+
+export default async function Home() {
+  const [allPartners, awards] = await Promise.all([
+    getPartners(),
+    getAwards(),
+  ]);
+
+  const customers = allPartners.filter((p) => p.id.startsWith("customer"));
+  const partners = allPartners.filter((p) => p.id.startsWith("partner"));
+
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
-      {/* Global Navigation Header */}
+      {/* Global Navigation Header with Transparent SVG Logo */}
       <Header />
 
       <main className="flex-1">
-        {/* Section 1: Hero (bg-white / gradient sáng) với 2 CTA chính và showcase sản phẩm xếp lớp */}
-        <Hero data={homepageData.hero} />
+        {/* 1. Hero Carousel: 4 slides, pure CSS progress, zero 60fps React re-renders */}
+        <Suspense fallback={<div className="min-h-[560px] lg:min-h-[600px] bg-[#0A1B3D]" />}>
+          <HeroCarousel />
+        </Suspense>
 
-        {/* Section 2: Chọn nhanh theo đối tượng (bg-surface) */}
-        <AudienceQuickSelect />
+        {/* 1b. Demo "Khoảnh khắc ký": Standalone section, max height <= 100svh - header */}
+        <SigningMomentSection />
 
-        {/* Section 3: Ba loại chữ ký số trong khối so sánh (bg-white) với giá "Liên hệ nhận báo giá" và ảnh token thật */}
+        {/* 1c. Dải tin cậy: 280.000+ khách hàng, Hanel, 4 chứng nhận quốc tế */}
+        <TrustBanner />
+
+        {/* 2. Giải pháp theo vai trò */}
+        <SolutionGroups data={homepageData.solutionGroups} />
+
+        {/* 2b. Carousel sản phẩm */}
+        <ProductCarousel />
+
+        {/* 3. Bảng so sánh 3 loại chữ ký số */}
         <ComparisonSection data={homepageData.comparison} />
 
-        {/* Section 4: Quy trình đăng ký chuẩn mực 3 bước (bg-navy text-white) */}
+        {/* 4. Quy trình đăng ký 3 bước */}
         <RegistrationSteps data={homepageData.registrationSteps} />
 
-        {/* Section 5: Khối tin cậy & căn cứ pháp lý (bg-white), chỉ hiển thị mục đã xác thực theo claims-register */}
+        {/* 5. Khối pháp lý */}
         <TrustBadges data={homepageData.trustBadges} />
 
-        {/* Section 6: Kịch bản ứng dụng chữ ký số trong doanh nghiệp (bg-surface) - Thay thế cho CustomerStories */}
-        <ApplicationScenarios />
+        {/* 6. Quy mô năng lực */}
+        <CustomerStats data={homepageData.customerStats} />
 
-        {/* Section 7: Tin tức kiến thức & cẩm nang nghiệp vụ (bg-white) - Mặc định ẩn bài mẫu ở production */}
-        <KnowledgeNews data={homepageData.knowledgeNews} />
+        {/* 6b. Hệ sinh thái Khách hàng, Đối tác & Giải thưởng */}
+        <SectionErrorBoundary name="TrustEcosystemSection">
+          <TrustEcosystemSection
+            customers={customers}
+            partners={partners}
+            awards={awards}
+          />
+        </SectionErrorBoundary>
 
-        {/* Section 8: CTA cuối cùng với form tư vấn trực tiếp & hotline 1900 54 54 07 (bg-navy text-white) */}
+        {/* 7. Bảng giá công khai */}
+        <PublicPricing />
+
+        {/* 8. Câu chuyện khách hàng tiêu biểu B2B */}
+        <CustomerStories data={homepageData.customerStories} />
+
+        {/* 9. FAQ: Câu hỏi thường gặp */}
+        <FaqSection />
+
+        {/* 10. Cẩm nang & Tin tức */}
+        <SectionErrorBoundary name="NewsCarousel">
+          <NewsCarousel items={postsData} />
+        </SectionErrorBoundary>
+
+        {/* 11. Form tư vấn cuối trang */}
         <ClosingCta data={homepageData.closingCta} />
       </main>
 

@@ -1,0 +1,50 @@
+{
+  "person-leader-phone": {
+    "id": "person-leader-phone",
+    "name": "Lãnh đạo doanh nghiệp",
+    "role": "Phê duyệt ký số từ xa trên di động",
+    "image": "/images/people/person-leader-phone.webp",
+    "faceZone": {
+      "topPct": 2,
+      "bottomPct": 34,
+      "leftPct": 28,
+      "rightPct": 72
+    }
+  },
+  "person-accountant-laptop": {
+    "id": "person-accountant-laptop",
+    "name": "Kế toán trưởng / Kế toán viên",
+    "role": "Kê khai thuế & BHXH bằng USB Token CA2",
+    "image": "/images/people/person-accountant-laptop.webp",
+    "faceZone": {
+      "topPct": 4,
+      "bottomPct": 38,
+      "leftPct": 35,
+      "rightPct": 65
+    }
+  },
+  "person-it-engineer": {
+    "id": "person-it-engineer",
+    "name": "Kỹ sư hệ thống / IT Security",
+    "role": "Quản trị ký số tập trung HSM Server",
+    "image": "/images/people/person-it-engineer.webp",
+    "faceZone": {
+      "topPct": 2,
+      "bottomPct": 33,
+      "leftPct": 30,
+      "rightPct": 70
+    }
+  },
+  "person-enterprise-cto": {
+    "id": "person-enterprise-cto",
+    "name": "Giám đốc công nghệ (CTO)",
+    "role": "Giải pháp ký số cho Tập đoàn & Doanh nghiệp lớn",
+    "image": "/images/people/person-enterprise-cto.webp",
+    "faceZone": {
+      "topPct": 2,
+      "bottomPct": 32,
+      "leftPct": 25,
+      "rightPct": 75
+    }
+  }
+}

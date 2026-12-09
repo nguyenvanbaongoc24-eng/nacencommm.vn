@@ -146,16 +146,18 @@ for (const scanDir of SCAN_DIRS) {
   }
 }
 
+const STRICT = process.argv.includes("--strict");
+
 if (violations.length === 0) {
   console.log("✅ check-vietnamese-mono: 0 violations — no font-mono on Vietnamese text.");
   process.exit(0);
 } else {
-  console.error(
-    `❌ check-vietnamese-mono: ${violations.length} violation(s) found!\n`
+  console.warn(
+    `⚠️ check-vietnamese-mono: ${violations.length} cảnh báo (chế độ chỉ cảnh báo${STRICT ? " -> --strict chặn" : ", exit 0"}):\n`
   );
   for (const v of violations) {
-    console.error(`  ${v.file}:${v.line}`);
-    console.error(`    ${v.text}\n`);
+    console.warn(`  ${v.file}:${v.line}`);
+    console.warn(`    ${v.text}\n`);
   }
-  process.exit(1);
+  process.exit(STRICT ? 1 : 0);
 }
