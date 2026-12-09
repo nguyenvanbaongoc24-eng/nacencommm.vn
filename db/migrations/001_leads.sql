@@ -1,5 +1,6 @@
 -- Migration 001: Tạo bảng lưu trữ leads & chỉ mục phục vụ rate limit theo ip_hash và phone
--- Idempotent: an toàn khi chạy lại nhiều lần qua `npm run db:migrate`.
+-- Thuần SQL chuẩn PostgreSQL/Neon: chạy nguyên văn trong Neon SQL Editor, idempotent (IF NOT EXISTS), không phụ thuộc biến.
+-- Lưu ý thống kê: các bản ghi test (họ tên bắt đầu bằng "TEST") có status = 'test'; báo cáo thống kê loại trừ WHERE status <> 'test'.
 
 CREATE TABLE IF NOT EXISTS leads (
   id TEXT PRIMARY KEY,

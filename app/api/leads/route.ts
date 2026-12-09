@@ -142,6 +142,7 @@ export async function POST(req: NextRequest) {
   // 6. Lưu lead vào Postgres/Neon (hoặc FileStore khi NODE_ENV=development)
   const nowIso = new Date().toISOString();
   const id = `LEAD-${nowIso.slice(0, 10).replace(/-/g, "")}-${crypto.randomBytes(3).toString("hex").toUpperCase()}`;
+  const isTestLead = data.name.trim().toUpperCase().startsWith("TEST");
 
   const record: LeadRecord = {
     id,
@@ -158,7 +159,7 @@ export async function POST(req: NextRequest) {
     userAgent: (req.headers.get("user-agent") || "").slice(0, 300),
     consentAt: nowIso,
     consentVersion: data.consentVersion,
-    status: "new",
+    status: isTestLead ? "test" : "new",
   };
 
   try {

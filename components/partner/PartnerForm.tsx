@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { Send, AlertCircle, Loader2 } from "lucide-react";
+import { Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useLeadSubmit } from "@/lib/leads/useLeadSubmit";
 import { LeadConsentField } from "@/components/forms/LeadConsentField";
+import { LeadErrorFallback } from "@/components/forms/LeadErrorFallback";
 
 export function PartnerForm() {
   const { isSubmitting, errorMessage, submitLead } = useLeadSubmit();
@@ -81,12 +82,7 @@ export function PartnerForm() {
         />
       </div>
 
-      {errorMessage && (
-        <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs font-medium text-destructive">
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{errorMessage}</span>
-        </div>
-      )}
+      {errorMessage && <LeadErrorFallback message={errorMessage} theme="light" />}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>

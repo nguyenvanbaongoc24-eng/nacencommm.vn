@@ -1,6 +1,7 @@
 # Ma trận Biến Môi trường (Environment Variable Matrix)
 
 > **Lưu ý bảo mật:** Tài liệu này chỉ liệt kê **TÊN** biến môi trường, tuyệt đối không ghi giá trị thật, token hay chuỗi kết nối.
+> **Production Branch trên Vercel:** Phải cấu hình **Production Branch = `main`** trong Vercel Project Settings → Git để chỉ `main` mới deploy Production (`VERCEL_ENV=production`) và không gắn `noindex`.
 > **Nguyên tắc cách ly Preview:** Môi trường **Preview** PHẢI dùng **cơ sở dữ liệu (DB) riêng** và **`EMAIL_TO` riêng** (hộp thư nội bộ/QA) để thử nghiệm không lẫn vào dữ liệu khách hàng thật và không gửi nhầm tới đội kinh doanh Production.
 
 | Tên biến | Production | Preview | Development (Local) | Nơi lấy giá trị | Giá trị mặc định an toàn |

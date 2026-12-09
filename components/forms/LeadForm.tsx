@@ -7,6 +7,7 @@ import { ALL_PRODUCTS } from "@/data/products";
 import { VALID_PRODUCT_SLUGS } from "@/lib/leads/schema";
 import { useLeadSubmit } from "@/lib/leads/useLeadSubmit";
 import { LeadConsentField } from "./LeadConsentField";
+import { LeadErrorFallback } from "./LeadErrorFallback";
 import { COMPANY_INFO } from "@/lib/company";
 
 export interface LeadFormProps {
@@ -136,8 +137,6 @@ export function LeadForm({
     );
   }
 
-  const displayError = localError || errorMessage;
-
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-4">
       <div>
@@ -159,18 +158,22 @@ export function LeadForm({
         />
       </div>
 
-      {displayError && (
-        <div
-          role="alert"
-          className={`flex items-start gap-2 rounded-xl border p-3 text-xs font-medium ${
-            isDark
-              ? "border-rose-400/40 bg-rose-500/15 text-rose-100"
-              : "border-destructive/30 bg-destructive/10 text-destructive"
-          }`}
-        >
-          <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-          <span>{displayError}</span>
-        </div>
+      {errorMessage ? (
+        <LeadErrorFallback message={errorMessage} theme={theme} />
+      ) : (
+        localError && (
+          <div
+            role="alert"
+            className={`flex items-start gap-2 rounded-xl border p-3 text-xs font-medium ${
+              isDark
+                ? "border-rose-400/40 bg-rose-500/15 text-rose-100"
+                : "border-destructive/30 bg-destructive/10 text-destructive"
+            }`}
+          >
+            <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
+            <span>{localError}</span>
+          </div>
+        )
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

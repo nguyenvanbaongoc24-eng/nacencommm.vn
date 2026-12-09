@@ -74,5 +74,5 @@ export interface LeadRecord {
   userAgent: string;
   consentAt: string;
   consentVersion: string;
-  status: "new";
+  status: "new" | "test";
 }

@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { middleware } from '../../middleware';
+import { proxy as middleware } from '../../proxy';
 import { NextRequest } from 'next/server';
 
 test.describe('Nacencomm Studio Guard & Access Control', () => {

@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { NextRequest } from "next/server";
 import { POST } from "../../app/api/leads/route";
+import { proxy } from "../../proxy";
 
 const DATA_FILE = path.resolve(process.cwd(), ".data", "leads.ndjson");
 
@@ -116,9 +117,42 @@ async function run() {
     assert.equal(res429.status, 429, "Gửi lần thứ 4 cùng SĐT trong 1 giờ phải trả 429");
     console.log("[PASS] 4. Gửi lặp cùng SĐT (>3/giờ) -> HTTP 429");
 
+    // 5. Hai IP khác nhau sau proxy Vercel (x-forwarded-for lấy phần tử đầu) -> 2 ip_hash khác nhau
+    const resIpA = await POST(
+      makeReq(
+        { name: "Nguyễn IP A", phone: "0911111111", consentAccepted: true },
+        "203.0.113.10, 10.0.0.1"
+      )
+    );
+    const resIpB = await POST(
+      makeReq(
+        { name: "TEST Khách Thử Nghiệm", phone: "0922222222", consentAccepted: true },
+        "203.0.113.20, 10.0.0.1"
+      )
+    );
+    assert.equal(resIpA.status, 201);
+    assert.equal(resIpB.status, 201);
+    const allLines = fs.readFileSync(DATA_FILE, "utf8").trim().split("\n").map((l) => JSON.parse(l));
+    const recA = allLines[allLines.length - 2];
+    const recB = allLines[allLines.length - 1];
+    assert.notEqual(recA.ipHash, recB.ipHash, "Hai IP khác nhau phải tạo hai ip_hash khác nhau");
+    assert.equal(recA.status, "new");
+    assert.equal(recB.status, "test", "Họ tên bắt đầu bằng TEST phải lưu status='test'");
+    console.log("[PASS] 5. Hai IP khác nhau sau proxy -> 2 ip_hash khác nhau; lead TEST -> status='test'");
+
+    // 6. Kiểm tra proxy.ts: noindex có ở Preview/Dev và KHÔNG có ở Production
+    process.env.VERCEL_ENV = "preview";
+    const previewResp = proxy(new NextRequest("http://localhost:3000/"));
+    assert.equal(previewResp.headers.get("X-Robots-Tag"), "noindex, nofollow");
+
+    process.env.VERCEL_ENV = "production";
+    const prodResp = proxy(new NextRequest("http://localhost:3000/"));
+    assert.equal(prodResp.headers.get("X-Robots-Tag"), null);
+    console.log("[PASS] 6. proxy.ts: Preview có X-Robots-Tag noindex, Production không có");
+
     // Cleanup test file
     if (fs.existsSync(DATA_FILE)) fs.unlinkSync(DATA_FILE);
-    console.log("✅ Tất cả 4 bài kiểm tra API /api/leads đều PASS!");
+    console.log("✅ Tất cả 6 bài kiểm tra API /api/leads & proxy.ts đều PASS!");
   } finally {
     process.env.NODE_ENV = origNodeEnv;
     if (origVercelEnv !== undefined) process.env.VERCEL_ENV = origVercelEnv;

@@ -21,10 +21,11 @@ export async function sendLeadEmail(record: LeadRecord): Promise<void> {
       .map((s) => s.trim())
       .filter(Boolean);
 
+    const subjectPrefix = record.status === "test" ? "[TEST] " : "";
     await resend.emails.send({
       from,
       to: recipients,
-      subject: `[Lead mới] ${record.id} - ${record.product || "Tư vấn chung"}`,
+      subject: `${subjectPrefix}[Lead mới] ${record.id} - ${record.product || "Tư vấn chung"}`,
       text: [
         `Mã yêu cầu: ${record.id}`,
         `Họ tên: ${record.name}`,

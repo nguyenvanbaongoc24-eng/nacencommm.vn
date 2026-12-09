@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
+import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Lead } from "@/types/content";
 import { ALL_PRODUCTS } from "@/data/products";
 import { VALID_PRODUCT_SLUGS } from "@/lib/leads/schema";
 import { useLeadSubmit } from "@/lib/leads/useLeadSubmit";
 import { LeadConsentField } from "@/components/forms/LeadConsentField";
+import { LeadErrorFallback } from "@/components/forms/LeadErrorFallback";
 import productsData from "@/data/mock/products.json";
 
 export function QuoteWizard() {
@@ -502,12 +503,7 @@ export function QuoteWizard() {
               />
             </div>
 
-            {submitError && (
-              <div role="alert" className="flex items-start gap-2 rounded-xl border border-destructive/30 bg-destructive/10 p-3 text-xs font-medium text-destructive">
-                <AlertCircle className="h-4 w-4 shrink-0 mt-0.5" aria-hidden="true" />
-                <span>{submitError}</span>
-              </div>
-            )}
+            {submitError && <LeadErrorFallback message={submitError} theme="light" />}
           </div>
 
           <div className="pt-6 flex justify-between items-center">
