@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import productsData from "@/data/mock/products.json";
 import { Product } from "@/types/content";
+import { SITE_URL } from "@/lib/site-url";
 
 const products: Product[] = productsData as Product[];
 
@@ -44,8 +45,7 @@ export async function generateMetadata({
     };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencommmvn.vercel.app";
-  const canonicalUrl = `${siteUrl}/product/${product.slug}`;
+  const canonicalUrl = `${SITE_URL}/product/${product.slug}`;
 
   return {
     title: product.metaTitle || `${product.name} — Nacencomm CA2`,

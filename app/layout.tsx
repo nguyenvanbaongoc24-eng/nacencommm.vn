@@ -3,6 +3,7 @@ import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
 import { Ga4Script } from "@/components/analytics/Ga4Script";
 import { getOrganizationJsonLd } from "@/lib/company";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const headingFont = Be_Vietnam_Pro({
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
     "Nacencomm",
   ],
   authors: [{ name: "Nacencomm" }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     title: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
     description:
       "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Đạt chuẩn eIDAS và Bộ TT&TT cấp phép.",
-    url: "https://nacencomm.vn",
+    url: SITE_URL,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

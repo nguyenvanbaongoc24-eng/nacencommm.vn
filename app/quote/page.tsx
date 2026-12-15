@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { QuoteWizard } from "@/components/quote/QuoteWizard";
 import { ShieldCheck } from "lucide-react";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Yêu cầu Báo giá Dịch vụ Chữ ký số & Hóa đơn điện tử | Nacencomm",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Yêu cầu Báo giá Dịch vụ Chữ ký số & Hóa đơn điện tử | Nacencomm",
     description: "Nhận báo giá dịch vụ chữ ký số CA2 chính thức từ Bộ TT&TT cấp phép. Hỗ trợ tư vấn tận tình 24/7.",
-    url: "https://nacencomm.vn/quote",
+    url: `${SITE_URL}/quote`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

@@ -114,12 +114,46 @@ test.describe("Trang Bảng giá /bang-gia — Kiểm thử toàn diện", () =>
     const popularBadges = page.getByText("Phổ biến", { exact: true });
     await expect(popularBadges).toHaveCount(1);
 
-    // Chuyển EFY sang Hợp đồng thương mại
+    // Chuyển EFY sang Hợp đồng thương mại — xác nhận đủ 6 gói + Custom và phí khởi tạo 2.000.000đ trên cả 2 tab
+    await expect(page.getByTestId("efy-setup-fee-notice")).toContainText("2.000.000đ");
     await page
       .getByRole("tablist", { name: /Chọn loại hợp đồng điện tử EFY/i })
       .getByRole("tab", { name: "Hợp đồng thương mại" })
       .click();
+    await expect(page.getByTestId("efy-setup-fee-notice")).toContainText("Hợp đồng thương mại");
+    await expect(page.getByTestId("efy-setup-fee-notice")).toContainText("2.000.000đ");
+    for (const id of [
+      "efy-comm-starter",
+      "efy-comm-standard",
+      "efy-comm-business",
+      "efy-comm-professional",
+      "efy-comm-enterprise",
+      "efy-comm-enterprise-plus",
+      "efy-comm-custom",
+    ]) {
+      await expect(page.getByTestId(`plan-card-${id}`)).toBeVisible();
+    }
     await expect(page.getByTestId("plan-card-efy-comm-business")).toContainText("8.000.000đ");
+
+    // Kiểm tra bảng so sánh không viết tắt "CN 1T" / "12T" và dùng "CN 1 tháng"
+    const compareSection = page.locator("#pricing-compare");
+    await expect(compareSection).toContainText("CN 1 tháng");
+    await expect(compareSection).not.toContainText("CN 1T");
+    await expect(compareSection).not.toContainText("12T");
+
+    // Kiểm tra FAQ chỉ hiển thị 2 mục đã duyệt (VAT & gia hạn), ẩn 2 mục chưa duyệt
+    const faqSection = page.locator("#pricing-faq");
+    await expect(faqSection.locator("button[aria-expanded]")).toHaveCount(2);
+    await expect(faqSection).not.toContainText("15 đến 30 phút");
+
+    // Kiểm tra Footer không còn "2048-bit"
+    await expect(page.locator("footer")).not.toContainText("2048-bit");
+
+    // Kiểm tra SSR HTML /bang-gia đã render sẵn <form>, không còn "Đang tải biểu mẫu"
+    const ssrRes = await page.request.get(`${BASE_URL}/bang-gia`);
+    const ssrHtml = await ssrRes.text();
+    expect(ssrHtml).not.toContain("Đang tải biểu mẫu");
+    expect(ssrHtml).toContain('name="phone"');
 
     // Kiểm tra Hóa đơn điện tử: CA2-eI1.000 khớp 1.175.000đ, chuyển MTT kiểm MTT 50.000 -> Liên hệ
     const ei1000 = EINVOICE_PLANS.find((p) => p.id === "ei-1000")!;

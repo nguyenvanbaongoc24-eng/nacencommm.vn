@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Building } from "lucide-react";
 import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
 import { getPartners, getAwards } from "@/lib/content";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
     description: "25+ năm xây dựng và phát triển trong lĩnh vực thẻ thông minh, an ninh mật mã và dịch vụ chứng thực chữ ký số.",
-    url: "https://nacencomm.vn/introduce",
+    url: `${SITE_URL}/introduce`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

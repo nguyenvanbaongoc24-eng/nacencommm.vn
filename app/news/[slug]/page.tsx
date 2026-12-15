@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight, Tag, ShieldCheck, Sparkles, PhoneCall } from "lucide-react";
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slug);
   if (!post) return { title: "Không tìm thấy bài viết" };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = SITE_URL;
   const canonicalUrl = `${siteUrl}/news/${post.slug}`;
   const metaTitle = post.seo?.metaTitle || `${post.title} | Nacencomm CA2`;
   const metaDesc = post.seo?.metaDescription || post.excerpt || post.summary || "";

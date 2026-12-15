@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
   Building2,
@@ -611,17 +611,15 @@ export function PricingPageClient() {
           </div>
 
           {/* Gói theo lượt RS-C10 */}
-          <div className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6">
+          <div
+            data-testid="plan-card-rs-c10"
+            className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6"
+          >
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-1.5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="rounded-md bg-navy px-2.5 py-0.5 font-mono text-xs font-semibold text-white">
-                    {REMOTE_SIGNING_PER_SIGN.code}
-                  </span>
-                  <h3 className="text-base sm:text-lg font-bold text-foreground">
-                    Gói ký theo lượt — {REMOTE_SIGNING_PER_SIGN.description}
-                  </h3>
-                </div>
+                <h3 className="text-base sm:text-lg font-bold text-foreground">
+                  Gói {REMOTE_SIGNING_PER_SIGN.code} — {REMOTE_SIGNING_PER_SIGN.description}
+                </h3>
                 <p className="text-xs sm:text-sm text-muted-foreground">
                   {REMOTE_SIGNING_PER_SIGN.audienceNote} · Tương đương{" "}
                   <strong className="text-foreground tabular-nums">
@@ -654,7 +652,7 @@ export function PricingPageClient() {
                   }
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover shrink-0"
                 >
-                  <span>Đăng ký RS-C10</span>
+                  <span>Đăng ký gói này</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
               </div>
@@ -773,15 +771,29 @@ export function PricingPageClient() {
                   <div
                     key={plan.id}
                     data-testid={`plan-card-${plan.id}`}
-                    className="flex items-center justify-between px-4 py-3 text-sm"
+                    className="flex items-center justify-between gap-3 px-4 py-3 text-sm"
                   >
                     <div>
                       <div className="font-semibold text-foreground">
                         {plan.productName} · {plan.durationLabel}
                       </div>
-                      <div className="text-xs text-muted-foreground">{plan.subtitle}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {plan.needsConfirmation
+                          ? plan.subtitle
+                          : `${plan.subtitle} · VAT 8%: ${formatVnd(plan.vatAmount)}`}
+                      </div>
                     </div>
-                    <span className="font-bold text-primary-700">Liên hệ</span>
+                    {plan.needsConfirmation ? (
+                      <span className="font-bold text-primary-700 shrink-0">Liên hệ</span>
+                    ) : (
+                      <div className="text-right shrink-0">
+                        <AnimatedPrice
+                          value={includeVat ? plan.totalWithVat : plan.preTaxPrice}
+                          className="font-extrabold text-foreground"
+                        />
+                        <div className="text-[11px] text-muted-foreground">{vatLabel8}</div>
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>
@@ -1002,6 +1014,23 @@ export function PricingPageClient() {
               />
             </div>
 
+            <div
+              data-testid="efy-setup-fee-notice"
+              className="rounded-xl border border-primary/20 bg-card px-4 py-3 text-xs sm:text-sm text-foreground flex flex-wrap items-center justify-between gap-2"
+            >
+              <span>
+                <strong>
+                  {efyType === "labor"
+                    ? "Hợp đồng lao động điện tử EFY"
+                    : "Hợp đồng thương mại điện tử EFY"}
+                </strong>{" "}
+                — Áp dụng cho cả 6 gói tiêu chuẩn và gói theo nhu cầu:
+              </span>
+              <span className="font-bold text-primary-700 tabular-nums">
+                Phí khởi tạo hệ thống (thu 01 lần): {formatVnd(EFY_SETUP_FEE)}
+              </span>
+            </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {efyFiltered.map((plan) => (
                 <article
@@ -1038,8 +1067,8 @@ export function PricingPageClient() {
                       )}
                       <div className="mt-1 text-xs text-muted-foreground">
                         {plan.listPrice !== null && plan.quantity
-                          ? `≈ ${formatVnd(Math.round(plan.listPrice / plan.quantity))}/HĐ · Giá niêm yết`
-                          : "Thiết kế theo quy mô doanh nghiệp"}
+                          ? `≈ ${formatVnd(Math.round(plan.listPrice / plan.quantity))}/HĐ · + Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (1 lần)`
+                          : `Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (thu 01 lần)`}
                       </div>
                     </div>
                   </div>
@@ -1240,6 +1269,11 @@ export function PricingPageClient() {
               </div>
             ))}
           </div>
+          {eInvoiceLine === "ivm" && (
+            <p className="text-xs text-muted-foreground">
+              Ghi chú CA2-IVM: Gói theo năm, phần mềm không chịu thuế VAT; khi số lượng hóa đơn vượt ngưỡng, tính theo đơn giá bậc đó hoặc nâng gói.
+            </p>
+          )}
         </div>
       </section>
 
@@ -1371,27 +1405,19 @@ export function PricingPageClient() {
             </div>
 
             <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
-              <Suspense
-                fallback={
-                  <div className="min-h-[420px] flex items-center justify-center text-sm text-muted-foreground">
-                    Đang tải biểu mẫu nhận báo giá...
-                  </div>
-                }
-              >
-                <LeadForm
-                  formType="quote"
-                  theme="light"
-                  defaultProduct="chu-ky-so-tu-xa"
-                  externalProduct={selectedProductSlug}
-                  externalMessage={selectedPlanNote}
-                  showEmail={true}
-                  showMessage={true}
-                  heading="Thông tin nhận báo giá"
-                  subheading="Dữ liệu được bảo mật và chỉ sử dụng để tư vấn dịch vụ theo yêu cầu của quý khách."
-                  submitLabel="Gửi yêu cầu nhận báo giá"
-                  redirectToThankYou={true}
-                />
-              </Suspense>
+              <LeadForm
+                formType="quote"
+                theme="light"
+                defaultProduct="chu-ky-so-tu-xa"
+                externalProduct={selectedProductSlug}
+                externalMessage={selectedPlanNote}
+                showEmail={true}
+                showMessage={true}
+                heading="Thông tin nhận báo giá"
+                subheading="Dữ liệu được bảo mật và chỉ sử dụng để tư vấn dịch vụ theo yêu cầu của quý khách."
+                submitLabel="Gửi yêu cầu nhận báo giá"
+                redirectToThankYou={true}
+              />
             </div>
           </div>
 

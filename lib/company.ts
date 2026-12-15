@@ -1,3 +1,5 @@
+import { SITE_URL } from "./site-url";
+
 /**
  * Single Source of Truth (SSOT) cho thông tin pháp lý, liên hệ, địa chỉ và mạng xã hội của Nacencomm.
  * Sử dụng thống nhất trên Header, Footer, FloatingContactHub, Form, Trang liên hệ/hỗ trợ và JSON-LD.
@@ -20,7 +22,7 @@ export const COMPANY_INFO = {
   legalName: "CÔNG TY CỔ PHẦN CÔNG NGHỆ THẺ NACENCOMM",
   parentGroup: "Thành viên Tập đoàn Hanel",
   copyright: "© 2026 Nacencomm. Thành viên Tập đoàn Hanel",
-  websiteUrl: "https://nacencomm.vn",
+  websiteUrl: SITE_URL,
   taxCode: "0100393263",
 
   hotline: {

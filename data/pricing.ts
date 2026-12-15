@@ -560,6 +560,13 @@ export interface HsmPlan {
   confirmationNote?: string;
 }
 
+/**
+ * Cờ sẵn sàng kích hoạt giá mục 3.2 (VID Stamp Pro 2048b, VAT 8%: 185.760đ / 318.720đ / 452.480đ;
+ * Thành tiền: 2.507.760đ / 4.302.720đ / 6.108.480đ).
+ * ĐANG TẮT (false) — chỉ đổi sang `true` ngay khi chủ dự án xác nhận.
+ */
+export const VID_STAMP_PRO_CONFIRMED = false;
+
 export const HSM_PLANS: readonly HsmPlan[] = [
   // 3.1 Thuê thiết bị HSM SE12 LAN — VAT 10% theo file Excel
   {
@@ -601,7 +608,7 @@ export const HSM_PLANS: readonly HsmPlan[] = [
     totalWithVat: 29_370_000,
     sourceCell: "Sheet1!B76:E76",
   },
-  // 3.2 Chứng thư VID Stamp Pro (2048b, DN, nâng cao) — CHỜ XÁC NHẬN
+  // 3.2 Chứng thư VID Stamp Pro (2048b, DN, nâng cao) — bật qua VID_STAMP_PRO_CONFIRMED khi user xác nhận
   {
     id: "hsm-vid-pro-1y",
     subGroup: "vid_stamp_pro",
@@ -614,9 +621,9 @@ export const HSM_PLANS: readonly HsmPlan[] = [
     vatAmount: 185_760,
     totalWithVat: 2_507_760,
     sourceCell: "Sheet1!A77:E79",
-    needsConfirmation: true,
+    needsConfirmation: !VID_STAMP_PRO_CONFIRMED,
     confirmationNote:
-      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 185.76 (nghi lỗi định dạng số, thực tế 185.760). Hiển thị 'Liên hệ' tới khi xác nhận.",
+      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 185.76 (thực tế VAT 8% là 185.760đ, tổng 2.507.760đ). Hiển thị 'Liên hệ' tới khi xác nhận.",
   },
   {
     id: "hsm-vid-pro-2y",
@@ -630,9 +637,9 @@ export const HSM_PLANS: readonly HsmPlan[] = [
     vatAmount: 318_720,
     totalWithVat: 4_302_720,
     sourceCell: "Sheet1!B81:E81",
-    needsConfirmation: true,
+    needsConfirmation: !VID_STAMP_PRO_CONFIRMED,
     confirmationNote:
-      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 318.72 (thực tế 318.720). Hiển thị 'Liên hệ' tới khi xác nhận.",
+      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 318.72 (thực tế VAT 8% là 318.720đ, tổng 4.302.720đ). Hiển thị 'Liên hệ' tới khi xác nhận.",
   },
   {
     id: "hsm-vid-pro-3y",
@@ -646,9 +653,9 @@ export const HSM_PLANS: readonly HsmPlan[] = [
     vatAmount: 452_480,
     totalWithVat: 6_108_480,
     sourceCell: "Sheet1!B83:E83",
-    needsConfirmation: true,
+    needsConfirmation: !VID_STAMP_PRO_CONFIRMED,
     confirmationNote:
-      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 452.48 (thực tế 452.480). Hiển thị 'Liên hệ' tới khi xác nhận.",
+      "Mục 3.2 trong Excel trùng tiêu đề mục 3.1 và ô VAT hiển thị 452.48 (thực tế VAT 8% là 452.480đ, tổng 6.108.480đ). Hiển thị 'Liên hệ' tới khi xác nhận.",
   },
 ] as const;
 
@@ -674,8 +681,8 @@ export interface Ca2SpPlan {
 export const CA2_SP_NOTES = [
   "Không áp dụng cho khách lẻ.",
   "Phần mềm không chịu thuế VAT.",
-  "SP-Lite được dùng vĩnh viễn (10 hợp đồng).",
-  "Khi số hợp đồng vượt ngưỡng: tính theo đơn giá gói đó hoặc nâng gói.",
+  "SP-Lite miễn phí 10 HĐ, dùng vĩnh viễn; khi cần thêm hợp đồng, nâng lên các gói trả phí theo năm.",
+  "Các gói theo số lượng (SP-100 đến SP-5000): khi vượt ngưỡng, tính theo đơn giá bậc đó hoặc nâng gói.",
 ] as const;
 
 export const CA2_SP_PLANS: readonly Ca2SpPlan[] = [
@@ -687,7 +694,7 @@ export const CA2_SP_PLANS: readonly Ca2SpPlan[] = [
     unitPrice: 0,
     totalPrice: 0,
     vatExempt: true,
-    note: "Miễn phí, dùng vĩnh viễn",
+    note: "Miễn phí 10 HĐ, dùng vĩnh viễn; cần thêm thì nâng gói",
     sourceCell: "Sheet1!A90:F90",
   },
   {

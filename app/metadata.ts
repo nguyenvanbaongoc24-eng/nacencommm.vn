@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
     title: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
     description:
       "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Đạt chuẩn Châu Âu eIDAS và Bộ TT&TT cấp phép.",
-    url: "https://nacencomm.vn",
+    url: SITE_URL,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

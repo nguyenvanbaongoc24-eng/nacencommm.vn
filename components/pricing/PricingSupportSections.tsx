@@ -33,10 +33,12 @@ interface PricingFaqItem {
   id: string;
   question: string;
   answer: string;
+  approved: boolean;
 }
 
 /**
- * FAQ chỉ sử dụng thông tin có nguồn từ BÁO_GIÁ_SP_CA2.xlsx và FaqSection.tsx hiện hành.
+ * FAQ chỉ hiển thị các mục đã có câu trả lời được duyệt / có nguồn từ BÁO_GIÁ_SP_CA2.xlsx.
+ * Các mục chưa được duyệt (approved: false) bị ẩn khỏi giao diện, không để câu hỏi trống.
  */
 const PRICING_FAQS: readonly PricingFaqItem[] = [
   {
@@ -44,26 +46,32 @@ const PRICING_FAQS: readonly PricingFaqItem[] = [
     question: "Giá niêm yết trên trang đã bao gồm thuế VAT chưa?",
     answer:
       "Quý khách có thể chuyển trực tiếp giữa giá Chưa VAT và Đã gồm VAT bằng nút chuyển ở đầu trang. Theo bảng giá niêm yết: Chữ ký số USB Token và Remote Signing áp dụng thuế VAT 8%; Thuê thiết bị chuyên dụng HSM SE12 LAN áp dụng thuế VAT 10%; các sản phẩm phần mềm CA2 Sign Platform, CA2-eInvoice, Hóa đơn máy tính tiền và CA2-IVM thuộc đối tượng không chịu thuế VAT.",
+    approved: true,
   },
   {
     id: "pricing-faq-renew",
     question: "Chính sách gia hạn chữ ký số được áp dụng như thế nào?",
     answer:
       "Với USB Token CA2, khách hàng gia hạn sử dụng tiếp thiết bị hiện có nên không mất phí Token (500.000đ) và áp dụng biểu giá gia hạn riêng theo từng kỳ hạn 12, 24 hoặc 36 tháng. Với chữ ký số từ xa CA2 Remote Signing, dịch vụ không thu phí khởi tạo và không tách giá gia hạn riêng — khách hàng gia hạn mua theo gói niêm yết.",
+    approved: true,
   },
   {
     id: "pricing-faq-time",
     question: "Thời gian thẩm định và kích hoạt chữ ký số mất bao lâu?",
-    answer:
-      "Với hình thức Ký số từ xa (Remote Signing), sau khi nhận đủ hồ sơ điện tử hợp lệ, quá trình thẩm định và cấp chứng thư mất từ 15 đến 30 phút. Với hình thức USB Token, thiết bị đã cài sẵn chứng thư số được bàn giao tận nơi trong ngày tại các thành phố lớn hoặc gửi chuyển phát nhanh trên toàn quốc.",
+    answer: "",
+    approved: false,
   },
   {
     id: "pricing-faq-docs",
     question: "Doanh nghiệp cần chuẩn bị hồ sơ gì khi đăng ký cấp mới hoặc gia hạn?",
-    answer:
-      "Hồ sơ đăng ký tiêu chuẩn gồm: (1) Bản scan hoặc ảnh chụp Giấy chứng nhận Đăng ký kinh doanh (hoặc Quyết định thành lập); (2) Bản scan CCCD/Hộ chiếu của người đại diện theo pháp luật; (3) Giấy ủy quyền (nếu người ký nộp hồ sơ không phải đại diện pháp luật); (4) Phiếu đăng ký cấp chứng thư số theo mẫu chính thức của Nacencomm CA2.",
+    answer: "",
+    approved: false,
   },
 ];
+
+const VISIBLE_PRICING_FAQS = PRICING_FAQS.filter(
+  (faq) => faq.approved && faq.answer.trim().length > 0
+);
 
 const COMPARISON_ROWS = [
   {
@@ -86,8 +94,8 @@ const COMPARISON_ROWS = [
   },
   {
     criterion: "Giá khởi điểm (Chưa VAT)",
-    usb: "Từ 490.000đ (Gia hạn CN 12T) / 1.161.000đ (DN gia hạn 12T)",
-    rs: "Từ 18.000đ (RS-C10) / 31.800đ (CN 1T) / 1.136.000đ (DN 1 năm)",
+    usb: "Từ 490.000đ (Gia hạn CN 12 tháng) / 1.161.000đ (DN gia hạn 12 tháng)",
+    rs: "Từ 18.000đ (RS-C10) / 31.800đ (CN 1 tháng) / 1.136.000đ (DN 1 năm)",
     hsm: "Từ 12.400.000đ/năm (Thuê thiết bị HSM SE12 LAN)",
   },
   {
@@ -324,12 +332,12 @@ export function PricingSupportSections({
               Câu hỏi thường gặp về bảng giá & đăng ký
             </h2>
             <p className="text-sm sm:text-base text-muted-foreground">
-              Thông tin về thuế VAT, gia hạn, thời gian cấp và hồ sơ đăng ký chữ ký số Nacencomm CA2.
+              Giải đáp về thuế VAT và chính sách gia hạn theo biểu giá niêm yết Nacencomm CA2.
             </p>
           </div>
 
           <div className="space-y-3">
-            {PRICING_FAQS.map((faq) => {
+            {VISIBLE_PRICING_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
                 <div

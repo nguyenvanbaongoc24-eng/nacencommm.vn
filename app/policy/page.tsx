@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ShieldCheck, FileText, Download, ExternalLink, Scale, CheckCircle2 } from "lucide-react";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Chính sách, Pháp lý & Quy chế Hoạt động CA2 | Nacencomm",
     description: "Hồ sơ pháp lý, giấy phép và các quy chế vận hành chứng thực chữ ký số công cộng CA2 theo quy định pháp luật Việt Nam.",
-    url: "https://nacencomm.vn/policy",
+    url: `${SITE_URL}/policy`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

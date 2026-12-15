@@ -3,8 +3,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PricingPageClient } from "@/components/pricing/PricingPageClient";
 import { getPricingJsonLd } from "@/data/pricing";
-
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Bảng giá Chữ ký số CA2 & Hóa đơn điện tử",

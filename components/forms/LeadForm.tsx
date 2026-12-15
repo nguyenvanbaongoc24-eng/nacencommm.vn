@@ -1,7 +1,6 @@
 "use client";
 
-import { useState, useId } from "react";
-import { useSearchParams } from "next/navigation";
+import { useState, useId, useSyncExternalStore } from "react";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { ALL_PRODUCTS } from "@/data/products";
 import { VALID_PRODUCT_SLUGS } from "@/lib/leads/schema";
@@ -24,6 +23,18 @@ export interface LeadFormProps {
   redirectToThankYou?: boolean;
 }
 
+const subscribeNoop = () => () => {};
+
+function getQueryProductClient(): string {
+  if (typeof window === "undefined") return "";
+  const raw = new URLSearchParams(window.location.search).get("product")?.trim() || "";
+  return VALID_PRODUCT_SLUGS.has(raw) ? raw : "";
+}
+
+function getQueryProductServer(): string {
+  return "";
+}
+
 export function LeadForm({
   formType = "consult",
   defaultProduct = "chu-ky-so-tu-xa",
@@ -38,11 +49,13 @@ export function LeadForm({
   redirectToThankYou = true,
 }: LeadFormProps) {
   const uid = useId();
-  const searchParams = useSearchParams();
   const { isSubmitting, isSuccess, errorMessage, leadId, submitLead, resetState } = useLeadSubmit();
 
-  const fromQuery = searchParams?.get("product")?.trim() || "";
-  const queryProduct = VALID_PRODUCT_SLUGS.has(fromQuery) ? fromQuery : "";
+  const queryProduct = useSyncExternalStore(
+    subscribeNoop,
+    getQueryProductClient,
+    getQueryProductServer
+  );
   const initialProduct = queryProduct || (VALID_PRODUCT_SLUGS.has(defaultProduct) ? defaultProduct : "chu-ky-so-tu-xa");
 
   const [name, setName] = useState("");

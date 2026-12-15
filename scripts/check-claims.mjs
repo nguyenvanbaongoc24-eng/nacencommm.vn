@@ -7,6 +7,7 @@ const PROHIBITED_RULES = [
   { pattern: /\bscal2\b/i, name: "SCAL2" },
   { pattern: /\bfips\b/i, name: "FIPS" },
   { pattern: /\biso[\s/-]*27001\b/i, name: "ISO 27001" },
+  { pattern: /\b2048[\s-]*bit\b/i, name: "2048-bit" },
   { pattern: /tức\s*thời/i, name: "tức thời" },
   { pattern: /hàng\s*nghìn/i, name: "hàng nghìn" },
   { pattern: /hàng\s*triệu/i, name: "hàng triệu" },

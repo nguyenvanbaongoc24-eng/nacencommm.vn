@@ -223,8 +223,8 @@ export function Footer() {
               </p>
             </div>
             <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">
-              <Shield className="h-4 w-4" />
-              <span>Bảo mật chứng thư 2048-bit RSA</span>
+              <Shield className="h-4 w-4 shrink-0" />
+              <span>Tổ chức chứng thực CKS công cộng CA2</span>
             </div>
           </div>
         </div>

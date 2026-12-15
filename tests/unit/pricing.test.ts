@@ -7,9 +7,11 @@ import {
   HSM_PLANS,
   CA2_SP_PLANS,
   EFY_PLANS,
+  EFY_SETUP_FEE,
   EINVOICE_PLANS,
   EBH_PLANS,
   PRICING_META,
+  VID_STAMP_PRO_CONFIRMED,
   formatVnd,
   estimateCa2SpPlan,
   estimateEInvoicePlan,
@@ -89,13 +91,16 @@ describe("data/pricing.ts — Kiểm tra toàn vẹn công thức giá và VAT",
         assert.ok(!plan.needsConfirmation);
       } else {
         assert.equal(plan.vatRate, 0.08);
+        assert.equal(VID_STAMP_PRO_CONFIRMED, false, "VID_STAMP_PRO_CONFIRMED chưa được bật");
         assert.equal(
           plan.needsConfirmation,
           true,
-          `${plan.id} (Mục 3.2 VID Stamp Pro) bắt buộc gắn needsConfirmation=true`
+          `${plan.id} (Mục 3.2 VID Stamp Pro) bắt buộc gắn needsConfirmation=true cho tới khi user xác nhận`
         );
       }
     }
+    const vidVats = HSM_PLANS.filter((p) => p.subGroup === "vid_stamp_pro").map((p) => p.vatAmount);
+    assert.deepEqual(vidVats, [185_760, 318_720, 452_480]);
   });
 
   it("4. CA2 Sign Platform: phần mềm không chịu VAT; mọi gói đã xác nhận khớp qty * unitPrice", () => {
@@ -116,13 +121,21 @@ describe("data/pricing.ts — Kiểm tra toàn vẹn công thức giá và VAT",
     assert.equal(spMax?.needsConfirmation, true, "SP-MAX vượt ngưỡng phải gắn needsConfirmation");
   });
 
-  it("5. EFY: chỉ gắn nhãn Phổ biến cho gói Business (HĐLĐ và HĐTM)", () => {
+  it("5. EFY: cả 2 tab (HĐLĐ và HĐTM) đều đủ 6 gói + Custom, phí khởi tạo 2.000.000đ, chỉ gắn Phổ biến cho Business", () => {
+    assert.equal(EFY_SETUP_FEE, 2_000_000);
     const popularPlans = EFY_PLANS.filter((p) => p.isPopular);
     assert.equal(popularPlans.length, 2);
     for (const p of popularPlans) {
       assert.equal(p.name, "Business");
     }
-    assert.equal(EFY_PLANS.length, 14);
+    const laborPlans = EFY_PLANS.filter((p) => p.contractType === "labor");
+    const commPlans = EFY_PLANS.filter((p) => p.contractType === "commercial");
+    assert.equal(laborPlans.length, 7);
+    assert.equal(commPlans.length, 7);
+    assert.deepEqual(
+      commPlans.map((p) => p.listPrice),
+      [1_700_000, 3_300_000, 8_000_000, 15_500_000, 30_000_000, 70_000_000, null]
+    );
   });
 
   it("6. Hóa đơn điện tử (eInvoice, MTT, IVM): không chịu VAT, các gói đã xác nhận đúng công thức", () => {

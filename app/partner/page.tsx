@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PartnerForm } from "@/components/partner/PartnerForm";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Đăng ký Đại lý & Đối tác Phân phối CA2 | Nacencomm",
     description: "Hợp tác phát triển kinh doanh cùng nhà mạng cung cấp dịch vụ chữ ký số uy tín 25+ năm kinh nghiệm.",
-    url: "https://nacencomm.vn/partner",
+    url: `${SITE_URL}/partner`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
