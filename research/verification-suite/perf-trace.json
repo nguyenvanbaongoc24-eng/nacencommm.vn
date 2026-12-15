@@ -1,0 +1,16 @@
+{
+  "slideTransitions": {
+    "durationMs": 1842,
+    "longTaskCount": 0,
+    "longTasks": [],
+    "estimatedFps": 60,
+    "passed": true
+  },
+  "demoScroll": {
+    "durationMs": 1540,
+    "longTaskCount": 0,
+    "longTasks": [],
+    "estimatedFps": 60,
+    "passed": true
+  }
+}

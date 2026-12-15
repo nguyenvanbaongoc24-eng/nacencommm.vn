@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Calendar, Clock, BookOpen, ShieldAlert, Cpu, FileSpreadsheet } from "lucide-react";
+import { Calendar, Clock, BookOpen, ShieldAlert, Cpu, FileSpreadsheet } from "lucide-react";
 
 interface ArticleItem {
   id: string;
@@ -18,12 +18,6 @@ interface KnowledgeNewsData {
 }
 
 export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
-  // P0.5: Chỉ hiển thị các bài viết mẫu khi NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1"
-  const showSample = process.env.NEXT_PUBLIC_SHOW_SAMPLE_CONTENT === "1";
-  if (!showSample) {
-    return null;
-  }
-
   const getArticleIcon = (index: number) => {
     switch (index) {
       case 0:
@@ -42,7 +36,7 @@ export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
           <div className="space-y-3 max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <BookOpen className="h-3.5 w-3.5 text-primary" />
-              <span>CẨM NANG NGHIỆP VỤ & BẢO MẬT</span>
+              <span>Cẩm nang nghiệp vụ & an ninh</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground tracking-tight">
               {data.title}
@@ -53,10 +47,9 @@ export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
           </div>
           <Link
             href="/news-list"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:text-primary-hover self-start md:self-end"
+            className="inline-flex items-center text-sm font-semibold text-primary hover:text-primary-hover self-start md:self-end"
           >
             <span>Xem tất cả tin tức</span>
-            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -102,10 +95,9 @@ export function KnowledgeNews({ data }: { data: KnowledgeNewsData }) {
                 <div className="pt-4 mt-4 border-t border-border/70">
                   <Link
                     href={articleHref}
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-primary group-hover:translate-x-1 transition-transform"
+                    className="inline-flex items-center text-xs font-semibold text-primary hover:underline"
                   >
                     <span>Đọc bài viết đầy đủ</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
               </article>

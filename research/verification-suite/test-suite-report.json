@@ -1,0 +1,436 @@
+{
+  "heroContainmentTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "found": true,
+      "heroRect": {
+        "top": 72,
+        "bottom": 768,
+        "height": 696
+      },
+      "headerBottom": 72,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "found": true,
+      "heroRect": {
+        "top": 72,
+        "bottom": 892,
+        "height": 820
+      },
+      "headerBottom": 72,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "found": true,
+      "heroRect": {
+        "top": 72,
+        "bottom": 892,
+        "height": 820
+      },
+      "headerBottom": 72,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "found": true,
+      "heroRect": {
+        "top": 72,
+        "bottom": 892,
+        "height": 820
+      },
+      "headerBottom": 72,
+      "overflows": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-375x812",
+      "found": true,
+      "heroRect": {
+        "top": 72,
+        "bottom": 820,
+        "height": 748
+      },
+      "headerBottom": 72,
+      "overflows": [],
+      "passed": true
+    }
+  ],
+  "chipSingleLineTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "totalChecked": 9,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "totalChecked": 9,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "totalChecked": 9,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "totalChecked": 9,
+      "multiLineChips": [],
+      "passed": true
+    },
+    {
+      "viewport": "mobile-375x812",
+      "totalChecked": 9,
+      "multiLineChips": [],
+      "passed": true
+    }
+  ],
+  "demoHeightTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "found": true,
+      "demoHeight": 696,
+      "scrollHeight": 695,
+      "maxAllowed": 696,
+      "passed": true
+    }
+  ],
+  "faceSafeZoneTests": [
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 516,
+      "faceZone": {
+        "top": 172,
+        "bottom": 352.6
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 516,
+      "faceZone": {
+        "top": 172,
+        "bottom": 352.6
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1366x768",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 516,
+      "faceZone": {
+        "top": 172,
+        "bottom": 352.6
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1440x900",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "desktop-1920x1080",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 533.1875,
+      "faceZone": {
+        "top": 226.8125,
+        "bottom": 413.428125
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 1,
+      "personHeight": 309.59375,
+      "faceZone": {
+        "top": 479.71875,
+        "bottom": 588.0765625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 2,
+      "personHeight": 309.59375,
+      "faceZone": {
+        "top": 479.71875,
+        "bottom": 588.0765625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    },
+    {
+      "viewport": "tablet-768x1024",
+      "foundPerson": true,
+      "slide": 3,
+      "personHeight": 309.59375,
+      "faceZone": {
+        "top": 479.71875,
+        "bottom": 588.0765625
+      },
+      "cardCount": 2,
+      "violations": [],
+      "passed": true
+    }
+  ],
+  "mobileFloatingCardsTests": [
+    {
+      "viewport": "mobile-375x812",
+      "visibleFloatingCardCount": 0,
+      "passed": true
+    }
+  ],
+  "productCarouselTests": [
+    {
+      "passed": true,
+      "cardCount": 9,
+      "tabNames": [
+        "Tất cả9",
+        "Chữ ký số & Chứng thực3",
+        "Hóa đơn, kế toán & Kê khai4",
+        "Bảo mật & Giải pháp liên kết2"
+      ],
+      "foundForbidden": [],
+      "dotsCount": 3,
+      "sampleCards": [
+        {
+          "title": "Nền tảng ký số CA2 Sign Platform",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        },
+        {
+          "title": "Dịch vụ Dấu thời gian CA2 TSA",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        },
+        {
+          "title": "Chứng thư số SSL cho Website",
+          "hasImage": true,
+          "features": 3,
+          "buttons": 3
+        }
+      ]
+    }
+  ],
+  "productDetailPagesTests": [
+    {
+      "slug": "chu-ky-so-tu-xa",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-usb-token",
+      "status": 200,
+      "h1": "Chữ ký số USB Token CA2",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-hsm-1",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "nen-tang-ky-so",
+      "status": 200,
+      "h1": "Nền tảng ký số CA2 Sign Platform",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "dich-vu-dau-thoi-gian",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "chu-ky-so-cho-website",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "hoa-don-dien-tu",
+      "status": 200,
+      "h1": "Hóa đơn điện tử CA2 eInvoice",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "phan-mem-ke-toan",
+      "status": 200,
+      "h1": "Hóa đơn điện tử CA2 eInvoice",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "ke-khai-bao-hiem-xa-hoi",
+      "status": 200,
+      "h1": "Kê khai Bảo hiểm xã hội điện tử (eBH)",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "ca2-co-van",
+      "status": 200,
+      "h1": "Chữ ký số từ xa CA2 Remote Signing",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "bitdefender",
+      "status": 200,
+      "h1": "Phần mềm bảo mật Bitdefender",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    },
+    {
+      "slug": "tppos",
+      "status": 200,
+      "h1": "Phần mềm quản lý bán hàng TPPOS",
+      "hasImage": true,
+      "hasQuoteBtn": true,
+      "passed": true
+    }
+  ],
+  "routeTransitionTests": [
+    {
+      "route": "Sản phẩm Remote Signing",
+      "href": "/product/chu-ky-so-tu-xa",
+      "durationMs": 68,
+      "passed": true
+    },
+    {
+      "route": "Sản phẩm USB Token",
+      "href": "/product/chu-ky-so-usb-token",
+      "durationMs": 36,
+      "passed": true
+    },
+    {
+      "route": "Báo giá",
+      "href": "/quote",
+      "durationMs": 37,
+      "passed": true
+    },
+    {
+      "route": "Tin tức",
+      "href": "/news-list",
+      "durationMs": 30,
+      "passed": true
+    },
+    {
+      "route": "Giới thiệu",
+      "href": "/introduce",
+      "durationMs": 29,
+      "passed": true
+    }
+  ],
+  "longTasksTests": []
+}

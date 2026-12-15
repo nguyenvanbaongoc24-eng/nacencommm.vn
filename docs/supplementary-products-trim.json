@@ -1,0 +1,74 @@
+[
+  {
+    "src": "Bitdefender.png",
+    "slug": "bitdefender",
+    "canvas": "800x500",
+    "object": "720x376",
+    "ratio": "75.2%",
+    "size_kb": "45.0KB"
+  },
+  {
+    "src": "ebh.png",
+    "slug": "ke-khai-bhxh",
+    "canvas": "800x500",
+    "object": "468x390",
+    "ratio": "78.0%",
+    "size_kb": "25.8KB"
+  },
+  {
+    "src": "K\u1ebf To\u00e1n.png",
+    "slug": "ke-toan",
+    "canvas": "800x500",
+    "object": "557x390",
+    "ratio": "78.0%",
+    "size_kb": "41.7KB"
+  },
+  {
+    "src": "Sign Platform.png",
+    "slug": "sign-platform",
+    "canvas": "800x500",
+    "object": "487x390",
+    "ratio": "78.0%",
+    "size_kb": "27.6KB"
+  },
+  {
+    "src": "SSL.png",
+    "slug": "ssl",
+    "canvas": "800x500",
+    "object": "659x390",
+    "ratio": "78.0%",
+    "size_kb": "36.2KB"
+  },
+  {
+    "src": "TPPOS.png",
+    "slug": "tppos",
+    "canvas": "800x500",
+    "object": "585x390",
+    "ratio": "78.0%",
+    "size_kb": "45.7KB"
+  },
+  {
+    "src": "TSA.png",
+    "slug": "tsa",
+    "canvas": "800x500",
+    "object": "451x390",
+    "ratio": "78.0%",
+    "size_kb": "35.2KB"
+  },
+  {
+    "src": "einvoice-ui.png",
+    "slug": "hoa-don-dien-tu",
+    "canvas": "800x500",
+    "object": "720x337",
+    "ratio": "67.4%",
+    "size_kb": "10.1KB"
+  },
+  {
+    "src": "[Vector Canvas - Coordinated]",
+    "slug": "ca2-co-van",
+    "canvas": "800x500",
+    "object": "440x390",
+    "ratio": "78.0%",
+    "size_kb": "2.2KB"
+  }
+]

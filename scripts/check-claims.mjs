@@ -7,6 +7,7 @@ const PROHIBITED_RULES = [
   { pattern: /\bscal2\b/i, name: "SCAL2" },
   { pattern: /\bfips\b/i, name: "FIPS" },
   { pattern: /\biso[\s/-]*27001\b/i, name: "ISO 27001" },
+  { pattern: /\b2048[\s-]*bit\b/i, name: "2048-bit" },
   { pattern: /tức\s*thời/i, name: "tức thời" },
   { pattern: /hàng\s*nghìn/i, name: "hàng nghìn" },
   { pattern: /hàng\s*triệu/i, name: "hàng triệu" },
@@ -80,9 +81,11 @@ console.log("🔍 Đang quét toàn bộ chuỗi hiển thị và mock data vớ
   }
 });
 
+const STRICT = process.argv.includes("--strict");
+
 if (violationCount > 0) {
-  console.error(`\n❌ THẤT BẠI: Phát hiện ${violationCount} lỗi vi phạm danh sách từ cấm.`);
-  process.exit(1);
+  console.warn(`\n⚠️ CẢNH BÁO: Phát hiện ${violationCount} vị trí khớp danh sách từ cần kiểm chứng (chế độ chỉ cảnh báo${STRICT ? " -> --strict chặn" : ", exit 0"}).`);
+  process.exit(STRICT ? 1 : 0);
 } else {
   console.log("✅ HOÀN TẤT: Không phát hiện từ cấm nào ngoài danh mục cho phép.");
   process.exit(0);

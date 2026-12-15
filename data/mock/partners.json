@@ -1,0 +1,192 @@
+[
+  {
+    "id": "customer-bibo-mart",
+    "name": "Bibo Mart",
+    "logoUrl": "/partners/bibo-mart.webp",
+    "websiteUrl": "https://bibomart.com.vn",
+    "order": 1,
+    "publicVisible": true,
+    "consentStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "customer-logigo",
+    "name": "Logigo",
+    "logoUrl": "/partners/logigo.webp",
+    "websiteUrl": null,
+    "order": 2,
+    "publicVisible": true,
+    "consentStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "customer-napas",
+    "name": "Napas",
+    "logoUrl": "/partners/napas.webp",
+    "websiteUrl": "https://napas.com.vn",
+    "order": 3,
+    "publicVisible": true,
+    "consentStatus": "confirmed",
+    "needsReview": false
+  },
+  {
+    "id": "customer-todo-agribank",
+    "name": "[TODO xác nhận quyền dùng logo: Agribank - Ngân hàng Nông nghiệp & PTNT Việt Nam]",
+    "logoUrl": null,
+    "websiteUrl": "https://www.agribank.com.vn",
+    "order": 10,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-vietinbank",
+    "name": "[TODO xác nhận quyền dùng logo: VietinBank - Ngân hàng TMCP Công Thương Việt Nam]",
+    "logoUrl": null,
+    "websiteUrl": "https://www.vietinbank.vn",
+    "order": 11,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-transerco",
+    "name": "[TODO xác nhận quyền dùng logo: Transerco Hanoibus - Tổng công ty Vận tải Hà Nội]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 12,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-hoanglong",
+    "name": "[TODO xác nhận quyền dùng logo: Công ty TNHH Vận tải Hoàng Long]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 13,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-jollibee",
+    "name": "[TODO xác nhận quyền dùng logo: Jollibee Việt Nam]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 14,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-htx20",
+    "name": "[TODO xác nhận quyền dùng logo: Hợp tác xã Vận tải số 20 TP.HCM]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 15,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-htx15",
+    "name": "[TODO xác nhận quyền dùng logo: Hợp tác xã Xe buýt số 15]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 16,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-htx195",
+    "name": "[TODO xác nhận quyền dùng logo: Hợp tác xã Vận tải số 195 TP.HCM]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 17,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "customer-todo-lien-hiep-htx",
+    "name": "[TODO xác nhận quyền dùng logo: Liên hiệp Hợp tác xã Vận tải TP.HCM]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 18,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-ncipher",
+    "name": "[TODO xác nhận quyền dùng logo: nCipher Security]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 20,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-utimaco",
+    "name": "[TODO xác nhận quyền dùng logo: Utimaco Hardware Security Module]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 21,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-gemalto",
+    "name": "[TODO xác nhận quyền dùng logo: Gemalto - a Thales Company]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 22,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-muhlbauer",
+    "name": "[TODO xác nhận quyền dùng logo: Mühlbauer High Tech International]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 23,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-i4p",
+    "name": "[TODO xác nhận quyền dùng logo: I4P Security Informatics]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 24,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-ab-solutions",
+    "name": "[TODO xác nhận quyền dùng logo: AB Solutions]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 25,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  },
+  {
+    "id": "partner-todo-greenhouse",
+    "name": "[TODO xác nhận quyền dùng logo: Green House]",
+    "logoUrl": null,
+    "websiteUrl": null,
+    "order": 26,
+    "publicVisible": false,
+    "consentStatus": "pending",
+    "needsReview": true
+  }
+]

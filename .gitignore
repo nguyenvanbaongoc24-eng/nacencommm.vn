@@ -64,5 +64,8 @@ __pycache__/
 /test-results/
 /playwright-report/
 
-# raw design assets
+# Local raw design assets
 Design/
+
+# Local dev lead FileStore
+.data/

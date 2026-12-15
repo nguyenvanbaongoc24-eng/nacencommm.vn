@@ -1,6 +1,6 @@
 /**
  * Content Models for Nacencomm Web & Strapi CMS headless backend
- * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate, DocumentItem.
+ * Defines standard types for Product, PricingPlan, Solution, Post, Lead, SalesRep, Certificate.
  */
 
 // ==========================================
@@ -45,8 +45,13 @@ export interface Product {
   shortName: string; // Tên ngắn gọn (VD: "Remote Signing", "USB Token CA2")
   tagline: string; // Khẩu hiệu / Slogan ngắn gọn
   description: string; // Mô tả tổng quan năng lực nghiệp vụ
-  category: "digital-signature" | "electronic-invoice" | "security-solution";
+  category: "pki" | "invoice_accounting" | "security_integration" | "digital-signature" | "electronic-invoice" | "security-solution";
+  categoryName?: string;
+  kind?: "own" | "partner";
+  partnerName?: string;
   badge?: string; // Nhãn chứng chỉ (VD: "Chuẩn eIDAS SCAL2", "FIPS 140-2 Level 3")
+  image?: string;
+  imageAlt?: string;
   targetAudience: string[]; // Đối tượng sử dụng chính (Doanh nghiệp, Kế toán, Cá nhân...)
   highlights: string[]; // Danh sách điểm ưu việt nổi bật
   technicalSpecs?: {
@@ -63,13 +68,14 @@ export interface Product {
   relatedSolutionSlugs?: string[]; // Liên kết sang các giải pháp liên quan
   metaTitle: string; // Tiêu đề tối ưu SEO
   metaDescription: string; // Mô tả tối ưu SEO
+  order?: number;
+  sourceUrl?: string;
+  isCore?: boolean;
 }
 
 // ==========================================
 // 4. Solution Model (Ngành / Đối tượng)
 // ==========================================
-export type Audience = "ke-toan" | "lanh-dao" | "he-thong-lon" | "doanh-nghiep-sme";
-
 export interface Solution {
   id: string;
   slug: string; // Đường dẫn SEO tĩnh (VD: "doanh-nghiep-sme", "ngan-hang-tai-chinh", "ho-kinh-doanh")
@@ -77,7 +83,6 @@ export interface Solution {
   subtitle: string;
   summary: string;
   icon: string; // Tên Lucide icon
-  targetAudiences?: Audience[]; // Taxonomy đối tượng nội bộ
   challenges: string[]; // Các bài toán / thách thức doanh nghiệp gặp phải
   solutionBenefits: string[]; // Lợi ích giải pháp mang lại
   recommendedProductSlugs: string[]; // Danh sách slug sản phẩm khuyến nghị đi kèm
@@ -89,21 +94,49 @@ export interface Solution {
 }
 
 // ==========================================
-// 5. Post (News / Knowledge Article) Model
+// 5. Post (News / Knowledge Article) Model - Strapi 5 Compatible
 // ==========================================
+export interface PostAuthor {
+  name: string;
+  avatar?: string;
+  role?: string;
+}
+
+export interface PostSeo {
+  metaTitle?: string;
+  metaDescription?: string;
+  ogImage?: string;
+}
+
+export interface PostBodyImage {
+  url: string;
+  caption?: string;
+  alt: string;
+}
+
 export interface Post {
   id: string;
-  slug: string; // Đường dẫn bài viết
-  title: string; // Tiêu đề bài viết
-  category: "Bảo mật số" | "Chữ ký số từ xa" | "Quy định Thuế" | "Thông báo CA2" | "Hướng dẫn kỹ thuật";
-  summary: string; // Tóm tắt ngắn gọn
-  content?: string; // Nội dung chi tiết (Markdown / Rich-text)
-  thumbnailUrl?: string; // Ảnh đại diện
-  publishedDate: string; // Ngày đăng bài (DD/MM/YYYY)
-  readTime: string; // Thời gian đọc ước tính (VD: "5 phút đọc")
-  author: string; // Tác giả / Nguồn biên tập
-  tags: string[];
+  slug: string; // URL slug
+  title: string; // Tiêu đề bài viết thật
+  excerpt?: string; // Tóm tắt ngắn gọn
+  category: string; // Danh mục bài viết
+  publishedAt?: string; // Ngày đăng bài (VD: "12/11/2026")
+  readTime: string; // Thời gian đọc ước tính
+  thumbnail?: string; // Ảnh đại diện thẻ (tỉ lệ 16:9, 1200x675)
+  banner?: string; // Ảnh đầu bài chi tiết (tỉ lệ 21:9, 1920x820)
+  body?: string; // Thân bài rich-text
+  bodyImages?: PostBodyImage[]; // Ảnh nội dung có caption & alt
+  author: PostAuthor | string; // Tác giả biên tập (kèm avatar hoặc chuỗi tên)
+  seo?: PostSeo; // Cấu hình SEO
+  tags?: string[];
+  statusLabel?: string; // Nhãn quy trình biên tập
   relatedProductSlug?: string;
+
+  // Thuộc tính tương thích ngược
+  summary?: string;
+  publishedDate?: string;
+  thumbnailUrl?: string;
+  content?: string;
 }
 
 // ==========================================
@@ -149,111 +182,4 @@ export interface SalesRep {
   department: "Kinh doanh Doanh nghiệp" | "Hỗ trợ Kỹ thuật CA2" | "Đại lý Ủy quyền";
   avatarUrl?: string;
   isActive: boolean;
-}
-
-// ==========================================
-// 7.5. Document Item Model (Thư viện tài liệu /support/documents)
-// ==========================================
-export interface DocumentItem {
-  id: string;
-  title: string;
-  type: "bieu-mau" | "quy-che" | "van-ban-phap-ly" | "huong-dan-ky-thuat";
-  typeLabel: string;
-  version: string;
-  effectiveDate: string;
-  fileSize: string;
-  checksum: string; // Mã băm SHA-256
-  fileUrl?: string;
-  status: "published" | "sample" | "archived";
-  isSample?: boolean;
-  description?: string;
-}
-
-// ==========================================
-// 8. Strapi 5 Media & Blocks Editor (bổ sung cho dữ liệu CMS thật)
-// ==========================================
-
-/** Ảnh/tệp media trả về từ Strapi 5 (Media Library). Mọi trường đều có thể thiếu. */
-export interface CmsMedia {
-  url?: string | null;
-  alternativeText?: string | null;
-  caption?: string | null;
-  width?: number | null;
-  height?: number | null;
-  mime?: string | null;
-}
-
-/** Nút văn bản trong Blocks editor (hỗ trợ đậm, nghiêng, gạch chân, gạch ngang, mã). */
-export interface BlocksTextNode {
-  type: "text";
-  text: string;
-  bold?: boolean;
-  italic?: boolean;
-  underline?: boolean;
-  strikethrough?: boolean;
-  code?: boolean;
-}
-
-export interface BlocksLinkNode {
-  type: "link";
-  url: string;
-  children: BlocksTextNode[];
-}
-
-export type BlocksInlineNode = BlocksTextNode | BlocksLinkNode;
-
-export interface BlocksListItemNode {
-  type: "list-item";
-  children: BlocksInlineNode[];
-}
-
-export interface BlocksParagraphBlock {
-  type: "paragraph";
-  children: BlocksInlineNode[];
-}
-
-export interface BlocksHeadingBlock {
-  type: "heading";
-  level: 1 | 2 | 3 | 4 | 5 | 6;
-  children: BlocksInlineNode[];
-}
-
-export interface BlocksListBlock {
-  type: "list";
-  format: "ordered" | "unordered";
-  children: Array<BlocksListItemNode | BlocksListBlock>;
-}
-
-export interface BlocksQuoteBlock {
-  type: "quote";
-  children: BlocksInlineNode[];
-}
-
-export interface BlocksCodeBlock {
-  type: "code";
-  language?: string;
-  children: BlocksTextNode[];
-}
-
-export interface BlocksImageBlock {
-  type: "image";
-  image: CmsMedia;
-  children?: BlocksInlineNode[];
-}
-
-export type BlocksNode =
-  | BlocksParagraphBlock
-  | BlocksHeadingBlock
-  | BlocksListBlock
-  | BlocksQuoteBlock
-  | BlocksCodeBlock
-  | BlocksImageBlock;
-
-/** Nội dung trường "Rich text (Blocks)" của Strapi 5. */
-export type BlocksContent = BlocksNode[];
-
-/** Trường mở rộng tùy chọn cho Post khi dữ liệu đến từ Strapi (không phá vỡ mock hiện tại). */
-export interface PostCmsExtras {
-  body?: BlocksContent | null;
-  cover?: CmsMedia | null;
 }

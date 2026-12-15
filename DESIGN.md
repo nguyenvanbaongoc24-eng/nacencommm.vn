@@ -30,22 +30,19 @@ Mọi cặp màu văn bản / nền đều được đối chiếu theo tiêu ch
 
 | Vai trò (Role) | Token CSS / Tailwind | Hex Code | Ứng dụng cụ thể | Độ tương phản thực tế |
 | :--- | :--- | :--- | :--- | :--- |
-| **Primary (Chủ đạo)** | `--primary` / `bg-primary` | `#0055E6` | Nút CTA chính, liên kết trọng tâm, huy hiệu bản quyền | Trên trắng: **6.10:1** (Đạt AA) |
-| **Primary Hover** | `--primary-hover` | `#0046BF` | Trạng thái hover của nút bấm chính | Trên trắng: **7.99:1** (Đạt AA) |
-| **Primary 700** | `--primary-700` | `#003A9E` | Chữ nhấn trên nền sáng hoặc tint, viền nút phụ | Trên nền tint `#EEF4FF`: **9.06:1** (AAA) |
-| **Primary Soft** | `--primary-50` | `#EEF4FF` | Nền tag, badge trạng thái, thẻ highlight, hàng so sánh | Tương phản với `--primary`: **5.53:1** |
+| **Primary (Chủ đạo)** | `--primary` / `bg-primary` | `#0B5FFF` | Nút CTA chính, liên kết trọng tâm, huy hiệu bản quyền | Trên trắng: **5.13:1** (Đạt AA) |
+| **Primary Hover** | `--primary-hover` | `#004FE6` | Trạng thái hover của nút bấm chính | Trên trắng: **6.85:1** (Đạt AA) |
+| **Primary 700** | `--primary-700` | `#0847C2` | Chữ nhấn trên nền sáng hoặc tint, viền nút phụ | Trên nền tint `#EEF4FF`: **8.20:1** (AAA) |
+| **Primary Soft** | `--primary-50` | `#EEF4FF` | Nền tag, badge trạng thái, thẻ highlight, hàng so sánh | Tương phản với `--primary`: **5.13:1** |
 | **Primary 300** | `--primary-300` | `#7FA8FF` | Chữ nhấn / viền sáng trên nền tối (Dark Navy) | Trên nền Dark Navy: **7.23:1** (Đạt AA) |
-| **Dark Navy** | `--navy` | `#0A1B3D` | Nền banner CTA cuối trang, khối Footer, thanh trạng thái an ninh | Chữ trắng trên Navy: **15.60:1** (Đạt AAA) |
-| **Dark Navy Deep** | `--navy-deep` | `#060E1F` | Lớp nền sâu nhất cho Hero gradient kỹ thuật | Chữ trắng trên Navy Deep: **18.90:1** (AAA) |
-| **Navy Muted** | `--navy-muted` | `#B4C3DE` | Chữ phụ, mô tả ngắn trên nền Dark Navy | Trên nền Dark Navy: **9.54:1** (Đạt AAA) |
-| **Accent Cyan** | `--accent-cyan` | `#5CE1E6` | Điểm nhấn "Đã xác thực", đường quét mật mã, chỉ số công nghệ | Trên nền Dark Navy: **12.80:1** (Đạt AAA) |
-| **Foreground / Ink** | `--foreground` | `#0B1A33` | Màu chữ chính cho toàn bộ tiêu đề và nội dung bài viết | Trên trắng: **17.36:1** (Đạt AAA) |
-| **Text Muted** | `--muted-foreground`| `#4A5877` | Màu chữ phụ, mô tả ngắn, meta data, ngày tháng | Trên trắng: **7.11:1**, Surface: **6.68:1** |
-| **Background** | `--background` | `#FFFFFF` | Nền trang tổng thể, thẻ bài viết | Chuẩn nền sạch |
-| **Surface** | `--surface` | `#F5F8FC` | Nền các section xen kẽ (tính năng, bảng giá, quy trình) | Tách biệt section không gây chói mắt |
-| **Border** | `--border` | `#DCE3EE` | Đường kẻ viền thẻ, phân cách hàng bảng giá | Tách bạch thị giác |
-| **Input Border** | `--input` | `#76849C` | Viền ô nhập form biểu mẫu (Form input border) | Trên nền trắng: **3.78:1** (Đạt chuẩn 3:1 UI) |
-| **Focus Ring** | `--ring` | `#0055E6` | Viền focus trạng thái bàn phím (`focus-visible`) | **6.10:1** |
+| **Dark Navy** | `--navy` | `#0A1B3D` | Nền banner CTA cuối trang, khối Footer, thanh trạng thái an ninh | Chữ trắng trên Navy: **16.98:1** (Đạt AAA) |
+| **Accent Cyan** | `--accent-cyan` | `#19C2D8` | Điểm nhấn "Đã xác thực", đường quét FaceID/PIN | Trên nền Dark Navy: **7.88:1** (Đạt AAA) |
+| **Accent Green** | `--success` / `--accent-green` | `#12A56B` | Dấu "ĐÃ KÝ SỐ" hợp lệ, con dấu niêm phong | Trên trắng: **3.17:1** (UI Badge / Large Text) |
+| **Accent Violet** | `--accent-violet` | `#6C4DFF` | Điểm nhấn vi mô (rất ít) | Tỷ lệ dùng < 2% |
+| **Paper / Surface** | `--surface` / `--paper` | `#F6F8FC` | Nền các section xen kẽ, thẻ phụ | Tách biệt section không gây chói mắt |
+| **Border** | `--border` | `#DBE4F0` | Đường kẻ viền thẻ, phân cách hàng bảng giá | Tách bạch thị giác |
+| **Input Border** | `--input` | `#64748B` | Viền ô nhập form biểu mẫu (Form input border) | Trên nền trắng: **4.68:1** (Đạt chuẩn WCAG AA) |
+| **Focus Ring** | `--ring` | `#0B5FFF` | Viền focus trạng thái bàn phím (`focus-visible`) | **5.13:1** |
 | **Success** | `--success` | `#0B7A4B` | Dấu niêm phong hợp lệ, checkmark tuân thủ pháp luật | Trên trắng: **5.39:1** (Đạt AA) |
 | **Warning / Demo** | `--warning` | `#8A4B00` | Nhãn cảnh báo, thông báo môi trường demo minh họa | Trên nền cam nhạt `#FEF3C7`: **6.24:1** |
 | **Destructive** | `--destructive` | `#C8102E` | Trạng thái lỗi bảo mật, chứng thư bị thu hồi | Trên trắng: **5.88:1** (Đạt AA) |
@@ -56,8 +53,8 @@ Mọi cặp màu văn bản / nền đều được đối chiếu theo tiêu ch
 
 Bộ 3 font chữ được tích hợp trực tiếp qua `next/font/google`, tối ưu hóa phân đoạn ký tự `vietnamese` và `latin-ext`, đảm bảo không lỗi font, không vỡ dấu hay cấn dòng:
 
-1. **Font Tiêu Đề (Headings)**: `Plus Jakarta Sans` — Hình khối học hiện đại, phong cách Enterprise SaaS quốc tế, đường nét sắc sảo, dứt khoát.
-2. **Font Thân Bài (Body)**: `Be Vietnam Pro` — Bản địa hóa chuyên sâu cho tiếng Việt; dấu hỏi, ngã, nặng, sắc được căn chỉnh hoàn hảo, không bị đè vào dòng trên.
+1. **Font Tiêu Đề (Headings)**: `Be Vietnam Pro` (Weights 600, 700, 800) — Đảm bảo 100% hiển thị hoàn hảo dấu tiếng Việt (hỏi, ngã, sắc, huyền, nặng) không lỗi cấn dấu hay lỗi glyph font hiển thị.
+2. **Font Thân Bài (Body)**: `Be Vietnam Pro` (Weights 400, 500, 600) — Bản địa hóa chuyên sâu cho tiếng Việt; dấu căn chỉnh chuẩn chỉ, dễ đọc trên mọi độ phân giải màn hình.
 3. **Font Kỹ Thuật (Monospace)**: `JetBrains Mono` — Dành riêng cho Mã số thuế (MST), Số serial chứng thư số công cộng X.509, Thuật toán băm SHA-256, Dấu thời gian TSA RFC 3161.
 
 ### Thang đo tỷ lệ (Type Scale Hierarchy)
@@ -230,3 +227,26 @@ Hướng 1 tập trung tối đa vào **sự tin cậy (Trust & Proof)** bằng 
    - Tuân thủ quy định bảo mật trong `AGENTS.md`. Chỉ sử dụng `.env.example` với các giá trị mẫu rỗng.
 8. 🚫 **KHÔNG sao chép nguyên bản nội dung, hình ảnh của MISA hay bên thứ ba**:
    - Chỉ tham khảo mô hình tổ chức thông tin (2 CTA, dải bảo chứng, bảng giá phân tầng). Toàn bộ nội dung, hình ảnh, văn phong thuộc bản quyền Nacencomm.
+
+---
+
+## 8. Khối Khách hàng, Đối tác & Giải thưởng (Trust Ecosystem & Awards)
+
+- **Phong cách thị giác**: Enterprise SaaS + Cyber Security, nền sáng (`bg-gradient-to-b from-white via-surface/40 to-white`), thẻ logo viền mảnh (`border border-slate-200/90`), shadow siêu nhẹ (`shadow-2xs`), tối giản cao cấp, không dùng hiệu ứng glassmorphism nặng gây giảm hiệu năng.
+- **Quy tắc số liệu & minh bạch thương hiệu**:
+  - Không tự thêm số liệu không xác thực như "hơn X khách hàng", "hàng đầu Việt Nam".
+  - Chỉ render đối tác có `publicVisible: true`, `consentStatus: "confirmed"`, `needsReview: false`.
+  - Mọi đối tác/giải thưởng kế thừa chưa có văn bản xác nhận chính thức bắt buộc gắn nhãn `[TODO xác nhận]` và đặt `needsReview: true` trong mock data.
+- **Quy cách PartnerMarquee**:
+  - Khi danh sách đối tác `< 6` hoặc khi người dùng bật `prefers-reduced-motion`: Tự động chuyển thành lưới tĩnh (static grid) căn giữa, không cuộn lặp thiếu chuyên nghiệp.
+  - Khi danh sách `≥ 6`: Cuộn vô hạn 2 hàng ngược chiều trên Desktop (34s/chu kỳ), 1 hàng trên Mobile (42s/chu kỳ).
+  - Tạm dừng chuyển động ngay khi hover hoặc focus bàn phím (`marquee-pause`).
+  - Viền mờ hai đầu bằng CSS mask gradient (`mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent)`).
+  - Thẻ logo kích thước đồng nhất, `object-contain`, logo xám nhẹ (`grayscale opacity-75`) chuyển thành màu nguyên bản khi hover.
+- **Quy cách AwardsShowcase & Lightbox**:
+  - Thẻ có ảnh: hiển thị khung visual + nút phóng to xem ảnh lớn.
+  - Thẻ chữ: dành cho giấy phép/tiêu chuẩn chưa có ảnh quét độ phân giải cao; hiển thị icon an ninh `ShieldCheck`, tên chứng nhận, cơ quan ban hành và năm công nhận.
+  - Lightbox: mở modal `role="dialog" aria-modal="true"`, bẫy tiêu điểm bàn phím (focus trap), hỗ trợ phím `Escape` để đóng và hoàn trả tiêu điểm về nút kích hoạt.
+- **Hệ thống Tab chuẩn ARIA**:
+  - Nhóm tab: `[Khách hàng]`, `[Đối tác]`, `[Giải thưởng & Chứng nhận]`.
+  - Tuân thủ WAI-ARIA Tabs Pattern: điều hướng bàn phím bằng các phím `ArrowLeft`, `ArrowRight`, `Home`, `End`.

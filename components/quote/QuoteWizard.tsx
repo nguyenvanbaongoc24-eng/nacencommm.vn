@@ -3,21 +3,29 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2, AlertTriangle } from "lucide-react";
+import { ArrowRight, ArrowLeft, Send, Building2, User, Phone, Mail, CheckCircle2, Loader2 } from "lucide-react";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Lead } from "@/types/content";
-import { mockSubmitLead } from "@/lib/mock-submission";
+import { ALL_PRODUCTS } from "@/data/products";
+import { VALID_PRODUCT_SLUGS } from "@/lib/leads/schema";
+import { useLeadSubmit } from "@/lib/leads/useLeadSubmit";
+import { LeadConsentField } from "@/components/forms/LeadConsentField";
+import { LeadErrorFallback } from "@/components/forms/LeadErrorFallback";
 import productsData from "@/data/mock/products.json";
 
 export function QuoteWizard() {
   const searchParams = useSearchParams();
-  const initialProduct = searchParams.get("product") || "chu-ky-so-tu-xa";
+  const rawQueryProduct = searchParams.get("product")?.trim() || "";
+  const initialProduct = VALID_PRODUCT_SLUGS.has(rawQueryProduct) ? rawQueryProduct : "chu-ky-so-tu-xa";
   const initialPlan = searchParams.get("plan") || "";
 
-  // Step state: 1, 2, 3 or 4 (Success)
+  const { isSubmitting, errorMessage: submitError, submitLead } = useLeadSubmit();
+
+  // Step state: 1, 2, 3 or 4 (Success fallback)
   const [currentStep, setCurrentStep] = useState<number>(1);
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [submissionResult, setSubmissionResult] = useState<{ leadId: string; message: string } | null>(null);
+  const [consentAccepted, setConsentAccepted] = useState<boolean>(false);
+  const [website, setWebsite] = useState<string>(""); // Honeypot
 
   // Form State
   const [formData, setFormData] = useState<Lead>({
@@ -35,7 +43,6 @@ export function QuoteWizard() {
     preferredContactChannel: "phone",
     notes: "",
   });
-  const [consentPrivacy, setConsentPrivacy] = useState(false);
 
   // Client-side Validation Error State
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
@@ -79,9 +86,8 @@ export function QuoteWizard() {
       } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
         errs.email = "Địa chỉ email không hợp lệ";
       }
-
-      if (!consentPrivacy) {
-        errs.consentPrivacy = "Quý khách vui lòng đồng ý với chính sách bảo vệ dữ liệu cá nhân để tiếp tục";
+      if (!consentAccepted) {
+        errs.consent = "Quý khách vui lòng tích đồng ý để Nacencomm xử lý thông tin liên hệ.";
       }
     }
 
@@ -105,23 +111,39 @@ export function QuoteWizard() {
     e.preventDefault();
     if (!validateStep(3)) return;
 
-    setIsSubmitting(true);
-    try {
-      const res = await mockSubmitLead(formData);
+    const noteParts = [
+      formData.taxId ? `MST: ${formData.taxId}` : "",
+      formData.jobTitle ? `Chức vụ: ${formData.jobTitle}` : "",
+      `Tỉnh/TP: ${formData.city}`,
+      `Số lượng: ${formData.quantity} • Thời hạn: ${formData.subscriptionYears} năm`,
+      formData.pricingPlanId ? `Gói: ${formData.pricingPlanId}` : "",
+      `Kênh liên hệ: ${formData.preferredContactChannel}`,
+      formData.notes ? `Ghi chú: ${formData.notes}` : "",
+    ].filter(Boolean);
+
+    const res = await submitLead({
+      name: formData.representativeName,
+      phone: formData.phoneNumber,
+      email: formData.email,
+      company: formData.companyName,
+      product: formData.productSlug,
+      message: noteParts.join(" | "),
+      consentAccepted,
+      formType: "quote",
+      website,
+      redirectToThankYou: true,
+    });
+
+    if (res.ok && res.id) {
       setSubmissionResult({
-        leadId: res.leadId,
-        message: res.message,
+        leadId: res.id,
+        message: "Yêu cầu báo giá đã được tiếp nhận thành công.",
       });
-      setCurrentStep(4);
-    } catch {
-      setErrors({ form: "Có lỗi xảy ra khi gửi yêu cầu. Vui lòng thử lại!" });
-    } finally {
-      setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="mx-auto max-w-3xl rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-xl shadow-primary/5">
+    <div className="mx-auto max-w-3xl min-h-[700px] rounded-2xl border border-border bg-card p-6 sm:p-10 shadow-xl shadow-primary/5">
       {/* 3-Step Stepper Progress Bar */}
       {currentStep <= 3 && (
         <div className="mb-10">
@@ -171,10 +193,10 @@ export function QuoteWizard() {
               Sản phẩm quan tâm
             </span>
             <div role="radiogroup" aria-label="Sản phẩm quan tâm" className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {productsData.map((prod) => (
+              {ALL_PRODUCTS.map((prod) => (
                 <button
                   type="button"
-                  key={prod.id}
+                  key={prod.slug}
                   role="radio"
                   aria-checked={formData.productSlug === prod.slug}
                   onClick={() => setFormData({ ...formData, productSlug: prod.slug, pricingPlanId: "" })}
@@ -454,36 +476,34 @@ export function QuoteWizard() {
                 className="w-full rounded-lg border border-input bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
               />
             </div>
-
-            {/* Privacy Policy Consent Checkbox (P0.3) */}
-            <div className="space-y-1 pt-2">
-              <label className="flex items-start gap-2.5 cursor-pointer text-xs text-muted-foreground leading-relaxed">
-                <input
-                  type="checkbox"
-                  id="quote-consent-privacy"
-                  checked={consentPrivacy}
-                  onChange={(e) => setConsentPrivacy(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 rounded border-input bg-background text-primary focus:ring-primary cursor-pointer"
-                />
-                <span>
-                  Tôi đã đọc và đồng ý với{" "}
-                  <a
-                    href="/policy"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-primary underline hover:text-primary-hover"
-                  >
-                    Chính sách bảo vệ dữ liệu cá nhân
-                  </a>{" "}
-                  của Nacencomm theo Nghị định 13/2023/NĐ‑CP. <span className="text-destructive">*</span>
-                </span>
-              </label>
-              {errors.consentPrivacy && (
-                <p role="alert" className="text-xs text-destructive font-medium pl-6">
-                  {errors.consentPrivacy}
-                </p>
-              )}
+            {/* Honeypot ẩn */}
+            <div className="hidden" aria-hidden="true">
+              <label htmlFor="quote-website">Website</label>
+              <input
+                id="quote-website"
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                value={website}
+                onChange={(e) => setWebsite(e.target.value)}
+              />
             </div>
+
+            <div className="pt-2">
+              <LeadConsentField
+                id="quote-consent"
+                checked={consentAccepted}
+                onChange={(checked) => {
+                  setConsentAccepted(checked);
+                  if (checked) setErrors((prev) => ({ ...prev, consent: "" }));
+                }}
+                error={errors.consent}
+                theme="light"
+              />
+            </div>
+
+            {submitError && <LeadErrorFallback message={submitError} theme="light" />}
           </div>
 
           <div className="pt-6 flex justify-between items-center">
@@ -500,13 +520,16 @@ export function QuoteWizard() {
             <Button
               type="submit"
               disabled={isSubmitting}
-              className="bg-primary hover:bg-primary-hover text-white font-bold px-7 py-2.5 rounded-lg inline-flex items-center gap-2 shadow"
+              className="bg-primary hover:bg-primary-hover text-white font-bold px-7 py-2.5 rounded-lg inline-flex items-center gap-2 shadow cursor-pointer"
             >
               {isSubmitting ? (
-                <span>Đang xử lý gửi...</span>
+                <>
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  <span>Đang gửi yêu cầu...</span>
+                </>
               ) : (
                 <>
-                  <Send className="h-4 w-4" />
+                  <Send className="h-4 w-4" aria-hidden="true" />
                   <span>Gửi yêu cầu nhận báo giá</span>
                 </>
               )}
@@ -515,13 +538,9 @@ export function QuoteWizard() {
         </form>
       )}
 
-      {/* Step 4: Gửi thành công (Success State - Giả lập Mock Lead) */}
+      {/* Step 4: Fallback Success State */}
       {currentStep === 4 && submissionResult && (
         <div className="py-8 text-center space-y-5 animate-wizard-step">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-semibold uppercase tracking-wider">
-            <AlertTriangle className="h-3.5 w-3.5 text-amber-600" />
-            <span>Môi trường thử nghiệm giao diện (Mock Mode)</span>
-          </div>
 
           <div className="mx-auto h-16 w-16 rounded-full bg-emerald-100 flex items-center justify-center text-success">
             <CheckCircle2 className="h-10 w-10" />
@@ -537,21 +556,7 @@ export function QuoteWizard() {
           </div>
 
           <div className="inline-block rounded-xl bg-surface border border-border p-4 text-xs font-mono text-foreground">
-            Mã yêu cầu tra cứu: <span className="font-bold text-primary">{submissionResult.leadId}</span> <span className="text-muted-foreground text-[10px]">(Giả lập)</span>
-          </div>
-
-          {/* Minh bạch thông tin thử nghiệm để không gây hiểu nhầm với khách hàng */}
-          <div className="max-w-md mx-auto rounded-xl border border-amber-200 bg-amber-50/70 p-4 text-xs text-amber-900 leading-relaxed text-left space-y-1.5">
-            <div className="font-bold flex items-center gap-1 text-amber-950">
-              <AlertTriangle className="h-3.5 w-3.5 text-amber-600 shrink-0" />
-              <span>Lưu ý về xử lý dữ liệu:</span>
-            </div>
-            <p>
-              Hệ thống hiện đang chạy ở <strong>chế độ kiểm thử giao diện (Mock Mode)</strong>. Yêu cầu này chưa được ghi trực tiếp vào cơ sở dữ liệu CRM thực tế của Nacencomm.
-            </p>
-            <p>
-              Để nhận báo giá và hợp đồng chữ ký số chính thức ngay lập tức, Quý khách vui lòng liên hệ hotline tổng đài <strong>1900 54 54 07</strong> (Hỗ trợ 24/7) hoặc gửi email tới <strong>contact@nacencomm.vn</strong>.
-            </p>
+            Mã yêu cầu tra cứu: <span className="font-bold text-primary">{submissionResult.leadId}</span>
           </div>
 
           <div className="pt-4 flex flex-col sm:flex-row gap-3 justify-center">

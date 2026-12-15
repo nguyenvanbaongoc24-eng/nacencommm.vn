@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ShieldCheck, FileText, Download, ExternalLink, Scale, CheckCircle2 } from "lucide-react";
@@ -6,14 +7,14 @@ import { ShieldCheck, FileText, Download, ExternalLink, Scale, CheckCircle2 } fr
 export const metadata: Metadata = {
   title: "Chính sách, Pháp lý & Quy chế Hoạt động CA2 | Nacencomm",
   description:
-    "Toàn văn các văn bản pháp lý, giấy phép hoạt động CKS 414/GP‑BTTTT, quy chế chứng thực CP/CPS, quy chế ký số từ xa và chính sách bảo vệ dữ liệu khách hàng.",
+    "Toàn văn các văn bản pháp lý, giấy phép hoạt động CKS 414/GP-BTTTT, quy chế chứng thực CP/CPS, quy chế ký số từ xa và chính sách bảo vệ dữ liệu khách hàng.",
   alternates: {
     canonical: "/policy",
   },
   openGraph: {
     title: "Chính sách, Pháp lý & Quy chế Hoạt động CA2 | Nacencomm",
     description: "Hồ sơ pháp lý, giấy phép và các quy chế vận hành chứng thực chữ ký số công cộng CA2 theo quy định pháp luật Việt Nam.",
-    url: "https://nacencomm.vn/policy",
+    url: `${SITE_URL}/policy`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -39,8 +40,8 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     title: "Giấy phép cung cấp dịch vụ chứng thực chữ ký số công cộng CA2",
     category: "license",
     categoryLabel: "Giấy phép Nhà nước",
-    description: "Cấp bởi Bộ Thông tin và Truyền thông theo Giấy phép số 414/GP‑BTTTT. Hiệu lực hoạt động 10 năm (2020 - 2030).",
-    code: "414/GP‑BTTTT",
+    description: "Cấp bởi Bộ Thông tin và Truyền thông theo Giấy phép số 414/GP-BTTTT. Hiệu lực hoạt động 10 năm (2020 - 2030).",
+    code: "414/GP-BTTTT",
     effectiveDate: "31/08/2020 - 31/08/2030",
     fileUrl: "https://strapi.nacencomm.vn/uploads/2_GIAY_PHEP_CUNG_CAP_DICH_VU_CKS_2020_6b4ddc3dca.pdf",
     fileSize: "PDF (Bản scan gốc)",
@@ -61,7 +62,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     title: "Quy chế vận hành Dịch vụ Chữ ký số từ xa CA2 Remote Signing",
     category: "regulation",
     categoryLabel: "Quy chế Kỹ thuật & Nghiệp vụ",
-    description: "Quy chuẩn quản lý khóa ký tập trung trên hạ tầng HSM đám mây, tuân thủ Thông tư 16/2019/TT‑BTTTT và tiêu chuẩn an toàn Nghị định 130.",
+    description: "Quy chuẩn quản lý khóa ký tập trung trên hạ tầng HSM đám mây, tuân thủ Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn TT 16/2019/TT-BTTTT.",
     code: "QC-RS-CA2-2022",
     effectiveDate: "Áp dụng hiện hành",
     fileUrl: "https://strapi.nacencomm.vn/uploads/Quy_che_van_hanh_Dich_vu_CKS_tu_xa_CA_2_Remote_Signing_28c63db630.pdf",
@@ -69,13 +70,13 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
   },
   {
     id: "doc-general-terms",
-    title: "Điều kiện chung cung ứng dịch vụ chứng thực chữ ký số (v4.1)",
+    title: "Điều kiện chung cung ứng dịch vụ chứng thực chữ ký số (v5)",
     category: "terms",
     categoryLabel: "Thỏa thuận Sử dụng Dịch vụ",
     description: "Quy định quyền lợi, nghĩa vụ của thuê bao và nhà cung cấp dịch vụ Nacencomm khi đăng ký và sử dụng chứng thư CA2.",
-    code: "ĐKC-CA2 v4.1",
+    code: "ĐKC-CA2 v5",
     effectiveDate: "Áp dụng hiện hành",
-    fileUrl: "https://strapi.nacencomm.vn/uploads/DIEU_KIEN_CHUNG_V4_1_d863f28e71.pdf",
+    fileUrl: "https://strapi.nacencomm.vn/uploads/DIEU_KIEN_CHUNG_V5_677b69030a.pdf",
     fileSize: "PDF chính thức",
   },
   {
@@ -83,7 +84,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     title: "Chính sách Bảo vệ Dữ liệu Cá nhân & An toàn Thông tin Thuê bao",
     category: "privacy",
     categoryLabel: "Bảo vệ Dữ liệu",
-    description: "Cam kết tuân thủ Nghị định 13/2023/NĐ‑CP về bảo vệ dữ liệu cá nhân trong quy trình thẩm định danh tính và quản lý tài khoản thuê bao.",
+    description: "Cam kết tuân thủ Nghị định 13/2023/NĐ-CP về bảo vệ dữ liệu cá nhân trong quy trình thẩm định danh tính và quản lý tài khoản thuê bao.",
     code: "CS-BVDL-NCM",
     effectiveDate: "Áp dụng hiện hành",
     fileUrl: "https://strapi.nacencomm.vn/uploads/CHINH_SACH_BAO_VE_DU_LIEU_CA_NHAN_NCM_b6211d9700.pdf",
@@ -102,7 +103,7 @@ export default function PolicyPage() {
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <Scale className="h-3.5 w-3.5" />
-              <span>HÀNH LANG PHÁP LÝ & BẢO MẬT</span>
+              <span>Hành lang pháp lý & bảo mật</span>
             </div>
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-foreground tracking-tight">
               Chính sách, Pháp lý & Quy chế Hoạt động
@@ -134,14 +135,14 @@ export default function PolicyPage() {
               <div className="rounded-xl bg-card p-4 border border-border flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
-                  <div className="font-bold text-foreground">Nghị định 130/2018/NĐ‑CP</div>
+                  <div className="font-bold text-foreground">Nghị định 130/2018/NĐ-CP</div>
                   <div className="text-muted-foreground">Quy định chi tiết thi hành Luật GDĐT về chữ ký số và dịch vụ chứng thực chữ ký số.</div>
                 </div>
               </div>
               <div className="rounded-xl bg-card p-4 border border-border flex items-start gap-3">
                 <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
                 <div className="text-xs space-y-1">
-                  <div className="font-bold text-foreground">Thông tư 16/2019/TT‑BTTTT</div>
+                  <div className="font-bold text-foreground">Thông tư 16/2019/TT-BTTTT</div>
                   <div className="text-muted-foreground">Tiêu chuẩn kỹ thuật bắt buộc cho mô hình ký số từ xa (Remote Signing).</div>
                 </div>
               </div>
@@ -170,8 +171,8 @@ export default function PolicyPage() {
                       <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary-50 text-primary-700">
                         {doc.categoryLabel}
                       </span>
-                      <span className="text-xs font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded">
-                        Mã hiệu: <span className="font-mono">{doc.code}</span>
+                      <span className="text-xs font-mono font-medium text-muted-foreground bg-muted px-2 py-0.5 rounded">
+                        Mã hiệu: {doc.code}
                       </span>
                       <span className="text-xs text-muted-foreground">
                         Hiệu lực: {doc.effectiveDate}

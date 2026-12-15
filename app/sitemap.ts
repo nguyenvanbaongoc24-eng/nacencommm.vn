@@ -1,10 +1,13 @@
 import type { MetadataRoute } from "next";
-import productsData from "@/data/mock/products.json";
+import { ALL_PRODUCTS } from "@/data/products";
 import solutionsData from "@/data/mock/solutions.json";
 import postsData from "@/data/mock/posts.json";
+import { UTILITIES } from "@/data/utilities";
+import { SHOW_TOOLS } from "@/lib/company";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nacencomm.vn";
+  const baseUrl = SITE_URL;
   const now = new Date();
 
   // Static routes
@@ -52,21 +55,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/solution`,
+      url: `${baseUrl}/bang-gia`,
       lastModified: now,
       changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/chon-giai-phap`,
-      lastModified: now,
-      changeFrequency: "weekly",
-      priority: 0.85,
+      priority: 0.95,
     },
   ];
 
-  // Dynamic Product routes
-  const productRoutes: MetadataRoute.Sitemap = productsData.map((prod) => ({
+  // Dynamic Product routes (all 12 core + auxiliary products)
+  const productRoutes: MetadataRoute.Sitemap = ALL_PRODUCTS.map((prod) => ({
     url: `${baseUrl}/product/${prod.slug}`,
     lastModified: now,
     changeFrequency: "weekly",
@@ -89,5 +86,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...productRoutes, ...solutionRoutes, ...postRoutes];
+  // Optional Utility routes (only when NEXT_PUBLIC_SHOW_TOOLS === "true")
+  const utilityRoutes: MetadataRoute.Sitemap = SHOW_TOOLS
+    ? [
+        {
+          url: `${baseUrl}/tien-ich`,
+          lastModified: now,
+          changeFrequency: "weekly",
+          priority: 0.85,
+        },
+        ...UTILITIES.map((tool) => ({
+          url: `${baseUrl}/tien-ich/${tool.slug}`,
+          lastModified: now,
+          changeFrequency: "weekly" as const,
+          priority: 0.8,
+        })),
+      ]
+    : [];
+
+  return [
+    ...staticRoutes,
+    ...productRoutes,
+    ...solutionRoutes,
+    ...postRoutes,
+    ...utilityRoutes,
+  ];
 }
