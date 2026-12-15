@@ -379,6 +379,49 @@
   display: none;
 }
 
+/* ── Hiệu ứng tuyết rơi mùa Noel (thuần GPU transform + opacity, CLS = 0) ── */
+@keyframes snowfallDriftRight {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(18px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(-8px, 104vh, 0);
+  }
+}
+
+@keyframes snowfallDriftLeft {
+  0% {
+    transform: translate3d(0, -16px, 0);
+  }
+  50% {
+    transform: translate3d(-18px, 52vh, 0);
+  }
+  100% {
+    transform: translate3d(8px, 104vh, 0);
+  }
+}
+
+.seasonal-flake {
+  position: absolute;
+  top: -12px;
+  will-change: transform;
+}
+
+.seasonal-flake-right {
+  animation-name: snowfallDriftRight;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.seasonal-flake-left {
+  animation-name: snowfallDriftLeft;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
