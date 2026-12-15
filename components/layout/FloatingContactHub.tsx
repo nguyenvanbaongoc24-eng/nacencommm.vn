@@ -79,7 +79,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Tổng đài 24/7</div>
-              <div className="text-[11px] font-mono text-primary font-semibold truncate">
+              <div className="text-xs font-mono text-primary font-semibold truncate">
                 {COMPANY_INFO.hotline.display}
               </div>
             </div>
@@ -99,7 +99,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Tư vấn qua Zalo</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Zalo Official Account CA2
               </div>
             </div>
@@ -125,7 +125,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Facebook</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Fanpage Nacencomm CA2
               </div>
             </div>
@@ -150,7 +150,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Yêu cầu tư vấn</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Chuyên viên gọi lại ngay
               </div>
             </div>

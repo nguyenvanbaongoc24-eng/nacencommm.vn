@@ -225,7 +225,7 @@ export function Header() {
             {p.name}
           </span>
           {p.kind === "partner" && (
-            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-primary/10 text-primary shrink-0 mt-0.5">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold bg-primary/10 text-primary shrink-0">
               Đối tác
             </span>
           )}
@@ -239,7 +239,10 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-50 w-full h-18 border-b border-border bg-background/95 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div
+        data-layout-container="true"
+        className="mx-auto flex h-18 max-w-[1280px] items-center justify-between px-4 sm:px-6 lg:px-8"
+      >
         {/* Brand Logo (Task E) */}
         <Link
           href="/"
@@ -558,7 +561,7 @@ export function Header() {
                                         {p.name}
                                       </span>
                                       {p.kind === "partner" && (
-                                        <span className="px-1.5 py-0.5 rounded text-[10px] font-semibold bg-primary/10 text-primary shrink-0">
+                                        <span className="px-2 py-0.5 rounded-md text-xs font-semibold bg-primary/10 text-primary shrink-0">
                                           Đối tác
                                         </span>
                                       )}
