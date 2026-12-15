@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import {
   ArrowRight,
   Building2,
@@ -279,11 +280,34 @@ export function PricingPageClient() {
                 <button
                   type="button"
                   onClick={() => scrollToQuote(undefined, undefined, "hero_primary")}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-navy shadow-[0_1px_2px_rgba(10,27,61,0.16)] transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-5 sm:px-6 py-2.5 text-sm font-semibold text-navy shadow-[0_1px_2px_rgba(10,27,61,0.16)] transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                 >
                   <span>Nhận báo giá</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
+                <a
+                  href={COMPANY_INFO.socials.zalo.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Zalo OA — Liên hệ trực tiếp Nacencomm CA2 qua Zalo Official Account (mở trong tab mới)"
+                  data-testid="pricing-hero-mobile-zalo"
+                  onClick={() =>
+                    trackEvent("cta_quote_click", {
+                      cta_location: "hero_mobile_zalo",
+                    })
+                  }
+                  className="inline-flex lg:hidden min-h-[44px] items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-white/35 bg-white/15 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                >
+                  <Image
+                    src={COMPANY_INFO.socials.zalo.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={18}
+                    height={18}
+                    className="h-[18px] w-[18px] shrink-0 rounded-sm bg-white p-0.5 object-contain"
+                  />
+                  <span>Zalo OA</span>
+                </a>
                 <a
                   href="#pricing-compare"
                   className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
@@ -1539,6 +1563,33 @@ export function PricingPageClient() {
                     </a>
                   </span>
                 </div>
+                <div className="flex items-center gap-2.5 text-muted-foreground">
+                  <Image
+                    src={COMPANY_INFO.socials.zalo.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={16}
+                    height={16}
+                    className="h-4 w-4 shrink-0 object-contain"
+                  />
+                  <span>
+                    Tư vấn nhanh:{" "}
+                    <a
+                      href={COMPANY_INFO.socials.zalo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Zalo Official Account CA2 — Chat trực tiếp với Nacencomm CA2 (mở trong tab mới)"
+                      onClick={() =>
+                        trackEvent("cta_quote_click", {
+                          cta_location: "quote_card_zalo",
+                        })
+                      }
+                      className="font-bold text-primary-700 hover:underline"
+                    >
+                      Zalo Official Account CA2
+                    </a>
+                  </span>
+                </div>
                 <p className="text-xs text-muted-foreground leading-relaxed">
                   {COMPANY_INFO.addresses.headquarters.label}:{" "}
                   {COMPANY_INFO.addresses.headquarters.address}
@@ -1572,22 +1623,48 @@ export function PricingPageClient() {
       {/* THANH CTA DÍNH DƯỚI MÀN HÌNH MOBILE */}
       {!isQuoteVisible && (
         <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/12 bg-background/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+          data-testid="pricing-mobile-sticky-bar"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/12 bg-background/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
           role="region"
           aria-label="Hành động nhanh bảng giá"
         >
-          <div className="mx-auto flex max-w-lg items-center gap-3">
+          <div className="mx-auto flex max-w-lg items-center gap-2">
             <a
               href={COMPANY_INFO.hotline.href}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-navy/15 bg-paper px-3.5 text-xs font-bold text-foreground tabular-nums"
+              aria-label={`Gọi tổng đài ${COMPANY_INFO.hotline.display}`}
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-navy/15 bg-paper px-2.5 text-xs font-bold text-foreground tabular-nums transition-colors hover:border-primary/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             >
               <PhoneCall className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
-              <span>{COMPANY_INFO.hotline.display}</span>
+              <span className="hidden min-[430px]:inline">{COMPANY_INFO.hotline.display}</span>
+              <span className="min-[430px]:hidden">Gọi</span>
+            </a>
+            <a
+              href={COMPANY_INFO.socials.zalo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Zalo OA — Liên hệ trực tiếp Nacencomm CA2 qua Zalo Official Account (mở trong tab mới)"
+              data-testid="pricing-mobile-sticky-zalo"
+              onClick={() =>
+                trackEvent("cta_quote_click", {
+                  cta_location: "mobile_sticky_zalo",
+                })
+              }
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-primary/30 bg-primary-50 px-3 text-xs font-bold text-primary-700 transition-colors hover:bg-primary/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            >
+              <Image
+                src={COMPANY_INFO.socials.zalo.icon}
+                alt=""
+                aria-hidden="true"
+                width={18}
+                height={18}
+                className="h-[18px] w-[18px] shrink-0 object-contain"
+              />
+              <span>Zalo OA</span>
             </a>
             <button
               type="button"
               onClick={() => scrollToQuote(undefined, undefined, "mobile_sticky_cta")}
-              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-4 text-sm font-semibold text-white transition-colors hover:bg-primary-hover"
+              className="inline-flex min-h-[44px] flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl bg-primary px-3 text-xs sm:text-sm font-semibold text-white transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-1"
             >
               <span>Nhận báo giá</span>
               <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
