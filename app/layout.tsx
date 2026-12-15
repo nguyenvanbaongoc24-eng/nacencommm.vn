@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
 import { Ga4Script } from "@/components/analytics/Ga4Script";
+import { SeasonalSnowfall } from "@/components/seasonal/SeasonalSnowfall";
 import { getOrganizationJsonLd } from "@/lib/company";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
@@ -92,6 +93,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
+        <SeasonalSnowfall />
         <FloatingContactHub />
         <Ga4Script />
       </body>

@@ -1,15 +1,15 @@
 {
   "url": "/bang-gia",
-  "timestamp": "2026-12-15T08:52:30.333Z",
+  "timestamp": "2026-12-15T09:26:33.840Z",
   "mobile": {
-    "performance": 95,
+    "performance": 97,
     "accessibility": 100,
     "bestPractices": 81,
     "seo": 69,
     "lcp": "2.2 s",
-    "tbt": "140 ms",
+    "tbt": "40 ms",
     "cls": "0",
-    "totalKB": 1151
+    "totalKB": 1153
   },
   "desktop": {
     "performance": 100,
@@ -19,6 +19,6 @@
     "lcp": "0.5 s",
     "tbt": "0 ms",
     "cls": "0",
-    "totalKB": 1181
+    "totalKB": 1183
   }
 }
