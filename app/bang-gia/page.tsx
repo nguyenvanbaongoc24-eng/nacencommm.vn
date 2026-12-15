@@ -21,6 +21,12 @@ export const metadata: Metadata = {
     type: "website",
     locale: "vi_VN",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Bảng giá Chữ ký số CA2 & Hóa đơn điện tử | Nacencomm CA2",
+    description:
+      "Biểu giá niêm yết công khai, tách rõ thuế VAT và phí thiết bị cho doanh nghiệp, hộ kinh doanh và cá nhân.",
+  },
 };
 
 export default function BangGiaPage() {
