@@ -45,11 +45,11 @@ export function TrustBanner() {
             </div>
 
             <div className="flex items-center gap-6 shrink-0">
-              <div className="flex items-center gap-1.5 grayscale hover:grayscale-0 transition-all opacity-85 hover:opacity-100" title="Chứng nhận ISO 27001:2013">
+              <div className="flex items-center gap-1.5 grayscale hover:grayscale-0 transition-all opacity-85 hover:opacity-100" title="Hệ thống quản lý an toàn thông tin CA2">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/trust/ic_iso.png"
-                  alt="Chứng nhận ISO 27001"
+                  alt="An toàn thông tin CA2"
                   className="h-8 sm:h-9 w-auto object-contain"
                 />
               </div>
@@ -72,7 +72,7 @@ export function TrustBanner() {
                 />
               </div>
 
-              <div className="flex items-center gap-1.5 grayscale hover:grayscale-0 transition-all opacity-85 hover:opacity-100" title="EU Trust Mark / eIDAS">
+              <div className="flex items-center gap-1.5 grayscale hover:grayscale-0 transition-all opacity-85 hover:opacity-100" title="Quy chuẩn kỹ thuật chữ ký số">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/brand/trust/EU_trust_mark_logo.png"

@@ -159,7 +159,7 @@ export function UtilityDirectory() {
               Cam kết Bảo mật & Quyền riêng tư 100% Client-Side
             </h4>
             <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
-              Mọi công cụ tính lương, mô phỏng thuế và lịch kê khai đều chạy trực tiếp trên trình duyệt web của bạn. Hệ thống máy chủ của Nacencomm tuyệt đối không lưu trữ bất kỳ số liệu tiền lương hay thông tin cá nhân nào bạn nhập vào các công cụ này.
+              Mọi công cụ tính lương, mô phỏng thuế và lịch kê khai đều chạy trực tiếp trên trình duyệt web của bạn. Hệ thống máy chủ của Nacencomm nghiêm ngặt không lưu trữ bất kỳ số liệu tiền lương hay thông tin cá nhân nào bạn nhập vào các công cụ này.
             </p>
           </div>
         </div>

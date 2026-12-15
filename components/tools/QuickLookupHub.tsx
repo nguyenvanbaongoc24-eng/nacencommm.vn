@@ -96,7 +96,7 @@ export function QuickLookupHub() {
           <span>Cổng thông tin chính thức của các cơ quan nhà nước</span>
         </div>
         <p className="text-sm text-muted-foreground leading-relaxed">
-          Nacencomm tổng hợp các liên kết chính thức từ Tổng cục Thuế, Bộ Kế hoạch & Đầu tư, Bảo hiểm Xã hội Việt Nam và Trung tâm NEAC giúp kế toán và doanh nghiệp tra cứu thông tin nhanh chóng, chính xác và an toàn tuyệt đối.
+          Nacencomm tổng hợp các liên kết chính thức từ Tổng cục Thuế, Bộ Kế hoạch & Đầu tư, Bảo hiểm Xã hội Việt Nam và Trung tâm NEAC giúp kế toán và doanh nghiệp tra cứu thông tin nhanh chóng, chính xác và an toàn và hợp pháp.
         </p>
       </div>
 

@@ -174,7 +174,7 @@ export function SigningMomentDemo() {
                 <span>Mã CA: CA2 Public Root</span>
               </div>
               <p className="text-[11px] text-slate-500 pt-1">
-                Hai bên đồng thuận ký số văn bản thông qua giải pháp Remote Signing theo tiêu chuẩn eIDAS và Luật Giao dịch điện tử.
+                Hai bên đồng thuận ký số văn bản thông qua giải pháp Remote Signing theo Thông tư 16/2019/TT-BTTTT và Luật Giao dịch điện tử.
               </p>
             </div>
 

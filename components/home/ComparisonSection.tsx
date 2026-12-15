@@ -25,9 +25,9 @@ const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     label: "Tốc độ",
-    remote: "Phê duyệt tức thời mọi lúc trên di động",
+    remote: "Phê duyệt nhanh chóng mọi lúc trên di động",
     usb: "Ký từng chứng từ trên máy tính có cắm Token",
-    hsm: "Hàng nghìn đến hàng vạn chứng từ/giây (Tự động)",
+    hsm: "Khối lượng lớn chứng từ/giây (Tự động)",
   },
   {
     label: "Triển khai",
@@ -37,9 +37,9 @@ const COMPARISON_ROWS: ComparisonRow[] = [
   },
   {
     label: "Bảo mật",
-    remote: "Chuẩn eIDAS SCAL2 + Sinh trắc học Face ID",
+    remote: "chuẩn TT 16/2019/TT-BTTTT + Sinh trắc học Face ID",
     usb: "Chip PKI phần cứng chống sao chép khóa",
-    hsm: "Mô-đun phần cứng FIPS 140-2 Level 3 cao nhất",
+    hsm: "Mô-đun bảo mật phần cứng HSM chuyên dụng",
   },
   {
     label: "Chi phí",

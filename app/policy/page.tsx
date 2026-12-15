@@ -62,7 +62,7 @@ const LEGAL_DOCUMENTS: LegalDocument[] = [
     title: "Quy chế vận hành Dịch vụ Chữ ký số từ xa CA2 Remote Signing",
     category: "regulation",
     categoryLabel: "Quy chế Kỹ thuật & Nghiệp vụ",
-    description: "Quy chuẩn quản lý khóa ký tập trung trên hạ tầng HSM đám mây, tuân thủ Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn eIDAS SCAL2.",
+    description: "Quy chuẩn quản lý khóa ký tập trung trên hạ tầng HSM đám mây, tuân thủ Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn TT 16/2019/TT-BTTTT.",
     code: "QC-RS-CA2-2022",
     effectiveDate: "Áp dụng hiện hành",
     fileUrl: "https://strapi.nacencomm.vn/uploads/Quy_che_van_hanh_Dich_vu_CKS_tu_xa_CA_2_Remote_Signing_28c63db630.pdf",

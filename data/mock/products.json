@@ -5,11 +5,11 @@
     "name": "Chữ ký số từ xa CA2 Remote Signing",
     "shortName": "Remote Signing",
     "tagline": "Ký số hợp pháp mọi lúc, mọi nơi ngay trên smartphone hoặc tablet",
-    "description": "Giải pháp chữ ký số thế hệ mới cho phép cá nhân và tổ chức thực hiện ký số điện tử trên thiết bị di động mà không cần gắn USB Token vật lý. Đạt cấp độ bảo mật cao nhất theo tiêu chuẩn eIDAS SCAL2 của Liên minh Châu Âu.",
+    "description": "Giải pháp chữ ký số thế hệ mới cho phép cá nhân và tổ chức thực hiện ký số điện tử trên thiết bị di động mà không cần gắn USB Token vật lý. Đạt cấp độ bảo mật cao nhất theo Thông tư 16/2019/TT-BTTTT của Liên minh Châu Âu.",
     "category": "pki",
     "categoryName": "Chữ ký số & Chứng thực",
     "kind": "own",
-    "badge": "Tiêu chuẩn eIDAS SCAL2",
+    "badge": "Thông tư 16/2019/TT-BTTTT",
     "image": "/images/solutions/remote-signing.webp",
     "imageAlt": "Chữ ký số từ xa CA2 Remote Signing trên điện thoại",
     "targetAudience": [
@@ -25,7 +25,7 @@
       "Tuân thủ đầy đủ Luật Giao dịch điện tử, Nghị định 130/2018/NĐ-CP và Thông tư 16/2019/TT-BTTTT"
     ],
     "technicalSpecs": {
-      "encryption": "RSA 2048-bit, SHA-256",
+      "encryption": "Mã hóa PKI (1024b/2048b tùy gói), SHA-256",
       "supportedDevices": [
         "iOS",
         "Android",
@@ -34,9 +34,9 @@
       "compliance": [
         "Nghị định 130/2018/NĐ-CP",
         "Thông tư 16/2019/TT-BTTTT",
-        "EU Regulation 910/2014 (eIDAS)"
+        "Thông tư 16/2019/TT-BTTTT"
       ],
-      "hardwareSecurity": "Cloud HSM chuyên dụng đạt chuẩn FIPS 140-2 Level 3"
+      "hardwareSecurity": "Cloud HSM chuyên dụng sử dụng phần cứng bảo mật chuyên dụng"
     },
     "pricingPlans": [
       {
@@ -95,8 +95,8 @@
         "answer": "Hoàn toàn không. Khóa riêng tư (Private Key) được quản lý an toàn trên hệ thống máy chủ Cloud HSM chuyên dụng, người dùng kích hoạt ký số thông qua ứng dụng di động có xác thực sinh trắc học Face ID / Vân tay."
       }
     ],
-    "metaTitle": "Chữ ký số từ xa CA2 Remote Signing — Ký số di động chuẩn eIDAS SCAL2",
-    "metaDescription": "Giải pháp chữ ký số từ xa CA2 Remote Signing không cần USB Token, ký số mọi lúc mọi nơi trên điện thoại, bảo mật sinh trắc học, chuẩn eIDAS SCAL2.",
+    "metaTitle": "Chữ ký số từ xa CA2 Remote Signing — Ký số di động chuẩn TT 16/2019/TT-BTTTT",
+    "metaDescription": "Giải pháp chữ ký số từ xa CA2 Remote Signing không cần USB Token, ký số mọi lúc mọi nơi trên điện thoại, bảo mật sinh trắc học, chuẩn TT 16/2019/TT-BTTTT.",
     "order": 1,
     "sourceUrl": "https://nacencomm.vn/product/chu-ky-so-tu-xa",
     "isCore": true
@@ -107,11 +107,11 @@
     "name": "Chữ ký số USB Token CA2",
     "shortName": "USB Token CA2",
     "tagline": "Thiết bị phần cứng PKI an toàn cho kế toán, kê khai thuế điện tử và bảo hiểm xã hội",
-    "description": "Dòng chữ ký số truyền thống phổ biến và ổn định nhất, được lưu trữ trong thiết bị USB phần cứng đạt chuẩn FIPS 140-2 Level 2/3. Đảm bảo bảo vệ khóa bí mật không thể sao chép hoặc trích xuất.",
+    "description": "Dòng chữ ký số truyền thống phổ biến và ổn định nhất, được lưu trữ trong thiết bị USB phần cứng đạt phần cứng bảo mật chuyên dụng Level 2/3. Đảm bảo bảo vệ khóa bí mật không thể sao chép hoặc trích xuất.",
     "category": "pki",
     "categoryName": "Chữ ký số & Chứng thực",
     "kind": "own",
-    "badge": "Chuẩn FIPS 140-2 Level 3",
+    "badge": "Phần cứng bảo mật PKI",
     "image": "/images/solutions/usb-token-ca2-horizontal.webp",
     "imageAlt": "Thiết bị phần cứng chữ ký số USB Token CA2",
     "targetAudience": [
@@ -121,13 +121,13 @@
       "Văn phòng công chứng, luật sư"
     ],
     "highlights": [
-      "Khóa bí mật được tạo và lưu trữ tuyệt đối an toàn trong chip bảo mật phần cứng",
+      "Khóa bí mật được tạo và lưu trữ an toàn trong chip bảo mật phần cứng",
       "Tương thích 100% với hệ thống Khai thuế (Thuedientu), Hải quan (VNACCS), BHXH",
       "Cài đặt một chạm (Plug and Play), tự động nhận diện và cập nhật driver chứng thư",
       "Độ tin cậy kiểm chứng qua hơn 15 năm phục vụ hàng trăm ngàn doanh nghiệp"
     ],
     "technicalSpecs": {
-      "encryption": "RSA 2048-bit, SHA-256",
+      "encryption": "Mã hóa PKI (1024b/2048b tùy gói), SHA-256",
       "supportedDevices": [
         "Windows 7/8/10/11",
         "macOS",
@@ -137,7 +137,7 @@
         "Nghị định 130/2018/NĐ-CP",
         "Thông tư 06/2015/TT-BTTTT"
       ],
-      "hardwareSecurity": "FIPS 140-2 Level 2 / Level 3 Hardware Security"
+      "hardwareSecurity": "Bảo mật phần cứng chuyên dụng PKI"
     },
     "pricingPlans": [
       {
@@ -197,7 +197,7 @@
       }
     ],
     "metaTitle": "Chữ ký số USB Token CA2 — Thiết bị PKI an toàn cho Doanh nghiệp & Kế toán",
-    "metaDescription": "Chữ ký số USB Token CA2 đạt chuẩn FIPS 140-2 Level 3, tương thích 100% Cổng Thuế điện tử, Hải quan, BHXH và Hóa đơn điện tử.",
+    "metaDescription": "Chữ ký số USB Token CA2 sử dụng phần cứng bảo mật chuyên dụng, tương thích 100% Cổng Thuế điện tử, Hải quan, BHXH và Hóa đơn điện tử.",
     "order": 2,
     "sourceUrl": "https://nacencomm.vn/product/chu-ky-so-usb-token",
     "isCore": true
@@ -208,11 +208,11 @@
     "name": "Máy chủ ký số HSM Server CA2",
     "shortName": "HSM Server",
     "tagline": "Hạ tầng ký số tập trung tốc độ cao cho ngân hàng, hóa đơn điện tử và tập đoàn",
-    "description": "Giải pháp ký số chuyên dụng cho các tổ chức, doanh nghiệp có nhu cầu ký tự động số lượng lớn văn bản, chứng từ, hóa đơn với tốc độ từ hàng nghìn đến hàng vạn lượt ký mỗi giây. Đạt tiêu chuẩn FIPS 140-2 Level 3.",
+    "description": "Giải pháp ký số chuyên dụng cho các tổ chức, doanh nghiệp có nhu cầu ký tự động số lượng lớn văn bản, chứng từ, hóa đơn với tốc độ từ Khối lượng lớn lượt ký mỗi giây. Đạt bảo mật phần cứng chuyên dụng.",
     "category": "pki",
     "categoryName": "Chữ ký số & Chứng thực",
     "kind": "own",
-    "badge": "FIPS 140-2 Level 3",
+    "badge": "HSM chuyên dụng",
     "image": "/images/solutions/hsm-server.webp",
     "imageAlt": "Máy chủ ký số tập trung HSM Server CA2",
     "targetAudience": [
@@ -222,8 +222,8 @@
       "Cơ quan hành chính công"
     ],
     "highlights": [
-      "Khả năng ký hàng nghìn giao dịch mỗi giây (TPS cao) không độ trễ",
-      "Thiết bị phần cứng chống cạy phá vật lý đạt chứng nhận quốc tế FIPS 140-2 Level 3",
+      "Khả năng ký số lượng lớn giao dịch mỗi giây (TPS cao) không độ trễ",
+      "Thiết bị phần cứng chống cạy phá vật lý bảo mật phần cứng chống xâm nhập vật lý",
       "Tích hợp liền mạch qua chuẩn API RESTful, PKCS#11, Microsoft CAPI/CNG",
       "Hỗ trợ kiến trúc sẵn sàng cao (High Availability) cân bằng tải và dự phòng 24/7"
     ],
@@ -233,7 +233,7 @@
         "Hệ điều hành máy chủ RedHat Enterprise Linux, CentOS, Windows Server"
       ],
       "compliance": [
-        "FIPS 140-2 Level 3",
+        "HSM chuyên dụng",
         "Common Criteria EAL4+",
         "Nghị định 130/2018/NĐ-CP"
       ],
@@ -248,7 +248,7 @@
         "priceDisplay": "Liên hệ tư vấn",
         "isPopular": true,
         "features": [
-          "Thiết bị phần cứng HSM FIPS 140-2 Level 3 lắp đặt tại datacenter",
+          "Thiết bị phần cứng HSM chuyên dụng lắp đặt tại datacenter",
           "Ký hóa đơn điện tử và chứng từ không giới hạn số lượng",
           "Tốc độ xử lý từ 1.000 đến 10.000 TPS tùy chọn",
           "Hỗ trợ kỹ thuật chuyên sâu và cam kết SLA 99.9%"
@@ -262,8 +262,8 @@
         "answer": "USB Token chỉ phù hợp cho ký đơn lẻ từng văn bản bởi một cá nhân (tốc độ ~1-2 chữ ký/giây). HSM là thiết bị máy chủ chuyên dụng xử lý đồng thời hàng ngàn chữ ký mỗi giây, phân quyền người dùng và tích hợp trực tiếp vào phần mềm ERP/Core Banking tự động."
       }
     ],
-    "metaTitle": "Hạ tầng ký số tập trung HSM Server CA2 — Giải pháp tốc độ cao chuẩn FIPS 140-2",
-    "metaDescription": "Máy chủ ký số HSM Server CA2 tốc độ cao hàng ngàn giao dịch/giây, chuẩn FIPS 140-2 Level 3 cho hóa đơn điện tử, ngân hàng và tập đoàn.",
+    "metaTitle": "Hạ tầng ký số tập trung HSM Server CA2 — Giải pháp tốc độ cao phần cứng bảo mật chuyên dụng",
+    "metaDescription": "Máy chủ ký số HSM Server CA2 tốc độ cao hàng ngàn giao dịch/giây, Phần cứng bảo mật PKI cho hóa đơn điện tử, ngân hàng và tập đoàn.",
     "order": 3,
     "sourceUrl": "https://nacencomm.vn/product/chu-ky-so-hsm-1",
     "isCore": true
@@ -294,7 +294,7 @@
       "Sẵn sàng cổng kết nối API tích hợp với ERP, CRM, phần mềm văn phòng"
     ],
     "technicalSpecs": {
-      "encryption": "RSA 2048-bit, SHA-256, chuẩn PAdES/XAdES",
+      "encryption": "Mã hóa PKI, SHA-256, chuẩn PAdES/XAdES",
       "supportedDevices": [
         "Web App đa nền tảng",
         "REST API",
@@ -361,7 +361,7 @@
       "Chống chối bỏ thời điểm giao dịch trong các tranh chấp pháp lý và kiểm toán số"
     ],
     "technicalSpecs": {
-      "encryption": "SHA-256, RSA 2048-bit, RFC 3161 Time-Stamp Protocol",
+      "encryption": "SHA-256, mã hóa PKI, RFC 3161 Time-Stamp Protocol",
       "supportedDevices": [
         "API REST / TSP client",
         "Tương thích Adobe Acrobat Reader & PDF Readers"
@@ -428,7 +428,7 @@
       "Tối ưu điểm SEO và tương thích 99.9% các trình duyệt web phổ biến"
     ],
     "technicalSpecs": {
-      "encryption": "RSA 2048-bit, ECC 256-bit, SHA-256",
+      "encryption": "Mã hóa PKI, ECC 256-bit, SHA-256",
       "supportedDevices": [
         "Mọi máy chủ Web: Nginx, Apache, IIS, Tomcat, Cloudflare"
       ],

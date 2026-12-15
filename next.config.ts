@@ -1,5 +1,14 @@
 import type { NextConfig } from "next";
 
+if (
+  process.env.VERCEL_ENV === "production" &&
+  !process.env.NEXT_PUBLIC_SITE_URL?.trim()
+) {
+  console.warn(
+    "[BUILD WARNING] Thiếu biến NEXT_PUBLIC_SITE_URL ở môi trường Production. Đang fallback về https://nacencomm.vn — hãy cấu hình NEXT_PUBLIC_SITE_URL trong Vercel Project Settings."
+  );
+}
+
 const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,

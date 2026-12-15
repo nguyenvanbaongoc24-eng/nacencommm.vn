@@ -39,7 +39,7 @@ const SLIDES: SlideData[] = [
     id: "usb-token",
     badge: "USB Token CA2 cho Kế toán",
     headline: "Kê khai thuế & BHXH",
-    headlineAccent: "an toàn tuyệt đối",
+    headlineAccent: "an toàn và hợp pháp",
     description:
       "Thiết bị phần cứng PKI bảo vệ khóa riêng tư, tương thích 100% cổng Thuế điện tử, Hải quan và BHXH.",
     primaryCta: { text: "Nhận tư vấn", href: "#consult-form" },
@@ -301,7 +301,7 @@ export function HeroCarousel() {
                       Xác thực Face ID
                     </div>
                     <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
-                      Chuẩn eIDAS SCAL2
+                      chuẩn TT 16/2019/TT-BTTTT
                     </div>
                   </div>
                 </div>
@@ -343,7 +343,7 @@ export function HeroCarousel() {
                       USB Token CA2
                     </span>
                     <span className="px-1.5 py-0.5 rounded bg-white/10 text-[9px] font-mono text-white/90">
-                      RSA 2048-bit
+                      Mã hóa PKI CA2
                     </span>
                   </div>
                   <div className="relative w-full aspect-[1015/260] rounded-xl bg-gradient-to-r from-slate-100 via-white to-slate-100 p-2 shadow-inner flex items-center justify-center">
@@ -393,7 +393,7 @@ export function HeroCarousel() {
                       Phần cứng PKI
                     </div>
                     <div className="text-[10px] text-slate-500 font-medium whitespace-nowrap truncate">
-                      FIPS 140-2 Level 3
+                      HSM chuyên dụng
                     </div>
                   </div>
                 </div>

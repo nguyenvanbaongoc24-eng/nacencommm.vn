@@ -222,7 +222,7 @@ export function Footer() {
             <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
               <p>{COMPANY_INFO.license.fullText}</p>
               <p>
-                Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.
+                Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và Luật Giao dịch điện tử.
               </p>
             </div>
             <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">

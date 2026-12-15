@@ -141,7 +141,7 @@ export function SigningMomentSection() {
             Một chữ ký số diễn ra như thế nào?
           </h2>
           <p className="text-xs sm:text-sm text-muted-foreground">
-            Trải nghiệm 4 bước ký số từ xa an toàn tuyệt đối với xác thực sinh trắc học Face ID & mã PIN cá nhân (tự động chuyển sau mỗi 6 giây)
+            Trải nghiệm 4 bước ký số từ xa an toàn và hợp pháp với xác thực sinh trắc học Face ID & mã PIN cá nhân (tự động chuyển sau mỗi 6 giây)
           </p>
         </div>
 
@@ -193,7 +193,7 @@ export function SigningMomentSection() {
                       : "bg-emerald-50 text-emerald-700 border-emerald-200"
                   }`}>
                     <Lock className="h-2.5 w-2.5 text-accent-cyan" />
-                    eIDAS SCAL2
+                    TT 16/2019/TT-BTTTT
                   </span>
                 </div>
 

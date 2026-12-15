@@ -44,7 +44,7 @@ const PRICING_TIERS: PricingTier[] = [
     description: "Ký số hợp đồng và văn bản mọi lúc trên smartphone hoặc tablet với xác thực sinh trắc học Face ID.",
     features: [
       "Không cần thiết bị phần cứng USB Token",
-      "Xác thực Face ID / PIN chuẩn eIDAS SCAL2",
+      "Xác thực Face ID / PIN chuẩn TT 16/2019/TT-BTTTT",
       "Ký duyệt hợp đồng trên ứng dụng iOS & Android",
       "Tích hợp ký số PDF, Office, eContract",
       "Lưu trữ khóa bảo mật trong hạ tầng Cloud HSM",
@@ -59,9 +59,9 @@ const PRICING_TIERS: PricingTier[] = [
     price: "Liên hệ",
     period: "Theo giải pháp",
     target: "Hệ thống lớn & Tập đoàn",
-    description: "Hạ tầng ký số tập trung tốc độ cao phục vụ phát hành hàng triệu hóa đơn và giao dịch tự động.",
+    description: "Hạ tầng ký số tập trung tốc độ cao phục vụ phát hành số lượng lớn hóa đơn và giao dịch tự động.",
     features: [
-      "Thiết bị phần cứng chuyên dụng FIPS 140-2 Level 3",
+      "Thiết bị phần cứng bảo mật chuyên dụng HSM",
       "Tốc độ ký từ 1.000 đến 10.000+ chứng từ/giây",
       "Tích hợp API REST/SOAP cho hệ thống Core/ERP",
       "Hỗ trợ dấu thời gian TSA RFC 3161 chuẩn quốc tế",

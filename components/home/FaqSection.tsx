@@ -20,7 +20,7 @@ const FAQS: FaqItem[] = [
     id: "faq-difference",
     question: "Sự khác biệt giữa Chữ ký số USB Token và Chữ ký số từ xa (Remote Signing) là gì?",
     answer:
-      "USB Token là thiết bị phần cứng vật lý cần cắm trực tiếp vào máy tính để kích hoạt ký số, phù hợp nhất cho kế toán viên làm việc cố định tại văn phòng. Trong khi đó, Remote Signing lưu trữ khóa an toàn trong hạ tầng Cloud HSM đạt chuẩn eIDAS, cho phép ký số linh hoạt ngay trên điện thoại di động hoặc máy tính bảng qua xác thực sinh trắc học Face ID/PIN mà không cần mang theo thiết bị.",
+      "USB Token là thiết bị phần cứng vật lý cần cắm trực tiếp vào máy tính để kích hoạt ký số, phù hợp nhất cho kế toán viên làm việc cố định tại văn phòng. Trong khi đó, Remote Signing lưu trữ khóa an toàn trong hạ tầng Cloud HSM đạt chuẩn TT 16/2019/TT-BTTTT, cho phép ký số linh hoạt ngay trên điện thoại di động hoặc máy tính bảng qua xác thực sinh trắc học Face ID/PIN mà không cần mang theo thiết bị.",
   },
   {
     id: "faq-documents",
@@ -44,7 +44,7 @@ const FAQS: FaqItem[] = [
     id: "faq-tsa",
     question: "Dịch vụ Dấu thời gian (TSA RFC 3161) là gì và khi nào doanh nghiệp cần sử dụng?",
     answer:
-      "Dấu thời gian (Time-Stamping Authority - TSA) là dịch vụ gắn mốc thời gian độc lập, chính xác tuyệt đối được ký số bởi tổ chức CA vào văn bản điện tử. Dịch vụ này đặc biệt quan trọng với hóa đơn điện tử, hợp đồng kinh tế và hồ sơ đấu thầu nhằm chống chối bỏ thời điểm xác lập giao dịch và bảo toàn hiệu lực văn bản ngay cả sau khi chứng thư số của người ký hết hạn.",
+      "Dấu thời gian (Time-Stamping Authority - TSA) là dịch vụ gắn mốc thời gian độc lập, chính xác theo chuẩn RFC 3161 được ký số bởi tổ chức CA vào văn bản điện tử. Dịch vụ này đặc biệt quan trọng với hóa đơn điện tử, hợp đồng kinh tế và hồ sơ đấu thầu nhằm chống chối bỏ thời điểm xác lập giao dịch và bảo toàn hiệu lực văn bản ngay cả sau khi chứng thư số của người ký hết hạn.",
   },
   {
     id: "faq-duration",
