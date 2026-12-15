@@ -44,7 +44,7 @@ const ROLES: RoleSolution[] = [
     badge: "Kê khai & Hóa đơn điện tử",
     title: "Kê khai thuế, BHXH và xuất hóa đơn không gián đoạn",
     description:
-      "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn tuyệt đối.",
+      "Tối ưu hóa công việc hàng ngày của phòng kế toán với thiết bị USB Token phần cứng PKI và hóa đơn điện tử chuẩn Thông tư 78. Cắm vào máy tính là ký nộp báo cáo tức thì, an toàn và hợp pháp.",
     icon: <Calculator className="h-5 w-5" />,
     personImage: "/images/people/person-accountant-laptop.webp",
     personAlt: "Kế toán viên doanh nghiệp sử dụng CA2",
@@ -98,7 +98,7 @@ const ROLES: RoleSolution[] = [
     ],
     keyBenefits: [
       "Ký duyệt văn bản mọi nơi trên smartphone hoặc tablet mà không cần cắm USB",
-      "Xác thực sinh trắc học Face ID / Vân tay chuẩn tin cậy eIDAS SCAL2",
+      "Xác thực sinh trắc học Face ID / Vân tay chuẩn Thông tư 16/2019/TT-BTTTT",
       "Theo dõi lịch sử và tiến độ ký kết hợp đồng theo thời gian thực",
     ],
     ctaText: "Khám phá Remote Signing cho Lãnh đạo",
@@ -108,17 +108,17 @@ const ROLES: RoleSolution[] = [
     id: "enterprise",
     name: "Hệ thống lớn & Tập đoàn",
     badge: "Hạ tầng ký số tập trung",
-    title: "Ký số tự động hàng triệu giao dịch với máy chủ HSM",
+    title: "Ký số tự động số lượng lớn giao dịch với máy chủ HSM",
     description:
       "Hạ tầng chuyên dụng cho ngân hàng, fintech, sàn thương mại điện tử và tập đoàn bán lẻ. Xử lý ký số hàng loạt hóa đơn, sao kê và hợp đồng tín dụng qua API với độ trễ thấp và an toàn cấp độ cao nhất.",
     icon: <Server className="h-5 w-5" />,
     personImage: "/images/people/person-enterprise-cto.webp",
     personAlt: "Chuyên gia công nghệ tư vấn kiến trúc ký số tập trung HSM",
-    floatingBadge: "Chuẩn FIPS 140-2 L3",
+    floatingBadge: "Phần cứng HSM chuyên dụng",
     recommendedProducts: [
       {
         name: "Máy chủ ký số HSM Server",
-        type: "Phần cứng an ninh FIPS 140-2",
+        type: "Phần cứng bảo mật chuyên dụng",
         href: "/product/chu-ky-so-hsm-1",
         icon: <Server className="h-4 w-4 text-primary" />,
       },
@@ -130,8 +130,8 @@ const ROLES: RoleSolution[] = [
       },
     ],
     keyBenefits: [
-      "Công suất xử lý hàng nghìn chứng từ/giây qua RESTful API tốc độ cao",
-      "Mô-đun bảo mật phần cứng chuyên dụng đạt chứng chỉ quốc tế FIPS 140-2",
+      "Công suất xử lý số lượng lớn chứng từ/giây qua RESTful API tốc độ cao",
+      "Mô-đun bảo mật phần cứng chuyên dụng đạt chứng chỉ quốc tế bảo mật phần cứng PKI",
       "Dấu thời gian TSA RFC 3161 đảm bảo tính bất biến và chống chối bỏ thời điểm",
     ],
     ctaText: "Nhận tư vấn kiến trúc HSM Server",

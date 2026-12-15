@@ -28,7 +28,10 @@ export function Footer() {
 
   return (
     <footer className="closing bg-navy text-navy-muted border-t border-navy/40">
-      <div className="wrap mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+      <div
+        data-layout-container="true"
+        className="wrap mx-auto max-w-[1280px] px-4 py-16 sm:px-6 lg:px-8"
+      >
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-12">
           {/* Company Info (SSOT from lib/company.ts) */}
           <div className="lg:col-span-2 space-y-4">
@@ -163,6 +166,14 @@ export function Footer() {
                   Dấu thời gian TSA
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/bang-gia"
+                  className="hover:text-white transition-colors font-medium text-white"
+                >
+                  Bảng giá dịch vụ
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -211,12 +222,12 @@ export function Footer() {
             <div className="space-y-2 text-xs text-navy-muted/80 leading-relaxed">
               <p>{COMPANY_INFO.license.fullText}</p>
               <p>
-                Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và tiêu chuẩn an toàn EU eIDAS.
+                Tuân thủ Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và Luật Giao dịch điện tử.
               </p>
             </div>
             <div className="pt-2 flex items-center gap-2 text-xs text-primary-300 font-medium">
-              <Shield className="h-4 w-4" />
-              <span>Bảo mật chứng thư 2048-bit RSA</span>
+              <Shield className="h-4 w-4 shrink-0" />
+              <span>Tổ chức chứng thực CKS công cộng CA2</span>
             </div>
           </div>
         </div>

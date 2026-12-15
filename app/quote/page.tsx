@@ -4,6 +4,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { QuoteWizard } from "@/components/quote/QuoteWizard";
 import { ShieldCheck } from "lucide-react";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Yêu cầu Báo giá Dịch vụ Chữ ký số & Hóa đơn điện tử | Nacencomm",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Yêu cầu Báo giá Dịch vụ Chữ ký số & Hóa đơn điện tử | Nacencomm",
     description: "Nhận báo giá dịch vụ chữ ký số CA2 chính thức từ Bộ TT&TT cấp phép. Hỗ trợ tư vấn tận tình 24/7.",
-    url: "https://nacencomm.vn/quote",
+    url: `${SITE_URL}/quote`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -49,8 +50,8 @@ export default function QuotePage() {
     <div className="flex min-h-screen flex-col bg-surface text-foreground">
       <Header />
 
-      <main className="flex-1 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <main className="flex-1 py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-10 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
               <ShieldCheck className="h-4 w-4" />

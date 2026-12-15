@@ -60,7 +60,7 @@ export function CustomerStats({ data }: { data?: CustomerStatsData }) {
             Tổ chức chứng thực chữ ký số công cộng uy tín
           </h2>
           <p className="text-base text-muted-foreground leading-relaxed">
-            Hơn hai thập kỷ bảo vệ tính toàn vẹn và giá trị pháp lý cho hàng triệu giao dịch điện tử của doanh nghiệp Việt Nam.
+            Hơn hai thập kỷ bảo vệ tính toàn vẹn và giá trị pháp lý cho số lượng lớn giao dịch điện tử của doanh nghiệp Việt Nam.
           </p>
         </div>
 

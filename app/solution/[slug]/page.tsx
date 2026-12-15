@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { buttonVariants } from "@/components/ui/button";
@@ -24,7 +25,7 @@ export async function generateMetadata({
   const sol = solutions.find((s) => s.slug === slug);
   if (!sol) return { title: "Không tìm thấy giải pháp" };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = SITE_URL;
   const canonicalUrl = `${siteUrl}/solution/${sol.slug}`;
 
   return {

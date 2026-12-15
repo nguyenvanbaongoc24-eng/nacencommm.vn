@@ -4,6 +4,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Building } from "lucide-react";
 import { TrustEcosystemSection } from "@/components/trust/TrustEcosystemSection";
 import { getPartners, getAwards } from "@/lib/content";
+import { SITE_URL } from "@/lib/site-url";
 
 export const metadata: Metadata = {
   title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Giới thiệu Công ty Cổ phần Công nghệ Thẻ Nacencomm | CA2",
     description: "25+ năm xây dựng và phát triển trong lĩnh vực thẻ thông minh, an ninh mật mã và dịch vụ chứng thực chữ ký số.",
-    url: "https://nacencomm.vn/introduce",
+    url: `${SITE_URL}/introduce`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -64,7 +65,7 @@ export default async function IntroducePage() {
                 Công ty Cổ phần Công nghệ Thẻ Nacencomm có tiền thân từ Trung tâm Ứng dụng Công nghệ Nacencomm thuộc Bộ Khoa học và Công nghệ (thành lập từ năm 1996). Với hơn 25 năm kinh nghiệm trong ngành thẻ thông minh và an toàn thông tin, Nacencomm là một trong những đơn vị đầu tiên tại Việt Nam được Bộ Thông tin và Truyền thông cấp phép cung cấp dịch vụ chứng thực chữ ký số công cộng với thương hiệu CA2.
               </p>
               <p>
-                Hiện nay, hệ thống chứng thực CA2 đáp ứng đầy đủ hành lang pháp lý của Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và các chuẩn mực bảo mật tiên tiến quốc tế như eIDAS SCAL2, ETSI và ISO/IEC 27001:2013.
+                Hiện nay, hệ thống chứng thực CA2 đáp ứng đầy đủ hành lang pháp lý của Nghị định 130/2018/NĐ-CP, Thông tư 16/2019/TT-BTTTT và các chuẩn mực bảo mật tiên tiến quốc tế như TT 16/2019/TT-BTTTT, ETSI và An toàn thông tin CA2.
               </p>
             </div>
           </div>

@@ -59,7 +59,7 @@ export function HouseholdBusinessTax() {
             Công cụ Tính thuế Hộ Kinh Doanh & Cá nhân Kinh Doanh theo Doanh thu
           </h3>
           <p className="text-sm text-muted-foreground leading-relaxed">
-            Nhằm thích ứng với lộ trình chuyển đổi số toàn diện và các cải cách chính sách thuế áp dụng cho hàng triệu hộ kinh doanh cá thể trên toàn quốc, Nacencomm đang hoàn thiện bộ công cụ tự động tính thuế GTGT và thuế TNCN theo tỷ lệ % trên doanh thu.
+            Nhằm thích ứng với lộ trình chuyển đổi số toàn diện và các cải cách chính sách thuế áp dụng cho số lượng lớn hộ kinh doanh cá thể trên toàn quốc, Nacencomm đang hoàn thiện bộ công cụ tự động tính thuế GTGT và thuế TNCN theo tỷ lệ % trên doanh thu.
           </p>
         </div>
 

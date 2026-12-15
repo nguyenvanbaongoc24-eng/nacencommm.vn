@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Calendar, Clock, ChevronRight, ArrowLeft, ArrowRight, Tag, ShieldCheck, Sparkles, PhoneCall } from "lucide-react";
@@ -23,7 +24,7 @@ export async function generateMetadata({
   const post = posts.find((p) => p.slug === slug);
   if (!post) return { title: "Không tìm thấy bài viết" };
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn";
+  const siteUrl = SITE_URL;
   const canonicalUrl = `${siteUrl}/news/${post.slug}`;
   const metaTitle = post.seo?.metaTitle || `${post.title} | Nacencomm CA2`;
   const metaDesc = post.seo?.metaDescription || post.excerpt || post.summary || "";
@@ -127,7 +128,7 @@ export default async function NewsDetailPage({
                 {post.category}
               </span>
               {post.statusLabel && (
-                <span className="px-2.5 py-1 text-[11px] font-medium rounded-md bg-slate-100 text-slate-600">
+                <span className="px-2.5 py-1 text-xs font-medium rounded-md bg-slate-100 text-slate-600">
                   {post.statusLabel}
                 </span>
               )}
@@ -162,11 +163,11 @@ export default async function NewsDetailPage({
                 )}
                 <div>
                   <div className="font-semibold text-slate-800 text-sm">{authorName}</div>
-                  <div className="text-[11px] text-slate-500">{authorRole}</div>
+                  <div className="text-xs text-slate-500">{authorRole}</div>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3 text-[11px] sm:text-xs font-mono text-slate-500">
+              <div className="flex items-center gap-3 text-xs font-mono text-slate-500">
                 <span className="flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5" />
                   {publishedDate}
@@ -232,7 +233,7 @@ export default async function NewsDetailPage({
                   {post.tags.map((t, i) => (
                     <span
                       key={i}
-                      className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px]"
+                      className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-600 text-xs"
                     >
                       #{t}
                     </span>
@@ -290,13 +291,13 @@ export default async function NewsDetailPage({
                     href={`/news/${rel.slug}`}
                     className="group block p-4 rounded-xl border border-slate-200/80 bg-paper hover:border-primary/40 hover:shadow-sm transition-all"
                   >
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-primary">
+                    <span className="text-xs font-bold text-primary">
                       {rel.category}
                     </span>
                     <h4 className="font-bold text-sm text-foreground group-hover:text-primary transition-colors mt-1 line-clamp-2">
                       {rel.title}
                     </h4>
-                    <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary mt-2">
+                    <span className="inline-flex items-center gap-1 text-xs font-semibold text-primary mt-2">
                       Đọc bài viết <ArrowRight className="h-3 w-3" />
                     </span>
                   </Link>

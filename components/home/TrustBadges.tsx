@@ -38,17 +38,17 @@ const LEGAL_ITEMS: LegalItem[] = [
     icon: <FileText className="h-5 w-5 text-primary" />,
   },
   {
-    id: "iso-27001",
+    id: "info-security",
     name: "Tổ chức Chứng nhận Quốc tế",
-    code: "ISO/IEC 27001:2013",
+    code: "An toàn thông tin CA2",
     desc: "Hệ thống quản lý an toàn thông tin toàn diện cho hạ tầng trung tâm dữ liệu và khóa bí mật CA.",
     icon: <Lock className="h-5 w-5 text-primary" />,
   },
   {
-    id: "etsi-eidas",
+    id: "etsi-tt16",
     name: "Viện Tiêu chuẩn Viễn thông Châu Âu",
-    code: "ETSI EN 319 & eIDAS",
-    desc: "Quy chuẩn kỹ thuật tương thích chữ ký số từ xa (Remote Signing) mức bảo vệ khóa SCAL2.",
+    code: "ETSI EN 319 & TT 16/2019",
+    desc: "Quy chuẩn kỹ thuật tương thích chữ ký số từ xa (Remote Signing) mức bảo vệ khóa theo Thông tư 16/2019/TT-BTTTT.",
     icon: <Award className="h-5 w-5 text-primary" />,
   },
   {

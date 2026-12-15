@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { PartnerForm } from "@/components/partner/PartnerForm";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Đăng ký Đại lý & Đối tác Phân phối CA2 | Nacencomm",
     description: "Hợp tác phát triển kinh doanh cùng nhà mạng cung cấp dịch vụ chữ ký số uy tín 25+ năm kinh nghiệm.",
-    url: "https://nacencomm.vn/partner",
+    url: `${SITE_URL}/partner`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -27,8 +28,8 @@ export default function PartnerPage() {
     <div className="flex min-h-screen flex-col bg-surface text-foreground">
       <Header />
 
-      <main className="flex-1 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <main className="flex-1 py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Header */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">

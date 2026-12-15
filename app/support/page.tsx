@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { CertificateLookup } from "@/components/support/CertificateLookup";
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Trung tâm Hỗ trợ & Tra cứu Chứng thư số CA2 | Nacencomm",
     description: "Cung cấp công cụ tra cứu chứng thư số công cộng, tải bộ cài đặt driver và tài liệu hướng dẫn kỹ thuật 24/7.",
-    url: "https://nacencomm.vn/support",
+    url: `${SITE_URL}/support`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

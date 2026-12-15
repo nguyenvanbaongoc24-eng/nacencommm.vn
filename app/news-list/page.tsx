@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 import Image from "next/image";
 import { Header } from "@/components/layout/Header";
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tin tức, Kiến thức & Quy định Chữ ký số | Nacencomm",
     description: "Cập nhật chính sách thuế, bảo mật thông tin và cẩm nang số hóa cho doanh nghiệp.",
-    url: "https://nacencomm.vn/news-list",
+    url: `${SITE_URL}/news-list`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -32,8 +33,8 @@ export default function NewsListPage() {
     <div className="flex min-h-screen flex-col bg-background text-foreground">
       <Header />
 
-      <main className="flex-1 py-12 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
+      <main className="flex-1 py-16 lg:py-24">
+        <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8 space-y-12">
           {/* Header with single clean H1 */}
           <div className="text-center max-w-3xl mx-auto space-y-3">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
@@ -80,12 +81,12 @@ export default function NewsListPage() {
                           alt=""
                           className="h-14 w-14 opacity-25 object-contain"
                         />
-                        <span className="mt-2 text-[10px] font-semibold tracking-wider uppercase text-blue-200/70">
+                        <span className="mt-2 text-xs font-semibold tracking-wider text-blue-200/80">
                           Nacencomm CA2 Insights
                         </span>
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 text-[11px] font-bold px-2.5 py-1 rounded-md bg-white/95 backdrop-blur text-navy shadow-xs">
+                    <span className="absolute top-3 left-3 text-xs font-bold px-2.5 py-1 rounded-md bg-white/95 backdrop-blur text-navy shadow-xs">
                       {post.category}
                     </span>
                   </div>

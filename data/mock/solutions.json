@@ -22,8 +22,8 @@
     "id": "sol-enterprise",
     "slug": "tap-doan-tai-chinh",
     "title": "Giải pháp cho Ngân hàng & Tổ chức Tài chính",
-    "subtitle": "Ký số tập trung khối lượng lớn đạt tiêu chuẩn an ninh phần cứng FIPS 140-2 Level 3",
-    "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử hàng triệu lượt mỗi ngày.",
+    "subtitle": "Ký số tập trung khối lượng lớn đạt tiêu chuẩn an ninh phần cứng HSM chuyên dụng",
+    "summary": "Hạ tầng ký số Server HSM kết hợp dịch vụ Dấu thời gian TSA phục vụ xác thực giao dịch tài chính số, hợp đồng tín dụng và hóa đơn điện tử số lượng lớn lượt mỗi ngày.",
     "icon": "landmark",
     "challenges": [
       "Khối lượng giao dịch ký duyệt cực lớn cần xử lý tự động trong giây lát",
@@ -31,8 +31,8 @@
       "Nguy cơ bị khiếu nại về thời điểm xác lập giao dịch"
     ],
     "solutionBenefits": [
-      "Tốc độ ký hàng nghìn chứng từ/giây qua API chuẩn RESTful",
-      "Bảo mật phần cứng đạt chuẩn quốc tế FIPS và eIDAS",
+      "Tốc độ ký số lượng lớn chứng từ/giây qua API chuẩn RESTful",
+      "Bảo mật phần cứng đạt tiêu chuẩn an ninh hạ tầng PKI theo quy định Bộ TT&TT",
       "Dấu thời gian TSA chuẩn RFC 3161 chống chối bỏ thời điểm giao dịch"
     ],
     "recommendedProductSlugs": ["chu-ky-so-hsm-1", "dich-vu-dau-thoi-gian"]

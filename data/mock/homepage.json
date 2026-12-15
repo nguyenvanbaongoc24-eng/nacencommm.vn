@@ -2,7 +2,7 @@
   "hero": {
     "badge": "Nhà cung cấp Dịch vụ Chứng thực Chữ ký số Công cộng CA2",
     "title": "Chữ ký số hợp pháp, an toàn cho mọi giao dịch số",
-    "description": "Nền tảng ký số từ xa (Remote Signing), USB Token và HSM đạt chuẩn Nghị định 130/2018/NĐ-CP và tiêu chuẩn bảo mật eIDAS. Tích hợp hóa đơn điện tử, hải quan và thuế điện tử trong 15 phút.",
+    "description": "Nền tảng ký số từ xa (Remote Signing), USB Token và HSM đạt chuẩn Nghị định 130/2018/NĐ-CP và tiêu chuẩn bảo mật TT 16/2019/TT-BTTTT. Tích hợp hóa đơn điện tử, hải quan và thuế điện tử trong 15 phút.",
     "primaryCta": {
       "text": "Nhận tư vấn",
       "href": "#consult-form"
@@ -11,7 +11,7 @@
       "text": "Xem báo giá",
       "href": "#compare-section"
     },
-    "trustMicro": "Giấy phép Bộ TT&TT số 414/GP-BTTTT • Chuẩn eIDAS & ISO 27001 • Hỗ trợ 24/7",
+    "trustMicro": "Giấy phép Bộ TT&TT số 414/GP-BTTTT • Tuân thủ NĐ 130/2018/NĐ-CP & TT 16/2019/TT-BTTTT • Hỗ trợ 24/7",
     "signedDocMock": {
       "isDemo": true,
       "demoLabel": "MẪU MINH HỌA GIAO DIỆN KÝ SỐ",
@@ -21,7 +21,7 @@
       "certSerial": "00:00:00:00:00:00:00:00",
       "timestamp": "12/11/2026 00:00:00 +07:00 (TSA RFC 3161 Demo)",
       "status": "Chữ ký số hợp lệ & toàn vẹn dữ liệu",
-      "hashAlgorithm": "SHA-256 with RSA 2048-bit"
+      "hashAlgorithm": "SHA-256 / PKI chuẩn CA2"
     }
   },
   "trustBadges": {
@@ -35,7 +35,7 @@
       },
       {
         "name": "Hệ thống An toàn Thông tin",
-        "standard": "ISO/IEC 27001:2013",
+        "standard": "An toàn thông tin CA2",
         "detail": "Quản lý an toàn thông tin toàn diện cho trung tâm dữ liệu và khóa bí mật CA",
         "icon": "lock"
       },
@@ -53,8 +53,8 @@
       },
       {
         "name": "Định hướng Chuẩn Tin cậy",
-        "standard": "eIDAS / EU Trust Mark",
-        "detail": "Tương thích mô hình bảo vệ khóa ký số từ xa mức độ cao SCAL2",
+        "standard": "Thông tư 16/2019/TT-BTTTT",
+        "detail": "Tương thích mô hình bảo vệ khóa ký số từ xa mức bảo vệ khóa chuyên dụng",
         "icon": "shield"
       }
     ]
@@ -90,11 +90,11 @@
       {
         "id": "hsm-enterprise",
         "title": "Chữ ký số Server HSM",
-        "desc": "Hệ thống ký số tốc độ cao tập trung dành cho doanh nghiệp lớn, ngân hàng và viễn thông xử lý hàng triệu hóa đơn điện tử mỗi ngày.",
+        "desc": "Hệ thống ký số tốc độ cao tập trung dành cho doanh nghiệp lớn, ngân hàng và viễn thông xử lý số lượng lớn hóa đơn điện tử mỗi ngày.",
         "icon": "server",
         "highlights": [
-          "Tốc độ ký hàng nghìn lượt/giây với độ trễ thấp",
-          "Chứng nhận phần cứng an toàn tiêu chuẩn FIPS 140-2",
+          "Tốc độ ký số lượng lớn lượt/giây với độ trễ thấp",
+          "Chứng nhận phần cứng an toàn tiêu phần cứng bảo mật chuyên dụng",
           "API kết nối chuẩn REST/SOAP cho hệ thống ERP, Core Banking"
         ],
         "href": "/product/chu-ky-so-hsm-1"
@@ -124,8 +124,8 @@
         "features": {
           "hardware": "Không cần thiết bị (Ký qua Cloud HSM)",
           "devices": "Điện thoại thông minh, Máy tính bảng, Laptop",
-          "speed": "Phê duyệt tức thời mọi lúc, mọi nơi",
-          "security": "Chuẩn eIDAS SCAL2 + Sinh trắc học thiết bị",
+          "speed": "Phê duyệt nhanh chóng mọi lúc, mọi nơi",
+          "security": "chuẩn TT 16/2019/TT-BTTTT + Sinh trắc học thiết bị",
           "target": "Giám đốc, Quản lý ký hợp đồng số từ xa",
           "storage": "Lưu trữ tập trung hạ tầng HSM Cloud CA2"
         },
@@ -154,8 +154,8 @@
         "features": {
           "hardware": "Thiết bị máy chủ phần cứng chuyên dụng HSM",
           "devices": "Tích hợp trực tiếp máy chủ Backend qua API",
-          "speed": "Hàng nghìn chứng từ/giây (Tự động hóa)",
-          "security": "Tiêu chuẩn bảo mật phần cứng FIPS 140-2",
+          "speed": "số lượng lớn chứng từ/giây (Tự động hóa)",
+          "security": "Tiêu chuẩn bảo mật phần cứng bảo mật phần cứng PKI",
           "target": "Ngân hàng, Viễn thông, Phát hành HĐĐT quy mô lớn",
           "storage": "Lưu trữ bảo mật trong thiết bị HSM tại Datacenter"
         },
@@ -230,7 +230,7 @@
         "segment": "Tập đoàn Tài chính & Ngân hàng",
         "badge": "HSM Server",
         "title": "Ký số tập trung tự động hàng vạn chứng từ qua HSM Server",
-        "quote": "Tích hợp HSM Server vào hệ thống ERP giúp xử lý xuất hóa đơn và ký sao kê tự động với tốc độ cao, đáp ứng nghiêm ngặt tiêu chuẩn an toàn thông tin FIPS 140-2.",
+        "quote": "Tích hợp HSM Server vào hệ thống ERP giúp xử lý xuất hóa đơn và ký sao kê tự động với tốc độ cao, đáp ứng nghiêm ngặt tiêu chuẩn an toàn thông tin bảo mật phần cứng PKI.",
         "author": "Trưởng phòng Hạ tầng An ninh Thông tin",
         "organization": "Tập đoàn Dịch vụ Tài chính & Đầu tư",
         "metric": "Xử lý ký tự động đạt chuẩn an toàn 100%"

@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageSquare, Headphones, X } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company";
 
 export function FloatingContactHub() {
+  const pathname = usePathname();
+  const isPricingPage = pathname?.startsWith("/bang-gia");
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -45,10 +48,16 @@ export function FloatingContactHub() {
   return (
     <div
       ref={containerRef}
-      className="fixed right-4 sm:right-5 z-40 flex flex-col items-end select-none"
-      style={{
-        bottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
-      }}
+      className={`fixed right-4 sm:right-5 z-40 flex-col items-end select-none ${
+        isPricingPage ? "hidden lg:flex bottom-5" : "flex"
+      }`}
+      style={
+        isPricingPage
+          ? undefined
+          : {
+              bottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
+            }
+      }
       role="region"
       aria-label="Kênh liên hệ hỗ trợ nhanh"
     >
@@ -70,7 +79,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Tổng đài 24/7</div>
-              <div className="text-[11px] font-mono text-primary font-semibold truncate">
+              <div className="text-xs font-mono text-primary font-semibold truncate">
                 {COMPANY_INFO.hotline.display}
               </div>
             </div>
@@ -90,7 +99,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Tư vấn qua Zalo</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Zalo Official Account CA2
               </div>
             </div>
@@ -116,7 +125,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Facebook</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Fanpage Nacencomm CA2
               </div>
             </div>
@@ -141,7 +150,7 @@ export function FloatingContactHub() {
           >
             <div className="text-right flex-1 min-w-0">
               <div className="text-xs font-bold text-foreground truncate">Yêu cầu tư vấn</div>
-              <div className="text-[11px] text-muted-foreground truncate">
+              <div className="text-xs text-muted-foreground truncate">
                 Chuyên viên gọi lại ngay
               </div>
             </div>

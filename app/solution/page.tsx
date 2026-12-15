@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_URL } from "@/lib/site-url";
 import Link from "next/link";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -9,14 +10,14 @@ import solutionsData from "@/data/mock/solutions.json";
 export const metadata: Metadata = {
   title: "Giải pháp Chữ ký số & An toàn Thông tin Doanh nghiệp | Nacencomm",
   description:
-    "Hệ sinh thái giải pháp chữ ký số và xác thực điện tử toàn diện cho doanh nghiệp SME, tập đoàn, ngân hàng và hộ kinh doanh theo chuẩn eIDAS và Bộ TT&TT.",
+    "Hệ sinh thái giải pháp chữ ký số và xác thực điện tử toàn diện cho doanh nghiệp SME, tập đoàn, ngân hàng và hộ kinh doanh theo chuẩn TT 16/2019/TT-BTTTT và Bộ TT&TT.",
   alternates: {
     canonical: "/solution",
   },
   openGraph: {
     title: "Giải pháp Chữ ký số & An toàn Thông tin Doanh nghiệp | Nacencomm",
     description: "Giải pháp số hóa ký kết, hóa đơn và bảo mật thông tin dành riêng cho từng quy mô tổ chức.",
-    url: "https://nacencomm.vn/solution",
+    url: `${SITE_URL}/solution`,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",

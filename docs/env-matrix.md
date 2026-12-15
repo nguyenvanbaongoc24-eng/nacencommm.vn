@@ -6,7 +6,7 @@
 
 | Tên biến | Production | Preview | Development (Local) | Nơi lấy giá trị | Giá trị mặc định an toàn |
 |---|:---:|:---:|:---:|---|---|
-| `NEXT_PUBLIC_SITE_URL` | Bắt buộc | Khuyến nghị | Tùy chọn | Tên miền chính thức (`https://nacencomm.vn`) | `https://nacencomm.vn` |
+| `NEXT_PUBLIC_SITE_URL` | Bắt buộc (`https://nacencommmvn.vercel.app` hiện tại; đổi sang `https://nacencomm.vn` khi gắn domain chính thức) | Khuyến nghị | Tùy chọn | Tên miền đang vận hành Production | `https://nacencomm.vn` *(cảnh báo log khi build Production nếu thiếu)* |
 | `CONTENT_SOURCE` | `mock` *(hoặc `strapi`)* | **`mock`** *(cho tới khi có token chỉ đọc)* | `mock` | Quy định nguồn CMS (`mock` \| `strapi`) | `mock` |
 | `STRAPI_URL` | Chỉ khi `strapi` | Chỉ khi `strapi` (staging) | Để trống | URL máy chủ Strapi 5 | `""` (fallback mock) |
 | `STRAPI_API_TOKEN` | Chỉ khi `strapi` (read-only) | Chỉ khi `strapi` (read-only staging) | Để trống | Strapi Admin → API Tokens (Read-only) | `""` (fallback mock) |
@@ -23,7 +23,12 @@
 | `LEAD_WEBHOOK_URL` | Tùy chọn (CRM CA2) | Tùy chọn (CRM sandbox) | Để trống | Endpoint tích hợp CRM CA2 | `""` (bỏ qua webhook) |
 | `LEAD_WEBHOOK_SECRET` | Tùy chọn | Tùy chọn | Để trống | Chuỗi xác thực webhook CRM | `""` |
 | `NEXT_PUBLIC_SHOW_TOOLS` | `false` *(bật `true` khi chốt)* | `false` hoặc `true` để test | `false` | Cờ tính năng `/tien-ich` | `false` (`/tien-ich` trả 404) |
+| `NEXT_PUBLIC_GA_ID` | Tùy chọn (GA4 Measurement ID `G-...`) | Để trống hoặc property test | Để trống | Google Analytics Admin → Data Streams | `""` (không nạp script GA4) |
 | `STUDIO_DEMO` | **`0`** (tắt) | `0` hoặc `1` | `0` hoặc `1` | Cờ mở giao diện demo `/studio` | `0` (chuyển hướng về `/`) |
 
 ## Bảo vệ chỉ mục tìm kiếm cho Preview
-- Mọi phản hồi khi `VERCEL_ENV !== "production"` (bao gồm toàn bộ Vercel Preview và môi trường Development) tự động được `middleware.ts` gắn header **`X-Robots-Tag: noindex, nofollow`** để công cụ tìm kiếm không lập chỉ mục bản thử nghiệm.
+- Mọi phản hồi khi `VERCEL_ENV !== "production"` (bao gồm toàn bộ Vercel Preview và môi trường Development) tự động được `proxy.ts` gắn header **`X-Robots-Tag: noindex, nofollow`** để công cụ tìm kiếm không lập chỉ mục bản thử nghiệm.
+
+## Kiểm tra biến môi trường tự động
+- Chạy `npm run check:env` (hoặc `node scripts/check-env.mjs --scope=production --strict`) để kiểm tra biến thiếu/đủ theo scope (chỉ in **TÊN** biến, tuyệt đối không in giá trị).
+- Xem hướng dẫn thao tác đặt biến nhạy cảm trên Vercel Dashboard tại [docs/vercel-setup-steps.md](./vercel-setup-steps.md).

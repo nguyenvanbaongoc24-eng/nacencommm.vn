@@ -4,9 +4,10 @@ import solutionsData from "@/data/mock/solutions.json";
 import postsData from "@/data/mock/posts.json";
 import { UTILITIES } from "@/data/utilities";
 import { SHOW_TOOLS } from "@/lib/company";
+import { SITE_URL } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://nacencomm.vn";
+  const baseUrl = SITE_URL;
   const now = new Date();
 
   // Static routes
@@ -52,6 +53,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "weekly",
       priority: 0.9,
+    },
+    {
+      url: `${baseUrl}/bang-gia`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.95,
     },
   ];
 

@@ -67,7 +67,7 @@ const QUESTIONS: QuestionStep[] = [
       },
       {
         text: "Ký tự động hàng loạt từ máy chủ (Server-side) không cần người bấm thủ công",
-        description: "Hệ thống tự động phát hành và ký số hàng nghìn hóa đơn mỗi ngày",
+        description: "Hệ thống tự động phát hành và ký số số lượng lớn hóa đơn mỗi ngày",
         score: { usb: 0, remote: 2, hsm: 5 },
       },
     ],
@@ -160,7 +160,7 @@ export function SolutionAdvisor() {
             "Tổ chức của bạn có khối lượng ký lớn, đòi hỏi ký tự động từ máy chủ hoặc tích hợp API chuyên sâu vào phần mềm quản trị ERP / Core.",
           suitablePoints: [
             "Tốc độ ký siêu tốc từ 1.200 đến 10.000 chữ ký / giây",
-            "Đạt chuẩn bảo mật phần cứng FIPS 140-2 Level 3 / CC EAL4+",
+            "Đạt chuẩn bảo mật phần cứng phần cứng bảo mật chuyên dụng HSM",
             "Hỗ trợ phân quyền ký đa người dùng, tích hợp API REST/SOAP mượt mà",
           ],
           suggestedAddon: "Dịch vụ Cấp dấu thời gian CA2 Timestamp (TSA) chứng thực thời điểm",

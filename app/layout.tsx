@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Be_Vietnam_Pro, JetBrains_Mono } from "next/font/google";
 import { FloatingContactHub } from "@/components/layout/FloatingContactHub";
+import { Ga4Script } from "@/components/analytics/Ga4Script";
 import { getOrganizationJsonLd } from "@/lib/company";
+import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
 const headingFont = Be_Vietnam_Pro({
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
     default: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
   },
   description:
-    "Nacencomm CA2 cung cấp giải pháp chữ ký số từ xa (Remote Signing), USB Token, HSM, hóa đơn điện tử và xác thực số đạt chuẩn quốc tế eIDAS và chứng nhận Bộ TT&TT.",
+    "Nacencomm CA2 cung cấp giải pháp chữ ký số từ xa (Remote Signing), USB Token, HSM, hóa đơn điện tử và xác thực số đạt quy định Bộ TT&TT cấp phép (414/GP-BTTTT).",
   keywords: [
     "chữ ký số",
     "chữ ký số CA2",
@@ -44,15 +46,15 @@ export const metadata: Metadata = {
     "Nacencomm",
   ],
   authors: [{ name: "Nacencomm" }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://nacencomm.vn"),
+  metadataBase: new URL(SITE_URL),
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Nacencomm — Dịch vụ Chữ ký số & Hóa đơn điện tử CA2",
     description:
-      "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Đạt chuẩn eIDAS và Bộ TT&TT cấp phép.",
-    url: "https://nacencomm.vn",
+      "Chữ ký số hợp pháp, an toàn và toàn diện cho mọi giao dịch doanh nghiệp Việt Nam. Tuân thủ Nghị định 130/2018/NĐ-CP và Bộ TT&TT cấp phép.",
+    url: SITE_URL,
     siteName: "Nacencomm CA2",
     locale: "vi_VN",
     type: "website",
@@ -91,6 +93,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-background text-foreground">
         {children}
         <FloatingContactHub />
+        <Ga4Script />
       </body>
     </html>
   );
