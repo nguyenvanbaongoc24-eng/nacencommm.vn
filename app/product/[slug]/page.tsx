@@ -121,8 +121,8 @@ export default async function ProductDetailPage({
         </div>
 
         {/* Product Hero Banner Section */}
-        <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-surface/80 py-12 sm:py-16 lg:py-20 border-b border-border/70">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="relative overflow-hidden bg-gradient-to-b from-white via-slate-50/50 to-surface/80 py-16 lg:py-24 border-b border-border/70">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
               {/* Left Column: Title, Badges, Tagline, CTAs */}
               <div className="lg:col-span-7 space-y-6">
@@ -220,8 +220,8 @@ export default async function ProductDetailPage({
         </section>
 
         {/* Feature Highlights & Specifications Section */}
-        <section className="py-12 sm:py-16 bg-white border-b border-border/70">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="py-16 lg:py-24 bg-white border-b border-border/70">
+          <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
               {/* Features List */}
               <div className="lg:col-span-7 space-y-6">
@@ -335,8 +335,8 @@ export default async function ProductDetailPage({
 
         {/* Related Products Section (Same Category) */}
         {relatedProducts.length > 0 && (
-          <section className="py-12 sm:py-16 bg-surface/50 border-b border-border/70">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <section className="py-16 lg:py-24 bg-surface/50 border-b border-border/70">
+            <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
               <div className="flex items-end justify-between mb-8">
                 <div>
                   <div className="text-xs font-bold text-primary uppercase tracking-wider mb-1">
@@ -395,7 +395,7 @@ export default async function ProductDetailPage({
 
         {/* Product FAQs Section */}
         {product.faq && product.faq.length > 0 && (
-          <section className="py-12 sm:py-16 bg-white">
+          <section className="py-16 lg:py-24 bg-white">
             <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 space-y-8">
               <div className="text-center space-y-2">
                 <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-primary-50 text-primary-700 text-xs font-semibold">
