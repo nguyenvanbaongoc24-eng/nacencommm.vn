@@ -592,7 +592,7 @@ export function PricingPageClient() {
                           "usb_card"
                         )
                       }
-                      className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                      className={`mt-6 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl px-4 text-sm font-semibold transition-colors ${
                         isHighlight
                           ? "bg-primary text-white hover:bg-primary-hover"
                           : "border border-navy/15 bg-paper text-foreground hover:border-primary hover:text-primary"
@@ -708,7 +708,7 @@ export function PricingPageClient() {
                           "rs_card"
                         )
                       }
-                      className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-navy/15 bg-paper px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                      className="mt-6 inline-flex h-11 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-navy/15 bg-paper px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                     >
                       <span>Đăng ký gói {plan.code}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -724,8 +724,8 @@ export function PricingPageClient() {
             data-testid="plan-card-rs-c10"
             className="rounded-2xl border border-primary/25 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
           >
-            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <div className="space-y-1.5">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+              <div className="min-w-0 flex-1 space-y-1.5">
                 <h3 className="text-base sm:text-lg font-bold text-foreground">
                   Gói {REMOTE_SIGNING_PER_SIGN.code} — {REMOTE_SIGNING_PER_SIGN.description}
                 </h3>
@@ -957,7 +957,7 @@ export function PricingPageClient() {
             </div>
 
             {/* Desktop Table — chữ số giá canh phải, tabular */}
-            <div className="hidden md:block overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
+            <div className="hidden md:block overflow-x-auto rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-navy/12 bg-paper">
@@ -1090,7 +1090,7 @@ export function PricingPageClient() {
 
           {/* 4.2 Hợp đồng điện tử EFY — Thẻ Business ("Phổ biến") dùng nền Navy đặc */}
           <div className="space-y-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="space-y-1">
                 <h3 className="text-xl font-bold text-foreground">
                   Hợp đồng điện tử EFY
@@ -1222,13 +1222,13 @@ export function PricingPageClient() {
                             "efy_card"
                           )
                         }
-                        className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                        className={`mt-6 inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-xl px-4 text-xs font-semibold transition-colors ${
                           isFeatured
                             ? "bg-primary text-white hover:bg-primary-hover"
                             : "border border-navy/15 bg-paper text-foreground hover:border-primary hover:text-primary"
                         }`}
                       >
-                        {plan.listPrice === null ? "Liên hệ tư vấn" : `Chọn gói ${plan.name}`}
+                        {plan.listPrice === null ? "Liên hệ tư vấn" : "Chọn gói này"}
                       </button>
                     </article>
                   </PricingReveal>
@@ -1289,7 +1289,7 @@ export function PricingPageClient() {
           {/* Desktop Table — cột số canh phải, tabular */}
           <div
             key={eInvoiceLine}
-            className="hidden md:block overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)] animate-tab-pane"
+            className="hidden md:block overflow-x-auto rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)] animate-tab-pane"
           >
             <table className="w-full border-collapse text-left text-sm">
               <thead>
@@ -1490,7 +1490,7 @@ export function PricingPageClient() {
                         "ebh_card"
                       )
                     }
-                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-navy/15 bg-paper px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                    className="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-xl border border-navy/15 bg-paper px-4 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
                   >
                     <span>Đăng ký gói {plan.durationLabel}</span>
                     <ArrowRight className="h-4 w-4" aria-hidden="true" />
