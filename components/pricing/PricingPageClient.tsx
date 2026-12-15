@@ -41,10 +41,14 @@ import {
 import { COMPANY_INFO } from "@/lib/company";
 import { trackEvent } from "@/lib/analytics";
 import { LeadForm } from "@/components/forms/LeadForm";
+import { Container } from "@/components/ui/Container";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { CodeChip } from "@/components/ui/CodeChip";
 import { AnimatedPrice } from "./AnimatedPrice";
 import { SegmentedControl } from "./SegmentedControl";
 import { ContractEstimator, InvoiceEstimator } from "./PricingEstimators";
 import { PricingSupportSections } from "./PricingSupportSections";
+import { PricingReveal } from "./PricingReveal";
 
 type QuickPersona = "business" | "individual";
 
@@ -52,6 +56,7 @@ export function PricingPageClient() {
   const [persona, setPersona] = useState<QuickPersona>("business");
   const [includeVat, setIncludeVat] = useState<boolean>(false); // Mặc định "Chưa VAT" cho DN
   const [activeGroup, setActiveGroup] = useState<PricingGroupId>("usb-token");
+  const [isStickyCompact, setIsStickyCompact] = useState<boolean>(false);
 
   // Group 1: USB Token state
   const [usbAudience, setUsbAudience] = useState<UsbTokenAudience>("organization");
@@ -74,9 +79,42 @@ export function PricingPageClient() {
   const [isQuoteVisible, setIsQuoteVisible] = useState<boolean>(false);
   const quoteSectionRef = useRef<HTMLElement | null>(null);
 
-  // Track initial pricing_view event (only fires when GA4 is configured & consented)
+  // Sliding underline indicator for sticky group nav
+  const navTrackRef = useRef<HTMLDivElement | null>(null);
+  const navItemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
+  const [indicatorStyle, setIndicatorStyle] = useState<{ left: number; width: number }>({
+    left: 0,
+    width: 0,
+  });
+
   useEffect(() => {
     trackEvent("pricing_view", { page_path: "/bang-gia" });
+  }, []);
+
+  // Measure sliding underline position on activeGroup change & resize
+  useEffect(() => {
+    const updateIndicator = () => {
+      const track = navTrackRef.current;
+      const activeEl = navItemRefs.current[activeGroup];
+      if (!track || !activeEl) return;
+      setIndicatorStyle({
+        left: activeEl.offsetLeft,
+        width: activeEl.offsetWidth,
+      });
+    };
+    updateIndicator();
+    window.addEventListener("resize", updateIndicator);
+    return () => window.removeEventListener("resize", updateIndicator);
+  }, [activeGroup]);
+
+  // Compact sticky sub-nav on scroll
+  useEffect(() => {
+    const onScroll = () => {
+      setIsStickyCompact(window.scrollY > 360);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   // Scroll-spy for sticky 6-group sub-navigation
@@ -193,61 +231,79 @@ export function PricingPageClient() {
     [eInvoiceLine]
   );
 
+  // Live hero mini preview numbers (strictly confirmed prices from data/pricing.ts)
+  const heroPreviewUsb = useMemo(() => {
+    const targetId = persona === "business" ? "usb-org-new-12m" : "usb-ind-new-12m";
+    return USB_TOKEN_PLANS.find((p) => p.id === targetId)!;
+  }, [persona]);
+
+  const heroPreviewRs = useMemo(() => {
+    const targetId = persona === "business" ? "rs-dn-1y" : "rs-cn-1y";
+    return REMOTE_SIGNING_PLANS.find((p) => p.id === targetId)!;
+  }, [persona]);
+
   const vatLabel8 = includeVat ? "Đã gồm VAT (8%)" : "Chưa gồm VAT (8%)";
   const vatLabel10 = includeVat ? "Đã gồm VAT (10%)" : "Chưa gồm VAT (10%)";
 
   return (
     <main className="flex-1 bg-background pb-24 lg:pb-0">
-      {/* A. HERO BÁO GIÁ — NGẮN GỌN, VỪA VIEWPORT */}
+      {/* A. HERO BÁO GIÁ — Nền gradient tĩnh Navy -> Blue + Khung lọc & xem nhanh */}
       <section
         id="pricing-hero"
-        className="border-b border-border bg-paper pt-8 pb-8 sm:pt-10 sm:pb-10 lg:pt-12 lg:pb-12"
+        data-pricing-section="true"
+        className="border-b border-navy/20 bg-gradient-to-br from-[#0A1B3D] via-[#0B2A66] to-[#0B5FFF] py-16 lg:py-24 text-white"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-7 space-y-3.5">
-              <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-                <span className="h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
-                <span>Giá niêm yết công khai · Cập nhật {PRICING_META.lastReviewed.split("-").reverse().join("/")}</span>
+        <Container>
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7 space-y-6">
+              <div className="inline-flex items-center gap-2 rounded-md border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white">
+                <span className="h-2 w-2 rounded-full bg-accent-cyan" aria-hidden="true" />
+                <span>
+                  Đã xác thực · Giấy phép {COMPANY_INFO.license.number} · Cập nhật{" "}
+                  {PRICING_META.lastReviewed.split("-").reverse().join("/")}
+                </span>
               </div>
 
-              <h1 className="text-2xl sm:text-4xl font-extrabold tracking-tight text-foreground leading-[1.18]">
+              <h1
+                data-section-heading="true"
+                className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.16]"
+              >
                 Bảng giá dịch vụ chữ ký số và hóa đơn điện tử
               </h1>
 
-              <p className="max-w-2xl text-sm sm:text-base text-muted-foreground leading-relaxed">
-                Biểu giá niêm yết minh bạch của Nacencomm CA2, tách rõ đơn giá dịch vụ, phí thiết bị và thuế VAT cho doanh nghiệp, hộ kinh doanh và cá nhân.
+              <p className="max-w-[60ch] text-sm sm:text-base text-white/85 leading-relaxed">
+                Biểu giá niêm yết công khai của Nacencomm CA2 — tách rõ đơn giá dịch vụ, phí thiết bị và thuế VAT cho doanh nghiệp, hộ kinh doanh và cá nhân.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
                   onClick={() => scrollToQuote(undefined, undefined, "hero_primary")}
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-primary-hover focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl bg-white px-6 py-2.5 text-sm font-semibold text-navy shadow-[0_1px_2px_rgba(10,27,61,0.16)] transition-colors hover:bg-primary-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                 >
                   <span>Nhận báo giá</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
                 <a
                   href="#pricing-compare"
-                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-border bg-card px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary/50 hover:text-primary"
+                  className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   <span>So sánh nhóm dịch vụ</span>
                 </a>
               </div>
             </div>
 
-            {/* Bộ chọn nhanh "Bạn là ai?" + Chuyển Chưa VAT / Đã gồm VAT */}
+            {/* Khung lọc đối tượng + VAT + Bảng xem nhanh giá niêm yết */}
             <div className="lg:col-span-5">
-              <div className="rounded-2xl border border-border bg-card p-4 sm:p-5 space-y-4 shadow-xs">
-                <div className="space-y-2">
+              <div className="rounded-2xl border border-white/15 bg-card p-6 text-foreground shadow-[0_8px_24px_rgba(10,27,61,0.2)] space-y-5">
+                <div className="space-y-2.5">
                   <div className="text-xs font-semibold text-foreground">
                     Bạn là ai? Chọn nhanh để lọc bảng giá phù hợp:
                   </div>
                   <div
                     role="group"
                     aria-label="Chọn đối tượng khách hàng"
-                    className="grid grid-cols-2 gap-2"
+                    className="grid grid-cols-2 gap-3"
                   >
                     <button
                       type="button"
@@ -256,7 +312,7 @@ export function PricingPageClient() {
                       className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                         persona === "business"
                           ? "border-primary bg-primary-50 text-primary-700"
-                          : "border-border bg-paper text-foreground/80 hover:border-primary/40"
+                          : "border-navy/12 bg-paper text-foreground/80 hover:border-primary/40"
                       }`}
                     >
                       <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -269,7 +325,7 @@ export function PricingPageClient() {
                       className={`flex min-h-[44px] items-center justify-center gap-2 rounded-xl border px-3 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                         persona === "individual"
                           ? "border-primary bg-primary-50 text-primary-700"
-                          : "border-border bg-paper text-foreground/80 hover:border-primary/40"
+                          : "border-navy/12 bg-paper text-foreground/80 hover:border-primary/40"
                       }`}
                     >
                       <User className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -278,9 +334,9 @@ export function PricingPageClient() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2 border-t border-border/70 pt-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex flex-col gap-2 border-t border-navy/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
                   <div className="text-xs font-semibold text-foreground">
-                    Chế độ hiển thị thuế VAT:
+                    Chế độ hiển thị VAT:
                   </div>
                   <SegmentedControl
                     ariaLabel="Chuyển hiển thị giá chưa VAT hoặc đã gồm VAT"
@@ -293,29 +349,75 @@ export function PricingPageClient() {
                     ]}
                   />
                 </div>
+
+                {/* Mini Pricing Preview (từ data/pricing.ts — tránh khoảng trống Hero) */}
+                <div className="rounded-xl border border-navy/10 bg-paper p-4 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs font-semibold text-muted-foreground">
+                    <span>
+                      Xem nhanh · {persona === "business" ? "Doanh nghiệp" : "Cá nhân & HKD"}
+                    </span>
+                    <span>{includeVat ? "Đã gồm VAT" : "Chưa VAT"}</span>
+                  </div>
+                  <div className="divide-y divide-navy/10 text-sm">
+                    <div className="flex items-baseline justify-between gap-2 py-2">
+                      <span className="font-medium text-foreground">
+                        USB Token cấp mới 12 tháng
+                      </span>
+                      <AnimatedPrice
+                        value={
+                          includeVat
+                            ? heroPreviewUsb.totalWithVat
+                            : heroPreviewUsb.preTaxTotal
+                        }
+                        className="font-bold text-navy"
+                      />
+                    </div>
+                    <div className="flex items-baseline justify-between gap-2 pt-2">
+                      <span className="font-medium text-foreground">
+                        Remote Signing 1 năm
+                      </span>
+                      <AnimatedPrice
+                        value={
+                          includeVat
+                            ? heroPreviewRs.totalWithVat
+                            : heroPreviewRs.serviceFee
+                        }
+                        className="font-bold text-primary-700"
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* THANH ĐIỀU HƯỚNG NHÓM SẢN PHẨM DÍNH (STICKY + SCROLL-SPY) */}
+      {/* THANH ĐIỀU HƯỚNG NHÓM SẢN PHẨM DÍNH — Thu gọn mượt + thanh gạch dưới trượt */}
       <nav
         aria-label="Điều hướng 6 nhóm sản phẩm bảng giá"
-        className="sticky top-[64px] sm:top-[72px] z-30 border-b border-border bg-background/95 backdrop-blur-md"
+        className={`sticky top-[64px] sm:top-[72px] z-30 border-b border-navy/12 bg-background/95 backdrop-blur-md transition-shadow duration-200 ${
+          isStickyCompact ? "shadow-[0_2px_8px_rgba(10,27,61,0.06)]" : ""
+        }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-1.5 overflow-x-auto py-0.5 no-scrollbar">
+        <Container className="flex items-center justify-between gap-4 py-1.5">
+          <div
+            ref={navTrackRef}
+            className="relative flex items-center gap-1 overflow-x-auto no-scrollbar"
+          >
             {PRICING_GROUPS.map((group) => {
               const isActive = activeGroup === group.id;
               return (
                 <a
                   key={group.id}
+                  ref={(el) => {
+                    navItemRefs.current[group.id] = el;
+                  }}
                   href={`#${group.id}`}
                   onClick={() => setActiveGroup(group.id)}
-                  className={`inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-3 text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
+                  className={`relative inline-flex min-h-[44px] items-center whitespace-nowrap rounded-lg px-3.5 text-xs sm:text-sm font-semibold transition-colors shrink-0 ${
                     isActive
-                      ? "bg-navy text-white"
+                      ? "text-navy"
                       : "text-muted-foreground hover:bg-paper hover:text-foreground"
                   }`}
                 >
@@ -323,17 +425,27 @@ export function PricingPageClient() {
                 </a>
               );
             })}
+
+            {/* Sliding underline bar — chỉ animate transform */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 left-0 h-0.5 rounded-full bg-primary transition-[transform,width] duration-200 ease-out"
+              style={{
+                width: indicatorStyle.width > 0 ? `${indicatorStyle.width}px` : "0px",
+                transform: `translateX(${indicatorStyle.left}px)`,
+              }}
+            />
           </div>
 
           <button
             type="button"
             onClick={() => scrollToQuote(undefined, undefined, "sticky_nav")}
-            className="hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-lg bg-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-primary-hover shrink-0"
+            className="hidden md:inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-primary px-4 text-xs font-semibold text-white transition-colors hover:bg-primary-hover shrink-0"
           >
             <span>Nhận báo giá</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </button>
-        </div>
+        </Container>
       </nav>
 
       {/* ============================================================
@@ -341,24 +453,19 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="usb-token"
-        className="scroll-mt-36 border-b border-border bg-background py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-b border-navy/10 bg-background py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                <KeyRound className="h-4 w-4 text-primary" aria-hidden="true" />
-                <span>Nhóm 1 · VID Stamp (1024b)</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Chữ ký số USB Token CA2
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Phí thiết bị USB Token 500.000đ cho gói cấp mới 12 và 24 tháng; miễn phí Token khi cấp mới 36 tháng. Thuế VAT 8%.
-              </p>
-            </div>
+        <Container className="space-y-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader
+              icon={<KeyRound className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+              label="Nhóm 1 · VID Stamp (1024b)"
+              title="Chữ ký số USB Token CA2"
+              description="Phí thiết bị USB Token 500.000đ cho gói cấp mới 12 và 24 tháng; miễn phí Token khi cấp mới 36 tháng. Thuế VAT 8%."
+            />
 
-            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center shrink-0">
               <SegmentedControl
                 ariaLabel="Chọn đối tượng USB Token"
                 value={usbAudience}
@@ -392,22 +499,26 @@ export function PricingPageClient() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {usbPlans.map((plan) => {
+          <div
+            data-card-row="usb-token"
+            className="grid grid-cols-1 gap-6 md:grid-cols-3 animate-tab-pane"
+          >
+            {usbPlans.map((plan, idx) => {
               const headlinePrice = includeVat ? plan.totalWithVat : plan.preTaxTotal;
               const isHighlight = plan.freeToken;
               return (
-                <article
-                  key={plan.id}
-                  data-testid={`plan-card-${plan.id}`}
-                  className={`flex flex-col justify-between rounded-2xl border p-6 transition-colors ${
-                    isHighlight
-                      ? "border-primary bg-primary-50/35 shadow-sm"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-2">
+                <PricingReveal key={plan.id} delayMs={idx * 40} className="h-full">
+                  <article
+                    data-testid={`plan-card-${plan.id}`}
+                    data-equal-card="usb-token"
+                    className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)] transition-colors ${
+                      isHighlight
+                        ? "border-primary bg-primary-50/35"
+                        : "border-navy/12 bg-card"
+                    }`}
+                  >
+                    {/* Header slot cố định chiều cao để đồng nhất baseline */}
+                    <div className="flex min-h-[52px] items-start justify-between gap-2">
                       <div>
                         <h3 className="text-lg font-bold text-foreground">
                           Gói {plan.durationLabel}
@@ -417,13 +528,14 @@ export function PricingPageClient() {
                         </p>
                       </div>
                       {plan.freeToken && (
-                        <span className="inline-flex items-center rounded-full bg-primary-50 border border-primary/25 px-2.5 py-1 text-xs font-semibold text-primary-700">
+                        <span className="inline-flex items-center rounded-md border border-primary/25 bg-primary-50 px-2.5 py-0.5 text-xs font-semibold text-primary-700 shrink-0">
                           Miễn phí Token
                         </span>
                       )}
                     </div>
 
-                    <div className="space-y-1 border-y border-border/70 py-4">
+                    {/* Price slot cố định */}
+                    <div className="mt-4 min-h-[84px] space-y-1 border-y border-navy/10 py-4">
                       <AnimatedPrice
                         value={headlinePrice}
                         className="text-3xl font-extrabold tracking-tight text-foreground"
@@ -433,17 +545,18 @@ export function PricingPageClient() {
                       </div>
                     </div>
 
-                    <dl className="space-y-2 text-sm">
-                      <div className="flex items-center justify-between gap-2">
+                    {/* Details slot flex-1 */}
+                    <dl className="mt-4 flex-1 space-y-2.5 text-sm">
+                      <div className="flex items-baseline justify-between gap-2">
                         <dt className="text-muted-foreground">Đơn giá CTS</dt>
-                        <dd className="font-semibold text-foreground tabular-nums">
+                        <dd className="font-semibold text-foreground tabular-nums text-right">
                           {formatVnd(plan.certPrice)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline justify-between gap-2">
                         <dt className="text-muted-foreground">Phí USB Token</dt>
                         <dd
-                          className={`font-semibold tabular-nums ${
+                          className={`font-semibold tabular-nums text-right ${
                             plan.freeToken ? "text-primary-700" : "text-foreground"
                           }`}
                         >
@@ -454,44 +567,46 @@ export function PricingPageClient() {
                               : formatVnd(plan.tokenFee)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline justify-between gap-2">
                         <dt className="text-muted-foreground">Thuế VAT (8%)</dt>
-                        <dd className="font-semibold text-foreground tabular-nums">
+                        <dd className="font-semibold text-foreground tabular-nums text-right">
                           {formatVnd(plan.vatAmount)}
                         </dd>
                       </div>
-                      <div className="flex items-center justify-between gap-2 border-t border-border/60 pt-2">
+                      <div className="flex items-baseline justify-between gap-2 border-t border-navy/10 pt-2.5">
                         <dt className="font-semibold text-foreground">Thành tiền (gồm VAT)</dt>
-                        <dd className="font-bold text-primary-700 tabular-nums">
+                        <dd className="font-bold text-primary-700 tabular-nums text-right">
                           {formatVnd(plan.totalWithVat)}
                         </dd>
                       </div>
                     </dl>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      scrollToQuote(
-                        "chu-ky-so-usb-token",
-                        `Quan tâm USB Token ${plan.audience === "organization" ? "Tổ chức/DN" : "Cá nhân/HKD"} — ${plan.action === "new" ? "Cấp mới" : "Gia hạn"} ${plan.durationLabel} (${formatVnd(plan.totalWithVat)} gồm VAT).`,
-                        "usb_card"
-                      )
-                    }
-                    className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
-                      isHighlight
-                        ? "bg-primary text-white hover:bg-primary-hover"
-                        : "border border-border bg-paper text-foreground hover:border-primary hover:text-primary"
-                    }`}
-                  >
-                    <span>Chọn gói {plan.durationLabel}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </article>
+                    {/* CTA canh đáy thẻ */}
+                    <button
+                      type="button"
+                      data-card-cta="usb-token"
+                      onClick={() =>
+                        scrollToQuote(
+                          "chu-ky-so-usb-token",
+                          `Quan tâm USB Token ${plan.audience === "organization" ? "Tổ chức/DN" : "Cá nhân/HKD"} — ${plan.action === "new" ? "Cấp mới" : "Gia hạn"} ${plan.durationLabel} (${formatVnd(plan.totalWithVat)} gồm VAT).`,
+                          "usb_card"
+                        )
+                      }
+                      className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ${
+                        isHighlight
+                          ? "bg-primary text-white hover:bg-primary-hover"
+                          : "border border-navy/15 bg-paper text-foreground hover:border-primary hover:text-primary"
+                      }`}
+                    >
+                      <span>Chọn gói {plan.durationLabel}</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </article>
+                </PricingReveal>
               );
             })}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ============================================================
@@ -499,24 +614,19 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="remote-signing"
-        className="scroll-mt-36 border-b border-border bg-paper py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-b border-navy/10 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                <Smartphone className="h-4 w-4 text-primary" aria-hidden="true" />
-                <span>Nhóm 2 · CA2 Remote Signing</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Chữ ký số từ xa (Remote Signing)
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {REMOTE_SIGNING_NOTES.join(" ")} Thuế VAT 8%.
-              </p>
-            </div>
+        <Container className="space-y-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader
+              icon={<Smartphone className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+              label="Nhóm 2 · CA2 Remote Signing"
+              title="Chữ ký số từ xa (Remote Signing)"
+              description={`${REMOTE_SIGNING_NOTES.join(" ")} Thuế VAT 8%.`}
+            />
 
-            <div className="overflow-x-auto pb-1">
+            <div className="overflow-x-auto pb-1 shrink-0">
               <SegmentedControl
                 ariaLabel="Chọn nhóm đối tượng Remote Signing"
                 size="sm"
@@ -539,73 +649,72 @@ export function PricingPageClient() {
           </div>
 
           <div
-            className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
-              rsPlans.length > 3 ? "lg:grid-cols-3" : "lg:grid-cols-3"
-            }`}
+            key={rsAudience}
+            data-card-row="remote-signing"
+            className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 animate-tab-pane"
           >
-            {rsPlans.map((plan) => {
+            {rsPlans.map((plan, idx) => {
               const displayPrice = includeVat ? plan.totalWithVat : plan.serviceFee;
               return (
-                <article
-                  key={plan.id}
-                  data-testid={`plan-card-${plan.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 transition-colors hover:border-primary/40"
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between gap-2">
+                <PricingReveal key={plan.id} delayMs={(idx % 3) * 40} className="h-full">
+                  <article
+                    data-testid={`plan-card-${plan.id}`}
+                    data-equal-card="remote-signing"
+                    className="flex h-full flex-col rounded-2xl border border-navy/12 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)] transition-colors hover:border-primary/40"
+                  >
+                    <div className="flex min-h-[32px] items-center justify-between gap-2">
                       <h3 className="text-base font-bold text-foreground">
                         {plan.durationLabel}
                       </h3>
-                      <span className="rounded-md bg-paper px-2 py-0.5 font-mono text-xs font-medium text-muted-foreground">
-                        {plan.code}
-                      </span>
+                      <CodeChip code={plan.code} />
                     </div>
 
-                    <div>
+                    <div className="mt-4 min-h-[68px]">
                       <AnimatedPrice
                         value={displayPrice}
                         className="text-2xl font-extrabold text-foreground"
                       />
-                      <div className="mt-0.5 text-xs text-muted-foreground">{vatLabel8}</div>
+                      <div className="mt-1 text-xs text-muted-foreground">{vatLabel8}</div>
                     </div>
 
-                    <dl className="space-y-1.5 border-t border-border/70 pt-3 text-xs">
-                      <div className="flex justify-between">
+                    <dl className="mt-2 flex-1 space-y-2 border-t border-navy/10 pt-3 text-xs">
+                      <div className="flex items-baseline justify-between">
                         <dt className="text-muted-foreground">Phí dịch vụ</dt>
-                        <dd className="font-semibold text-foreground tabular-nums">
+                        <dd className="font-semibold text-foreground tabular-nums text-right">
                           {formatVnd(plan.serviceFee)}
                         </dd>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex items-baseline justify-between">
                         <dt className="text-muted-foreground">VAT (8%)</dt>
-                        <dd className="font-semibold text-foreground tabular-nums">
+                        <dd className="font-semibold text-foreground tabular-nums text-right">
                           {formatVnd(plan.vatAmount)}
                         </dd>
                       </div>
-                      <div className="flex justify-between">
+                      <div className="flex items-baseline justify-between">
                         <dt className="font-semibold text-foreground">Thành tiền</dt>
-                        <dd className="font-bold text-primary-700 tabular-nums">
+                        <dd className="font-bold text-primary-700 tabular-nums text-right">
                           {formatVnd(plan.totalWithVat)}
                         </dd>
                       </div>
                     </dl>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      scrollToQuote(
-                        "chu-ky-so-tu-xa",
-                        `Quan tâm gói Remote Signing ${plan.code} (${plan.durationLabel}, ${formatVnd(plan.totalWithVat)} gồm VAT).`,
-                        "rs_card"
-                      )
-                    }
-                    className="mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-border bg-paper px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
-                  >
-                    <span>Đăng ký gói {plan.code}</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </article>
+                    <button
+                      type="button"
+                      data-card-cta="remote-signing"
+                      onClick={() =>
+                        scrollToQuote(
+                          "chu-ky-so-tu-xa",
+                          `Quan tâm gói Remote Signing ${plan.code} (${plan.durationLabel}, ${formatVnd(plan.totalWithVat)} gồm VAT).`,
+                          "rs_card"
+                        )
+                      }
+                      className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-xl border border-navy/15 bg-paper px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                    >
+                      <span>Đăng ký gói {plan.code}</span>
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                    </button>
+                  </article>
+                </PricingReveal>
               );
             })}
           </div>
@@ -613,14 +722,14 @@ export function PricingPageClient() {
           {/* Gói theo lượt RS-C10 */}
           <div
             data-testid="plan-card-rs-c10"
-            className="rounded-2xl border border-primary/25 bg-card p-5 sm:p-6"
+            className="rounded-2xl border border-primary/25 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
           >
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
               <div className="space-y-1.5">
                 <h3 className="text-base sm:text-lg font-bold text-foreground">
                   Gói {REMOTE_SIGNING_PER_SIGN.code} — {REMOTE_SIGNING_PER_SIGN.description}
                 </h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">
+                <p className="max-w-[65ch] text-xs sm:text-sm text-muted-foreground leading-relaxed">
                   {REMOTE_SIGNING_PER_SIGN.audienceNote} · Tương đương{" "}
                   <strong className="text-foreground tabular-nums">
                     ≈ {formatVnd(REMOTE_SIGNING_PER_SIGN.unitPriceWithVat)}/lượt
@@ -629,7 +738,7 @@ export function PricingPageClient() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
                 <div className="text-left sm:text-right">
                   <AnimatedPrice
                     value={
@@ -658,7 +767,7 @@ export function PricingPageClient() {
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ============================================================
@@ -666,22 +775,17 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="hsm"
-        className="scroll-mt-36 border-b border-border bg-background py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-b border-navy/10 bg-background py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
+        <Container className="space-y-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                <Server className="h-4 w-4 text-primary" aria-hidden="true" />
-                <span>Nhóm 3 · Ký số tập trung hiệu năng cao</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Chữ ký số HSM chuyên dụng
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                Dành cho doanh nghiệp, tổ chức tài chính cần tích hợp ký số tự động số lượng lớn vào hệ thống ERP, hóa đơn và cổng dịch vụ.
-              </p>
-            </div>
+            <SectionHeader
+              icon={<Server className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+              label="Nhóm 3 · Ký số tập trung hiệu năng cao"
+              title="Chữ ký số HSM chuyên dụng"
+              description="Dành cho doanh nghiệp, tổ chức tài chính cần tích hợp ký số tự động số lượng lớn vào hệ thống ERP, hóa đơn và cổng dịch vụ."
+            />
             <button
               type="button"
               onClick={() =>
@@ -700,7 +804,7 @@ export function PricingPageClient() {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* 3.1 Thuê thiết bị HSM SE12 LAN */}
-            <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 space-y-5">
+            <div className="lg:col-span-7 rounded-2xl border border-navy/12 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)] space-y-6">
               <div className="space-y-1">
                 <h3 className="text-lg font-bold text-foreground">
                   Thuê thiết bị chuyên dụng HSM SE12 LAN
@@ -710,14 +814,18 @@ export function PricingPageClient() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div
+                data-card-row="hsm-rental"
+                className="grid grid-cols-1 gap-4 sm:grid-cols-3"
+              >
                 {hsmRentals.map((plan) => {
                   const displayPrice = includeVat ? plan.totalWithVat : plan.preTaxPrice;
                   return (
                     <div
                       key={plan.id}
                       data-testid={`plan-card-${plan.id}`}
-                      className="flex flex-col justify-between rounded-xl border border-border bg-paper p-4 space-y-3"
+                      data-equal-card="hsm-rental"
+                      className="flex h-full flex-col justify-between rounded-xl border border-navy/12 bg-paper p-4 space-y-4"
                     >
                       <div className="space-y-1.5">
                         <div className="text-sm font-bold text-foreground">
@@ -729,34 +837,34 @@ export function PricingPageClient() {
                         />
                         <div className="text-xs text-muted-foreground">{vatLabel10}</div>
                       </div>
-                      <div className="space-y-1 border-t border-border/70 pt-2.5 text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-muted-foreground">Chưa VAT</span>
-                          <span className="font-semibold text-foreground tabular-nums">
+                      <dl className="space-y-1.5 border-t border-navy/10 pt-3 text-xs">
+                        <div className="flex items-baseline justify-between">
+                          <dt className="text-muted-foreground">Chưa VAT</dt>
+                          <dd className="font-semibold text-foreground tabular-nums text-right">
                             {formatVnd(plan.preTaxPrice)}
-                          </span>
+                          </dd>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="text-muted-foreground">VAT 10%</span>
-                          <span className="font-semibold text-foreground tabular-nums">
+                        <div className="flex items-baseline justify-between">
+                          <dt className="text-muted-foreground">VAT 10%</dt>
+                          <dd className="font-semibold text-foreground tabular-nums text-right">
                             {formatVnd(plan.vatAmount)}
-                          </span>
+                          </dd>
                         </div>
-                        <div className="flex justify-between">
-                          <span className="font-semibold text-foreground">Tổng</span>
-                          <span className="font-bold text-primary-700 tabular-nums">
+                        <div className="flex items-baseline justify-between">
+                          <dt className="font-semibold text-foreground">Tổng</dt>
+                          <dd className="font-bold text-primary-700 tabular-nums text-right">
                             {formatVnd(plan.totalWithVat)}
-                          </span>
+                          </dd>
                         </div>
-                      </div>
+                      </dl>
                     </div>
                   );
                 })}
               </div>
             </div>
 
-            {/* 3.2 Chứng thư VID Stamp Pro (2048b, DN, nâng cao) — needsConfirmation -> Liên hệ */}
-            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-border bg-paper p-6 space-y-5">
+            {/* 3.2 Chứng thư VID Stamp Pro (2048b, DN, nâng cao) */}
+            <div className="lg:col-span-5 flex flex-col justify-between rounded-2xl border border-navy/12 bg-paper p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)] space-y-6">
               <div className="space-y-2">
                 <h3 className="text-lg font-bold text-foreground">
                   Chứng thư số VID Stamp Pro (2048b)
@@ -766,7 +874,7 @@ export function PricingPageClient() {
                 </p>
               </div>
 
-              <div className="divide-y divide-border/70 rounded-xl border border-border bg-card">
+              <div className="divide-y divide-navy/10 rounded-xl border border-navy/12 bg-card">
                 {hsmVidPro.map((plan) => (
                   <div
                     key={plan.id}
@@ -791,7 +899,7 @@ export function PricingPageClient() {
                           value={includeVat ? plan.totalWithVat : plan.preTaxPrice}
                           className="font-extrabold text-foreground"
                         />
-                        <div className="text-[11px] text-muted-foreground">{vatLabel8}</div>
+                        <div className="text-xs text-muted-foreground">{vatLabel8}</div>
                       </div>
                     )}
                   </div>
@@ -814,7 +922,7 @@ export function PricingPageClient() {
               </button>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ============================================================
@@ -822,23 +930,17 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="e-contract"
-        className="scroll-mt-36 border-b border-border bg-paper py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-b border-navy/10 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-              <FileText className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>Nhóm 4 · Ký kết hợp đồng điện tử</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Hợp đồng điện tử CA2 Sign Platform & EFY
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Nhập hoặc kéo số lượng hợp đồng dự kiến mỗi năm để ước tính nhanh gói cước phù hợp nhất.
-            </p>
-          </div>
+        <Container className="space-y-12">
+          <SectionHeader
+            icon={<FileText className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+            label="Nhóm 4 · Ký kết hợp đồng điện tử"
+            title="Hợp đồng điện tử CA2 Sign Platform & EFY"
+            description="Nhập hoặc kéo số lượng hợp đồng dự kiến mỗi năm để ước tính nhanh gói cước phù hợp nhất."
+          />
 
-          {/* Công cụ ước tính số lượng hợp đồng */}
           <ContractEstimator
             onSelectQuote={(slug, note) => scrollToQuote(slug, note, "contract_estimator")}
           />
@@ -854,40 +956,46 @@ export function PricingPageClient() {
               </span>
             </div>
 
-            {/* Desktop Table */}
-            <div className="hidden md:block overflow-hidden rounded-2xl border border-border bg-card">
+            {/* Desktop Table — chữ số giá canh phải, tabular */}
+            <div className="hidden md:block overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
               <table className="w-full border-collapse text-left text-sm">
                 <thead>
-                  <tr className="border-b border-border bg-paper">
-                    <th className="px-5 py-3.5 font-semibold text-foreground">Gói cước</th>
-                    <th className="px-5 py-3.5 font-semibold text-foreground">Số lượng</th>
-                    <th className="px-5 py-3.5 font-semibold text-foreground">Đơn giá / HĐ</th>
-                    <th className="px-5 py-3.5 font-semibold text-foreground">Thành tiền</th>
-                    <th className="px-5 py-3.5 font-semibold text-foreground">Ghi chú</th>
-                    <th className="px-5 py-3.5 text-right font-semibold text-foreground">
+                  <tr className="border-b border-navy/12 bg-paper">
+                    <th className="px-6 py-4 font-semibold text-foreground">Mã gói</th>
+                    <th className="px-6 py-4 font-semibold text-foreground text-right">Số lượng</th>
+                    <th className="px-6 py-4 font-semibold text-foreground text-right">
+                      Đơn giá / HĐ
+                    </th>
+                    <th className="px-6 py-4 font-semibold text-foreground text-right">
+                      Thành tiền
+                    </th>
+                    <th className="px-6 py-4 font-semibold text-foreground">Ghi chú</th>
+                    <th className="px-6 py-4 text-right font-semibold text-foreground">
                       Đăng ký
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-border/70">
+                <tbody className="divide-y divide-navy/10">
                   {CA2_SP_PLANS.map((plan) => (
                     <tr
                       key={plan.id}
                       data-testid={`plan-row-${plan.id}`}
                       className="hover:bg-paper/50 transition-colors"
                     >
-                      <td className="px-5 py-3.5 font-bold text-foreground">{plan.name}</td>
-                      <td className="px-5 py-3.5 text-foreground tabular-nums">
+                      <td className="px-6 py-3.5">
+                        <CodeChip code={plan.name} />
+                      </td>
+                      <td className="px-6 py-3.5 text-right text-foreground tabular-nums">
                         {plan.quantityLabel}
                       </td>
-                      <td className="px-5 py-3.5 text-muted-foreground tabular-nums">
+                      <td className="px-6 py-3.5 text-right text-muted-foreground tabular-nums">
                         {plan.needsConfirmation && plan.totalPrice !== null
                           ? "Liên hệ"
                           : plan.unitPrice === 0
                             ? "Miễn phí"
                             : formatVnd(plan.unitPrice)}
                       </td>
-                      <td className="px-5 py-3.5 font-bold text-foreground tabular-nums">
+                      <td className="px-6 py-3.5 text-right font-bold text-foreground tabular-nums">
                         {plan.needsConfirmation || plan.totalPrice === null ? (
                           <span className="text-primary-700">
                             {plan.contactLabel || "Liên hệ"}
@@ -898,10 +1006,10 @@ export function PricingPageClient() {
                           formatVnd(plan.totalPrice)
                         )}
                       </td>
-                      <td className="px-5 py-3.5 text-xs text-muted-foreground">
+                      <td className="px-6 py-3.5 text-xs text-muted-foreground">
                         {plan.note || "Không chịu VAT"}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
+                      <td className="px-6 py-3.5 text-right">
                         <button
                           type="button"
                           onClick={() =>
@@ -911,7 +1019,7 @@ export function PricingPageClient() {
                               "ca2_sp_row"
                             )
                           }
-                          className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-semibold text-primary-700 hover:bg-primary-50 transition-colors"
+                          className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-xs font-semibold text-primary-700 hover:bg-primary-50 transition-colors"
                         >
                           Chọn gói
                         </button>
@@ -923,15 +1031,15 @@ export function PricingPageClient() {
             </div>
 
             {/* Mobile Cards for CA2-SP */}
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:hidden">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:hidden">
               {CA2_SP_PLANS.map((plan) => (
                 <div
                   key={plan.id}
-                  className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 space-y-3"
+                  className="flex flex-col justify-between rounded-2xl border border-navy/12 bg-card p-5 space-y-4 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="font-bold text-foreground">{plan.name}</div>
+                    <div className="space-y-1">
+                      <CodeChip code={plan.name} />
                       <div className="text-xs text-muted-foreground tabular-nums">
                         {plan.quantityLabel}
                       </div>
@@ -962,7 +1070,7 @@ export function PricingPageClient() {
                         "ca2_sp_mobile"
                       )
                     }
-                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-border bg-paper text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+                    className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-navy/15 bg-paper text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                   >
                     Nhận báo giá {plan.name}
                   </button>
@@ -970,7 +1078,7 @@ export function PricingPageClient() {
               ))}
             </div>
 
-            <ul className="flex flex-wrap gap-x-5 gap-y-1 text-xs text-muted-foreground">
+            <ul className="flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
               {CA2_SP_NOTES.map((note) => (
                 <li key={note} className="inline-flex items-center gap-1.5">
                   <Check className="h-3.5 w-3.5 text-primary shrink-0" aria-hidden="true" />
@@ -980,8 +1088,8 @@ export function PricingPageClient() {
             </ul>
           </div>
 
-          {/* 4.2 Hợp đồng điện tử EFY */}
-          <div className="space-y-5 pt-2">
+          {/* 4.2 Hợp đồng điện tử EFY — Thẻ Business ("Phổ biến") dùng nền Navy đặc */}
+          <div className="space-y-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div className="space-y-1">
                 <h3 className="text-xl font-bold text-foreground">
@@ -992,7 +1100,7 @@ export function PricingPageClient() {
                   <strong className="text-foreground tabular-nums">
                     {formatVnd(EFY_SETUP_FEE)}
                   </strong>
-                  . Giá niêm yết theo gói dưới đây.
+                  . Giá niêm yết theo từng gói dưới đây.
                 </p>
               </div>
 
@@ -1016,7 +1124,7 @@ export function PricingPageClient() {
 
             <div
               data-testid="efy-setup-fee-notice"
-              className="rounded-xl border border-primary/20 bg-card px-4 py-3 text-xs sm:text-sm text-foreground flex flex-wrap items-center justify-between gap-2"
+              className="rounded-xl border border-navy/12 bg-card px-5 py-3.5 text-xs sm:text-sm text-foreground flex flex-wrap items-center justify-between gap-2 shadow-[0_1px_2px_rgba(10,27,61,0.04)]"
             >
               <span>
                 <strong>
@@ -1031,70 +1139,104 @@ export function PricingPageClient() {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {efyFiltered.map((plan) => (
-                <article
-                  key={plan.id}
-                  data-testid={`plan-card-${plan.id}`}
-                  className={`flex flex-col justify-between rounded-2xl border p-5 ${
-                    plan.isPopular
-                      ? "border-primary bg-card ring-1 ring-primary/20"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <h4 className="text-base font-bold text-foreground">{plan.name}</h4>
-                      {plan.isPopular && (
-                        <span className="rounded-full bg-primary px-2.5 py-0.5 text-xs font-semibold text-white">
-                          Phổ biến
-                        </span>
-                      )}
-                    </div>
-
-                    <p className="text-xs text-muted-foreground">{plan.quantityLabel}</p>
-
-                    <div className="border-t border-border/70 pt-3">
-                      {plan.listPrice === null ? (
-                        <div className="text-xl font-extrabold text-primary-700">
-                          Liên hệ tư vấn
-                        </div>
-                      ) : (
-                        <AnimatedPrice
-                          value={plan.listPrice}
-                          className="text-2xl font-extrabold text-foreground"
-                        />
-                      )}
-                      <div className="mt-1 text-xs text-muted-foreground">
-                        {plan.listPrice !== null && plan.quantity
-                          ? `≈ ${formatVnd(Math.round(plan.listPrice / plan.quantity))}/HĐ · + Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (1 lần)`
-                          : `Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (thu 01 lần)`}
+            <div
+              key={efyType}
+              data-card-row="efy"
+              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 animate-tab-pane"
+            >
+              {efyFiltered.map((plan, idx) => {
+                const isFeatured = Boolean(plan.isPopular);
+                return (
+                  <PricingReveal key={plan.id} delayMs={(idx % 4) * 35} className="h-full">
+                    <article
+                      data-testid={`plan-card-${plan.id}`}
+                      data-equal-card="efy"
+                      className={`flex h-full flex-col rounded-2xl border p-6 shadow-[0_1px_2px_rgba(10,27,61,0.06)] ${
+                        isFeatured
+                          ? "border-navy bg-navy text-white"
+                          : "border-navy/12 bg-card text-foreground"
+                      }`}
+                    >
+                      <div className="flex min-h-[32px] items-start justify-between gap-2">
+                        <h4
+                          className={`text-base font-bold ${
+                            isFeatured ? "text-white" : "text-foreground"
+                          }`}
+                        >
+                          {plan.name}
+                        </h4>
+                        {isFeatured && (
+                          <span className="rounded-md bg-primary px-2.5 py-0.5 text-xs font-semibold text-white shrink-0">
+                            Phổ biến
+                          </span>
+                        )}
                       </div>
-                    </div>
-                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() =>
-                      scrollToQuote(
-                        "nen-tang-ky-so",
-                        `Quan tâm gói EFY ${efyType === "labor" ? "Hợp đồng lao động" : "Hợp đồng thương mại"} — ${plan.name} (${plan.quantityLabel}).`,
-                        "efy_card"
-                      )
-                    }
-                    className={`mt-5 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
-                      plan.isPopular
-                        ? "bg-primary text-white hover:bg-primary-hover"
-                        : "border border-border bg-paper text-foreground hover:border-primary hover:text-primary"
-                    }`}
-                  >
-                    {plan.listPrice === null ? "Liên hệ tư vấn" : `Chọn gói ${plan.name}`}
-                  </button>
-                </article>
-              ))}
+                      <p
+                        className={`mt-1 min-h-[20px] text-xs ${
+                          isFeatured ? "text-white/75" : "text-muted-foreground"
+                        }`}
+                      >
+                        {plan.quantityLabel}
+                      </p>
+
+                      <div
+                        className={`mt-4 flex-1 border-t pt-4 ${
+                          isFeatured ? "border-white/15" : "border-navy/10"
+                        }`}
+                      >
+                        {plan.listPrice === null ? (
+                          <div
+                            className={`text-xl font-extrabold ${
+                              isFeatured ? "text-white" : "text-primary-700"
+                            }`}
+                          >
+                            Liên hệ tư vấn
+                          </div>
+                        ) : (
+                          <AnimatedPrice
+                            value={plan.listPrice}
+                            className={`text-2xl font-extrabold ${
+                              isFeatured ? "text-white" : "text-foreground"
+                            }`}
+                          />
+                        )}
+                        <div
+                          className={`mt-2 text-xs leading-relaxed tabular-nums ${
+                            isFeatured ? "text-white/80" : "text-muted-foreground"
+                          }`}
+                        >
+                          {plan.listPrice !== null && plan.quantity
+                            ? `≈ ${formatVnd(Math.round(plan.listPrice / plan.quantity))}/HĐ · + Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (1 lần)`
+                            : `Phí khởi tạo ${formatVnd(EFY_SETUP_FEE)} (thu 01 lần)`}
+                        </div>
+                      </div>
+
+                      <button
+                        type="button"
+                        data-card-cta="efy"
+                        onClick={() =>
+                          scrollToQuote(
+                            "nen-tang-ky-so",
+                            `Quan tâm gói EFY ${efyType === "labor" ? "Hợp đồng lao động" : "Hợp đồng thương mại"} — ${plan.name} (${plan.quantityLabel}).`,
+                            "efy_card"
+                          )
+                        }
+                        className={`mt-6 inline-flex min-h-[44px] w-full items-center justify-center rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
+                          isFeatured
+                            ? "bg-primary text-white hover:bg-primary-hover"
+                            : "border border-navy/15 bg-paper text-foreground hover:border-primary hover:text-primary"
+                        }`}
+                      >
+                        {plan.listPrice === null ? "Liên hệ tư vấn" : `Chọn gói ${plan.name}`}
+                      </button>
+                    </article>
+                  </PricingReveal>
+                );
+              })}
             </div>
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* ============================================================
@@ -1102,26 +1244,23 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="e-invoice"
-        className="scroll-mt-36 border-b border-border bg-background py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-b border-navy/10 bg-background py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-7">
-          <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-                <FileSpreadsheet className="h-4 w-4 text-primary" aria-hidden="true" />
-                <span>Nhóm 5 · Phần mềm không chịu thuế VAT</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                Hóa đơn điện tử CA2-eInvoice, MTT & CA2-IVM
-              </h2>
-              <p className="text-sm text-muted-foreground leading-relaxed">
-                {eInvoiceLine === "ivm"
+        <Container className="space-y-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+            <SectionHeader
+              icon={<FileSpreadsheet className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+              label="Nhóm 5 · Phần mềm không chịu thuế VAT"
+              title="Hóa đơn điện tử CA2-eInvoice, MTT & CA2-IVM"
+              description={
+                eInvoiceLine === "ivm"
                   ? "CA2-IVM quản lý hóa đơn điện tử đầu vào theo năm — không tính phí khởi tạo, không chịu thuế VAT."
-                  : `Tổng thanh toán đã bao gồm phí khởi tạo ${formatVnd(EINVOICE_SETUP_FEE)} thu duy nhất lần đầu đăng ký. Sản phẩm phần mềm không chịu thuế VAT.`}
-              </p>
-            </div>
+                  : `Tổng thanh toán đã bao gồm phí khởi tạo ${formatVnd(EINVOICE_SETUP_FEE)} thu duy nhất lần đầu đăng ký. Sản phẩm phần mềm không chịu thuế VAT.`
+              }
+            />
 
-            <div className="overflow-x-auto pb-1">
+            <div className="overflow-x-auto pb-1 shrink-0">
               <SegmentedControl
                 ariaLabel="Chọn dòng sản phẩm Hóa đơn điện tử"
                 size="sm"
@@ -1142,55 +1281,61 @@ export function PricingPageClient() {
             </div>
           </div>
 
-          {/* Công cụ ước tính theo số hóa đơn/năm */}
           <InvoiceEstimator
             line={eInvoiceLine}
             onSelectQuote={(slug, note) => scrollToQuote(slug, note, "invoice_estimator")}
           />
 
-          {/* Desktop Table */}
-          <div className="hidden md:block overflow-hidden rounded-2xl border border-border bg-card">
+          {/* Desktop Table — cột số canh phải, tabular */}
+          <div
+            key={eInvoiceLine}
+            className="hidden md:block overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)] animate-tab-pane"
+          >
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-border bg-paper">
-                  <th className="px-5 py-3.5 font-semibold text-foreground">Gói cước</th>
-                  <th className="px-5 py-3.5 font-semibold text-foreground">Số lượng</th>
+                <tr className="border-b border-navy/12 bg-paper">
+                  <th className="px-6 py-4 font-semibold text-foreground">Mã gói</th>
+                  <th className="px-6 py-4 font-semibold text-foreground text-right">Số lượng</th>
                   {eInvoiceLine !== "ivm" && (
-                    <th className="px-5 py-3.5 font-semibold text-foreground">
+                    <th className="px-6 py-4 font-semibold text-foreground text-right">
                       Phí khởi tạo (lần đầu)
                     </th>
                   )}
-                  <th className="px-5 py-3.5 font-semibold text-foreground">Đơn giá / tờ</th>
-                  <th className="px-5 py-3.5 font-semibold text-foreground">
+                  <th className="px-6 py-4 font-semibold text-foreground text-right">
+                    Đơn giá / tờ
+                  </th>
+                  <th className="px-6 py-4 font-semibold text-foreground text-right">
                     {eInvoiceLine === "ivm" ? "Thành tiền / năm" : "Tổng thanh toán"}
                   </th>
-                  <th className="px-5 py-3.5 text-right font-semibold text-foreground">
+                  <th className="px-6 py-4 text-right font-semibold text-foreground">
                     Đăng ký
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/70">
+              <tbody className="divide-y divide-navy/10">
                 {eInvoiceFiltered.map((plan) => (
                   <tr
                     key={plan.id}
                     data-testid={`plan-row-${plan.id}`}
                     className="hover:bg-paper/50 transition-colors"
                   >
-                    <td className="px-5 py-3.5 font-bold text-foreground">{plan.name}</td>
-                    <td className="px-5 py-3.5 text-foreground tabular-nums">
+                    <td className="px-6 py-3.5">
+                      <CodeChip code={plan.name} />
+                    </td>
+                    <td className="px-6 py-3.5 text-right text-foreground tabular-nums">
                       {plan.quantityLabel}
                     </td>
                     {eInvoiceLine !== "ivm" && (
-                      <td className="px-5 py-3.5 text-muted-foreground tabular-nums">
+                      <td className="px-6 py-3.5 text-right text-muted-foreground tabular-nums">
                         {formatVnd(plan.setupFee)}
                       </td>
                     )}
-                    <td className="px-5 py-3.5 text-muted-foreground tabular-nums">
+                    <td className="px-6 py-3.5 text-right text-muted-foreground tabular-nums">
                       {plan.needsConfirmation && plan.totalPayment !== null
                         ? "Liên hệ"
                         : formatVnd(plan.unitPrice)}
                     </td>
-                    <td className="px-5 py-3.5 font-bold text-foreground tabular-nums">
+                    <td className="px-6 py-3.5 text-right font-bold text-foreground tabular-nums">
                       {plan.needsConfirmation || plan.totalPayment === null ? (
                         <span className="text-primary-700">
                           {plan.contactLabel || "Liên hệ"}
@@ -1204,7 +1349,7 @@ export function PricingPageClient() {
                         </>
                       )}
                     </td>
-                    <td className="px-5 py-3.5 text-right">
+                    <td className="px-6 py-3.5 text-right">
                       <button
                         type="button"
                         onClick={() =>
@@ -1214,7 +1359,7 @@ export function PricingPageClient() {
                             "einvoice_row"
                           )
                         }
-                        className="inline-flex min-h-[44px] items-center rounded-lg px-3 text-xs font-semibold text-primary-700 hover:bg-primary-50 transition-colors"
+                        className="inline-flex min-h-[44px] items-center rounded-xl px-3 text-xs font-semibold text-primary-700 hover:bg-primary-50 transition-colors"
                       >
                         Chọn gói
                       </button>
@@ -1226,18 +1371,20 @@ export function PricingPageClient() {
           </div>
 
           {/* Mobile Cards for eInvoice */}
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 md:hidden">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:hidden">
             {eInvoiceFiltered.map((plan) => (
               <div
                 key={plan.id}
-                className="flex flex-col justify-between rounded-xl border border-border bg-card p-4 space-y-3"
+                className="flex flex-col justify-between rounded-2xl border border-navy/12 bg-card p-5 space-y-4 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
               >
                 <div className="flex items-start justify-between gap-2">
-                  <div>
-                    <div className="font-bold text-foreground">{plan.name}</div>
+                  <div className="space-y-1">
+                    <CodeChip code={plan.name} />
                     <div className="text-xs text-muted-foreground tabular-nums">
                       {plan.quantityLabel}
-                      {plan.setupFee > 0 ? ` · Đã gồm khởi tạo ${formatVnd(plan.setupFee)}` : " · Không phí khởi tạo"}
+                      {plan.setupFee > 0
+                        ? ` · Đã gồm khởi tạo ${formatVnd(plan.setupFee)}`
+                        : " · Không phí khởi tạo"}
                     </div>
                   </div>
                   <div className="text-right">
@@ -1262,19 +1409,20 @@ export function PricingPageClient() {
                       "einvoice_mobile"
                     )
                   }
-                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-lg border border-border bg-paper text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
+                  className="inline-flex min-h-[44px] w-full items-center justify-center rounded-xl border border-navy/15 bg-paper text-xs font-semibold text-foreground hover:border-primary hover:text-primary"
                 >
                   Nhận báo giá {plan.name}
                 </button>
               </div>
             ))}
           </div>
+
           {eInvoiceLine === "ivm" && (
-            <p className="text-xs text-muted-foreground">
+            <p className="max-w-[68ch] text-xs text-muted-foreground">
               Ghi chú CA2-IVM: Gói theo năm, phần mềm không chịu thuế VAT; khi số lượng hóa đơn vượt ngưỡng, tính theo đơn giá bậc đó hoặc nâng gói.
             </p>
           )}
-        </div>
+        </Container>
       </section>
 
       {/* ============================================================
@@ -1282,49 +1430,45 @@ export function PricingPageClient() {
          ============================================================ */}
       <section
         id="e-bh"
-        className="scroll-mt-36 bg-paper py-12 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
-          <div className="space-y-2 max-w-2xl">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-primary-700">
-              <Shield className="h-4 w-4 text-primary" aria-hidden="true" />
-              <span>Nhóm 6 · Kê khai Bảo hiểm xã hội điện tử</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-              Phần mềm bảo hiểm E-BH Basic
-            </h2>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              Áp dụng cho đơn vị có số lượng dưới 100 lao động, bao gồm hỗ trợ từ xa, đào tạo sử dụng và hỗ trợ trực tiếp.
-            </p>
-          </div>
+        <Container className="space-y-8">
+          <SectionHeader
+            icon={<Shield className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />}
+            label="Nhóm 6 · Kê khai Bảo hiểm xã hội điện tử"
+            title="Phần mềm bảo hiểm E-BH Basic"
+            description="Áp dụng cho đơn vị có số lượng dưới 100 lao động, bao gồm hỗ trợ từ xa, đào tạo sử dụng và hỗ trợ trực tiếp."
+          />
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
-            {EBH_PLANS.map((plan) => (
-              <article
-                key={plan.id}
-                data-testid={`plan-card-${plan.id}`}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-6"
-              >
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between">
+          <div
+            data-card-row="e-bh"
+            className="grid grid-cols-1 gap-6 md:grid-cols-3"
+          >
+            {EBH_PLANS.map((plan, idx) => (
+              <PricingReveal key={plan.id} delayMs={idx * 40} className="h-full">
+                <article
+                  data-testid={`plan-card-${plan.id}`}
+                  data-equal-card="e-bh"
+                  className="flex h-full flex-col rounded-2xl border border-navy/12 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
+                >
+                  <div className="flex min-h-[32px] items-center justify-between gap-2">
                     <h3 className="text-lg font-bold text-foreground">
                       Gói {plan.durationLabel}
                     </h3>
-                    <span className="rounded-md bg-paper px-2 py-0.5 font-mono text-xs text-muted-foreground">
-                      {plan.code}
-                    </span>
+                    <CodeChip code={plan.code} />
                   </div>
 
-                  <div className="border-y border-border/70 py-3.5">
+                  <div className="mt-4 min-h-[84px] border-y border-navy/10 py-4">
                     <div className="text-3xl font-extrabold text-foreground tabular-nums">
                       {formatVnd(plan.listPrice)}
                     </div>
-                    <div className="mt-0.5 text-xs text-muted-foreground">
+                    <div className="mt-1 text-xs text-muted-foreground">
                       Giá niêm yết (liên hệ xác nhận VAT nếu áp dụng)
                     </div>
                   </div>
 
-                  <ul className="space-y-2 text-sm text-muted-foreground">
+                  <ul className="mt-4 flex-1 space-y-2.5 text-sm text-muted-foreground">
                     {EBH_INCLUSIONS.map((item) => (
                       <li key={item} className="flex items-start gap-2">
                         <Check
@@ -1335,26 +1479,27 @@ export function PricingPageClient() {
                       </li>
                     ))}
                   </ul>
-                </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    scrollToQuote(
-                      "ke-khai-bao-hiem-xa-hoi",
-                      `Quan tâm phần mềm bảo hiểm ${plan.code} (${plan.durationLabel} — ${formatVnd(plan.listPrice)}).`,
-                      "ebh_card"
-                    )
-                  }
-                  className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-border bg-paper px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
-                >
-                  <span>Đăng ký gói {plan.durationLabel}</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
-              </article>
+                  <button
+                    type="button"
+                    data-card-cta="e-bh"
+                    onClick={() =>
+                      scrollToQuote(
+                        "ke-khai-bao-hiem-xa-hoi",
+                        `Quan tâm phần mềm bảo hiểm ${plan.code} (${plan.durationLabel} — ${formatVnd(plan.listPrice)}).`,
+                        "ebh_card"
+                      )
+                    }
+                    className="mt-6 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-navy/15 bg-paper px-4 py-2.5 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                  >
+                    <span>Đăng ký gói {plan.durationLabel}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </article>
+              </PricingReveal>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* C. PHẦN PHỤ TRỢ: Chọn gói nào?, So sánh, FAQ, Dải tin cậy */}
@@ -1366,22 +1511,19 @@ export function PricingPageClient() {
       {/* FORM NHẬN BÁO GIÁ CUỐI TRANG */}
       <section
         id="pricing-quote-form"
+        data-pricing-section="true"
         ref={quoteSectionRef}
-        className="scroll-mt-24 border-t border-border bg-paper py-14 sm:py-16"
+        className="scroll-mt-24 border-t border-navy/10 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-            <div className="lg:col-span-5 space-y-5">
-              <div className="space-y-2">
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-foreground">
-                  Nhận báo giá chính thức từ Nacencomm CA2
-                </h2>
-                <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-                  Điền thông tin ngắn gọn bên cạnh để chuyên viên tư vấn gửi báo giá chi tiết đúng nhu cầu doanh nghiệp hoặc cá nhân.
-                </p>
-              </div>
+            <div className="lg:col-span-5 space-y-6">
+              <SectionHeader
+                title="Nhận báo giá chính thức từ Nacencomm CA2"
+                description="Điền thông tin ngắn gọn bên cạnh để chuyên viên tư vấn gửi báo giá chi tiết đúng nhu cầu doanh nghiệp hoặc cá nhân."
+              />
 
-              <div className="rounded-2xl border border-border bg-card p-5 space-y-3 text-sm">
+              <div className="rounded-2xl border border-navy/12 bg-card p-6 space-y-3 text-sm shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
                 <div className="font-semibold text-foreground">
                   Hỗ trợ tư vấn & báo giá trực tiếp:
                 </div>
@@ -1404,7 +1546,7 @@ export function PricingPageClient() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 rounded-2xl border border-border bg-card p-6 sm:p-8 shadow-xs">
+            <div className="lg:col-span-7 rounded-2xl border border-navy/12 bg-card p-6 sm:p-8 shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
               <LeadForm
                 formType="quote"
                 theme="light"
@@ -1421,24 +1563,23 @@ export function PricingPageClient() {
             </div>
           </div>
 
-          {/* Chú thích bắt buộc cuối trang */}
-          <p className="mt-10 border-t border-border pt-6 text-center text-xs sm:text-sm text-muted-foreground">
+          <p className="mt-12 border-t border-navy/10 pt-6 text-center text-xs sm:text-sm text-muted-foreground">
             {PRICING_META.disclaimer}
           </p>
-        </div>
+        </Container>
       </section>
 
-      {/* THANH CTA DÍNH DƯỚI MÀN HÌNH MOBILE (Ẩn khi form đang hiển thị để không che nội dung) */}
+      {/* THANH CTA DÍNH DƯỚI MÀN HÌNH MOBILE */}
       {!isQuoteVisible && (
         <div
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-navy/12 bg-background/95 px-4 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] backdrop-blur-md lg:hidden"
           role="region"
           aria-label="Hành động nhanh bảng giá"
         >
-          <div className="mx-auto flex max-w-lg items-center gap-2.5">
+          <div className="mx-auto flex max-w-lg items-center gap-3">
             <a
               href={COMPANY_INFO.hotline.href}
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-border bg-paper px-3.5 text-xs font-bold text-foreground tabular-nums"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-navy/15 bg-paper px-3.5 text-xs font-bold text-foreground tabular-nums"
             >
               <PhoneCall className="h-4 w-4 text-primary shrink-0" aria-hidden="true" />
               <span>{COMPANY_INFO.hotline.display}</span>

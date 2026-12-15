@@ -13,6 +13,9 @@ import {
 } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company";
 import { formatVnd } from "@/data/pricing";
+import { Container } from "@/components/ui/Container";
+import { SectionHeader } from "@/components/ui/SectionHeader";
+import { PricingReveal } from "./PricingReveal";
 
 interface PricingSupportSectionsProps {
   includeVat: boolean;
@@ -178,178 +181,181 @@ export function PricingSupportSections({
 
   return (
     <>
-      {/* Chọn gói nào? */}
+      {/* Chọn gói nào? — Spacing 64px mobile / 96px desktop */}
       <section
         id="pricing-advisor"
-        className="scroll-mt-36 border-t border-border bg-paper py-14 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-t border-navy/10 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-              Chọn gói nào phù hợp với nhu cầu của bạn?
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Gợi ý bốn tình huống phổ biến dựa trên đúng mức giá niêm yết đã xác nhận ở trên.
-            </p>
-          </div>
+        <Container className="space-y-8">
+          <SectionHeader
+            title="Chọn gói nào phù hợp với nhu cầu của bạn?"
+            description="Gợi ý bốn tình huống phổ biến dựa trên đúng mức giá niêm yết đã xác nhận ở trên."
+          />
 
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {scenarios.map((item) => (
-              <div
-                key={item.id}
-                className="flex flex-col justify-between rounded-2xl border border-border bg-card p-5 sm:p-6 transition-colors hover:border-primary/40"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-start gap-3">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50">
+          <div
+            data-card-row="scenarios"
+            className="grid grid-cols-1 gap-6 md:grid-cols-2"
+          >
+            {scenarios.map((item, idx) => (
+              <PricingReveal key={item.id} delayMs={idx * 40} className="h-full">
+                <article
+                  data-equal-card="scenarios"
+                  className="flex h-full flex-col justify-between rounded-2xl border border-navy/12 bg-card p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)] transition-colors hover:border-primary/40"
+                >
+                  <div className="flex items-start gap-4">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 border border-primary/15">
                       {renderScenarioIcon(item.icon)}
                     </div>
-                    <div className="space-y-1">
+                    <div className="space-y-1.5">
                       <h3 className="text-base font-bold text-foreground leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                      <p className="max-w-[60ch] text-sm text-muted-foreground leading-relaxed">
                         {item.description}
                       </p>
                     </div>
                   </div>
-                </div>
 
-                <div className="mt-5 flex flex-col gap-3 border-t border-border/70 pt-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="space-y-0.5">
-                    <div className="text-xs font-semibold text-primary-700">
-                      {item.recommendation}
-                    </div>
-                    <div className="text-sm font-bold text-foreground tabular-nums">
-                      {item.priceDisplay}
+                  <div className="mt-auto pt-6">
+                    <div className="flex flex-col gap-4 border-t border-navy/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="space-y-1 min-w-0">
+                        <div className="text-xs font-semibold text-primary-700">
+                          {item.recommendation}
+                        </div>
+                        <div className="text-sm font-bold text-foreground tabular-nums">
+                          {item.priceDisplay}
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        data-card-cta="scenarios"
+                        onClick={() =>
+                          onSelectQuote(
+                            item.productSlug,
+                            `Tư vấn theo tình huống: ${item.title} (${item.recommendation}).`
+                          )
+                        }
+                        className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-navy/15 bg-paper px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary shrink-0"
+                      >
+                        <span>Nhận tư vấn gói này</span>
+                        <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      </button>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() =>
-                      onSelectQuote(
-                        item.productSlug,
-                        `Tư vấn theo tình huống: ${item.title} (${item.recommendation}).`
-                      )
-                    }
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-border bg-paper px-4 py-2 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary shrink-0"
-                  >
-                    <span>Nhận tư vấn gói này</span>
-                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                  </button>
-                </div>
-              </div>
+                </article>
+              </PricingReveal>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Bảng so sánh thu gọn */}
       <section
         id="pricing-compare"
-        className="scroll-mt-36 border-t border-border bg-background py-14 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-t border-navy/10 bg-background py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-              So sánh nhanh 3 dòng chữ ký số CA2
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              Đối chiếu cách vận hành, chi phí thiết bị và đối tượng sử dụng giữa USB Token, Remote Signing và HSM.
-            </p>
-          </div>
+        <Container className="space-y-8">
+          <SectionHeader
+            title="So sánh nhanh 3 dòng chữ ký số CA2"
+            description="Đối chiếu cách vận hành, chi phí thiết bị và đối tượng sử dụng giữa USB Token, Remote Signing và HSM."
+          />
 
           {/* Desktop Table */}
-          <div className="hidden md:block overflow-hidden rounded-2xl border border-border bg-card">
+          <div className="hidden md:block overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
             <table className="w-full border-collapse text-left text-sm">
               <thead>
-                <tr className="border-b border-border bg-paper">
-                  <th className="w-1/4 px-5 py-4 font-semibold text-foreground">Tiêu chí</th>
-                  <th className="w-1/4 px-5 py-4 font-semibold text-foreground">
+                <tr className="border-b border-navy/12 bg-paper">
+                  <th className="w-1/4 px-6 py-4 font-semibold text-foreground">Tiêu chí</th>
+                  <th className="w-1/4 px-6 py-4 font-semibold text-foreground">
                     USB Token (VID Stamp)
                   </th>
-                  <th className="w-1/4 px-5 py-4 font-semibold text-primary-700">
+                  <th className="w-1/4 px-6 py-4 font-semibold text-primary-700">
                     Remote Signing (CA2-RS)
                   </th>
-                  <th className="w-1/4 px-5 py-4 font-semibold text-foreground">
+                  <th className="w-1/4 px-6 py-4 font-semibold text-foreground">
                     Máy chủ HSM
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-border/70">
+              <tbody className="divide-y divide-navy/10">
                 {COMPARISON_ROWS.map((row) => (
                   <tr key={row.criterion} className="hover:bg-paper/50 transition-colors">
-                    <th scope="row" className="px-5 py-4 font-semibold text-foreground">
+                    <th scope="row" className="px-6 py-4 font-semibold text-foreground">
                       {row.criterion}
                     </th>
-                    <td className="px-5 py-4 text-muted-foreground tabular-nums">{row.usb}</td>
-                    <td className="px-5 py-4 text-foreground font-medium tabular-nums">
+                    <td className="px-6 py-4 text-muted-foreground tabular-nums">{row.usb}</td>
+                    <td className="px-6 py-4 text-foreground font-medium tabular-nums">
                       {row.rs}
                     </td>
-                    <td className="px-5 py-4 text-muted-foreground tabular-nums">{row.hsm}</td>
+                    <td className="px-6 py-4 text-muted-foreground tabular-nums">{row.hsm}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          {/* Mobile Stacked Comparison Cards (no horizontal overflow) */}
-          <div className="space-y-3 md:hidden">
+          {/* Mobile Stacked Comparison Cards */}
+          <div className="space-y-4 md:hidden">
             {COMPARISON_ROWS.map((row) => (
               <div
                 key={row.criterion}
-                className="rounded-xl border border-border bg-card p-4 space-y-2.5"
+                className="rounded-2xl border border-navy/12 bg-card p-5 space-y-3 shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
               >
                 <h3 className="text-sm font-bold text-foreground">{row.criterion}</h3>
                 <dl className="space-y-2 text-xs">
-                  <div className="rounded-lg bg-paper p-2.5">
+                  <div className="rounded-xl bg-paper p-3">
                     <dt className="font-semibold text-foreground">USB Token (VID Stamp)</dt>
-                    <dd className="mt-0.5 text-muted-foreground tabular-nums">{row.usb}</dd>
+                    <dd className="mt-1 text-muted-foreground tabular-nums leading-relaxed">
+                      {row.usb}
+                    </dd>
                   </div>
-                  <div className="rounded-lg bg-primary-50/70 p-2.5">
+                  <div className="rounded-xl bg-primary-50/70 p-3">
                     <dt className="font-semibold text-primary-700">Remote Signing (CA2-RS)</dt>
-                    <dd className="mt-0.5 text-foreground tabular-nums">{row.rs}</dd>
+                    <dd className="mt-1 text-foreground tabular-nums leading-relaxed">
+                      {row.rs}
+                    </dd>
                   </div>
-                  <div className="rounded-lg bg-paper p-2.5">
+                  <div className="rounded-xl bg-paper p-3">
                     <dt className="font-semibold text-foreground">Máy chủ HSM</dt>
-                    <dd className="mt-0.5 text-muted-foreground tabular-nums">{row.hsm}</dd>
+                    <dd className="mt-1 text-muted-foreground tabular-nums leading-relaxed">
+                      {row.hsm}
+                    </dd>
                   </div>
                 </dl>
               </div>
             ))}
           </div>
-        </div>
+        </Container>
       </section>
 
-      {/* FAQ ngắn */}
+      {/* FAQ ngắn — chỉ hiển thị mục đã duyệt */}
       <section
         id="pricing-faq"
-        className="scroll-mt-36 border-t border-border bg-paper py-14 sm:py-16"
+        data-pricing-section="true"
+        className="scroll-mt-36 border-t border-navy/10 bg-paper py-16 lg:py-24"
       >
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl space-y-2 mb-8">
-            <h2 className="text-2xl sm:text-3xl font-bold text-foreground tracking-tight">
-              Câu hỏi thường gặp về bảng giá & đăng ký
-            </h2>
-            <p className="text-sm sm:text-base text-muted-foreground">
-              Giải đáp về thuế VAT và chính sách gia hạn theo biểu giá niêm yết Nacencomm CA2.
-            </p>
-          </div>
+        <Container className="space-y-8">
+          <SectionHeader
+            title="Câu hỏi thường gặp về bảng giá & đăng ký"
+            description="Giải đáp về thuế VAT và chính sách gia hạn theo biểu giá niêm yết Nacencomm CA2."
+          />
 
-          <div className="space-y-3">
+          <div className="max-w-4xl space-y-4">
             {VISIBLE_PRICING_FAQS.map((faq) => {
               const isOpen = openFaqId === faq.id;
               return (
                 <div
                   key={faq.id}
-                  className="overflow-hidden rounded-xl border border-border bg-card"
+                  className="overflow-hidden rounded-2xl border border-navy/12 bg-card shadow-[0_1px_2px_rgba(10,27,61,0.05)]"
                 >
                   <button
                     type="button"
                     onClick={() => setOpenFaqId(isOpen ? null : faq.id)}
                     aria-expanded={isOpen}
                     aria-controls={`panel-${faq.id}`}
-                    className="flex min-h-[52px] w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-paper/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
+                    className="flex min-h-[56px] w-full items-center justify-between gap-4 px-6 py-4 text-left transition-colors hover:bg-paper/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                   >
                     <span className="text-sm sm:text-base font-semibold text-foreground leading-snug">
                       {faq.question}
@@ -365,30 +371,38 @@ export function PricingSupportSections({
                     <div
                       id={`panel-${faq.id}`}
                       role="region"
-                      className="border-t border-border/70 bg-paper/40 px-5 py-4 text-sm leading-relaxed text-muted-foreground animate-tab-pane"
+                      className="border-t border-navy/10 bg-paper/40 px-6 py-4 text-sm leading-relaxed text-muted-foreground animate-tab-pane"
                     >
-                      {faq.answer}
+                      <p className="max-w-[68ch]">{faq.answer}</p>
                     </div>
                   )}
                 </div>
               );
             })}
           </div>
-        </div>
+        </Container>
       </section>
 
       {/* Dải tin cậy từ lib/company.ts */}
-      <section className="border-t border-border bg-background py-10">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-2xl border border-border bg-paper p-5 sm:p-6">
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:items-center">
+      <section
+        data-pricing-section="true"
+        className="border-t border-navy/10 bg-background py-16 lg:py-24"
+      >
+        <Container>
+          <div className="rounded-2xl border border-navy/12 bg-paper p-6 shadow-[0_1px_2px_rgba(10,27,61,0.05)]">
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3 md:items-start">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-cyan/15 text-primary-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-cyan/15">
                   <ShieldCheck className="h-5 w-5 text-accent-cyan" aria-hidden="true" />
                 </div>
-                <div className="space-y-0.5">
-                  <div className="text-sm font-bold text-foreground">
-                    Giấy phép {COMPANY_INFO.license.number}
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm font-bold text-foreground">
+                      Giấy phép {COMPANY_INFO.license.number}
+                    </span>
+                    <span className="inline-flex items-center rounded-md border border-accent-cyan/40 bg-accent-cyan/10 px-2 py-0.5 text-xs font-semibold text-navy">
+                      Đã xác thực
+                    </span>
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed">
                     {COMPANY_INFO.license.fullText}
@@ -400,7 +414,7 @@ export function PricingSupportSections({
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
                   <Building2 className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   <div className="text-sm font-bold text-foreground">
                     {COMPANY_INFO.parentGroup}
                   </div>
@@ -414,7 +428,7 @@ export function PricingSupportSections({
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary-50 text-primary">
                   <PhoneCall className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div className="space-y-0.5">
+                <div className="space-y-1">
                   <div className="text-sm font-bold text-foreground">
                     {COMPANY_INFO.hotline.hours}
                   </div>
@@ -431,7 +445,7 @@ export function PricingSupportSections({
               </div>
             </div>
           </div>
-        </div>
+        </Container>
       </section>
     </>
   );

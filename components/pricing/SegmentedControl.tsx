@@ -17,8 +17,8 @@ interface SegmentedControlProps<T extends string> {
 }
 
 /**
- * Bộ chuyển đối tượng / thời hạn dạng segmented control với thanh trượt transform,
- * hỗ trợ điều hướng phím mũi tên (ArrowLeft / ArrowRight) và đạt vùng bấm >= 44px.
+ * Bộ chuyển đối tượng / thời hạn dạng segmented control với thanh trượt nền mượt
+ * (chỉ animate transform <= 220ms), điều hướng phím mũi tên, vùng bấm >= 44px.
  */
 export function SegmentedControl<T extends string>({
   options,
@@ -61,15 +61,14 @@ export function SegmentedControl<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`relative inline-grid rounded-xl border border-border bg-paper p-1 ${
+      className={`relative inline-grid rounded-xl border border-navy/12 bg-paper p-1 ${
         fullWidth ? "w-full" : "w-auto"
       }`}
       style={{ gridTemplateColumns: `repeat(${count}, minmax(0, 1fr))` }}
     >
-      {/* Sliding indicator — chỉ animate transform để đạt 60fps & CLS = 0 */}
       <span
         aria-hidden="true"
-        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-navy shadow-xs transition-transform duration-200 ease-out"
+        className="pointer-events-none absolute top-1 bottom-1 left-1 rounded-lg bg-navy shadow-[0_1px_2px_rgba(10,27,61,0.16)] transition-transform duration-200 ease-out"
         style={{
           width: `calc((100% - 8px) / ${count})`,
           transform: `translateX(${activeIndex * 100}%)`,
