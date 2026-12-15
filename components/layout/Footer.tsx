@@ -163,6 +163,14 @@ export function Footer() {
                   Dấu thời gian TSA
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/bang-gia"
+                  className="hover:text-white transition-colors font-medium text-white"
+                >
+                  Bảng giá dịch vụ
+                </Link>
+              </li>
             </ul>
           </div>
 

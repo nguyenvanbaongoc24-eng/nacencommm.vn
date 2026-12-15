@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import { Phone, MessageSquare, Headphones, X } from "lucide-react";
 import { COMPANY_INFO } from "@/lib/company";
 
 export function FloatingContactHub() {
+  const pathname = usePathname();
+  const isPricingPage = pathname?.startsWith("/bang-gia");
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -45,10 +48,16 @@ export function FloatingContactHub() {
   return (
     <div
       ref={containerRef}
-      className="fixed right-4 sm:right-5 z-40 flex flex-col items-end select-none"
-      style={{
-        bottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
-      }}
+      className={`fixed right-4 sm:right-5 z-40 flex-col items-end select-none ${
+        isPricingPage ? "hidden lg:flex bottom-5" : "flex"
+      }`}
+      style={
+        isPricingPage
+          ? undefined
+          : {
+              bottom: "max(1.25rem, calc(env(safe-area-inset-bottom, 0px) + 1rem))",
+            }
+      }
       role="region"
       aria-label="Kênh liên hệ hỗ trợ nhanh"
     >

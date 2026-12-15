@@ -3,6 +3,7 @@
 import { useState, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import { CONSENT_VERSION } from "./schema";
+import { trackEvent } from "@/lib/analytics";
 
 export interface SubmitLeadInput {
   name: string;
@@ -96,6 +97,11 @@ export function useLeadSubmit() {
 
         setLeadId(data.id || "");
         setStatus("success");
+
+        trackEvent("lead_submit", {
+          form_type: input.formType || "consult",
+          product_slug: input.product || "unknown",
+        });
 
         if (input.redirectToThankYou) {
           const qs = new URLSearchParams();

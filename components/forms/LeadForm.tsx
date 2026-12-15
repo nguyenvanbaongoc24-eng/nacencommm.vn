@@ -13,6 +13,8 @@ import { COMPANY_INFO } from "@/lib/company";
 export interface LeadFormProps {
   formType?: "consult" | "quote" | "partner" | "product";
   defaultProduct?: string;
+  externalProduct?: string;
+  externalMessage?: string;
   theme?: "light" | "dark";
   showEmail?: boolean;
   showMessage?: boolean;
@@ -25,6 +27,8 @@ export interface LeadFormProps {
 export function LeadForm({
   formType = "consult",
   defaultProduct = "chu-ky-so-tu-xa",
+  externalProduct,
+  externalMessage,
   theme = "dark",
   showEmail = false,
   showMessage = false,
@@ -46,9 +50,23 @@ export function LeadForm({
   const [email, setEmail] = useState("");
   const [company, setCompany] = useState("");
   const [userProduct, setUserProduct] = useState<string | null>(null);
+  const [prevExternalProduct, setPrevExternalProduct] = useState(externalProduct);
+  if (externalProduct !== prevExternalProduct) {
+    setPrevExternalProduct(externalProduct);
+    if (externalProduct && VALID_PRODUCT_SLUGS.has(externalProduct)) {
+      setUserProduct(externalProduct);
+    }
+  }
   const product = userProduct ?? initialProduct;
   const setProduct = (val: string) => setUserProduct(val);
   const [message, setMessage] = useState("");
+  const [prevExternalMessage, setPrevExternalMessage] = useState(externalMessage);
+  if (externalMessage !== prevExternalMessage) {
+    setPrevExternalMessage(externalMessage);
+    if (externalMessage) {
+      setMessage(externalMessage);
+    }
+  }
   const [consentAccepted, setConsentAccepted] = useState(false);
   const [website, setWebsite] = useState(""); // Honeypot
   const [localError, setLocalError] = useState("");

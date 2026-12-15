@@ -23,6 +23,7 @@
 | `LEAD_WEBHOOK_URL` | Tùy chọn (CRM CA2) | Tùy chọn (CRM sandbox) | Để trống | Endpoint tích hợp CRM CA2 | `""` (bỏ qua webhook) |
 | `LEAD_WEBHOOK_SECRET` | Tùy chọn | Tùy chọn | Để trống | Chuỗi xác thực webhook CRM | `""` |
 | `NEXT_PUBLIC_SHOW_TOOLS` | `false` *(bật `true` khi chốt)* | `false` hoặc `true` để test | `false` | Cờ tính năng `/tien-ich` | `false` (`/tien-ich` trả 404) |
+| `NEXT_PUBLIC_GA_ID` | Tùy chọn (GA4 Measurement ID `G-...`) | Để trống hoặc property test | Để trống | Google Analytics Admin → Data Streams | `""` (không nạp script GA4) |
 | `STUDIO_DEMO` | **`0`** (tắt) | `0` hoặc `1` | `0` hoặc `1` | Cờ mở giao diện demo `/studio` | `0` (chuyển hướng về `/`) |
 
 ## Bảo vệ chỉ mục tìm kiếm cho Preview

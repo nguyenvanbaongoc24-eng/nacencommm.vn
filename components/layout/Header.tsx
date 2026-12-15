@@ -371,6 +371,15 @@ export function Header() {
           </div>
 
           <Link
+            href="/bang-gia"
+            className={`hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md px-1 py-2 transition-colors ${
+              pathname.startsWith("/bang-gia") ? "text-primary font-semibold" : ""
+            }`}
+          >
+            Bảng giá
+          </Link>
+
+          <Link
             href="/#compare-section"
             className="hover:text-primary focus-visible:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-md px-1 py-2 transition-colors"
           >
@@ -568,6 +577,18 @@ export function Header() {
                   </div>
                 )}
               </div>
+
+              <Link
+                href="/bang-gia"
+                onClick={() => setMobileMenuOpen(false)}
+                className={`px-3 py-2.5 rounded-xl hover:bg-muted ${
+                  pathname.startsWith("/bang-gia")
+                    ? "text-primary font-semibold bg-primary/5"
+                    : "text-foreground"
+                }`}
+              >
+                Bảng giá
+              </Link>
 
               <Link
                 href="/#compare-section"
