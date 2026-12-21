@@ -2564,3 +2564,94 @@
     justify-content: center;
   }
 }
+
+/* ===== 11. TRANG LỖI 404 (404.html) ===== */
+.notfound-wrap {
+  min-height: 62vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4.5rem 1rem;
+}
+
+.notfound-card {
+  max-width: 36rem;
+  width: 100%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.notfound-card__icon {
+  width: 5rem;
+  height: 5rem;
+  border-radius: var(--radius-2xl);
+  background: var(--color-primary-50);
+  border: 1px solid rgba(11, 95, 255, 0.16);
+  color: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.notfound-card__code {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.notfound-card__title {
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-text);
+  letter-spacing: -0.025em;
+  margin-top: 0.35rem;
+}
+
+.notfound-card__desc {
+  font-size: 1rem;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  margin-top: 0.5rem;
+}
+
+.notfound-card__actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+}
+
+@media (min-width: 640px) {
+  .notfound-card__actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+}
+
+.notfound-card__foot {
+  width: 100%;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.notfound-card__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  transition: color var(--ease-fast);
+}
+
+.notfound-card__back:hover {
+  color: var(--color-primary);
+}

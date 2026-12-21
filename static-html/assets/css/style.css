@@ -94,6 +94,16 @@
 
   /* ---- Transition ---- */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-fast: 150ms ease;
+  --ease-base: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* ---- Alias ngữ nghĩa dùng chung cho trang con (pages.css) ---- */
+  --color-text: var(--color-fg);
+  --color-text-secondary: var(--slate-700);
+  --color-text-muted: var(--color-muted-fg);
+  --color-border-80: rgba(219, 228, 240, 0.8);
+  --color-surface-muted: var(--slate-100);
+  --color-danger: var(--color-destructive);
 }
 
 @media (max-width: 640px) {

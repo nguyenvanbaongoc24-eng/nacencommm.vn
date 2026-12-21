@@ -1,0 +1,7 @@
+# Nacencomm CA2 — robots.txt
+# Lưu ý: Cập nhật tên miền ở dòng Sitemap nếu deploy trên domain khác.
+User-agent: *
+Allow: /
+Disallow: /cam-on/
+
+Sitemap: https://nacencomm.vn/sitemap.xml
