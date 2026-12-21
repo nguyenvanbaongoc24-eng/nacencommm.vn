@@ -165,9 +165,13 @@ a {
   text-decoration: none;
 }
 
-img, svg, picture {
+img, svg {
   display: block;
   max-width: 100%;
+}
+
+picture {
+  display: contents;
 }
 
 button, input, select, textarea {
@@ -547,12 +551,13 @@ button:not(:disabled),
 @media (min-width: 1024px) {
   .site-nav {
     display: flex;
+    gap: 16px;
   }
 }
 
 @media (min-width: 1280px) {
   .site-nav {
-    gap: 28px;
+    gap: 24px;
   }
 }
 
@@ -562,6 +567,8 @@ button:not(:disabled),
   gap: 6px;
   padding: 8px 4px;
   border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s ease;
 }
 
@@ -589,6 +596,8 @@ button:not(:disabled),
   font-size: 14px;
   font-weight: 500;
   color: var(--color-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s ease;
 }
 
@@ -808,6 +817,8 @@ button:not(:disabled),
   font-size: 12px;
   font-weight: 600;
   color: var(--color-muted-fg);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: color 0.15s ease;
 }
 
